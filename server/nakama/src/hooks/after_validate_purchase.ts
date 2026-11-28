@@ -1,6 +1,6 @@
 import { log } from "../infra/log";
 import { grantAll } from "../rpc/purchases";
-import { fromNakama } from "../services/purchases";
+import { fromNakama, purchasePolicyOf } from "../services/purchases";
 
 /**
  * A client that validates through Nakama's own purchase endpoints gets the same grants as
@@ -15,7 +15,14 @@ function grantValidated(
   const userId = ctx.userId ?? "";
   if (userId === "") return;
   try {
-    grantAll(nk, logger, userId, (data.validatedPurchases ?? []).map(fromNakama), Date.now());
+    grantAll(
+      nk,
+      logger,
+      userId,
+      (data.validatedPurchases ?? []).map(fromNakama),
+      Date.now(),
+      purchasePolicyOf(ctx.env),
+    );
   } catch (error: unknown) {
     log.error(logger, "purchase grant failed", { error: String(error) });
   }
