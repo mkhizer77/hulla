@@ -202,6 +202,10 @@
     flex-direction: row;
 }
 
+.rtl .banner {
+    -unity-text-align: middle-center;
+}
+
 .rtl .settings__level {
     flex-direction: row-reverse;
 }

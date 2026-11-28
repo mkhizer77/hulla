@@ -198,12 +198,76 @@ namespace Hulla.Infrastructure.Platform
             answered(true);
         }
 
+        /// <summary>
+        /// A tap that opened a closed app comes with the scene's launch options, which neither Unity nor
+        /// Firebase reads, so the native side keeps it (Plugins/iOS/HullaLaunchPush.mm); a tap on a
+        /// running app comes through Firebase. If both report the same tap, the second is dropped.
+        /// </summary>
         public IReadOnlyDictionary<string, string>? TakeOpenedData()
         {
-            var data = _opened;
+            // Both are read every time, so a copy the other side already reported is not left to turn up later.
+            var native = FromNative();
+            var data = _opened ?? native;
             _opened = null;
+            if (data == null)
+            {
+                return null;
+            }
+
+            var mark = Mark(data);
+            var now = Time.realtimeSinceStartup;
+            if (mark == _lastMark && now - _lastAt < SameTapSeconds)
+            {
+                return null;
+            }
+
+            _lastMark = mark;
+            _lastAt = now;
             return data;
         }
+
+        private const float SameTapSeconds = 10f;
+        private string? _lastMark;
+        private float _lastAt;
+
+        private static string Mark(IReadOnlyDictionary<string, string> data)
+        {
+            data.TryGetValue("route", out var route);
+            data.TryGetValue("code", out var code);
+            data.TryGetValue("type", out var type);
+            return $"{type}|{route}|{code}";
+        }
+
+        private static IReadOnlyDictionary<string, string>? FromNative()
+        {
+            try
+            {
+                var json = HullaTakeTappedPush();
+                if (string.IsNullOrEmpty(json))
+                {
+                    return null;
+                }
+
+                var data = new Dictionary<string, string>();
+                foreach (var pair in Newtonsoft.Json.Linq.JObject.Parse(json))
+                {
+                    if (pair.Value != null && pair.Value.Type == Newtonsoft.Json.Linq.JTokenType.String)
+                    {
+                        data[pair.Key] = (string)pair.Value!;
+                    }
+                }
+
+                return data;
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"push tap: {error.Message}");
+                return null;
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern string HullaTakeTappedPush();
 
         private void OnOpened(IReadOnlyDictionary<string, string> data)
         {

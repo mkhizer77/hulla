@@ -321,7 +321,7 @@ namespace Hulla.Presentation.Navigation
         public void CloseGate() => Root.Q("shell-gate")?.RemoveFromHierarchy();
 
         /// <summary>A pill at the top of whatever screen is showing (GDD 14.5: pills, never modals); null hides it.</summary>
-        public void SetBanner(string? text)
+        public void SetBanner(string? text, BannerTone tone = BannerTone.Normal)
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
             var banner = root.Q<Label>("shell-banner");
@@ -339,6 +339,21 @@ namespace Hulla.Presentation.Navigation
             }
 
             banner.text = text;
+            banner.EnableInClassList("banner--good", tone == BannerTone.Good);
+            banner.EnableInClassList("banner--error", tone == BannerTone.Error);
+            PlaceBanner(banner);
+        }
+
+        /// <summary>
+        /// The pill is positioned from the shell's top edge, which the safe-area padding does not move, so
+        /// it is set below the notch by hand; left at the top it sits behind an iPhone's island.
+        /// </summary>
+        private void PlaceBanner(VisualElement? banner)
+        {
+            if (banner != null)
+            {
+                banner.style.top = ScreenLayout.BannerTop(SafeArea);
+            }
         }
 
         private void Awake()
@@ -400,6 +415,7 @@ namespace Hulla.Presentation.Navigation
             Size = ScreenLayout.ClassOf(ScreenLayout.Canvas(screen.x, screen.y).x);
             SafeArea = ScreenLayout.SafeInsets(safeArea, screen.x, screen.y);
             ScreenLayout.Apply(Root, Size, SafeArea);
+            PlaceBanner(Root.Q("shell-banner"));
             LayoutChanged?.Invoke();
         }
 

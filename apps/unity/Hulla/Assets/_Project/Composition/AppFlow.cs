@@ -333,16 +333,18 @@ namespace Hulla.Composition
 
             _app.Analytics.Track(AnalyticsEvents.FriendAdd("referral"));
             await _app.Friends.AddByCodeAsync(friendCode, _app.Lifetime);
-            ShowBriefly(_app.Friends.RequestSent ? UiText.RequestSent : UiText.Error(_app.Friends.ErrorCode ?? ""));
+            ShowBriefly(
+                _app.Friends.RequestSent ? UiText.RequestSent : UiText.Error(_app.Friends.ErrorCode ?? ""),
+                tone: _app.Friends.RequestSent ? BannerTone.Good : BannerTone.Error);
         }
 
         /// <summary>
         /// A pill at the top for a few seconds. It only takes down its own text, and hands the pill back to
         /// "Reconnecting" when a table is still reconnecting underneath.
         /// </summary>
-        private async void ShowBriefly(string text, float seconds = 5f)
+        private async void ShowBriefly(string text, float seconds = 5f, BannerTone tone = BannerTone.Normal)
         {
-            _shell.SetBanner(text);
+            _shell.SetBanner(text, tone);
             await Awaitable.WaitForSecondsAsync(seconds);
             if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
             {
@@ -364,7 +366,7 @@ namespace Hulla.Composition
             }
 
             _app.Home.ClearError();
-            ShowBriefly(UiText.Error(code));
+            ShowBriefly(UiText.Error(code), tone: BannerTone.Error);
         }
 
         /// <summary>An unlock shows briefly at the top of whatever screen is open (GDD 12.7).</summary>
@@ -385,7 +387,7 @@ namespace Hulla.Composition
             {
                 _app.Analytics.Track(AnalyticsEvents.AchievementUnlock(id));
                 var text = Strings.Format(UiText.AchievementUnlocked, AchievementText.Name(id, "", 0));
-                _shell.SetBanner(text);
+                _shell.SetBanner(text, BannerTone.Good);
                 await Awaitable.WaitForSecondsAsync(4f);
                 if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
                 {
@@ -1498,7 +1500,17 @@ namespace Hulla.Composition
                         ShowHome();
                     }
 
-                    ShowErrorHere(ticket.Error.Code);
+                    // A join from a link or a tapped notification was not asked for on Home, so its refusal
+                    // goes in the pill at the top, where the player looks after coming in from outside.
+                    if (invitedAt != null)
+                    {
+                        _app.Home.ClearError();
+                        ShowBriefly(UiText.Error(ticket.Error.Code), tone: BannerTone.Error);
+                    }
+                    else
+                    {
+                        ShowErrorHere(ticket.Error.Code);
+                    }
                 }
 
                 return;
@@ -1529,7 +1541,16 @@ namespace Hulla.Composition
                     ShowHome();
                 }
 
-                ShowErrorHere(entered.Error.Code);
+                if (invitedAt != null)
+                {
+                    _app.Home.ClearError();
+                    ShowBriefly(UiText.Error(entered.Error.Code), tone: BannerTone.Error);
+                }
+                else
+                {
+                    ShowErrorHere(entered.Error.Code);
+                }
+
                 return;
             }
 
@@ -1857,7 +1878,7 @@ namespace Hulla.Composition
                     EndTable();
                     ShowHome();
                     // Home offers Rejoin while the seat is held; the pill says why the table went away.
-                    ShowBriefly(UiText.ConnectionLost);
+                    ShowBriefly(UiText.ConnectionLost, tone: BannerTone.Error);
                 }
             }
             catch (OperationCanceledException)
@@ -2186,7 +2207,7 @@ namespace Hulla.Composition
         /// <summary>Where no share sheet opened, the text went to the clipboard: say so for a moment.</summary>
         private async void ShowCopied()
         {
-            _shell.SetBanner(UiText.Copied);
+            _shell.SetBanner(UiText.Copied, BannerTone.Good);
             await Awaitable.WaitForSecondsAsync(2f);
             if (_shell != null && UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == UiText.Copied)
             {
@@ -2735,7 +2756,7 @@ namespace Hulla.Composition
             }
 
             _ = _app.Progress.RefreshAsync(LocalOffsetMinutes(), _app.Lifetime);
-            ShowBriefly(Strings.Get("welcome.tutorial_bonus", paid.Value), 4f);
+            ShowBriefly(Strings.Get("welcome.tutorial_bonus", paid.Value), 4f, BannerTone.Good);
         }
 
         private static void MarkTutorialSeen()
