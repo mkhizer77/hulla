@@ -10,9 +10,12 @@ import {
   isStore,
   listPurchases,
   nkPurchasePorts,
+  passLevelOf,
   productById,
+  purchasePolicyOf,
   validateReceipt,
   type GrantResult,
+  type PurchasePolicy,
   type ValidatedPurchase,
 } from "../services/purchases";
 import { audit } from "../services/sanctions";
@@ -41,10 +44,14 @@ export function rpcEconomyProducts(
 ): string {
   const userId = ctx.userId ?? "";
   if (userId === "") return refused();
+  const ports = nkPurchasePorts(nk);
   return JSON.stringify({
     ok: true,
     products: BUNDLED_PRODUCTS.products,
-    entitlements: nkPurchasePorts(nk).entitlements.read(userId),
+    entitlements: {
+      ...ports.entitlements.read(userId),
+      pass: passLevelOf(ports, userId, Date.now()),
+    },
   });
 }
 
@@ -55,10 +62,15 @@ export function grantAll(
   userId: string,
   purchases: readonly ValidatedPurchase[],
   now: number,
+  policy: PurchasePolicy,
 ): GrantResult[] {
   const ports = nkPurchasePorts(nk);
   return purchases.map((purchase) => {
-    const result = applyPurchase(ports, BUNDLED_PRODUCTS, userId, purchase, now);
+    const result = applyPurchase(ports, BUNDLED_PRODUCTS, userId, purchase, now, policy);
+    if (result.reason === "sandbox") {
+      log.warn(logger, "test receipt refused", { store: purchase.store });
+      metrics.count(nk, METRICS.purchasesRejected, { store: purchase.store, problem: "sandbox" });
+    }
     if (!result.applied) return result;
     const product = productById(BUNDLED_PRODUCTS, purchase.productId);
     audit(nk, {
@@ -89,7 +101,10 @@ function summary(nk: nkruntime.Nakama, userId: string, purchases: GrantResult[])
     ok: true,
     purchases,
     balances: ports.ledger.balances(userId),
-    entitlements: ports.entitlements.read(userId),
+    entitlements: {
+      ...ports.entitlements.read(userId),
+      pass: passLevelOf(ports, userId, Date.now()),
+    },
   });
 }
 
@@ -138,7 +153,14 @@ export function rpcIapVerify(
       ),
     });
   }
-  return summary(nk, userId, grantAll(nk, logger, userId, validated, Date.now()));
+  const granted = grantAll(nk, logger, userId, validated, Date.now(), purchasePolicyOf(ctx.env));
+  if (granted.length > 0 && granted.every((g) => g.reason === "sandbox")) {
+    return JSON.stringify({
+      ok: false,
+      error: ruleError(ErrorCodes.economy.receiptInvalid, { store, reason: "sandbox" }),
+    });
+  }
+  return summary(nk, userId, granted);
 }
 
 /** Restore purchases: every transaction Nakama holds for the account is granted again if missing. */
@@ -150,5 +172,9 @@ export function rpcIapRestore(
   const userId = ctx.userId ?? "";
   if (userId === "") return refused();
   const purchases = listPurchases(nk, userId);
-  return summary(nk, userId, grantAll(nk, logger, userId, purchases, Date.now()));
+  return summary(
+    nk,
+    userId,
+    grantAll(nk, logger, userId, purchases, Date.now(), purchasePolicyOf(ctx.env)),
+  );
 }
