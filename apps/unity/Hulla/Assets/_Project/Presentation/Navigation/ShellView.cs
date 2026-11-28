@@ -40,6 +40,11 @@ namespace Hulla.Presentation.Navigation
 
             Skin = skin;
             ReduceMotion = reduceMotion;
+            if (_current != null)
+            {
+                SceneWind.Set(Root, Backdrop.For(_current), Skin, ReduceMotion);
+            }
+
             Decorate(_current);
             Decorate(Root.Q("shell-overlay"));
         }
@@ -96,6 +101,7 @@ namespace Hulla.Presentation.Navigation
             root.Add(instance);
             _current = instance;
             Backdrop.Set(root, Backdrop.For(instance));
+            SceneWind.Set(root, Backdrop.For(instance), Skin, ReduceMotion);
             Decorate(instance);
             instance.schedule.Execute(() =>
             {
