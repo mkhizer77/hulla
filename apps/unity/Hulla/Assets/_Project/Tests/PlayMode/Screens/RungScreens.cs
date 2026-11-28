@@ -472,6 +472,40 @@ namespace Hulla.Screens.Tests
         }
 
         [Test]
+        public void TheStripFollowsTheRungTablesMoments()
+        {
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out _);
+            DeliverPlay(gateway);
+            var seq = 5L;
+            void Deliver(string type, object payload)
+            {
+                seq++;
+                gateway.Deliver(type, seq, payload);
+                view.Present(new ServerMessage(type, seq, payload));
+            }
+
+            // The other pair cuts my partner's trick; the trick's end leaves the kaat on the strip.
+            Deliver(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 1, Card = "9S", Cut = true });
+            Assert.AreEqual(RungChatContext.KaatTaken, view.StripContext);
+            Deliver(MessageTypes.RungTrickWon, new RungTrickWon { RoundId = "r_1", Winner = 1, Pile = 3, Counts = new List<long> { 3, 2 }, Cards = new List<string>() });
+            Assert.AreEqual(RungChatContext.KaatTaken, view.StripContext);
+            // Seat 1 leads with its run alive, then takes the pile from us.
+            Deliver(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 1, Card = "AD" });
+            Assert.AreEqual(RungChatContext.OneMore, view.StripContext);
+            Deliver(MessageTypes.RungPileTaken, new RungPileTaken { RoundId = "r_1", Seat = 1, Team = 1, Tricks = 4, Counts = new List<long> { 3, 6 } });
+            Assert.AreEqual(RungChatContext.PileLost, view.StripContext);
+            Deliver(MessageTypes.RungRoundEnd, new RungRoundEnd
+            {
+                RoundId = "r_1", WinnerTeam = 0, Kind = RungOutcomeKind.Court, ByCaller = true, Counts = new List<long> { 7, 0 }, DealPoints = 2,
+                Points = new List<long> { 2, 0, 2, 0 }, Stats = new List<RungSeatStats>(), Trump = Suit.S,
+                Fairness = new RungFairness { Commitment = "abc", Seed = "00", DeckOrder = new List<string>() },
+            });
+            Assert.AreEqual(RungChatContext.Court, view.StripContext);
+            view.Dispose();
+        }
+
+        [Test]
         public void TheRulesEditorBuildsARungSelectionAndTheLobbyLineNamesIt()
         {
             var (gateway, client) = NewClient();

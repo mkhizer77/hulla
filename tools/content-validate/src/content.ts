@@ -113,6 +113,51 @@ function rankedProblems(file: ContentFile, contentDir: string): string[] {
   return problems;
 }
 
+/**
+ * Words that name a suit, a rank or a card, in Roman Urdu and English. A phrase a Rung table may
+ * send has none of them: said to a partner it would be a signal (Rung design 5).
+ */
+const CARD_WORDS: readonly string[] = [
+  ...["hukum", "hukm", "paan", "pan", "chiri", "chidi", "chirya", "eent", "int"],
+  ...["ikka", "ekka", "yakka", "badshah", "begum", "rani", "ghulam", "gulam", "joker"],
+  ...["dehla", "nehla", "atthi", "satti", "chakka", "panja", "chauka", "tikki", "dukki"],
+  ...["patta", "patte", "patti"],
+  ...["spade", "spades", "heart", "hearts", "club", "clubs", "diamond", "diamonds"],
+  ...["ace", "aces", "king", "kings", "queen", "queens", "jack", "jacks", "trump", "trumps"],
+  ...["card", "cards", "suit", "suits"],
+  ...["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+];
+
+/** The card words a line uses, matched as whole words in any letter case; digits count as ranks. */
+export function cardWordsIn(line: string): string[] {
+  const words = line.toLowerCase().split(/[^a-z0-9]+/);
+  return words.filter((word) => CARD_WORDS.includes(word) || /^[0-9]+$/.test(word));
+}
+
+/** Phrase ids are the wire ids, so they are unique; no phrase sendable at a Rung table names a card. */
+function quickChatProblems(file: ContentFile): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  const phrases = file.document["phrases"] as {
+    id: string;
+    roman: string;
+    translation: string;
+    game?: string;
+  }[];
+  for (const phrase of phrases) {
+    if (seen.has(phrase.id)) problems.push(`${file.path}: phrase ${phrase.id} appears twice`);
+    seen.add(phrase.id);
+    if (phrase.game === "thulla") continue;
+    const named = [...cardWordsIn(phrase.roman), ...cardWordsIn(phrase.translation)];
+    if (named.length > 0) {
+      problems.push(
+        `${file.path}: phrase ${phrase.id} names a suit, a rank or a card (${named.join(", ")}) and a Rung table could send it`,
+      );
+    }
+  }
+  return problems;
+}
+
 /** Every content file names its schema; a preset is also checked against the engine. */
 export function validateContentTree(contentDir: string): string[] {
   const compile = compiler();
@@ -172,6 +217,9 @@ export function validateContentTree(contentDir: string): string[] {
     const game = games[String(document["gameId"])];
     if (schemaPath.endsWith("preset.schema.json") && game !== undefined) {
       problems.push(...presetProblems(file, game));
+    }
+    if (schemaPath.endsWith("quick-chat.schema.json")) {
+      problems.push(...quickChatProblems(file));
     }
     if (schemaPath.endsWith("ranked.schema.json")) {
       problems.push(...rankedProblems(file, contentDir));

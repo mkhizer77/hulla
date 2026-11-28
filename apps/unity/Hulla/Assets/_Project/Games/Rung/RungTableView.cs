@@ -78,6 +78,9 @@ namespace Hulla.Games.Rung
         private readonly Label _coachText;
         private readonly Button _coachButton;
         private Action? _coachAction;
+        private bool _cutInTrick;
+
+        protected override string ChatGame => ChatPhrase.Rung;
 
         public RungTableView(
             VisualElement root,
@@ -218,11 +221,21 @@ namespace Hulla.Games.Rung
                         // The kaat (design 9.3): a rung on a suit the seat could not follow.
                         Stamp(RungText.Kaat);
                         Buzz(played.Seat == _client.Model.MySeat ? Haptic.ThullaGiven : Haptic.CardPlay);
-                        SetContext("good_play");
+                        _cutInTrick = true;
+                        SetContext(RungChatContext.OnCut(_client.Model.MySeat, played.Seat));
                     }
-                    else if (played.Seat == _client.Model.MySeat)
+                    else
                     {
-                        Buzz(Haptic.CardPlay);
+                        if (played.Seat == _client.Model.MySeat)
+                        {
+                            Buzz(Haptic.CardPlay);
+                        }
+
+                        if (_client.Model.Rung.Trick.Count == 1)
+                        {
+                            _cutInTrick = false;
+                            SetContext(RungChatContext.OnLead(_client.Model.MySeat, _client.Model.Rung.RunSeat != null));
+                        }
                     }
 
                     return 0f;
@@ -234,8 +247,14 @@ namespace Hulla.Games.Rung
                         _sounds?.Play(Sound.RungOneMore);
                     }
 
+                    if (RungChatContext.OnTrickWon(_client.Model.MySeat, _client.Model.Rung.RunSeat != null, _cutInTrick) is string run)
+                    {
+                        SetContext(run);
+                    }
+
                     return _reduceMotion ? 0.3f : TrickHoldSeconds;
                 case RungRoundEnd end:
+                    SetContext(RungChatContext.OnDealEnd(_client.Model.MySeat, end.Kind != RungOutcomeKind.Win, end.WinnerTeam, end.Series?.Finished == true));
                     if (end.Kind != RungOutcomeKind.Win)
                     {
                         Stamp(end.Kind == RungOutcomeKind.Court52 ? RungText.Court52 : RungText.CourtStamp);
@@ -255,16 +274,20 @@ namespace Hulla.Games.Rung
                     return 0f;
                 case RungPileTaken taken:
                     _sounds?.Play(Sound.RungPile);
+                    SetContext(RungChatContext.OnPile(_client.Model.MySeat, taken.Team));
                     Say(Strings.Format(RungText.PileTaken, NameOf(taken.Seat)));
                     return _reduceMotion ? 0.3f : TrickHoldSeconds;
                 case RungTrumpCalled called:
                     _sounds?.Play(Sound.RungCall);
+                    SetContext(RungChatContext.OnCall(_client.Model.MySeat));
                     ScreenReader.Say(Strings.Format(RungText.Called, NameOf(called.Seat), RungText.SuitName(called.Suit.ToString()[0])));
                     return 0.6f;
                 case RungRedealt redealt:
                     Say(Strings.Format(RungText.Redealt, NameOf(redealt.Seat)));
                     return 0.6f;
                 case RungRoundStart _:
+                    _cutInTrick = false;
+                    SetContext(RungChatContext.Any);
                     _sounds?.Play(Sound.Deal);
                     return 0f;
                 default:

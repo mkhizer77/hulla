@@ -11,17 +11,17 @@ function memoryRate(): RateStore & { readonly map: Map<string, readonly number[]
 }
 
 describe("quick chat and emotes as match data (GDD 11.2, 11.3)", () => {
-  it("ships the 48 phrases, the 16 launch emotes and the paid packs from content", () => {
-    expect(QUICK_CHAT_PHRASES).toHaveLength(48);
-    expect(new Set(QUICK_CHAT_PHRASES.map((p) => p.id)).size).toBe(48);
+  it("ships the 68 phrases, the 16 launch emotes and the paid packs from content", () => {
+    expect(QUICK_CHAT_PHRASES).toHaveLength(68);
+    expect(new Set(QUICK_CHAT_PHRASES.map((p) => p.id)).size).toBe(68);
     expect(EMOTES.filter((e) => e.pack === "emotes_launch")).toHaveLength(16);
     expect(EMOTES.filter((e) => e.pack === "emotes_cricket").length).toBeGreaterThan(0);
     expect(EMOTES.filter((e) => e.pack === "emotes_shaadi").length).toBeGreaterThan(0);
     expect(BUNDLED_CHAT.emotePack("six")).toBe("emotes_launch");
     expect(BUNDLED_CHAT.emotePack("wicket")).toBe("emotes_cricket");
     expect(BUNDLED_CHAT.freeEmotePacks).toEqual(["emotes_launch"]);
-    expect(BUNDLED_CHAT.isPhrase("v1", "T01")).toBe(true);
-    expect(BUNDLED_CHAT.isPhrase("v2", "T01")).toBe(false);
+    expect(BUNDLED_CHAT.isPhrase("v1", "T01", "thulla")).toBe(true);
+    expect(BUNDLED_CHAT.isPhrase("v2", "T01", "thulla")).toBe(false);
     expect(BUNDLED_CHAT.isEmote("chai")).toBe(true);
   });
 
@@ -76,6 +76,31 @@ describe("quick chat and emotes as match data (GDD 11.2, 11.3)", () => {
     expect(sentTo(h.send("s1", "emote", { emoteId: "" }), "s1")[0]?.payload).toMatchObject({
       detail: { reason: "schema" },
     });
+  });
+});
+
+describe("quick-chat phrases per game (Rung design 5)", () => {
+  it("a game's own phrase belongs to its tables only and a shared phrase to every table", () => {
+    expect(BUNDLED_CHAT.isPhrase("v1", "R03", "rung")).toBe(true);
+    expect(BUNDLED_CHAT.isPhrase("v1", "R03", "thulla")).toBe(false);
+    expect(BUNDLED_CHAT.isPhrase("v1", "T37", "thulla")).toBe(true);
+    expect(BUNDLED_CHAT.isPhrase("v1", "T37", "rung")).toBe(false);
+    for (const gameId of ["thulla", "rung", "ludo"]) {
+      expect(BUNDLED_CHAT.isPhrase("v1", "T19", gameId)).toBe(true);
+      expect(BUNDLED_CHAT.isPhrase("v1", "T99", gameId)).toBe(false);
+    }
+  });
+
+  it("a Thulla table refuses a Rung phrase and takes nothing from the sender's cooldown", () => {
+    const h = harness();
+    seated(h, 3);
+    const refused = h.send("s0", "quick_chat", { phraseId: "R03" });
+    expect(broadcasts(refused)).toEqual([]);
+    expect(sentTo(refused, "s0")[0]?.payload).toMatchObject({
+      code: "content.pack_unknown",
+      detail: { phraseId: "R03" },
+    });
+    expect(broadcasts(h.send("s0", "quick_chat", { phraseId: "T37" }))).toHaveLength(1);
   });
 });
 
