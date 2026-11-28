@@ -16,6 +16,7 @@ Raise the build number above the last upload every time. The version can stay un
 
 ```
 cd apps/unity/Hulla
+HULLA_AMPLITUDE_KEY="$(security find-generic-password -a hulla-store -s 'Hulla Amplitude store key' -w)" \
 HULLA_IOS_TEAM=B7GXSQMTHV HULLA_BUILD_NUMBER=2 HULLA_VERSION=0.1.0 \
 /Applications/Unity/Hub/Editor/6000.4.9f1/Unity.app/Contents/MacOS/Unity -batchmode -quit -projectPath . \
   -buildTarget iOS -executeMethod Hulla.BuildTools.BuildCommands.IOSRelease -logFile -

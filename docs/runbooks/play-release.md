@@ -18,10 +18,13 @@ Raise the version code above the last upload every time.
 ```
 cd apps/unity/Hulla
 HULLA_KEYSTORE_PASS="$(security find-generic-password -a hulla-upload -s 'Hulla Android upload keystore' -w)" \
+HULLA_AMPLITUDE_KEY="$(security find-generic-password -a hulla-store -s 'Hulla Amplitude store key' -w)" \
 HULLA_VERSION_CODE=2 HULLA_VERSION=0.1.1 \
 /Applications/Unity/Hub/Editor/6000.4.9f1/Unity.app/Contents/MacOS/Unity -batchmode -quit -projectPath . \
   -buildTarget Android -executeMethod Hulla.BuildTools.BuildCommands.AndroidRelease -logFile -
 ```
+
+The log says "build with Amplitude (eu)"; without the key line the build has no Amplitude (`amplitude-setup.md`).
 
 The bundle lands in `Builds/Android/hulla-<version>-<code>.aab` with a `.symbols.zip` beside it. Upload both in Play Console (the symbols under the release's App bundle explorer, Downloads, Native debug symbols).
 
