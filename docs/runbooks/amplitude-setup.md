@@ -18,7 +18,11 @@ Either in the environment of the build: `HULLA_AMPLITUDE_KEY` holds the project'
 
 Or in the git-ignored `apps/unity/Hulla/HullaAnalytics.local.json` in the checkout that builds, with two fields: `amplitudeKey` (the API key) and `amplitudeRegion` (`eu` or `us`).
 
-`BuildCommands` writes it next to the server address for the build only and logs "build with Amplitude (eu)" or "build without Amplitude". Use the `Hulla dev` key for development builds and the `Hulla` key for `AndroidRelease` and `ios-release.sh`. CI builds have no key until `HULLA_AMPLITUDE_KEY` is added as a secret to the release job.
+`BuildCommands` writes it next to the server address for the build only and logs "build with Amplitude (eu)" or "build without Amplitude". The local file holds the `Hulla dev` key and development builds use it.
+
+Store builds (`AndroidRelease`, `IOSRelease`) take the key from `HULLA_AMPLITUDE_KEY` only and never from the local file, so testers' rounds cannot land in the development project. The `Hulla` key is kept in two places since 28 November 2026: the macOS Keychain of the build Mac (service "Hulla Amplitude store key", account `hulla-store`) and the repository secret `HULLA_AMPLITUDE_KEY`. The release commands in `play-release.md` and `ios-release.md` read the Keychain entry. The tag workflow hands the secret to its build step, but that build does not go through `BuildCommands` yet (it also lacks the server address), so store uploads are still built on the Mac.
+
+To put the key on a new Mac: copy it from the project's settings page and run `security add-generic-password -U -s "Hulla Amplitude store key" -a hulla-store -w`, pasting the key when asked.
 
 A development build also takes `-hulla-amplitude-key <key>` on the command line (the Mac QA windows).
 

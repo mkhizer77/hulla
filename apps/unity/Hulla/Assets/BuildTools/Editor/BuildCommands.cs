@@ -86,7 +86,7 @@ namespace Hulla.BuildTools
                 // Play shows native crashes with function names only when the bundle carries symbols.
                 EditorUserBuildSettings.androidCreateSymbols = AndroidCreateSymbols.Public;
                 var path = Path.Combine("Builds", "Android", $"hulla-{versionName}-{versionCode}.aab");
-                succeeded = WithServer(server, key, () => Build(BuildTarget.Android, path, BuildOptions.None, appBundle: true));
+                succeeded = WithServer(server, key, () => Build(BuildTarget.Android, path, BuildOptions.None, appBundle: true), storeBuild: true);
             }
             finally
             {
@@ -163,7 +163,7 @@ namespace Hulla.BuildTools
                 PlayerSettings.iOS.buildNumber = buildNumber.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 PlayerSettings.bundleVersion = versionName;
                 var path = Path.Combine("Builds", "iOS", "Release");
-                succeeded = WithServer(server, key, () => Build(BuildTarget.iOS, path, BuildOptions.None));
+                succeeded = WithServer(server, key, () => Build(BuildTarget.iOS, path, BuildOptions.None), storeBuild: true);
             }
             finally
             {
@@ -208,12 +208,14 @@ namespace Hulla.BuildTools
         /// The Amplitude project a build reports to: HULLA_AMPLITUDE_KEY (with HULLA_AMPLITUDE_REGION, "eu"
         /// unless set to "us"), else the git-ignored HullaAnalytics.local.json
         /// (<c>{"amplitudeKey": "…", "amplitudeRegion": "eu"}</c>). Without a key the build has no Amplitude.
+        /// A store build takes the key from the environment only: the local file holds the development
+        /// project's key, and testers' rounds must not land there.
         /// </summary>
-        private static (string Key, string Region) Amplitude()
+        private static (string Key, string Region) Amplitude(bool storeBuild)
         {
             var key = Environment.GetEnvironmentVariable("HULLA_AMPLITUDE_KEY");
             var region = Environment.GetEnvironmentVariable("HULLA_AMPLITUDE_REGION");
-            if (string.IsNullOrEmpty(key) && File.Exists(AnalyticsLocalFile))
+            if (string.IsNullOrEmpty(key) && !storeBuild && File.Exists(AnalyticsLocalFile))
             {
                 var local = JsonUtility.FromJson<AnalyticsFile>(File.ReadAllText(AnalyticsLocalFile));
                 key = local.amplitudeKey;
@@ -238,12 +240,14 @@ namespace Hulla.BuildTools
             return WithServer(server, key, build);
         }
 
-        private static bool WithServer(string server, string key, Func<bool> build)
+        private static bool WithServer(string server, string key, Func<bool> build, bool storeBuild = false)
         {
             Debug.Log($"build for {server}");
             Directory.CreateDirectory(Path.GetDirectoryName(DevServerAsset)!);
-            var (amplitudeKey, amplitudeRegion) = Amplitude();
-            Debug.Log(amplitudeKey.Length > 0 ? $"build with Amplitude ({amplitudeRegion})" : "build without Amplitude (no HULLA_AMPLITUDE_KEY or HullaAnalytics.local.json)");
+            var (amplitudeKey, amplitudeRegion) = Amplitude(storeBuild);
+            Debug.Log(amplitudeKey.Length > 0
+                ? $"build with Amplitude ({amplitudeRegion})"
+                : storeBuild ? "build without Amplitude (no HULLA_AMPLITUDE_KEY)" : "build without Amplitude (no HULLA_AMPLITUDE_KEY or HullaAnalytics.local.json)");
             // AppConfig reads this by line: server, its key, the Amplitude key, the Amplitude region.
             File.WriteAllText(DevServerAsset, (server + "\n" + key + "\n" + amplitudeKey + "\n" + amplitudeRegion).TrimEnd('\n'));
             AssetDatabase.ImportAsset(DevServerAsset);
