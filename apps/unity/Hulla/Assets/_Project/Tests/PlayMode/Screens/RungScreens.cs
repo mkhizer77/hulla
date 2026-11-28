@@ -428,6 +428,68 @@ namespace Hulla.Screens.Tests
             Assert.IsFalse(closed);
         }
 
+        [UnityTest]
+        public IEnumerator AThirteenCardHandFitsTheScreenAndShowsEveryIndexInTheMirroredLocale()
+        {
+            foreach (var locale in new[] { Strings.Fallback, "ar-XB" })
+            {
+                Assert.IsTrue(Strings.Use(locale));
+                var host = new GameObject("rung-hand-" + locale);
+                var texture = new RenderTexture(1080, 1920, 24, RenderTextureFormat.ARGB32);
+                var settings = Object.Instantiate(AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/Settings/UI/PanelSettings.asset"));
+                settings.targetTexture = texture;
+                settings.scaleMode = PanelScaleMode.ConstantPixelSize;
+                settings.scale = 1;
+                var document = host.AddComponent<UIDocument>();
+                document.panelSettings = settings;
+                yield return null;
+                var root = document.rootVisualElement;
+                root.style.width = 1080;
+                root.style.height = 1920;
+                root.EnableInClassList("rtl", Strings.RightToLeft);
+                ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
+                var (gateway, client) = NewClient();
+                var screen = Catalog.Table!.Instantiate();
+                screen.style.flexGrow = 1;
+                root.Add(screen);
+                var view = new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { });
+                DeliverPlay(gateway);
+                for (var frame = 0; frame < 6; frame++)
+                {
+                    yield return null;
+                }
+
+                var bounds = root.worldBound;
+                var hand = screen.Q(className: "hand");
+                Assert.IsNotNull(hand, "the table has a hand");
+                foreach (var row in hand.Query<VisualElement>(className: "hand__row").ToList())
+                {
+                    var cards = row.Query<VisualElement>(className: "card").ToList();
+                    for (var i = 0; i < cards.Count; i++)
+                    {
+                        var box = cards[i].layout;
+                        var left = row.worldBound.x + box.x;
+                        Assert.GreaterOrEqual(left, bounds.xMin - 1f, locale + ": card " + i + " starts on the screen");
+                        Assert.LessOrEqual(left + box.width, bounds.xMax + 1f, locale + ": card " + i + " ends on the screen");
+                        if (i > 0)
+                        {
+                            // The next card lies to the right and leaves the strip with the index showing.
+                            Assert.GreaterOrEqual(box.x - cards[i - 1].layout.x, Hulla.Presentation.TableKit.HandFan.MinStrip - 0.5f, locale + ": the index of card " + (i - 1) + " shows");
+                        }
+                    }
+                }
+
+                Assert.AreEqual(13, hand.Query<VisualElement>(className: "card").ToList().Count, locale + ": the whole hand is laid out");
+                view.Dispose();
+                Object.Destroy(host);
+                Object.Destroy(settings);
+                texture.Release();
+                Object.Destroy(texture);
+            }
+
+            Strings.Use(Strings.Fallback);
+        }
+
         [UnityTest, Explicit]
         public IEnumerator Render()
         {
