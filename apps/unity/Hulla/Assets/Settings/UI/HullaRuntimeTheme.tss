@@ -2,4 +2,5 @@
 @import url("/Assets/_Project/Presentation/Theme/Hulla.uss");
 @import url("/Assets/_Project/Presentation/Theme/Skins.uss");
 @import url("/Assets/_Project/Presentation/Theme/Basant.uss");
+@import url("/Assets/_Project/Presentation/Theme/TextSize.uss");
 @import url("/Assets/_Project/Presentation/Theme/Rtl.uss");

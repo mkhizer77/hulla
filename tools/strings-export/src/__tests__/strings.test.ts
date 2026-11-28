@@ -166,4 +166,24 @@ describe("pseudo-locales and mirroring", () => {
     expect(css).toContain(".rtl .c {\n    -unity-text-align: middle-center;\n}");
     expect(css.indexOf(".rtl .unity-label")).toBeLessThan(css.indexOf(".rtl .c"));
   });
+
+  it("text size: every Basant font size gets a larger twin per step, small text by the full factor", async () => {
+    const { scaledSize, textSizeStyles } = await import("../textsize");
+    expect(scaledSize(30, 2)).toBe(60);
+    expect(scaledSize(30, 1.25)).toBe(38);
+    expect(scaledSize(96, 2)).toBe(128);
+    expect(scaledSize(46, 1.5)).toBe(60);
+    const css = textSizeStyles(
+      ".skin--basant .a, .skin--basant .b:hover { font-size: 30px; color: red; } .skin--basant .hidden { font-size: 1px; } .skin--basant .hand .card__rank { font-size: 52px; } .skin--basant .segment__item { font-size: 44px; } .other { font-size: 30px; }",
+    );
+    expect(css).toContain(
+      ".text--200.skin--basant .a,\n.text--200.skin--basant .b:hover {\n    font-size: 60px;\n}",
+    );
+    expect(css).toContain(".text--125.skin--basant .a");
+    // Hidden text, card faces and words on plates keep their size, with a twin so they still win.
+    expect(css).toContain(".text--200.skin--basant .hidden {\n    font-size: 1px;\n}");
+    expect(css).toContain(".text--200.skin--basant .hand .card__rank {\n    font-size: 52px;\n}");
+    expect(css).toContain(".text--150.skin--basant .segment__item {\n    font-size: 44px;\n}");
+    expect(css).not.toContain(".other");
+  });
 });

@@ -5,6 +5,7 @@ import { argumentsOf, parse, type Part } from "./icu";
 import { accented, PSEUDO_LOCALES } from "./pseudo";
 import { rtlStyles } from "./rtl";
 import { toSmart } from "./smart";
+import { textSizeStyles } from "./textsize";
 
 /**
  * content/strings/<locale>.json is the only source (GDD 26.1). This writes, per locale:
@@ -140,6 +141,10 @@ function main(): void {
     sheets[sheet] = readFileSync(join(theme, sheet), "utf8");
   }
   writeFileSync(join(theme, "Theme", "Rtl.uss"), rtlStyles(sheets));
+  writeFileSync(
+    join(theme, "Theme", "TextSize.uss"),
+    textSizeStyles(readFileSync(join(theme, "Theme", "Basant.uss"), "utf8")),
+  );
   console.log(
     `strings: ${String(files.length)} locale(s), ${String(Object.keys(english.strings).length)} keys`,
   );
