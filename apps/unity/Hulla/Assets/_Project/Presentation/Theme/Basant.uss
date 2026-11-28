@@ -11265,6 +11265,27 @@
     -unity-slice-scale: 0.5px;
 }
 
+/* "How to play": a quiet line above Play now that starts the game's tutorial. */
+.skin--basant .home .home__page-how {
+    left: 290px;
+    top: 1206px;
+    width: 500px;
+    height: 72px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/Baloo2.ttf");
+    -unity-font-style: bold;
+    font-size: 38px;
+    -unity-text-align: middle-center;
+    color: rgb(110, 20, 50);
+}
+
+.skin--basant .home .home__page-how:active {
+    opacity: 0.6;
+}
+
 /* Only the chosen game's own controls show on its page. */
 .skin--basant .home .home__page--thulla .home__sets,
 .skin--basant .home .home__page--thulla .home__set-line,

@@ -218,6 +218,7 @@ namespace Hulla.Screens.Tests
                     }
                     else
                     {
+                        home.HowToPlay = _ => { };
                         home.OpenPage(page);
                     }
                 });

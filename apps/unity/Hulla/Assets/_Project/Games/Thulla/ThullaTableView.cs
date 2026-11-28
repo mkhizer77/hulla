@@ -764,19 +764,9 @@ namespace Hulla.Games.Thulla
         /// </summary>
         public void UseTutorial(Func<string> header)
         {
-            _tutorialHeader = header;
-            _root.AddToClassList("table--tutorial");
+            UseTutorialChrome(header);
             _root.AddToClassList("cards--large");
             _hand.SetLargeCards(true);
-            _strip.style.display = DisplayStyle.None;
-            var leave = _root.Q<Button>("leave");
-            leave.text = "";
-            leave.tooltip = UiText.Close;
-            leave.AddToClassList("table__close");
-            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-            icon.AddToClassList("table__icon");
-            icon.AddToClassList("table__icon--close");
-            leave.Add(icon);
             RefreshInfo();
         }
 
