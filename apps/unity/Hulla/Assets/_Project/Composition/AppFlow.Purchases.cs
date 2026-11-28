@@ -1,4 +1,5 @@
 using Hulla.Application.Economy;
+using Hulla.Presentation.Navigation;
 using Hulla.Presentation.Screens.Shop;
 using Hulla.Presentation.Text;
 using UnityEngine;
@@ -55,7 +56,7 @@ namespace Hulla.Composition
                 return;
             }
 
-            _shell.SetBanner(text);
+            _shell.SetBanner(text, BannerTone.Good);
             await Awaitable.WaitForSecondsAsync(4f);
             if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
             {

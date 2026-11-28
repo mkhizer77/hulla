@@ -1,4 +1,5 @@
 using Hulla.Application.ViewModels;
+using Hulla.Presentation.Navigation;
 using Hulla.Presentation.Screens.Missions;
 using Hulla.Presentation.Screens.Shop;
 using Hulla.Presentation.Text;
@@ -95,7 +96,7 @@ namespace Hulla.Composition
                 }
 
                 var text = paid ? Strings.Format(UiText.TrialStarted, ItemText.Name(item.Id)) : UiText.AdNoReward;
-                _shell.SetBanner(text);
+                _shell.SetBanner(text, paid ? BannerTone.Good : BannerTone.Normal);
                 await Awaitable.WaitForSecondsAsync(4f);
                 if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
                 {

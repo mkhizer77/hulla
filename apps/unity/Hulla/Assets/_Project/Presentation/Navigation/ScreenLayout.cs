@@ -12,6 +12,14 @@ namespace Hulla.Presentation.Navigation
     }
 
     /// <summary>Space to keep clear of notches, system bars and the home indicator, in panel units.</summary>
+    /// <summary>What the notice at the top says: plain news (beige), good news (green) or a refusal (red).</summary>
+    public enum BannerTone
+    {
+        Normal,
+        Good,
+        Error,
+    }
+
     public readonly struct Insets
     {
         public Insets(float top, float right, float bottom, float left)

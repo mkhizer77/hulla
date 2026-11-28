@@ -1450,17 +1450,36 @@
     border-bottom-color: var(--accent-teal);
 }
 
+/*
+ * The notice at the top: a card across the screen, below the notch (ShellView.PlaceBanner sets top).
+ * Light beige for plain news, green for good news, red for a refusal (BannerTone).
+ */
 .banner {
-    left: auto;
-    right: auto;
+    left: 48px;
+    right: 48px;
     top: var(--space-2);
-    align-self: center;
     min-width: 0;
-    padding: 8px 26px;
-    border-radius: 999px;
-    background-color: var(--accent-mustard);
-    color: #141518;
-    font-size: var(--font-small);
+    padding: 30px 40px;
+    border-radius: 20px;
+    border-width: 4px;
+    border-color: rgb(196, 170, 128);
+    background-color: rgb(250, 240, 220);
+    color: rgb(74, 30, 14);
+    font-size: 44px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.banner--good {
+    border-color: rgb(24, 96, 52);
+    background-color: rgb(46, 148, 84);
+    color: rgb(255, 255, 255);
+}
+
+.banner--error {
+    border-color: rgb(122, 22, 18);
+    background-color: rgb(204, 46, 40);
+    color: rgb(255, 255, 255);
 }
 
 .settings__level {

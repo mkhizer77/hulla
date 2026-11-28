@@ -321,7 +321,7 @@ namespace Hulla.Presentation.Navigation
         public void CloseGate() => Root.Q("shell-gate")?.RemoveFromHierarchy();
 
         /// <summary>A pill at the top of whatever screen is showing (GDD 14.5: pills, never modals); null hides it.</summary>
-        public void SetBanner(string? text)
+        public void SetBanner(string? text, BannerTone tone = BannerTone.Normal)
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
             var banner = root.Q<Label>("shell-banner");
@@ -339,6 +339,8 @@ namespace Hulla.Presentation.Navigation
             }
 
             banner.text = text;
+            banner.EnableInClassList("banner--good", tone == BannerTone.Good);
+            banner.EnableInClassList("banner--error", tone == BannerTone.Error);
             PlaceBanner(banner);
         }
 
