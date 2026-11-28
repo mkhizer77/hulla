@@ -247,6 +247,47 @@ describe("a Rung table on the table core", () => {
   });
 });
 
+describe("quick chat at a Rung table (Rung design 5)", () => {
+  const code = (batch: Batch, sessionId: string): unknown =>
+    payloadOf<{ code?: string }>(sentTo(batch, sessionId).find((e) => e.type === "error")).code;
+
+  it("accepts a Rung phrase and a shared courtesy line, within the same cooldown", () => {
+    const r = room("rung");
+    const sent = r.send("s1", "quick_chat", { phraseId: "R03" });
+    expect(broadcasts(sent)[0]).toMatchObject({
+      type: "quick_chat_sent",
+      payload: { seat: 1, phraseId: "R03", pack: "v1" },
+    });
+    expect(code(r.send("s1", "quick_chat", { phraseId: "R04" }), "s1")).toBe(
+      "network.rate_limited",
+    );
+    expect(broadcasts(r.send("s2", "quick_chat", { phraseId: "T19" }))).toHaveLength(1);
+  });
+
+  it("refuses Thulla's own phrases, so nobody names a suit to a partner", () => {
+    const r = room("rung");
+    for (const phraseId of ["T37", "T38", "T39", "T40", "T43", "T01"]) {
+      const refused = r.send("s0", "quick_chat", { phraseId });
+      expect(broadcasts(refused)).toEqual([]);
+      expect(code(refused, "s0")).toBe("content.pack_unknown");
+    }
+  });
+
+  it("a Thulla table refuses a Rung phrase, and the room's phrases follow the game it switches to", () => {
+    const r = room("thulla");
+    expect(code(r.send("s0", "quick_chat", { phraseId: "R03" }), "s0")).toBe(
+      "content.pack_unknown",
+    );
+    expect(broadcasts(r.send("s0", "quick_chat", { phraseId: "T37" }))).toHaveLength(1);
+    r.send("s0", "change_game", { gameId: "rung" });
+    expect(r.state.gameId).toBe("rung");
+    expect(broadcasts(r.send("s1", "quick_chat", { phraseId: "R03" }))).toHaveLength(1);
+    expect(code(r.send("s2", "quick_chat", { phraseId: "T37" }), "s2")).toBe(
+      "content.pack_unknown",
+    );
+  });
+});
+
 describe("switching a real room between Thulla and Rung", () => {
   it("four friends leave a Thulla lobby for Rung, play a deal and come back", () => {
     const r = room("thulla");

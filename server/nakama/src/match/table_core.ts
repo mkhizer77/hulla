@@ -1303,7 +1303,8 @@ export function tableCore<S, M, V, E, R>(
         }
         const pack = typeof payload["pack"] === "string" ? payload["pack"] : chat.defaultPack;
         const phraseId = String(payload["phraseId"]);
-        if (!chat.isPhrase(pack, phraseId)) {
+        // A game's own lines stay at its tables: a Thulla suit call at a Rung table would be a signal.
+        if (!chat.isPhrase(pack, phraseId, state.gameId)) {
           reject(ruleError(ErrorCodes.content.packUnknown, { pack, phraseId }));
           return;
         }

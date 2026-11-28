@@ -9,56 +9,64 @@
       "roman": "THULLA!",
       "translation": "Thulla!",
       "tab": "thulla",
-      "context": "gave_thulla"
+      "context": "gave_thulla",
+      "game": "thulla"
     },
     {
       "id": "T02",
       "roman": "Le lo bhai!",
       "translation": "Take it, brother!",
       "tab": "thulla",
-      "context": "gave_thulla"
+      "context": "gave_thulla",
+      "game": "thulla"
     },
     {
       "id": "T03",
       "roman": "Pakra gaya!",
       "translation": "Caught!",
       "tab": "thulla",
-      "context": "gave_thulla"
+      "context": "gave_thulla",
+      "game": "thulla"
     },
     {
       "id": "T04",
       "roman": "Oye hoye!",
       "translation": "Oh wow!",
       "tab": "thulla",
-      "context": "big_pickup"
+      "context": "big_pickup",
+      "game": "thulla"
     },
     {
       "id": "T05",
       "roman": "Aa gaye line pe",
       "translation": "Now you're in line",
       "tab": "thulla",
-      "context": "gave_thulla"
+      "context": "gave_thulla",
+      "game": "thulla"
     },
     {
       "id": "T06",
       "roman": "Ye lo tohfa",
       "translation": "Here's a gift",
       "tab": "thulla",
-      "context": "gave_thulla"
+      "context": "gave_thulla",
+      "game": "thulla"
     },
     {
       "id": "T07",
       "roman": "Sambhal ke!",
       "translation": "Careful!",
       "tab": "thulla",
-      "context": "opponent_high_card"
+      "context": "opponent_high_card",
+      "game": "thulla"
     },
     {
       "id": "T08",
       "roman": "Phansa diya",
       "translation": "Trapped you",
       "tab": "thulla",
-      "context": "gave_thulla"
+      "context": "gave_thulla",
+      "game": "thulla"
     },
     {
       "id": "T09",
@@ -86,7 +94,8 @@
       "roman": "Bach gaya!",
       "translation": "I escaped!",
       "tab": "reaction",
-      "context": "escaped"
+      "context": "escaped",
+      "game": "thulla"
     },
     {
       "id": "T13",
@@ -100,7 +109,8 @@
       "roman": "Dekh ke khelo",
       "translation": "Play carefully",
       "tab": "reaction",
-      "context": "any"
+      "context": "any",
+      "game": "thulla"
     },
     {
       "id": "T15",
@@ -212,7 +222,8 @@
       "roman": "Bhabhi ban gaye!",
       "translation": "You're the Bhabhi!",
       "tab": "taunt",
-      "context": "round_end_loser"
+      "context": "round_end_loser",
+      "game": "thulla"
     },
     {
       "id": "T31",
@@ -240,7 +251,8 @@
       "roman": "Itne patte?",
       "translation": "That many cards?",
       "tab": "taunt",
-      "context": "opponent_big_hand"
+      "context": "opponent_big_hand",
+      "game": "thulla"
     },
     {
       "id": "T35",
@@ -261,56 +273,64 @@
       "roman": "Hukum chalao",
       "translation": "Play spades",
       "tab": "call",
-      "context": "leader_self"
+      "context": "leader_self",
+      "game": "thulla"
     },
     {
       "id": "T38",
       "roman": "Paan chalao",
       "translation": "Play hearts",
       "tab": "call",
-      "context": "leader_self"
+      "context": "leader_self",
+      "game": "thulla"
     },
     {
       "id": "T39",
       "roman": "Eent chalao",
       "translation": "Play diamonds",
       "tab": "call",
-      "context": "leader_self"
+      "context": "leader_self",
+      "game": "thulla"
     },
     {
       "id": "T40",
       "roman": "Chidi chalao",
       "translation": "Play clubs",
       "tab": "call",
-      "context": "leader_self"
+      "context": "leader_self",
+      "game": "thulla"
     },
     {
       "id": "T41",
       "roman": "Haath mera hai",
       "translation": "The hand is mine",
       "tab": "call",
-      "context": "became_leader"
+      "context": "became_leader",
+      "game": "thulla"
     },
     {
       "id": "T42",
       "roman": "Haath le raha hoon",
       "translation": "I'm taking your hand",
       "tab": "call",
-      "context": "hand_take"
+      "context": "hand_take",
+      "game": "thulla"
     },
     {
       "id": "T43",
       "roman": "Bada patta aa raha hai",
       "translation": "A big card is coming",
       "tab": "call",
-      "context": "any"
+      "context": "any",
+      "game": "thulla"
     },
     {
       "id": "T44",
       "roman": "Pakka Bhabhi",
       "translation": "Confirmed Bhabhi",
       "tab": "call",
-      "context": "confirmed"
+      "context": "confirmed",
+      "game": "thulla"
     },
     {
       "id": "T45",
@@ -339,6 +359,166 @@
       "translation": "Call a friend",
       "tab": "call",
       "context": "lobby_seats_open"
+    },
+    {
+      "id": "R01",
+      "roman": "Rung bol diya!",
+      "translation": "The rung is named!",
+      "tab": "rung",
+      "context": "called",
+      "game": "rung"
+    },
+    {
+      "id": "R02",
+      "roman": "Ab dekho khel",
+      "translation": "Now watch the game",
+      "tab": "rung",
+      "context": "called",
+      "game": "rung"
+    },
+    {
+      "id": "R03",
+      "roman": "KAAT!",
+      "translation": "Cut!",
+      "tab": "rung",
+      "context": "kaat_made",
+      "game": "rung"
+    },
+    {
+      "id": "R04",
+      "roman": "Kaat diya!",
+      "translation": "Cut it down!",
+      "tab": "rung",
+      "context": "kaat_made",
+      "game": "rung"
+    },
+    {
+      "id": "R05",
+      "roman": "Ye lo kaat",
+      "translation": "Take that cut",
+      "tab": "rung",
+      "context": "kaat_made",
+      "game": "rung"
+    },
+    {
+      "id": "R06",
+      "roman": "Haye, kaat gaya!",
+      "translation": "Ouch, that got cut!",
+      "tab": "rung",
+      "context": "kaat_taken",
+      "game": "rung"
+    },
+    {
+      "id": "R07",
+      "roman": "Ye kya kar diya",
+      "translation": "What did you just do",
+      "tab": "rung",
+      "context": "kaat_taken",
+      "game": "rung"
+    },
+    {
+      "id": "R08",
+      "roman": "Dheri hamari!",
+      "translation": "The pile is ours!",
+      "tab": "rung",
+      "context": "pile_taken",
+      "game": "rung"
+    },
+    {
+      "id": "R09",
+      "roman": "Saara maal hamara",
+      "translation": "The whole lot is ours",
+      "tab": "rung",
+      "context": "pile_taken",
+      "game": "rung"
+    },
+    {
+      "id": "R10",
+      "roman": "Dheri gayi",
+      "translation": "There goes the pile",
+      "tab": "rung",
+      "context": "pile_lost",
+      "game": "rung"
+    },
+    {
+      "id": "R11",
+      "roman": "Agli dheri hamari",
+      "translation": "The next pile is ours",
+      "tab": "rung",
+      "context": "pile_lost",
+      "game": "rung"
+    },
+    {
+      "id": "R12",
+      "roman": "Ek aur!",
+      "translation": "One more!",
+      "tab": "rung",
+      "context": "one_more",
+      "game": "rung"
+    },
+    {
+      "id": "R13",
+      "roman": "Ruko zara",
+      "translation": "Hold on a moment",
+      "tab": "rung",
+      "context": "one_more",
+      "game": "rung"
+    },
+    {
+      "id": "R14",
+      "roman": "COURT!",
+      "translation": "Court!",
+      "tab": "rung",
+      "context": "court",
+      "game": "rung"
+    },
+    {
+      "id": "R15",
+      "roman": "Court ho gaya!",
+      "translation": "That's a court!",
+      "tab": "rung",
+      "context": "court",
+      "game": "rung"
+    },
+    {
+      "id": "R16",
+      "roman": "Saaf kar diya",
+      "translation": "A clean sweep",
+      "tab": "rung",
+      "context": "court",
+      "game": "rung"
+    },
+    {
+      "id": "R17",
+      "roman": "Ye haath hamara",
+      "translation": "This deal is ours",
+      "tab": "rung",
+      "context": "deal_won",
+      "game": "rung"
+    },
+    {
+      "id": "R18",
+      "roman": "Kya jodi hai!",
+      "translation": "What a pair!",
+      "tab": "rung",
+      "context": "deal_won",
+      "game": "rung"
+    },
+    {
+      "id": "R19",
+      "roman": "Agla haath hamara",
+      "translation": "The next deal is ours",
+      "tab": "rung",
+      "context": "deal_lost",
+      "game": "rung"
+    },
+    {
+      "id": "R20",
+      "roman": "Chalo, phir se",
+      "translation": "Come on, once more",
+      "tab": "rung",
+      "context": "deal_lost",
+      "game": "rung"
     }
   ]
 }

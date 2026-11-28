@@ -6,7 +6,8 @@ import { BUNDLED_CATALOG } from "./catalog";
 /** What a table may say: phrase ids per quick-chat pack and the emote ids (bundled from content). */
 export interface ChatContent {
   readonly defaultPack: string;
-  isPhrase(packId: string, phraseId: string): boolean;
+  /** Whether a table playing `gameId` may send the phrase: one for every game, or one of its own. */
+  isPhrase(packId: string, phraseId: string, gameId: string): boolean;
   isEmote(emoteId: string): boolean;
   /** The catalog emote pack an emote belongs to; only its owners may send it (GDD 11.3). */
   emotePack(emoteId: string): string | null;
@@ -14,12 +15,20 @@ export interface ChatContent {
   readonly freeEmotePacks: readonly string[];
 }
 
-const phraseIds = new Set(pack.phrases.map((p) => p.id));
+/** A phrase's only game, or null when every game's tables may send it. */
+const phraseGames = new Map<string, string | null>(
+  pack.phrases.map((p) => [p.id, (p as { game?: string }).game ?? null]),
+);
+
+function phraseFits(phraseId: string, gameId: string): boolean {
+  const game = phraseGames.get(phraseId);
+  return game !== undefined && (game === null || game === gameId);
+}
 const emotePacks = new Map(emotes.emotes.map((e) => [e.id, e.pack]));
 
 export const BUNDLED_CHAT: ChatContent = {
   defaultPack: pack.id,
-  isPhrase: (packId, phraseId) => packId === pack.id && phraseIds.has(phraseId),
+  isPhrase: (packId, phraseId, gameId) => packId === pack.id && phraseFits(phraseId, gameId),
   isEmote: (emoteId) => emotePacks.has(emoteId),
   emotePack: (emoteId) => emotePacks.get(emoteId) ?? null,
   freeEmotePacks: BUNDLED_CATALOG.items

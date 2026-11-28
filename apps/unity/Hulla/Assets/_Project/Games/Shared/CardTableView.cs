@@ -439,9 +439,12 @@ namespace Hulla.Games.Shared
             }
         }
 
+        /// <summary>The game this table plays, as content names it: its own phrases and the shared ones show.</summary>
+        protected virtual string ChatGame => ChatPhrase.Thulla;
+
         protected void BuildChatPanel(VisualElement phrases, VisualElement emotes)
         {
-            foreach (var phrase in _chat.Phrases)
+            foreach (var phrase in ChatPhrase.For(_chat.Phrases, ChatGame))
             {
                 var id = phrase.Id;
                 var button = new Button(() => Say(() => _client.SendQuickChat(id))) { text = phrase.Text, tooltip = phrase.Translation };
@@ -501,7 +504,7 @@ namespace Hulla.Games.Shared
         protected void RefreshStrip()
         {
             _strip.Clear();
-            var picks = QuickStrip.Pick(_chat.Phrases, _context, _stripSeed);
+            var picks = QuickStrip.Pick(ChatPhrase.For(_chat.Phrases, ChatGame), _context, _stripSeed);
             if (picks.Count == 0)
             {
                 _strip.style.display = DisplayStyle.None;

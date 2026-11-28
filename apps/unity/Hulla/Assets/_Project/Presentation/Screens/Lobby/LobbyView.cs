@@ -444,7 +444,7 @@ namespace Hulla.Presentation.Screens.Lobby
                 chipsBox.Clear();
                 if (tab == "phrases" && _catalog != null)
                 {
-                    foreach (var phrase in _catalog.Phrases)
+                    foreach (var phrase in ChatPhrase.For(_catalog.Phrases, _client.Model.IsRung ? ChatPhrase.Rung : ChatPhrase.Thulla))
                     {
                         var id = phrase.Id;
                         var chip = new Button(() => { _client.SendQuickChat(id); Show("chat"); }) { text = phrase.Text, tooltip = phrase.Translation };
