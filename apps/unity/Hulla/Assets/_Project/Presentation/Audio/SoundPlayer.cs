@@ -30,8 +30,12 @@ namespace Hulla.Presentation.Audio
         /// <summary>Someone else is talking on voice.</summary>
         public bool Ducked { get; set; }
 
+        /// <summary>Each sound a table asks for, before the SFX setting decides whether it is heard.</summary>
+        public event Action<Sound>? Asked;
+
         public void Play(Sound sound, float pitch = 1f)
         {
+            Asked?.Invoke(sound);
             if (Volume <= 0f)
             {
                 return;

@@ -168,7 +168,15 @@ namespace Hulla.Games.Rung
             switch (message.Payload)
             {
                 case RungCardPlayed played:
-                    _sounds?.Play(played.Cut ? Sound.Slam : Sound.CardTap, SoundKit.TrickPitch(_client.Model.Rung.Trick.Count - 1));
+                    if (played.Cut)
+                    {
+                        _sounds?.Play(Sound.RungKaat);
+                    }
+                    else
+                    {
+                        _sounds?.Play(Sound.CardTap, SoundKit.TrickPitch(_client.Model.Rung.Trick.Count - 1));
+                    }
+
                     ScreenReader.Say(Speech.Played(NameOf(played.Seat), played.Card, false));
                     if (played.Cut)
                     {
@@ -185,12 +193,24 @@ namespace Hulla.Games.Rung
                     return 0f;
                 case RungTrickWon won:
                     ScreenReader.Say(Strings.Format(RungText.WonTrick, NameOf(won.Winner)));
+                    if (_client.Model.Rung.RunSeat != null)
+                    {
+                        // One more (design 9.3): the winner's next trick in a row takes the pile (RG17).
+                        _sounds?.Play(Sound.RungOneMore);
+                    }
+
                     return _reduceMotion ? 0.3f : TrickHoldSeconds;
                 case RungRoundEnd end:
                     if (end.Kind != RungOutcomeKind.Win)
                     {
                         Stamp(end.Kind == RungOutcomeKind.Court52 ? RungText.Court52 : RungText.CourtStamp);
-                        _sounds?.Play(Sound.Stamp);
+                        // The dealer's team's court and all thirteen tricks get the louder one (design 9.3).
+                        _sounds?.Play(end.Kind == RungOutcomeKind.Court52 || !end.ByCaller ? Sound.RungGoonCourt : Sound.RungCourt);
+                    }
+                    else
+                    {
+                        var lost = _client.Model.MySeat is long mine && RungModel.TeamOf(mine) != end.WinnerTeam;
+                        _sounds?.Play(lost ? Sound.RungDealLost : Sound.RungDealWon);
                     }
 
                     return 0f;
@@ -199,11 +219,11 @@ namespace Hulla.Games.Rung
                     ScreenReader.Say(Speech.YourTurn);
                     return 0f;
                 case RungPileTaken taken:
-                    _sounds?.Play(Sound.Pickup);
+                    _sounds?.Play(Sound.RungPile);
                     Say(Strings.Format(RungText.PileTaken, NameOf(taken.Seat)));
                     return _reduceMotion ? 0.3f : TrickHoldSeconds;
                 case RungTrumpCalled called:
-                    _sounds?.Play(Sound.Stamp);
+                    _sounds?.Play(Sound.RungCall);
                     ScreenReader.Say(Strings.Format(RungText.Called, NameOf(called.Seat), RungText.SuitName(called.Suit.ToString()[0])));
                     return 0.6f;
                 case RungRedealt redealt:
