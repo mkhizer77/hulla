@@ -90,7 +90,8 @@ namespace Hulla.Screens.Tests
             StringAssert.StartsWith("[", pseudo);
         }
 
-        private static IEnumerator Check(string locale)
+        /// <param name="textClass">A text-size class for the root (Settings › Text size), or null for 100%.</param>
+        internal static IEnumerator Check(string locale, string? textClass = null)
         {
             Assert.IsTrue(Strings.Use(locale), "the build has the " + locale + " table");
             var problems = new List<string>();
@@ -120,19 +121,42 @@ namespace Hulla.Screens.Tests
                     yield return null;
                 }
 
-                problems.AddRange(Problems(root, screen.Name));
-                Snapshot(texture, locale + "-" + screen.Name);
+                if (textClass == null)
+                {
+                    problems.AddRange(Problems(root, screen.Name));
+                }
+                else
+                {
+                    // Larger text is judged against the same screen at the normal size: a name that
+                    // was already cut short there is not the text size's doing.
+                    var before = new HashSet<string>(Problems(root, screen.Name, cutShort: true));
+                    root.AddToClassList(textClass);
+                    for (var frame = 0; frame < 4; frame++)
+                    {
+                        yield return null;
+                    }
+
+                    foreach (var problem in Problems(root, screen.Name, cutShort: true))
+                    {
+                        if (!before.Contains(problem))
+                        {
+                            problems.Add(problem);
+                        }
+                    }
+                }
+
+                Snapshot(texture, locale + (textClass == null ? "" : "-" + textClass) + "-" + screen.Name);
                 Object.Destroy(host);
                 Object.Destroy(settings);
                 texture.Release();
                 Object.Destroy(texture);
             }
 
-            Assert.IsEmpty(problems, locale + ":\n" + string.Join("\n", problems));
+            Assert.IsEmpty(problems, locale + (textClass == null ? "" : " " + textClass) + ":\n" + string.Join("\n", problems));
         }
 
         /// <summary>Text that is clipped, runs past the screen's sides or shows a raw key.</summary>
-        private static IEnumerable<string> Problems(VisualElement root, string screen)
+        private static IEnumerable<string> Problems(VisualElement root, string screen, bool cutShort = false)
         {
             var bounds = root.worldBound;
             foreach (var element in root.Query<TextElement>().ToList())
@@ -144,7 +168,7 @@ namespace Hulla.Screens.Tests
                     continue;
                 }
 
-                var where = screen + " " + (string.IsNullOrEmpty(element.name) ? element.GetType().Name : "#" + element.name) + " \"" + text + "\"";
+                var where = screen + " " + (string.IsNullOrEmpty(element.name) ? element.GetType().Name : "#" + element.name) + Classes(element) + " \"" + text + "\"";
                 if (RawKey.IsMatch(text))
                 {
                     yield return where + ": a raw key";
@@ -153,6 +177,22 @@ namespace Hulla.Screens.Tests
 
                 if (element.resolvedStyle.textOverflow == TextOverflow.Ellipsis)
                 {
+                    // A label that ends in an ellipsis is fine for a long name, but larger text must not
+                    // cut short words that fitted at the normal size.
+                    // Words drawn as art keep their label with transparent text (Theme/TextArt.cs).
+                    if (cutShort && element.resolvedStyle.color.a > 0.01f)
+                    {
+                        var room = element.contentRect;
+                        var oneLine = element.resolvedStyle.whiteSpace == WhiteSpace.NoWrap;
+                        var size = oneLine
+                            ? element.MeasureTextSize(text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined)
+                            : element.MeasureTextSize(text, room.width, VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined);
+                        if (oneLine ? size.x > room.width + 2 : size.y > room.height + 2)
+                        {
+                            yield return where + ": is cut short";
+                        }
+                    }
+
                     continue;
                 }
 
@@ -176,6 +216,14 @@ namespace Hulla.Screens.Tests
                     yield return where + ": runs off the screen";
                 }
             }
+        }
+
+        /// <summary>The element's own classes and its parent's, enough to find the rule that sizes it.</summary>
+        private static string Classes(VisualElement element)
+        {
+            var own = string.Join(".", element.GetClasses());
+            var parent = element.parent == null ? "" : string.Join(".", element.parent.GetClasses());
+            return " (." + own + " in ." + parent + ")";
         }
 
         /// <summary>Chips in a sideways scroller run past the edge by design.</summary>
