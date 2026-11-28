@@ -407,7 +407,7 @@ namespace Hulla.Presentation.Screens.Home
             var holder = root.Q<VisualElement>("page-holder");
             var stage = root.Q<VisualElement>("page-stage");
             var options = new[] { stage.Q(className: "home__seat-panel"), stage.Q("mode"), stage.Q("rung-sets"), stage.Q("rung-set-line"), stage.Q(className: "home__page-pairs") };
-            var buttons = new[] { stage.Q("quick"), stage.Q("create"), stage.Q("page-stats") };
+            var buttons = new[] { stage.Q("page-how"), stage.Q("quick"), stage.Q("create"), stage.Q("page-stats") };
             holder.RegisterCallback<GeometryChangedEvent>(_ =>
             {
                 var size = holder.contentRect.size;
@@ -463,6 +463,8 @@ namespace Hulla.Presentation.Screens.Home
         private Button _cardRung = null!;
         private Label _rungPlayers = null!;
         private bool _rungLive;
+        private Button _pageHow = null!;
+        private Action<string>? _howToPlay;
 
         /// <summary>The game whose page is open ("thulla" or "rung"); null on Home itself.</summary>
         public string? Page { get; private set; }
@@ -484,6 +486,17 @@ namespace Hulla.Presentation.Screens.Home
 
         /// <summary>The line of the player's own numbers on a game's page; null shows the first-game line.</summary>
         public Func<string, string?>? MyNumbers { get; set; }
+
+        /// <summary>"How to play" on a game's page starts that game's tutorial ("thulla" or "rung"); null hides the line.</summary>
+        public Action<string>? HowToPlay
+        {
+            get => _howToPlay;
+            set
+            {
+                _howToPlay = value;
+                _pageHow.style.display = value == null ? DisplayStyle.None : DisplayStyle.Flex;
+            }
+        }
 
         /// <summary>The `rung` remote flag: off shows Rung's card dimmed with "Coming soon".</summary>
         public bool RungLive
@@ -534,6 +547,16 @@ namespace Hulla.Presentation.Screens.Home
                 if (Page != null)
                 {
                     OpenRulebook?.Invoke(Page);
+                }
+            };
+            _pageHow = root.Q<Button>("page-how");
+            _pageHow.text = Strings.Text("tutorial.how_to_play");
+            _pageHow.style.display = DisplayStyle.None;
+            _pageHow.clicked += () =>
+            {
+                if (Page != null)
+                {
+                    _howToPlay?.Invoke(Page);
                 }
             };
             foreach (var set in RungSets)

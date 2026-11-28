@@ -74,6 +74,10 @@ namespace Hulla.Games.Rung
         private bool _voted;
         private string _votedRound = "";
         private bool _reduceMotion;
+        private readonly VisualElement _coach;
+        private readonly Label _coachText;
+        private readonly Button _coachButton;
+        private Action? _coachAction;
 
         public RungTableView(
             VisualElement root,
@@ -93,11 +97,13 @@ namespace Hulla.Games.Rung
             _pile = new PileView(root.Q<VisualElement>("pile")) { ReduceMotion = reduceMotion };
             _hand = new HandView(root.Q<VisualElement>("hand")) { OneTap = oneTap };
             _hand.Played += card => _client.PlayCard(card);
+            _hand.Refused += card => CardRefused?.Invoke(card);
             _statusText = root.Q<Label>("status-text");
             _statusSecs = root.Q<Label>("status-secs");
             _note = root.Q<Label>("pile-note");
             _toast = root.Q<Label>("toast");
-            // Thulla's own controls on the shared layout: hand-taking, the discard, the recap, the coach and its results.
+            // Thulla's own controls on the shared layout: hand-taking, the discard, the recap and its results.
+            // The coach stays hidden too until the tutorial speaks.
             foreach (var name in new[] { "take-hand", "discard", "recap", "coach", "results" })
             {
                 var element = root.Q<VisualElement>(name);
@@ -107,6 +113,10 @@ namespace Hulla.Games.Rung
                 }
             }
 
+            _coach = root.Q<VisualElement>("coach");
+            _coachText = root.Q<Label>("coach-text");
+            _coachButton = root.Q<Button>("coach-next");
+            _coachButton.clicked += () => _coachAction?.Invoke();
             var felt = root.Q<VisualElement>("felt");
             // On the rail, not the felt: the felt clips to its round edge and the board sits on the rim.
             var rail = root.Q<VisualElement>("rail") ?? felt;
@@ -115,6 +125,31 @@ namespace Hulla.Games.Rung
             BuildAsk(felt);
             BuildResult(root, leave);
             _client.Model.Changed += Refresh;
+            Refresh();
+        }
+
+        /// <summary>Raised when the player taps a card that can't be played (the tutorial counts these).</summary>
+        public event Action<string>? CardRefused;
+
+        /// <summary>The coach's line while the bubble shows; empty otherwise. Read by tests.</summary>
+        public string CoachText => _coach.style.display == DisplayStyle.Flex ? _coachText.text : "";
+
+        /// <summary>The tutorial coach's bubble over the table; a button when the step waits for the player.</summary>
+        public void ShowCoach(string text, string? button = null, Action? onButton = null)
+        {
+            _coachText.text = text;
+            _coachAction = onButton;
+            _coachButton.text = button ?? "";
+            _coachButton.style.display = button == null ? DisplayStyle.None : DisplayStyle.Flex;
+            _coach.style.display = DisplayStyle.Flex;
+        }
+
+        public void HideCoach() => _coach.style.display = DisplayStyle.None;
+
+        /// <summary>The tutorial's table: ✕ to skip, the step counter in the plate, no quick chat, mic, chat or menu.</summary>
+        public void UseTutorial(Func<string> header)
+        {
+            UseTutorialChrome(header);
             Refresh();
         }
 
@@ -168,7 +203,15 @@ namespace Hulla.Games.Rung
             switch (message.Payload)
             {
                 case RungCardPlayed played:
-                    _sounds?.Play(played.Cut ? Sound.Slam : Sound.CardTap, SoundKit.TrickPitch(_client.Model.Rung.Trick.Count - 1));
+                    if (played.Cut)
+                    {
+                        _sounds?.Play(Sound.RungKaat);
+                    }
+                    else
+                    {
+                        _sounds?.Play(Sound.CardTap, SoundKit.TrickPitch(_client.Model.Rung.Trick.Count - 1));
+                    }
+
                     ScreenReader.Say(Speech.Played(NameOf(played.Seat), played.Card, false));
                     if (played.Cut)
                     {
@@ -185,12 +228,24 @@ namespace Hulla.Games.Rung
                     return 0f;
                 case RungTrickWon won:
                     ScreenReader.Say(Strings.Format(RungText.WonTrick, NameOf(won.Winner)));
+                    if (_client.Model.Rung.RunSeat != null)
+                    {
+                        // One more (design 9.3): the winner's next trick in a row takes the pile (RG17).
+                        _sounds?.Play(Sound.RungOneMore);
+                    }
+
                     return _reduceMotion ? 0.3f : TrickHoldSeconds;
                 case RungRoundEnd end:
                     if (end.Kind != RungOutcomeKind.Win)
                     {
                         Stamp(end.Kind == RungOutcomeKind.Court52 ? RungText.Court52 : RungText.CourtStamp);
-                        _sounds?.Play(Sound.Stamp);
+                        // The dealer's team's court and all thirteen tricks get the louder one (design 9.3).
+                        _sounds?.Play(end.Kind == RungOutcomeKind.Court52 || !end.ByCaller ? Sound.RungGoonCourt : Sound.RungCourt);
+                    }
+                    else
+                    {
+                        var lost = _client.Model.MySeat is long mine && RungModel.TeamOf(mine) != end.WinnerTeam;
+                        _sounds?.Play(lost ? Sound.RungDealLost : Sound.RungDealWon);
                     }
 
                     return 0f;
@@ -199,11 +254,11 @@ namespace Hulla.Games.Rung
                     ScreenReader.Say(Speech.YourTurn);
                     return 0f;
                 case RungPileTaken taken:
-                    _sounds?.Play(Sound.Pickup);
+                    _sounds?.Play(Sound.RungPile);
                     Say(Strings.Format(RungText.PileTaken, NameOf(taken.Seat)));
                     return _reduceMotion ? 0.3f : TrickHoldSeconds;
                 case RungTrumpCalled called:
-                    _sounds?.Play(Sound.Stamp);
+                    _sounds?.Play(Sound.RungCall);
                     ScreenReader.Say(Strings.Format(RungText.Called, NameOf(called.Seat), RungText.SuitName(called.Suit.ToString()[0])));
                     return 0.6f;
                 case RungRedealt redealt:
@@ -380,7 +435,7 @@ namespace Hulla.Games.Rung
         {
             var model = _client.Model;
             var rung = model.Rung;
-            _info.text = (model.IsPrivate && model.Code.Length > 0 ? model.Code : UiText.QuickPlayTable) + (model.FairDealCommitted ? " ✓" : "");
+            _info.text = _tutorialHeader?.Invoke() ?? (model.IsPrivate && model.Code.Length > 0 ? model.Code : UiText.QuickPlayTable) + (model.FairDealCommitted ? " ✓" : "");
             var watchers = model.Spectators.Count;
             _watchIcon.style.display = watchers > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _watchCount.style.display = watchers > 0 ? DisplayStyle.Flex : DisplayStyle.None;

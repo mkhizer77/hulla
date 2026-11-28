@@ -1136,6 +1136,25 @@ namespace Hulla.Games.Shared
             _client.Model.Chat += OnChat;
         }
 
+        /// <summary>
+        /// What every tutorial table shares (design: Tutorial): the step counter where the room code
+        /// sits, ✕ to skip, and no quick chat, mic, chat or menu, since the seats are scripted.
+        /// </summary>
+        protected void UseTutorialChrome(Func<string> header)
+        {
+            _tutorialHeader = header;
+            _root.AddToClassList("table--tutorial");
+            _strip.style.display = DisplayStyle.None;
+            var leave = _root.Q<Button>("leave");
+            leave.text = "";
+            leave.tooltip = UiText.Close;
+            leave.AddToClassList("table__close");
+            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("table__icon");
+            icon.AddToClassList("table__icon--close");
+            leave.Add(icon);
+        }
+
         /// <summary>A game adds what it knows about a seated player to their sheet (Thulla: the cards picked up).</summary>
         protected virtual void AddPlayerFacts(VisualElement sheet, long seat)
         {

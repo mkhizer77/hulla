@@ -128,10 +128,78 @@ namespace Hulla.Screens.Tests
             });
         }
 
-        private static RungTableView NewTable(TableClient client, out VisualElement screen)
+        private static RungTableView NewTable(TableClient client, out VisualElement screen, Hulla.Presentation.Audio.SoundPlayer? sounds = null)
         {
             screen = Catalog.Table!.Instantiate();
-            return new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { });
+            return new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { }, sounds);
+        }
+
+        [Test]
+        public void TheRungTableAsksForItsOwnSoundsOnACallAKaatAPileAndTheDealsEnd()
+        {
+            // The SFX setting at 0: the table still asks, and nothing is played or built.
+            var sounds = new Hulla.Presentation.Audio.SoundPlayer { Volume = 0f };
+            var asked = new List<Hulla.Presentation.Audio.Sound>();
+            sounds.Asked += asked.Add;
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out _, sounds);
+            DeliverPlay(gateway);
+            var seq = 5L;
+            List<Hulla.Presentation.Audio.Sound> After(string type, object payload)
+            {
+                asked.Clear();
+                seq++;
+                gateway.Deliver(type, seq, payload);
+                view.Present(new ServerMessage(type, seq, payload));
+                return asked;
+            }
+
+            RungRoundEnd End(RungOutcomeKind kind, long winner, bool byCaller) => new RungRoundEnd
+            {
+                RoundId = "r_1", WinnerTeam = winner, Kind = kind, ByCaller = byCaller, Counts = new List<long> { 7, 4 }, DealPoints = 1,
+                Points = new List<long> { 1, 0, 1, 0 }, Stats = new List<RungSeatStats>(), Trump = Suit.S,
+                Fairness = new RungFairness { Commitment = "abc", Seed = "00", DeckOrder = new List<string>() },
+            };
+
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungCall }, After(MessageTypes.RungTrumpCalled, new RungTrumpCalled { RoundId = "r_1", Seat = 2, Suit = Suit.S }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungKaat }, After(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 0, Card = "9S", Cut = true }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.CardTap }, After(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 1, Card = "3H" }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungOneMore }, After(MessageTypes.RungTrickWon, new RungTrickWon { RoundId = "r_1", Winner = 0, Pile = 3, Counts = new List<long> { 3, 2 }, Cards = new List<string>() }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungPile }, After(MessageTypes.RungPileTaken, new RungPileTaken { RoundId = "r_1", Seat = 0, Team = 0, Tricks = 4, Counts = new List<long> { 7, 2 } }));
+            CollectionAssert.IsEmpty(After(MessageTypes.RungTrickWon, new RungTrickWon { RoundId = "r_1", Winner = 1, Pile = 0, Counts = new List<long> { 7, 3 }, Cards = new List<string>() }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungDealWon }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Win, 0, true)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungDealLost }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Win, 1, true)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungCourt }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Court, 0, true)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungGoonCourt }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Court, 1, false)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungGoonCourt }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Court52, 0, true)));
+            view.Dispose();
+            sounds.Dispose();
+        }
+
+        [Test]
+        public void TheTutorialCoachSpeaksOverTheRungTable()
+        {
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out var screen);
+            DeliverPlay(gateway);
+            Assert.AreEqual("", view.CoachText, "no bubble at a real table");
+            view.UseTutorial(() => "How to play · 2 of 6");
+            Assert.IsTrue(screen.ClassListContains("table--tutorial"));
+            Assert.AreEqual("How to play · 2 of 6", screen.Q<Label>("info").text);
+            var refused = "";
+            view.CardRefused += card => refused = card;
+            var taps = 0;
+            view.ShowCoach("Follow the suit that was led.", "Next", () => taps++);
+            Assert.AreEqual("Follow the suit that was led.", view.CoachText);
+            Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>("coach-next").style.display.value);
+            view.ShowCoach("Only your hearts are lit.");
+            Assert.AreEqual(DisplayStyle.None, screen.Q<Button>("coach-next").style.display.value, "a plain line has no button");
+            view.HideCoach();
+            Assert.AreEqual("", view.CoachText);
+            Assert.AreEqual(0, taps);
+            Assert.AreEqual("", refused);
+            view.Dispose();
+            client.Dispose();
         }
 
         [Test]
@@ -462,6 +530,34 @@ namespace Hulla.Screens.Tests
                 var awaiter = task.GetAwaiter();
                 while (!awaiter.IsCompleted) yield return null;
                 File.WriteAllBytes(Path.Combine(folder, shot.Name + ".png"), awaiter.GetResult());
+            }
+
+            // The tutorial's table: the coach over the call, then over a trick.
+            foreach (var call in new[] { true, false })
+            {
+                var (gateway, client) = NewClient();
+                var task = CardRenderer.RenderAsync(settings, 1080, 2400, root =>
+                {
+                    ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
+                    var screen = Catalog.Table!.Instantiate();
+                    screen.style.flexGrow = 1;
+                    root.Add(screen);
+                    var view = new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { });
+                    view.UseTutorial(() => "How to play · 1 of 6");
+                    if (call)
+                    {
+                        DeliverCall(gateway, mine: true, canRedeal: false);
+                        view.ShowCoach("You call the rung from your first five cards. Spades look strong: tap the spade.");
+                    }
+                    else
+                    {
+                        DeliverPlay(gateway);
+                        view.ShowCoach("Your partner is winning this trick. Keep your high cards and throw a low one.", "Next", () => { });
+                    }
+                });
+                var awaiter = task.GetAwaiter();
+                while (!awaiter.IsCompleted) yield return null;
+                File.WriteAllBytes(Path.Combine(folder, call ? "rung-tutorial-call.png" : "rung-tutorial-play.png"), awaiter.GetResult());
             }
 
             {

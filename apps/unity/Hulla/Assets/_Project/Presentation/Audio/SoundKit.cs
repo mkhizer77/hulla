@@ -2,7 +2,7 @@ using System;
 
 namespace Hulla.Presentation.Audio
 {
-    /// <summary>The table's sound events (GDD 16.2).</summary>
+    /// <summary>The table's sound events (GDD 16.2), and the Rung table's own (Rung design 9.3).</summary>
     public enum Sound
     {
         Deal,
@@ -14,6 +14,24 @@ namespace Hulla.Presentation.Audio
         Sting,
         Tick,
         Ui,
+
+        /// <summary>The rung is named (Rung design 9.2).</summary>
+        RungCall,
+
+        /// <summary>A rung cuts the trick (Rung design 9.3).</summary>
+        RungKaat,
+
+        /// <summary>The pile sweeps to a team (RG17).</summary>
+        RungPile,
+
+        /// <summary>A run is alive: one more trick takes the pile. Quiet.</summary>
+        RungOneMore,
+        RungDealWon,
+        RungDealLost,
+        RungCourt,
+
+        /// <summary>The louder court: the dealer's team's, or all thirteen tricks.</summary>
+        RungGoonCourt,
     }
 
     /// <summary>
@@ -35,7 +53,10 @@ namespace Hulla.Presentation.Audio
         /// <summary>The Dhaba sound set (catalog sounds_dhaba): wood, tabla, a steel cup and harmonium.</summary>
         public const string Dhaba = "sounds_dhaba";
 
-        /// <summary>The clip for a sound in the player's equipped set; an unknown or null set is the classic one.</summary>
+        /// <summary>
+        /// The clip for a sound in the player's equipped set; an unknown or null set is the classic one,
+        /// and a sound a set does not have (Rung's, today) is the classic one too.
+        /// </summary>
         public static float[] Samples(Sound sound, string? set)
         {
             if (set != Dhaba)
@@ -67,8 +88,167 @@ namespace Hulla.Presentation.Audio
                 case Sound.Escape: return Chime();
                 case Sound.Sting: return Sting();
                 case Sound.Tick: return Tone(0.03f, 1200f, 120f);
+                case Sound.RungCall: return RungCall();
+                case Sound.RungKaat: return RungKaat();
+                case Sound.RungPile: return RungPile();
+                case Sound.RungOneMore: return RungOneMore();
+                case Sound.RungDealWon: return RungDealWon();
+                case Sound.RungDealLost: return RungDealLost();
+                case Sound.RungCourt: return RungCourt(false);
+                case Sound.RungGoonCourt: return RungCourt(true);
                 default: return Tone(0.025f, 620f, 110f);
             }
+        }
+
+        /// <summary>Two rising notes, like a hand bell: the rung is named.</summary>
+        private static float[] RungCall()
+        {
+            var samples = new float[(int)(0.42f * SampleRate)];
+            AddPluck(samples, 0f, 523f, 9f, 0.5f, 0.1f);
+            AddPluck(samples, 0.13f, 784f, 7f, 0.55f, 0.1f);
+            return Finish(samples);
+        }
+
+        /// <summary>A crack and a low thud with a buzzing string under them: the rung lands on the trick.</summary>
+        private static float[] RungKaat()
+        {
+            var samples = new float[(int)(0.26f * SampleRate)];
+            AddDrum(samples, 0f, 0.9f, 13);
+            AddNoise(samples, 0f, 0.7f, 45f, 17);
+            AddPluck(samples, 0f, 196f, 22f, 0.4f, 0.7f);
+            return Finish(samples);
+        }
+
+        /// <summary>The tricks sweep across the felt, then three pips fill.</summary>
+        private static float[] RungPile()
+        {
+            var samples = new float[(int)(0.48f * SampleRate)];
+            AddBreath(samples, 0f, 0.22f, 1.3f, 19);
+            AddPluck(samples, 0.2f, 440f, 18f, 0.4f, 0f);
+            AddPluck(samples, 0.27f, 554f, 18f, 0.4f, 0f);
+            AddPluck(samples, 0.34f, 659f, 16f, 0.45f, 0f);
+            return Finish(samples);
+        }
+
+        /// <summary>One soft high note: the run is alive.</summary>
+        private static float[] RungOneMore()
+        {
+            var samples = new float[(int)(0.14f * SampleRate)];
+            AddPluck(samples, 0f, 880f, 30f, 0.3f, 0f);
+            return Finish(samples);
+        }
+
+        /// <summary>Three notes climbing a major chord.</summary>
+        private static float[] RungDealWon()
+        {
+            var samples = new float[(int)(0.48f * SampleRate)];
+            AddPluck(samples, 0f, 523f, 9f, 0.45f, 0.15f);
+            AddPluck(samples, 0.1f, 659f, 9f, 0.45f, 0.15f);
+            AddPluck(samples, 0.2f, 784f, 8f, 0.5f, 0.15f);
+            return Finish(samples);
+        }
+
+        /// <summary>Two soft notes stepping down.</summary>
+        private static float[] RungDealLost()
+        {
+            var samples = new float[(int)(0.48f * SampleRate)];
+            AddPluck(samples, 0f, 392f, 7f, 0.4f, 0f);
+            AddPluck(samples, 0.2f, 311f, 6f, 0.4f, 0f);
+            return Finish(samples);
+        }
+
+        /// <summary>
+        /// A drum and a held chord: the court. The goon court strikes twice, adds the octave and a
+        /// brassier edge, and is the louder of the two (Rung design 9.3).
+        /// </summary>
+        private static float[] RungCourt(bool goon)
+        {
+            var samples = new float[(int)(0.5f * SampleRate)];
+            AddDrum(samples, 0f, goon ? 1.1f : 0.8f, 23);
+            var chord = 0.03f;
+            if (goon)
+            {
+                AddDrum(samples, 0.12f, 1.1f, 29);
+                AddNoise(samples, 0.12f, 0.5f, 50f, 31);
+                chord = 0.14f;
+                AddPluck(samples, chord, 784f, 4f, 0.45f, 0.5f);
+            }
+
+            foreach (var hertz in new[] { 392f, 523f, 659f })
+            {
+                AddPluck(samples, chord, hertz, goon ? 4f : 5f, goon ? 0.45f : 0.3f, goon ? 0.5f : 0.3f);
+            }
+
+            return Finish(samples);
+        }
+
+        /// <summary>Adds a struck note from `start`: a sine with its octave, and a saw's share for an edge.</summary>
+        private static void AddPluck(float[] into, float start, float hertz, float decay, float level, float saw)
+        {
+            for (var i = (int)(start * SampleRate); i < into.Length; i++)
+            {
+                var local = i / (float)SampleRate - start;
+                var cycle = hertz * local;
+                var sine = (float)Math.Sin(2 * Math.PI * cycle);
+                var edge = (float)(2.0 * (cycle - Math.Floor(cycle + 0.5)));
+                var wave = (1f - saw) * sine + saw * edge + 0.25f * (float)Math.Sin(4 * Math.PI * cycle);
+                var envelope = (float)Math.Min(1.0, local * 200.0) * (float)Math.Exp(-local * decay);
+                into[i] += wave * envelope * level;
+            }
+        }
+
+        /// <summary>Adds a low drum from `start`: the pitch falls as it rings, with a slap on top.</summary>
+        private static void AddDrum(float[] into, float start, float level, int seed)
+        {
+            var random = new Random(seed);
+            var phase = 0.0;
+            for (var i = (int)(start * SampleRate); i < into.Length; i++)
+            {
+                var local = i / (float)SampleRate - start;
+                var hertz = 60f + 110f * (float)Math.Exp(-local * 22f);
+                phase += 2 * Math.PI * hertz / SampleRate;
+                var body = (float)Math.Sin(phase) * (float)Math.Exp(-local * 11f);
+                var slap = 0.35f * ((float)random.NextDouble() * 2f - 1f) * (float)Math.Exp(-local * 140f);
+                into[i] += (body + slap) * level;
+            }
+        }
+
+        /// <summary>Adds a burst of noise from `start` that dies away.</summary>
+        private static void AddNoise(float[] into, float start, float level, float decay, int seed)
+        {
+            var random = new Random(seed);
+            for (var i = (int)(start * SampleRate); i < into.Length; i++)
+            {
+                var local = i / (float)SampleRate - start;
+                into[i] += level * ((float)random.NextDouble() * 2f - 1f) * (float)Math.Exp(-local * decay);
+            }
+        }
+
+        /// <summary>Adds low-passed noise that opens and closes over `seconds`: cards sliding on felt.</summary>
+        private static void AddBreath(float[] into, float start, float seconds, float level, int seed)
+        {
+            var random = new Random(seed);
+            var first = (int)(start * SampleRate);
+            var count = (int)(seconds * SampleRate);
+            var last = 0f;
+            for (var i = 0; i < count && first + i < into.Length; i++)
+            {
+                var k = i / (float)count;
+                var white = (float)random.NextDouble() * 2f - 1f;
+                last += (0.05f + 0.35f * k) * (white - last);
+                into[first + i] += last * (float)Math.Sin(Math.PI * k) * level;
+            }
+        }
+
+        /// <summary>Soft-clips a mixed buffer in place.</summary>
+        private static float[] Finish(float[] samples)
+        {
+            for (var i = 0; i < samples.Length; i++)
+            {
+                samples[i] = Soften(samples[i]);
+            }
+
+            return samples;
         }
 
         private static float[] Tone(float seconds, float hertz, float decay, float noise = 0f, float noiseDecay = 100f, bool square = false)

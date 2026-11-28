@@ -90,10 +90,14 @@ namespace Hulla.Composition
         /// <summary>When the invite link being joined arrived, for invite_seated.</summary>
         private float? _inviteLinkAt;
         private ScriptedTableGateway? _tutorial;
+        private ScriptedRungGateway? _rungTutorial;
         private TableClient? _tutorialClient;
 
         /// <summary>1 once the player has answered "Do you know Bhabhi?" or finished the tutorial.</summary>
         private const string TutorialSeenPrefKey = "hulla.tutorial_seen";
+
+        /// <summary>1 once the player has answered "Do you know Rung?" or finished Rung's tutorial.</summary>
+        private const string RungTutorialSeenPrefKey = "hulla.rung_tutorial_seen";
 
         public AppFlow(AppScope app, ShellView shell)
         {
@@ -528,11 +532,27 @@ namespace Hulla.Composition
             home.CreateRung = OnCreateRung;
             home.OpenRulebook = game => OpenRules(null, game);
             home.MyNumbers = GameNumbers;
+            // Not while seated somewhere: the tutorial would take the seat's screen away.
+            home.HowToPlay = _app.Session?.Table != null ? null : game =>
+            {
+                if (game == HomeView.Rung)
+                {
+                    StartRungTutorial();
+                }
+                else
+                {
+                    StartTutorial(false);
+                }
+            };
             home.PageChanged += open =>
             {
                 if (open)
                 {
                     _shell.HideNav();
+                    if (home.Page == HomeView.Rung)
+                    {
+                        AskRungOnce();
+                    }
                 }
                 else if (_screen == Screen.Home)
                 {
@@ -2653,6 +2673,7 @@ namespace Hulla.Composition
             _app.Analytics.Tick(deltaSeconds);
             CountFrame(deltaSeconds);
             _tutorial?.Tick(deltaSeconds);
+            _rungTutorial?.Tick(deltaSeconds);
             _app.HomeFriends.Tick(deltaSeconds, _app.Lifetime);
             _lobbyView?.Tick();
             _scheduler?.Tick(deltaSeconds);
@@ -2715,6 +2736,72 @@ namespace Hulla.Composition
             gateway.BeginNextStep();
         }
 
+        /// <summary>The first time Rung's page opens on this device: "Do you know Rung?" (Rung design 9).</summary>
+        private void AskRungOnce()
+        {
+            var key = Hulla.Infrastructure.Settings.DeviceProfile.Key(RungTutorialSeenPrefKey);
+            if (PlayerPrefs.GetInt(key, 0) != 0 || _app.Session?.Table != null)
+            {
+                return;
+            }
+
+            // Asked once whatever the answer: "How to play" on the page starts it again.
+            MarkRungTutorialSeen();
+            _shell.ShowDialog(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, Hulla.Games.Rung.RungTutorialText.GateNo, () => { }, StartRungTutorial);
+        }
+
+        /// <summary>Rung's six scripted moments through the normal Rung table; it pays nothing.</summary>
+        private void StartRungTutorial()
+        {
+            CloseView();
+            _screen = Screen.Table;
+            _shell.HideNav();
+            var gateway = new ScriptedRungGateway(Hulla.Games.Rung.RungTutorial.Steps(), () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Hulla.Games.Rung.RungTutorialText.HowToPlay);
+            gateway.MyAvatar = MyAvatar();
+            var client = new TableClient(gateway, new TableTicket("tutorial", "", ""), "me", 1);
+            var settings = _app.Settings;
+            var view = new Hulla.Games.Rung.RungTableView(_shell.Show(_shell.Catalog.Table), client, _app.Chat, () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), EndRungTutorial, _sounds, settings.ReduceMotion, settings.OneTapPlay);
+            view.ApplySettings(settings.OneTapPlay, settings.ReduceMotion, settings.LargeCards, settings.Haptics);
+            view.UseTutorial(() => Strings.Format(UiText.HowToPlayStep, Math.Min(gateway.StepIndex + 1, gateway.StepCount), gateway.StepCount));
+            view.CardRefused += _ => gateway.WrongTap();
+            gateway.CoachSaid += text => view.ShowCoach(text);
+            gateway.StepFinished += (id, outcome, seconds) =>
+            {
+                // The ftue_step event (GDD 17.6); Rung's step ids start with "rung-".
+                _app.Analytics.Track(AnalyticsEvents.FtueStep(id, outcome, seconds));
+                if (gateway.HasNextStep)
+                {
+                    view.ShowCoach(gateway.DoneText, Hulla.Games.Rung.RungTutorialText.Next, () =>
+                    {
+                        view.HideCoach();
+                        gateway.BeginNextStep();
+                    });
+                }
+                else
+                {
+                    view.ShowCoach(gateway.DoneText, Hulla.Games.Rung.RungTutorialText.Finish, EndRungTutorial);
+                }
+            };
+            _rungTutorial = gateway;
+            _tutorialClient = client;
+            _rungView = view;
+            _scheduler = new AnimationScheduler(client.Events, view);
+            _view = view;
+            gateway.BeginNextStep();
+        }
+
+        private void EndRungTutorial()
+        {
+            MarkRungTutorialSeen();
+            ShowHome();
+        }
+
+        private static void MarkRungTutorialSeen()
+        {
+            PlayerPrefs.SetInt(Hulla.Infrastructure.Settings.DeviceProfile.Key(RungTutorialSeenPrefKey), 1);
+            PlayerPrefs.Save();
+        }
+
         private void EndTutorial()
         {
             MarkTutorialSeen();
@@ -2775,6 +2862,7 @@ namespace Hulla.Composition
             _tutorialClient?.Dispose();
             _tutorialClient = null;
             _tutorial = null;
+            _rungTutorial = null;
             _view?.Dispose();
             _view = null;
             _tableView = null;
