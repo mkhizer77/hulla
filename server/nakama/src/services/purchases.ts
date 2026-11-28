@@ -59,11 +59,42 @@ export interface PurchasePorts {
   readonly ledger: LedgerPorts;
   readonly entitlements: EntitlementStore;
   grantItem(userId: string, itemId: string, now: number): void;
+  /** The pass the account holds in the running season; "none" when it has none or no season runs. */
+  passHeld(userId: string, now: number): PassLevel;
   /** False when no season runs; the premium then waits in `pendingPass`. */
   activatePass(userId: string, plus: boolean, now: number): boolean;
 }
 
-export type GrantReason = "unknown_product" | "other_account" | "refunded" | "already_granted";
+export type PassLevel = "none" | "premium" | "plus";
+
+export type GrantReason =
+  "unknown_product" | "other_account" | "refunded" | "already_granted" | "pass_owned" | "sandbox";
+
+/** What a box does with the stores' test receipts. */
+export interface PurchasePolicy {
+  readonly allowSandbox: boolean;
+}
+
+/**
+ * Test receipts (licence testers, TestFlight, the stores' sandboxes) grant on the local server and
+ * the phase 0 box only; any other box refuses them unless `HULLA_IAP_SANDBOX` says otherwise
+ * (OQ-072: App Review buys in the sandbox against the live server).
+ */
+export function purchasePolicyOf(env: Readonly<Record<string, string>>): PurchasePolicy {
+  const flag = (env["HULLA_IAP_SANDBOX"] ?? "").toLowerCase();
+  if (flag === "1" || flag === "true" || flag === "on") return { allowSandbox: true };
+  if (flag === "0" || flag === "false" || flag === "off") return { allowSandbox: false };
+  const name = env["HULLA_ENV"] ?? "local";
+  return { allowSandbox: name === "local" || name === "phase0" };
+}
+
+/** The pass the account already has, counting one bought between seasons. */
+export function passLevelOf(ports: PurchasePorts, userId: string, now: number): PassLevel {
+  const held = ports.passHeld(userId, now);
+  const pending = ports.entitlements.read(userId).pendingPass;
+  if (held === "plus" || pending === "plus") return "plus";
+  return held === "premium" || pending === "premium" ? "premium" : "none";
+}
 
 export interface GrantResult {
   readonly productId: string;
@@ -86,13 +117,17 @@ export function isStore(value: unknown): value is Store {
   return value === "apple" || value === "google";
 }
 
-/** Grants one validated purchase to the caller; a repeat, a refund or another account's receipt grants nothing. */
+/**
+ * Grants one validated purchase to the caller. A repeat, a refund, another account's receipt, a
+ * test receipt on a box that takes none, or a pass the account already has grants nothing.
+ */
 export function applyPurchase(
   ports: PurchasePorts,
   products: Products,
   callerId: string,
   purchase: ValidatedPurchase,
   now: number,
+  policy: PurchasePolicy,
 ): GrantResult {
   const base = {
     productId: purchase.productId,
@@ -105,8 +140,20 @@ export function applyPurchase(
     return { ...base, applied: false, reason: "other_account" };
   }
   if (purchase.refundTime > 0) return { ...base, applied: false, reason: "refunded" };
+  if (purchase.environment === "SANDBOX" && !policy.allowSandbox) {
+    return { ...base, applied: false, reason: "sandbox" };
+  }
   const sourceId = sourceIdFor(purchase);
   const grants = product.grants;
+  if (grants.pass !== undefined) {
+    if (ports.ledger.applied(callerId, sourceId)) {
+      return { ...base, applied: false, reason: "already_granted" };
+    }
+    const level = passLevelOf(ports, callerId, now);
+    if (level === "plus" || level === grants.pass) {
+      return { ...base, applied: false, reason: "pass_owned" };
+    }
+  }
   const taken = claimWith(
     ports.ledger,
     callerId,
@@ -202,6 +249,13 @@ export function nkPurchasePorts(nk: nkruntime.Nakama): PurchasePorts {
     entitlements: nkEntitlementStore(nk),
     grantItem: (userId, itemId, now) => {
       rewards.grantItem(userId, itemId, now);
+    },
+    passHeld(userId, now) {
+      const season = currentSeason(BUNDLED_SEASONS, now);
+      if (season === null) return "none";
+      const state = forSeason(nkPassStore(nk).read(userId), season);
+      if (!state.premium) return "none";
+      return state.plus ? "plus" : "premium";
     },
     activatePass(userId, plus, now) {
       const season = currentSeason(BUNDLED_SEASONS, now);

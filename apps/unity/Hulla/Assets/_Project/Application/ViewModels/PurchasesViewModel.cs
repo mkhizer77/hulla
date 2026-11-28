@@ -16,6 +16,7 @@ namespace Hulla.Application.ViewModels
     {
         public const string Cancelled = "store.cancelled";
         public const string RestoreBusy = "restore";
+        public const string PassOwned = "economy.pass_owned";
 
         private readonly IAppStore _store;
         private readonly IPurchaseService _service;
@@ -80,11 +81,21 @@ namespace Hulla.Application.ViewModels
         /// <summary>The store's price in the player's currency, or null while the store has none.</summary>
         public string? Price(string productId) => Ready ? _store.Product(productId)?.Price : null;
 
-        /// <summary>Whether Buy is offered: the store priced it and the account does not already own it for good.</summary>
+        /// <summary>Whether Buy is offered: the store priced it and the account does not already own it for good, or hold that pass.</summary>
         public bool CanBuy(string productId)
         {
             var info = Info(productId);
-            return info != null && Price(productId) != null && (info.Consumable || !Entitlements.Owns(productId));
+            if (info == null || Price(productId) == null)
+            {
+                return false;
+            }
+
+            if (info.Pass != null && Entitlements.HoldsPass(info.Pass))
+            {
+                return false;
+            }
+
+            return info.Consumable || !Entitlements.Owns(productId);
         }
 
         /// <summary>After sign-in: the products and entitlements, the store, then any purchase still waiting.</summary>
@@ -205,8 +216,8 @@ namespace Hulla.Application.ViewModels
 
         /// <summary>
         /// Sends each waiting receipt to the server. A granted (or already granted) one is finished
-        /// with the store; a refused receipt is left unfinished, so the store refunds it in time; when
-        /// the server is out of reach the rest wait for the next start.
+        /// with the store; a refused receipt, or a second season pass, is left unfinished, so the store
+        /// refunds it in time; when the server is out of reach the rest wait for the next start.
         /// </summary>
         private async Awaitable SendWaitingAsync(CancellationToken cancellation)
         {
@@ -225,6 +236,16 @@ namespace Hulla.Application.ViewModels
                     if (Busy == receipt.ProductId)
                     {
                         Busy = null;
+                    }
+
+                    if (verified.IsOk && RefusedAsOwnedPass(verified.Value, receipt))
+                    {
+                        _waiting.RemoveAt(0);
+                        Entitlements = verified.Value.Entitlements;
+                        ErrorCode = PassOwned;
+                        Changed?.Invoke();
+                        Failed?.Invoke(receipt.ProductId, PassOwned);
+                        continue;
                     }
 
                     if (verified.IsOk)
@@ -252,6 +273,19 @@ namespace Hulla.Application.ViewModels
             {
                 _sending = false;
             }
+        }
+
+        private static bool RefusedAsOwnedPass(PurchaseOutcome outcome, StoreReceipt receipt)
+        {
+            foreach (var grant in outcome.Purchases)
+            {
+                if (!grant.Applied && grant.Reason == "pass_owned" && grant.ProductId == receipt.ProductId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void Apply(PurchaseOutcome outcome)

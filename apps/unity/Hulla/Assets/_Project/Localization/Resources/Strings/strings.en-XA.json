@@ -1093,6 +1093,11 @@
    "smart": false
   },
   {
+   "key": "error.economy.pass_owned",
+   "text": "[Ýöû ålréådý håvé thîs séåsöñ's påss. Ñöthîñg ñéw wås åddéd. · · · · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "error.economy.payment_declined",
    "text": "[Thé påýméñt dîdñ't gö thröûgh. · · · · ·]",
    "smart": false

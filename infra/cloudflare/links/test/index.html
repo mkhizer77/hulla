@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Test Hulla early</title>
+    <meta
+      name="description"
+      content="Try Hulla before it is in the stores: how to install the test version on iPhone and Android."
+    />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Test Hulla early" />
+    <meta
+      property="og:description"
+      content="Thulla and Rung with your friends, before the stores have it."
+    />
+    <meta property="og:image" content="https://playhulla.pages.dev/assets/share.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#7cc8f2" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body class="test">
+    <main>
+      <img class="logo" src="/assets/logo.webp" width="560" height="435" alt="Hulla" />
+      <div class="card">
+        <h1>Test Hulla early</h1>
+        <p>Thulla and Rung with your friends, before the stores have it. Three steps.</p>
+
+        <div class="tabs" role="tablist" aria-label="Your phone">
+          <button id="tab-ios" class="tab" type="button" role="tab" aria-controls="ios">
+            iPhone
+          </button>
+          <button id="tab-android" class="tab" type="button" role="tab" aria-controls="android">
+            Android
+          </button>
+        </div>
+
+        <section id="ios" role="tabpanel" aria-labelledby="tab-ios">
+          <h2 class="platform">iPhone and iPad</h2>
+          <ol class="steplist">
+            <li>
+              <h3>Get TestFlight</h3>
+              <p>Apple's free app for trying apps early.</p>
+              <a class="button" href="https://apps.apple.com/app/testflight/id899247664"
+                >Get TestFlight</a
+              >
+            </li>
+            <li>
+              <h3>Join the test</h3>
+              <p>This opens TestFlight. Tap Accept, then Install.</p>
+              <a class="button primary" href="https://testflight.apple.com/join/uz1H8H6v"
+                >Join the Hulla test</a
+              >
+            </li>
+            <li>
+              <h3>Open Hulla</h3>
+              <p>It is on your home screen. New versions arrive through TestFlight.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="android" role="tabpanel" aria-labelledby="tab-android">
+          <h2 class="platform">Android</h2>
+          <ol class="steplist">
+            <li>
+              <h3>Send your Google email</h3>
+              <p>
+                Google Play only lets in the accounts we add. Open Play Store and tap your picture:
+                it is the email shown there.
+              </p>
+              <form id="mail" class="mail" novalidate>
+                <label class="sr" for="email">Your Google email</label>
+                <input
+                  id="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="you@gmail.com"
+                />
+                <button class="button" type="submit">Send it to the friend who invited you</button>
+              </form>
+              <p id="mail-note" class="note" role="status"></p>
+            </li>
+            <li>
+              <h3>Join the test</h3>
+              <p>
+                When your friend says you are added, open this with the same Google account and
+                accept.
+              </p>
+              <a
+                class="button primary"
+                href="https://play.google.com/apps/internaltest/4700144519694465485"
+                >Become a tester</a
+              >
+            </li>
+            <li>
+              <h3>Install from Google Play</h3>
+              <p>
+                For now Play may call it "gg.hulla.app (unreviewed)". That is Hulla. If Play cannot
+                find it, wait a minute and try again.
+              </p>
+              <a class="button" href="https://play.google.com/store/apps/details?id=gg.hulla.app"
+                >Open Google Play</a
+              >
+            </li>
+          </ol>
+        </section>
+
+        <div class="after">
+          <h2>Then play</h2>
+          <p>
+            Open Hulla, tap Create Room and share the code, or join a friend's room with theirs.
+            Voice works at the table.
+          </p>
+          <p>
+            Something broke or felt wrong? Tell the friend who invited you, or write to
+            <a href="mailto:hulla.games1@gmail.com">hulla.games1@gmail.com</a>. On iPhone, a
+            screenshot offers Share Beta Feedback.
+          </p>
+        </div>
+
+        <div class="pass">
+          <img src="/assets/test-qr.svg" width="132" height="132" alt="QR code for this page" />
+          <div>
+            <h2>Pass it on</h2>
+            <p>Scan with a phone camera, or open <strong>playhulla.pages.dev/test</strong></p>
+          </div>
+        </div>
+      </div>
+      <footer>
+        Hulla: desi games with friends · <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var ua = navigator.userAgent;
+        var android = /Android/i.test(ua);
+        var ios =
+          /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var panels = { ios: $("ios"), android: $("android") };
+        var tabs = { ios: $("tab-ios"), android: $("tab-android") };
+
+        // On a phone one panel shows and the tabs switch it; elsewhere both stay open.
+        function pick(name) {
+          Object.keys(panels).forEach(function (key) {
+            panels[key].classList.toggle("hidden", key !== name);
+            tabs[key].setAttribute("aria-selected", key === name ? "true" : "false");
+          });
+          document.body.classList.add("one");
+        }
+        tabs.ios.addEventListener("click", function () {
+          pick("ios");
+        });
+        tabs.android.addEventListener("click", function () {
+          pick("android");
+        });
+        if (ios) pick("ios");
+        else if (android) pick("android");
+
+        // The email never leaves the phone through this page: it goes into the share sheet
+        // (WhatsApp, Messages) or onto the clipboard for the tester to send.
+        var note = $("mail-note");
+        $("mail").addEventListener("submit", function (event) {
+          event.preventDefault();
+          var email = $("email").value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            note.textContent = "That does not look like an email address.";
+            $("email").focus();
+            return;
+          }
+          var text = "Add me to the Hulla test on Google Play: " + email;
+          var copied = function () {
+            note.textContent = "Copied. Paste it in a message to the friend who invited you.";
+          };
+          var manual = function () {
+            note.textContent = "Send this address to the friend who invited you: " + email;
+          };
+          var copy = function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(copied, manual);
+            } else {
+              manual();
+            }
+          };
+          if (navigator.share) {
+            navigator.share({ text: text }).then(
+              function () {
+                note.textContent = "Sent? Wait for their word, then do step 2.";
+              },
+              function (error) {
+                if (!error || error.name !== "AbortError") copy();
+              },
+            );
+          } else {
+            copy();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -120,6 +120,7 @@ namespace Hulla.Composition
             _app.Pass.Changed += RefreshBadges;
             _app.Missions.Changed += RefreshBadges;
             _app.Purchases.Granted += OnPurchaseGranted;
+            _app.Purchases.Failed += OnPurchaseRefused;
             _app.RemoteConfig.Changed += ApplyShopSwitch;
             WireAnalytics();
         }
@@ -505,6 +506,7 @@ namespace Hulla.Composition
             _app.Links.InviteOpened -= OnInviteLink;
             _app.Links.ReferralOpened -= OnReferralLink;
             _app.Purchases.Granted -= OnPurchaseGranted;
+            _app.Purchases.Failed -= OnPurchaseRefused;
             _app.RemoteConfig.Changed -= ApplyShopSwitch;
             UnwireAnalytics();
             _app.TableChat.Received -= OnText;

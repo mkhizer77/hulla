@@ -37,11 +37,12 @@ namespace Hulla.Application.Economy
     {
         public static readonly Entitlements None = new Entitlements(false, null, new Dictionary<string, int>());
 
-        public Entitlements(bool removeAds, string? pendingPass, IReadOnlyDictionary<string, int> products)
+        public Entitlements(bool removeAds, string? pendingPass, IReadOnlyDictionary<string, int> products, string pass = "none")
         {
             RemoveAds = removeAds;
             PendingPass = pendingPass;
             Products = products;
+            Pass = pass;
         }
 
         public bool RemoveAds { get; }
@@ -51,6 +52,12 @@ namespace Hulla.Application.Economy
 
         /// <summary>Product id to the number of granted transactions.</summary>
         public IReadOnlyDictionary<string, int> Products { get; }
+
+        /// <summary>The season pass the account has, one waiting for a season included: none, premium or plus.</summary>
+        public string Pass { get; }
+
+        /// <summary>Whether buying this pass would add nothing: the same pass, or any pass once Premium+ is held.</summary>
+        public bool HoldsPass(string pass) => Pass == "plus" || Pass == pass || PendingPass == "plus" || PendingPass == pass;
 
         public bool Owns(string productId) => Products.TryGetValue(productId, out var count) && count > 0;
     }
@@ -72,7 +79,7 @@ namespace Hulla.Application.Economy
 
         public bool Applied { get; }
 
-        /// <summary>unknown_product, other_account, refunded or already_granted when not applied.</summary>
+        /// <summary>unknown_product, other_account, refunded, already_granted, pass_owned or sandbox when not applied.</summary>
         public string? Reason { get; }
     }
 
