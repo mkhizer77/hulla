@@ -3388,6 +3388,121 @@
    "smart": true
   },
   {
+   "key": "rung.tutorial.gate",
+   "text": "[Dö ýöû kñöw Rûñg? · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.gate_no",
+   "text": "[Ñö, shöw mé · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.gate_yes",
+   "text": "[Ýés, lét's plåý · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step1",
+   "text": "[Ýöû gét fîvé çårds fîrst, åñd ýöû ñåmé thé rûñg: thé sûît thåt béåts thé öthér thréé. Ýöû höld thréé spådés wîth thé Åçé åñd Kîñg. · · · · · · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step1_done",
+   "text": "[Spådés åré thé rûñg. Évérýöñé ñöw hölds thîrtééñ çårds. Ýöû çålléd, sö ýöû léåd thé fîrst trîçk. · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step1_hint",
+   "text": "[Spådés åré ýöûr bést sûît héré. Tåp thé spådé. · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step2",
+   "text": "[Ñöör léåds å héårt. Ýöû höld héårts, sö ýöû mûst plåý öñé. · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step2_done",
+   "text": "[Ñöbödý plåýéd å rûñg, sö thé hîghést héårt wîñs. Thåt's Sårå's Kîñg, åñd shé léåds ñéxt. · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step2_hint",
+   "text": "[Ýöû mûst föllöw thé sûît thåt wås léd. Öñlý ýöûr héårts åré lît. · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step3",
+   "text": "[Sårå léåds thé Åçé öf dîåmöñds. Ýöû håvé ñö dîåmöñds, sö ýöû måý plåý å rûñg. · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step3_done",
+   "text": "[Kååt! Ýöûr småll spådé béåt thé Åçé. Thé hîghést rûñg îñ å trîçk ålwåýs wîñs ît. · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step3_hint",
+   "text": "[Åñý spådé wîñs héré, höwévér småll. Plåý ýöûr 6 öf spådés. · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step4",
+   "text": "[Bîlål sîts åçröss fröm ýöû: hé's ýöûr pårtñér. Hîs Åçé öf çlûbs îs wîññîñg thîs trîçk för böth öf ýöû. · · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step4_done",
+   "text": "[Bîlål wöñ ît för ýöûr téåm, åñd hé léåds ñéxt. Såvé ýöûr hîgh çårds för trîçks ýöûr pårtñér çåñ't wîñ. · · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step4_hint",
+   "text": "[Döñ't spéñd ýöûr Kîñg öñ å trîçk ýöûr pårtñér îs wîññîñg. Thröw thé 3 öf çlûbs. · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step5",
+   "text": "[Å trîçk ýöû wîñ îsñ't ýöûrs ýét. Ît göés tö thé pîlé îñ thé çéñtré. Léåd ýöûr Åçé öf héårts. · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step5_again",
+   "text": "[Ýöûr trîçk lîés îñ thé pîlé. Wîñ thé ñéxt öñé töö åñd thé whölé pîlé îs ýöûrs. Léåd ýöûr Kîñg öf spådés. · · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step5_again_hint",
+   "text": "[Léåd thé Kîñg öf spådés, å hîgh rûñg. · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step5_done",
+   "text": "[Twö îñ å röw, sö böth trîçks åré ýöûrs. Håd söméöñé élsé wöñ thé séçöñd, thé pîlé wöûld ståý åñd théý wöûld ñééd öñé möré. · · · · · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step5_hint",
+   "text": "[Léåd thé Åçé öf héårts. Öñlý å rûñg çöûld béåt ît. · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step6",
+   "text": "[Ýöûr téåm hås fîvé trîçks, åñd ýöû wöñ thé öñé îñ thé pîlé. Wîñ ågåîñ tö tåké ît: sévéñ trîçks wîñ thé déål. · · · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step6_done",
+   "text": "[Thåt måkés sévéñ, sö thé déål îs ýöûrs. Ñöw plåý å réål öñé. · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.tutorial.step6_hint",
+   "text": "[Léåd thé Åçé öf spådés. Ñöthîñg béåts thé Åçé öf thé rûñg. · · · · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "rung.us",
    "text": "[Ûs ·]",
    "smart": false

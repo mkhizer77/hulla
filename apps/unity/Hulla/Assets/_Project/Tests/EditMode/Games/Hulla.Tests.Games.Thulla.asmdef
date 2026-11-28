@@ -3,6 +3,7 @@
     "rootNamespace": "Hulla.Games.Thulla.Tests",
     "references": [
         "Hulla.Games.Thulla",
+        "Hulla.Games.Rung",
         "Hulla.Application",
         "Hulla.Presentation",
         "Hulla.Protocol",

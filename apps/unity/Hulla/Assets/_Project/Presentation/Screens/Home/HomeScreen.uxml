@@ -106,6 +106,7 @@
                     <ui:VisualElement name="rung-sets" class="home__sets" />
                     <ui:Label name="rung-set-line" class="home__set-line" picking-mode="Ignore" />
                     <ui:VisualElement class="home__page-pairs" picking-mode="Ignore" />
+                    <ui:Button name="page-how" class="home__page-how" />
                     <ui:Button name="quick" class="home__play">
                         <ui:VisualElement class="home__face" picking-mode="Ignore">
                             <ui:Label name="quick-label" class="home__play-label" />

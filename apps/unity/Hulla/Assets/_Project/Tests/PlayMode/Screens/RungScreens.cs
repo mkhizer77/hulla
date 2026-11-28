@@ -135,6 +135,32 @@ namespace Hulla.Screens.Tests
         }
 
         [Test]
+        public void TheTutorialCoachSpeaksOverTheRungTable()
+        {
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out var screen);
+            DeliverPlay(gateway);
+            Assert.AreEqual("", view.CoachText, "no bubble at a real table");
+            view.UseTutorial(() => "How to play · 2 of 6");
+            Assert.IsTrue(screen.ClassListContains("table--tutorial"));
+            Assert.AreEqual("How to play · 2 of 6", screen.Q<Label>("info").text);
+            var refused = "";
+            view.CardRefused += card => refused = card;
+            var taps = 0;
+            view.ShowCoach("Follow the suit that was led.", "Next", () => taps++);
+            Assert.AreEqual("Follow the suit that was led.", view.CoachText);
+            Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>("coach-next").style.display.value);
+            view.ShowCoach("Only your hearts are lit.");
+            Assert.AreEqual(DisplayStyle.None, screen.Q<Button>("coach-next").style.display.value, "a plain line has no button");
+            view.HideCoach();
+            Assert.AreEqual("", view.CoachText);
+            Assert.AreEqual(0, taps);
+            Assert.AreEqual("", refused);
+            view.Dispose();
+            client.Dispose();
+        }
+
+        [Test]
         public void TheCallerSeesFourSuitsAndTheRedealWhenOffered()
         {
             var (gateway, client) = NewClient();
@@ -524,6 +550,34 @@ namespace Hulla.Screens.Tests
                 var awaiter = task.GetAwaiter();
                 while (!awaiter.IsCompleted) yield return null;
                 File.WriteAllBytes(Path.Combine(folder, shot.Name + ".png"), awaiter.GetResult());
+            }
+
+            // The tutorial's table: the coach over the call, then over a trick.
+            foreach (var call in new[] { true, false })
+            {
+                var (gateway, client) = NewClient();
+                var task = CardRenderer.RenderAsync(settings, 1080, 2400, root =>
+                {
+                    ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
+                    var screen = Catalog.Table!.Instantiate();
+                    screen.style.flexGrow = 1;
+                    root.Add(screen);
+                    var view = new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { });
+                    view.UseTutorial(() => "How to play · 1 of 6");
+                    if (call)
+                    {
+                        DeliverCall(gateway, mine: true, canRedeal: false);
+                        view.ShowCoach("You call the rung from your first five cards. Spades look strong: tap the spade.");
+                    }
+                    else
+                    {
+                        DeliverPlay(gateway);
+                        view.ShowCoach("Your partner is winning this trick. Keep your high cards and throw a low one.", "Next", () => { });
+                    }
+                });
+                var awaiter = task.GetAwaiter();
+                while (!awaiter.IsCompleted) yield return null;
+                File.WriteAllBytes(Path.Combine(folder, call ? "rung-tutorial-call.png" : "rung-tutorial-play.png"), awaiter.GetResult());
             }
 
             {
