@@ -103,7 +103,7 @@ namespace Hulla.Infrastructure.Nakama
                 }
             }
 
-            return new Entitlements((bool?)token["removeAds"] == true, (string?)token["pendingPass"], products);
+            return new Entitlements((bool?)token["removeAds"] == true, (string?)token["pendingPass"], products, (string?)token["pass"] ?? "none");
         }
 
         private static IReadOnlyList<string> Strings(JToken? token)
