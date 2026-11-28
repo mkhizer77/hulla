@@ -55,6 +55,7 @@ namespace Hulla.Application.Tests
         {
             public readonly List<string> Verified = new List<string>();
             public string? Refuse;
+            public string Pass = "none";
             public bool RemoveAds;
             public long Gems = 100;
 
@@ -67,6 +68,14 @@ namespace Hulla.Application.Tests
                 if (Refuse != null)
                 {
                     return Done(Result<PurchaseOutcome>.Fail(Refuse));
+                }
+
+                if (receipt.Contains("pass"))
+                {
+                    var owned = Pass != "none";
+                    Pass = owned ? Pass : "premium";
+                    var pass = new List<PurchaseGrant> { new PurchaseGrant("pass_premium", receipt, !owned, owned ? "pass_owned" : null) };
+                    return Done(Result<PurchaseOutcome>.Ok(new PurchaseOutcome(pass, 0, Gems, Current())));
                 }
 
                 var productId = receipt.Contains("ads") ? "remove_ads" : "gems_650";
@@ -87,7 +96,7 @@ namespace Hulla.Application.Tests
                 Done(Result<PurchaseOutcome>.Ok(new PurchaseOutcome(new List<PurchaseGrant>(), 0, Gems, Current())));
 
             private Entitlements Current() => new Entitlements(
-                RemoveAds, null, RemoveAds ? new Dictionary<string, int> { ["remove_ads"] = 1 } : new Dictionary<string, int>());
+                RemoveAds, null, RemoveAds ? new Dictionary<string, int> { ["remove_ads"] = 1 } : new Dictionary<string, int>(), Pass);
 
             private static readonly IReadOnlyList<ProductInfo> Products = new List<ProductInfo>
             {
@@ -124,6 +133,46 @@ namespace Hulla.Application.Tests
             CollectionAssert.AreEqual(new[] { "gems_650" }, granted);
             Assert.AreEqual(750, model.Balances?.Gems);
             Assert.IsNull(model.Busy);
+        }
+
+        [Test]
+        public void ASecondSeasonPassIsNotOfferedAndARefusedOneIsNotFinishedWithTheStore()
+        {
+            var (model, store, server) = Make();
+            var failed = new List<string>();
+            var granted = new List<string>();
+            model.Failed += (product, code) => failed.Add(product + ":" + code);
+            model.Granted += g => granted.Add(g.ProductId);
+            _ = model.StartAsync(CancellationToken.None);
+            Assert.IsTrue(model.CanBuy("pass_premium"));
+
+            store.Deliver("pass_premium", "pass-1");
+            CollectionAssert.AreEqual(new[] { "pass-1" }, store.Finished);
+            CollectionAssert.AreEqual(new[] { "pass_premium" }, granted);
+            Assert.AreEqual("premium", model.Entitlements.Pass);
+            Assert.IsFalse(model.CanBuy("pass_premium"), "the pass the account holds is no longer on sale");
+            model.Buy("pass_premium");
+            Assert.IsEmpty(store.Bought);
+
+            // A purchase that still gets through (another phone, a slow store) is refused by the server.
+            store.Deliver("pass_premium", "pass-2");
+            CollectionAssert.AreEqual(new[] { "pass-1" }, store.Finished, "a refused pass stays unfinished so the store refunds it");
+            CollectionAssert.AreEqual(new[] { "pass_premium" }, granted);
+            Assert.AreEqual(PurchasesViewModel.PassOwned, model.ErrorCode);
+            CollectionAssert.AreEqual(new[] { "pass_premium:economy.pass_owned" }, failed);
+            Assert.IsNull(model.Busy);
+        }
+
+        [Test]
+        public void PremiumPlusOrAPassWaitingForASeasonCountsAsHeld()
+        {
+            var none = new Dictionary<string, int>();
+            Assert.IsFalse(new Entitlements(false, null, none).HoldsPass("premium"));
+            Assert.IsTrue(new Entitlements(false, null, none, "premium").HoldsPass("premium"));
+            Assert.IsFalse(new Entitlements(false, null, none, "premium").HoldsPass("plus"), "Premium can still upgrade");
+            Assert.IsTrue(new Entitlements(false, null, none, "plus").HoldsPass("premium"));
+            Assert.IsTrue(new Entitlements(false, "premium", none).HoldsPass("premium"));
+            Assert.IsTrue(new Entitlements(false, "plus", none).HoldsPass("premium"));
         }
 
         [Test]

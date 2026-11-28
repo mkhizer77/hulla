@@ -1093,6 +1093,11 @@
    "smart": false
   },
   {
+   "key": "error.economy.pass_owned",
+   "text": "You already have this season's pass. Nothing new was added.",
+   "smart": false
+  },
+  {
    "key": "error.economy.payment_declined",
    "text": "The payment didn't go through.",
    "smart": false

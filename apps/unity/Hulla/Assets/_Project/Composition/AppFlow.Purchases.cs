@@ -64,6 +64,23 @@ namespace Hulla.Composition
             }
         }
 
+        /// <summary>The server refused a second season pass: say so wherever the player is.</summary>
+        private async void OnPurchaseRefused(string productId, string code)
+        {
+            if (code != Hulla.Application.ViewModels.PurchasesViewModel.PassOwned)
+            {
+                return;
+            }
+
+            var text = UiText.Error(code);
+            _shell.SetBanner(text, BannerTone.Error);
+            await Awaitable.WaitForSecondsAsync(6f);
+            if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
+            {
+                _shell.SetBanner(null);
+            }
+        }
+
         /// <summary>Settings › Account: Restore purchases, where the phone has a store.</summary>
         private System.Action<System.Action<string>>? RestorePurchasesAction() =>
             !_app.Purchases.Supported ? null : async status =>

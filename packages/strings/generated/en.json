@@ -219,6 +219,7 @@
   "error.economy.item_not_for_sale": "That one is earned, not sold.",
   "error.economy.item_owned": "You already own that.",
   "error.economy.item_unknown": "That item isn't in the shop any more.",
+  "error.economy.pass_owned": "You already have this season's pass. Nothing new was added.",
   "error.economy.payment_declined": "The payment didn't go through.",
   "error.economy.purchase_deferred": "Waiting for approval. It's added once it's approved.",
   "error.economy.purchase_pending": "A purchase is still waiting for the store.",

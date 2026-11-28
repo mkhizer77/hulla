@@ -1159,6 +1159,7 @@
     "error.content.filtered": "That message wasn't sent.",
     "error.economy.ads_unavailable": "No video to watch right now. Try again later.",
     "error.economy.already_granted": "That's already been added.",
+    "error.economy.pass_owned": "You already have this season's pass. Nothing new was added.",
     "error.profile.not_visible": "Their profile is private.",
     "error.profile.too_young": "Hulla is for players 13 and over.",
     "error.profile.unknown_avatar": "That picture isn't available.",
