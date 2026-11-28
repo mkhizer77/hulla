@@ -243,6 +243,10 @@ namespace Hulla.Presentation.TableKit
                     row?.AddToClassList("hand__row--stacked");
                     row = new VisualElement();
                     row.AddToClassList("hand__row");
+                    // A fan of cards is not text: the index sits in each card's top-left corner, so the
+                    // row keeps running left to right in a right-to-left locale too. Mirrored, the
+                    // overlap would cover every index and the row would run one card wider than its room.
+                    row.style.flexDirection = FlexDirection.Row;
                     _hand.Add(row);
                 }
 
@@ -328,7 +332,7 @@ namespace Hulla.Presentation.TableKit
             Played?.Invoke(card);
         }
 
-                private void OnMove(PointerMoveEvent evt)
+        private void OnMove(PointerMoveEvent evt)
         {
             if (_pressed == null)
             {
