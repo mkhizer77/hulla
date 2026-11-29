@@ -128,10 +128,52 @@ namespace Hulla.Screens.Tests
             });
         }
 
-        private static RungTableView NewTable(TableClient client, out VisualElement screen)
+        private static RungTableView NewTable(TableClient client, out VisualElement screen, Hulla.Presentation.Audio.SoundPlayer? sounds = null)
         {
             screen = Catalog.Table!.Instantiate();
-            return new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { });
+            return new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { }, sounds);
+        }
+
+        [Test]
+        public void TheRungTableAsksForItsOwnSoundsOnACallAKaatAPileAndTheDealsEnd()
+        {
+            // The SFX setting at 0: the table still asks, and nothing is played or built.
+            var sounds = new Hulla.Presentation.Audio.SoundPlayer { Volume = 0f };
+            var asked = new List<Hulla.Presentation.Audio.Sound>();
+            sounds.Asked += asked.Add;
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out _, sounds);
+            DeliverPlay(gateway);
+            var seq = 5L;
+            List<Hulla.Presentation.Audio.Sound> After(string type, object payload)
+            {
+                asked.Clear();
+                seq++;
+                gateway.Deliver(type, seq, payload);
+                view.Present(new ServerMessage(type, seq, payload));
+                return asked;
+            }
+
+            RungRoundEnd End(RungOutcomeKind kind, long winner, bool byCaller) => new RungRoundEnd
+            {
+                RoundId = "r_1", WinnerTeam = winner, Kind = kind, ByCaller = byCaller, Counts = new List<long> { 7, 4 }, DealPoints = 1,
+                Points = new List<long> { 1, 0, 1, 0 }, Stats = new List<RungSeatStats>(), Trump = Suit.S,
+                Fairness = new RungFairness { Commitment = "abc", Seed = "00", DeckOrder = new List<string>() },
+            };
+
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungCall }, After(MessageTypes.RungTrumpCalled, new RungTrumpCalled { RoundId = "r_1", Seat = 2, Suit = Suit.S }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungKaat }, After(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 0, Card = "9S", Cut = true }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.CardTap }, After(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 1, Card = "3H" }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungOneMore }, After(MessageTypes.RungTrickWon, new RungTrickWon { RoundId = "r_1", Winner = 0, Pile = 3, Counts = new List<long> { 3, 2 }, Cards = new List<string>() }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungPile }, After(MessageTypes.RungPileTaken, new RungPileTaken { RoundId = "r_1", Seat = 0, Team = 0, Tricks = 4, Counts = new List<long> { 7, 2 } }));
+            CollectionAssert.IsEmpty(After(MessageTypes.RungTrickWon, new RungTrickWon { RoundId = "r_1", Winner = 1, Pile = 0, Counts = new List<long> { 7, 3 }, Cards = new List<string>() }));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungDealWon }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Win, 0, true)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungDealLost }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Win, 1, true)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungCourt }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Court, 0, true)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungGoonCourt }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Court, 1, false)));
+            CollectionAssert.AreEqual(new[] { Hulla.Presentation.Audio.Sound.RungGoonCourt }, After(MessageTypes.RungRoundEnd, End(RungOutcomeKind.Court52, 0, true)));
+            view.Dispose();
+            sounds.Dispose();
         }
 
         [Test]
@@ -426,6 +468,40 @@ namespace Hulla.Screens.Tests
             Assert.AreEqual(RungText.Kaat, view.StampText);
             view.Tick(RungTableView.StampSeconds + 0.1f);
             Assert.AreEqual("", view.StampText);
+            view.Dispose();
+        }
+
+        [Test]
+        public void TheStripFollowsTheRungTablesMoments()
+        {
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out _);
+            DeliverPlay(gateway);
+            var seq = 5L;
+            void Deliver(string type, object payload)
+            {
+                seq++;
+                gateway.Deliver(type, seq, payload);
+                view.Present(new ServerMessage(type, seq, payload));
+            }
+
+            // The other pair cuts my partner's trick; the trick's end leaves the kaat on the strip.
+            Deliver(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 1, Card = "9S", Cut = true });
+            Assert.AreEqual(RungChatContext.KaatTaken, view.StripContext);
+            Deliver(MessageTypes.RungTrickWon, new RungTrickWon { RoundId = "r_1", Winner = 1, Pile = 3, Counts = new List<long> { 3, 2 }, Cards = new List<string>() });
+            Assert.AreEqual(RungChatContext.KaatTaken, view.StripContext);
+            // Seat 1 leads with its run alive, then takes the pile from us.
+            Deliver(MessageTypes.RungCardPlayed, new RungCardPlayed { RoundId = "r_1", Seat = 1, Card = "AD" });
+            Assert.AreEqual(RungChatContext.OneMore, view.StripContext);
+            Deliver(MessageTypes.RungPileTaken, new RungPileTaken { RoundId = "r_1", Seat = 1, Team = 1, Tricks = 4, Counts = new List<long> { 3, 6 } });
+            Assert.AreEqual(RungChatContext.PileLost, view.StripContext);
+            Deliver(MessageTypes.RungRoundEnd, new RungRoundEnd
+            {
+                RoundId = "r_1", WinnerTeam = 0, Kind = RungOutcomeKind.Court, ByCaller = true, Counts = new List<long> { 7, 0 }, DealPoints = 2,
+                Points = new List<long> { 2, 0, 2, 0 }, Stats = new List<RungSeatStats>(), Trump = Suit.S,
+                Fairness = new RungFairness { Commitment = "abc", Seed = "00", DeckOrder = new List<string>() },
+            });
+            Assert.AreEqual(RungChatContext.Court, view.StripContext);
             view.Dispose();
         }
 

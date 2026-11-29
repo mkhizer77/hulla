@@ -49,7 +49,7 @@
           },
           "tab": {
             "type": "string",
-            "enum": ["thulla", "reaction", "courtesy", "taunt", "call"]
+            "enum": ["thulla", "rung", "reaction", "courtesy", "taunt", "call"]
           },
           "context": {
             "type": "string",
@@ -76,8 +76,22 @@
               "hand_take",
               "confirmed",
               "lobby",
-              "lobby_seats_open"
+              "lobby_seats_open",
+              "called",
+              "kaat_made",
+              "kaat_taken",
+              "pile_taken",
+              "pile_lost",
+              "one_more",
+              "court",
+              "deal_won",
+              "deal_lost"
             ]
+          },
+          "game": {
+            "type": "string",
+            "enum": ["thulla", "rung"],
+            "description": "The only game whose tables may send the phrase; without it every game may. A phrase a Rung table may send never names a suit, a rank or a card (Rung design 5)"
           }
         }
       }

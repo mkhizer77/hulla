@@ -52,7 +52,7 @@ namespace Hulla.Infrastructure.Content
                         continue;
                     }
 
-                    _phrases.Add(new ChatPhrase(id, text, (string?)item["translation"] ?? "", (string?)item["tab"] ?? "", (string?)item["context"] ?? "any"));
+                    _phrases.Add(new ChatPhrase(id, text, (string?)item["translation"] ?? "", (string?)item["tab"] ?? "", (string?)item["context"] ?? "any", (string?)item["game"]));
                     _byId[id] = text;
                 }
             }

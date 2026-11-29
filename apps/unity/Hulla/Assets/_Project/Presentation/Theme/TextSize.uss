@@ -1836,6 +1836,10 @@
     font-size: 36px;
 }
 
+.text--125.skin--basant .home .home__page-how {
+    font-size: 38px;
+}
+
 .text--125.skin--basant .rung-bar__team .rung-bar__team-name {
     font-size: 38px;
 }
@@ -3738,6 +3742,10 @@
     font-size: 36px;
 }
 
+.text--150.skin--basant .home .home__page-how {
+    font-size: 38px;
+}
+
 .text--150.skin--basant .rung-bar__team .rung-bar__team-name {
     font-size: 45px;
 }
@@ -5638,6 +5646,10 @@
 
 .text--200.skin--basant .home .home__page-stats {
     font-size: 36px;
+}
+
+.text--200.skin--basant .home .home__page-how {
+    font-size: 38px;
 }
 
 .text--200.skin--basant .rung-bar__team .rung-bar__team-name {

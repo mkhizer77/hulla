@@ -1,8 +1,8 @@
 {
   "schema": "../tools/content-schemas/manifest.schema.json",
   "id": "content-manifest",
-  "version": 72,
-  "digest": "696f1bedd747a0bb5ca674bf8ba584bbe46019a88e3e1c3ab6c39819aa7164cf",
+  "version": 73,
+  "digest": "acba12b16529febc5761382bfff2748a94d8d749c66435e319e5626435e33e2b",
   "files": [
     {
       "path": "achievements/v1.json",
@@ -137,8 +137,8 @@
       "type": "quick-chat",
       "id": "v1",
       "version": 1,
-      "sha256": "1dbbc9420b859b0e7905cf9b4e2dff761d99ce2255c2b8ca66256872dfe337c1",
-      "bytes": 7450
+      "sha256": "9e3769f0855a60830a47319f5ba28010dea2f5eb3f650705e49c3b34e82fb3f0",
+      "bytes": 11429
     },
     {
       "path": "ranked/v1.json",

@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { validateContentTree } from "../content";
+import { cardWordsIn, validateContentTree } from "../content";
 
 const contentDir = join(import.meta.dirname, "..", "..", "..", "..", "content");
 const schemaPath = join(
@@ -84,6 +84,70 @@ describe("content validation", () => {
     const problems = validateContentTree(dir);
     expect(problems.some((p) => p.includes('no integer "version" field'))).toBe(true);
   });
+  it("the quick-chat pack has Rung lines for every Rung moment and keeps shared courtesy lines", () => {
+    const pack = JSON.parse(readFileSync(join(contentDir, "quick-chat", "v1.en.json"), "utf8")) as {
+      phrases: { id: string; context: string; game?: string }[];
+    };
+    const rung = pack.phrases.filter((p) => p.game === "rung");
+    expect(rung.length).toBeGreaterThanOrEqual(16);
+    for (const context of [
+      "called",
+      "kaat_made",
+      "kaat_taken",
+      "pile_taken",
+      "pile_lost",
+      "one_more",
+      "court",
+      "deal_won",
+      "deal_lost",
+    ]) {
+      expect(rung.filter((p) => p.context === context).length).toBeGreaterThanOrEqual(2);
+    }
+    const shared = pack.phrases.filter((p) => p.game === undefined);
+    expect(shared.filter((p) => p.context === "any").length).toBeGreaterThanOrEqual(3);
+    expect(shared.some((p) => p.context === "round_end")).toBe(true);
+    expect(shared.some((p) => p.context === "opponent_slow")).toBe(true);
+  });
+
+  it("no phrase a Rung table may send names a suit, a rank or a card", () => {
+    const pack = JSON.parse(readFileSync(join(contentDir, "quick-chat", "v1.en.json"), "utf8")) as {
+      phrases: { id: string; roman: string; translation: string; game?: string }[];
+    };
+    for (const phrase of pack.phrases.filter((p) => p.game !== "thulla")) {
+      expect([phrase.id, cardWordsIn(phrase.roman)]).toEqual([phrase.id, []]);
+      expect([phrase.id, cardWordsIn(phrase.translation)]).toEqual([phrase.id, []]);
+    }
+    expect(cardWordsIn("Hukum chalao")).toEqual(["hukum"]);
+    expect(cardWordsIn("Play the King of hearts, or a 10")).toEqual(["king", "hearts", "10"]);
+    expect(cardWordsIn("I'm taking it, thinking, clubbing")).toEqual([]);
+  });
+
+  it("reports a Rung or shared phrase that names a card, and a phrase id used twice", () => {
+    const dir = mkdtempSync(join(tmpdir(), "hulla-chat-"));
+    mkdirSync(join(dir, "quick-chat"));
+    const phrase = { tab: "rung", context: "any" };
+    writeFileSync(
+      join(dir, "quick-chat", "v1.en.json"),
+      JSON.stringify({
+        schema: join(contentDir, "..", "tools", "content-schemas", "quick-chat.schema.json"),
+        id: "v1",
+        version: 1,
+        locale: "en",
+        phrases: [
+          { ...phrase, id: "R01", roman: "Paan chalao", translation: "Go on", game: "rung" },
+          { ...phrase, id: "R02", roman: "Chalo", translation: "Play the ace" },
+          { ...phrase, id: "T01", roman: "Hukum chalao", translation: "Spades", game: "thulla" },
+          { ...phrase, id: "T01", roman: "Chalo", translation: "Go on" },
+        ],
+      }),
+    );
+    const problems = validateContentTree(dir);
+    expect(problems).toHaveLength(3);
+    expect(problems.some((p) => p.includes("R01") && p.includes("paan"))).toBe(true);
+    expect(problems.some((p) => p.includes("R02") && p.includes("ace"))).toBe(true);
+    expect(problems.some((p) => p.includes("T01 appears twice"))).toBe(true);
+  });
+
   it("reports ranked leagues that fall back and rewards that are not earn-only", () => {
     const dir = mkdtempSync(join(tmpdir(), "hulla-ranked-"));
     for (const folder of ["ranked", "catalog", "avatars"]) {
