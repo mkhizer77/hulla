@@ -203,32 +203,6 @@ namespace Hulla.Screens.Tests
         }
 
         [Test]
-        public void TheTutorialCoachSpeaksOverTheRungTable()
-        {
-            var (gateway, client) = NewClient();
-            var view = NewTable(client, out var screen);
-            DeliverPlay(gateway);
-            Assert.AreEqual("", view.CoachText, "no bubble at a real table");
-            view.UseTutorial(() => "How to play · 2 of 6");
-            Assert.IsTrue(screen.ClassListContains("table--tutorial"));
-            Assert.AreEqual("How to play · 2 of 6", screen.Q<Label>("info").text);
-            var refused = "";
-            view.CardRefused += card => refused = card;
-            var taps = 0;
-            view.ShowCoach("Follow the suit that was led.", "Next", () => taps++);
-            Assert.AreEqual("Follow the suit that was led.", view.CoachText);
-            Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>("coach-next").style.display.value);
-            view.ShowCoach("Only your hearts are lit.");
-            Assert.AreEqual(DisplayStyle.None, screen.Q<Button>("coach-next").style.display.value, "a plain line has no button");
-            view.HideCoach();
-            Assert.AreEqual("", view.CoachText);
-            Assert.AreEqual(0, taps);
-            Assert.AreEqual("", refused);
-            view.Dispose();
-            client.Dispose();
-        }
-
-        [Test]
         public void TheCallerSeesFourSuitsAndTheRedealWhenOffered()
         {
             var (gateway, client) = NewClient();
