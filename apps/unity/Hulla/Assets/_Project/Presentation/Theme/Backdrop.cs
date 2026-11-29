@@ -30,6 +30,12 @@ namespace Hulla.Presentation.Theme
 
             root.EnableInClassList(CalmClass, kind == BackdropKind.Calm);
             root.EnableInClassList(FeltClass, kind == BackdropKind.Felt);
+            // The wind belongs to the festival scene only (a game's page on Home shows the calm sky).
+            var wind = root.Q(SceneWind.ElementName);
+            if (wind != null)
+            {
+                wind.style.display = kind == BackdropKind.Festival ? DisplayStyle.Flex : DisplayStyle.None;
+            }
         }
 
         /// <summary>The scene a freshly shown screen asks for: festival for Home and loading, calm otherwise.</summary>

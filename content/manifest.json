@@ -1,7 +1,7 @@
 {
   "schema": "../tools/content-schemas/manifest.schema.json",
   "id": "content-manifest",
-  "version": 72,
+  "version": 73,
   "digest": "acba12b16529febc5761382bfff2748a94d8d749c66435e319e5626435e33e2b",
   "files": [
     {
