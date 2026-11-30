@@ -298,6 +298,18 @@ namespace Hulla.Application.Tests
         }
 
         [Test]
+        public void HangingUpLeavesTheChannelAndNothingRejoinsIt()
+        {
+            Deliver(mics: new[] { 1, 2 });
+            Assert.IsNotNull(_voice.Channel);
+            _ = _controller.HangUpAsync();
+            Assert.IsNull(_voice.Channel, "voice is gone before the table hears the player left (OQ-073)");
+            Deliver(mics: new[] { 1, 2 });
+            Assert.IsNull(_voice.Channel);
+            _controller.Dispose();
+        }
+
+        [Test]
         public void TheSpeakingSetFollowsTheProvider()
         {
             Deliver(mics: new[] { 1, 2 });
