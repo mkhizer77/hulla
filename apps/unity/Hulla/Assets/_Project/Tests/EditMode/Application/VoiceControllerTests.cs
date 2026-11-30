@@ -100,6 +100,7 @@ namespace Hulla.Application.Tests
 
             _controller.ToggleMic();
             _controller.ToggleSpeaker();
+            _controller.Tick(2f);
             Assert.AreEqual(VoiceState.Live, _controller.State, "my mic still goes out");
             Assert.IsFalse(_voice.Listening);
         }
