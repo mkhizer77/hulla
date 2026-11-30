@@ -313,7 +313,12 @@ export function tableCore<S, M, V, E, R>(
   };
 
   /** Due removals go out with this batch; all of them when the table closes. */
-  const flushVoiceLeaving = (state: TableState<S, M>, batch: Batch, now: number, all: boolean): void => {
+  const flushVoiceLeaving = (
+    state: TableState<S, M>,
+    batch: Batch,
+    now: number,
+    all: boolean,
+  ): void => {
     const pending = state.voiceLeaving;
     if (pending === undefined) return;
     const kept: Record<string, number> = {};
