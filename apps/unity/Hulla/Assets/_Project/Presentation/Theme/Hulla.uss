@@ -549,8 +549,8 @@
 }
 
 .card__suit, .card__index-suit {
-    font-size: 32px;
-    margin-top: -8px;
+    font-size: 38px;
+    margin-top: 2px;
 }
 
 .card--legal {
@@ -831,7 +831,7 @@
 }
 
 .cards--large .card__suit, .cards--large .card__index-suit {
-    font-size: 38px;
+    font-size: 46px;
 }
 
 .hand--left .table__bar {
@@ -2112,10 +2112,10 @@
 
 .card__field {
     position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 50px;
-    bottom: 50px;
+    left: 46px;
+    right: 46px;
+    top: 40px;
+    bottom: 40px;
 }
 
 .card__court {
@@ -2143,10 +2143,10 @@
 }
 
 .cards--large .card__field {
-    left: 28px;
-    right: 28px;
-    top: 60px;
-    bottom: 60px;
+    left: 54px;
+    right: 54px;
+    top: 46px;
+    bottom: 46px;
 }
 
 .cards--large .card__court {
@@ -2154,7 +2154,7 @@
 }
 
 .card__rank {
-    font-size: 46px;
+    font-size: 50px;
 }
 
 .card--legal {
@@ -2280,8 +2280,8 @@
 }
 
 .card__field {
-    top: 54px;
-    bottom: 54px;
+    top: 40px;
+    bottom: 40px;
 }
 
 .hand {

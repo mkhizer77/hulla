@@ -7662,19 +7662,20 @@
 
 /* ==================== Owner comments on the table, 28 Oct ==================== */
 
-/* The hand: bigger cards (HandView.NormalCardWidth / LargeCardWidth must match). */
+/* The hand: bigger cards (HandView.NormalCardWidth / LargeCardWidth must match). The corner index is
+   what shows in a fanned hand, so its suit is nearly as tall as the rank (a playtester could not read it, 30 Nov). */
 .skin--basant .hand .card {
-    width: 180px;
-    height: 252px;
+    width: 196px;
+    height: 274px;
 }
 
 .skin--basant .hand .card__rank {
-    font-size: 52px;
+    font-size: 58px;
 }
 
 .skin--basant .hand .card__suit,
 .skin--basant .hand .card__index-suit {
-    font-size: 38px;
+    font-size: 50px;
 }
 
 .skin--basant .hand .card__pip {
@@ -7685,25 +7686,26 @@
     font-size: 96px;
 }
 
+/* The pips keep clear of the corner index, the way a printed card keeps its index in its own column. */
 .skin--basant .hand .card__field {
-    left: 28px;
-    right: 28px;
-    top: 60px;
-    bottom: 60px;
+    left: 60px;
+    right: 60px;
+    top: 44px;
+    bottom: 44px;
 }
 
 .skin--basant .cards--large .hand .card {
-    width: 210px;
-    height: 294px;
+    width: 228px;
+    height: 320px;
 }
 
 .skin--basant .cards--large .hand .card__rank {
-    font-size: 60px;
+    font-size: 66px;
 }
 
 .skin--basant .cards--large .hand .card__suit,
 .skin--basant .cards--large .hand .card__index-suit {
-    font-size: 44px;
+    font-size: 58px;
 }
 
 .skin--basant .cards--large .hand .card__court {
@@ -7711,10 +7713,10 @@
 }
 
 .skin--basant .cards--large .hand .card__field {
-    left: 32px;
-    right: 32px;
-    top: 70px;
-    bottom: 70px;
+    left: 70px;
+    right: 70px;
+    top: 50px;
+    bottom: 50px;
 }
 
 /* The raised card glows like a playable one (concept: Table). */

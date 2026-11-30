@@ -1211,12 +1211,12 @@
 }
 
 .text--125.skin--basant .hand .card__rank {
-    font-size: 52px;
+    font-size: 58px;
 }
 
 .text--125.skin--basant .hand .card__suit,
 .text--125.skin--basant .hand .card__index-suit {
-    font-size: 38px;
+    font-size: 50px;
 }
 
 .text--125.skin--basant .hand .card__pip {
@@ -1228,12 +1228,12 @@
 }
 
 .text--125.skin--basant .cards--large .hand .card__rank {
-    font-size: 60px;
+    font-size: 66px;
 }
 
 .text--125.skin--basant .cards--large .hand .card__suit,
 .text--125.skin--basant .cards--large .hand .card__index-suit {
-    font-size: 44px;
+    font-size: 58px;
 }
 
 .text--125.skin--basant .cards--large .hand .card__court {
@@ -3117,12 +3117,12 @@
 }
 
 .text--150.skin--basant .hand .card__rank {
-    font-size: 52px;
+    font-size: 58px;
 }
 
 .text--150.skin--basant .hand .card__suit,
 .text--150.skin--basant .hand .card__index-suit {
-    font-size: 38px;
+    font-size: 50px;
 }
 
 .text--150.skin--basant .hand .card__pip {
@@ -3134,12 +3134,12 @@
 }
 
 .text--150.skin--basant .cards--large .hand .card__rank {
-    font-size: 60px;
+    font-size: 66px;
 }
 
 .text--150.skin--basant .cards--large .hand .card__suit,
 .text--150.skin--basant .cards--large .hand .card__index-suit {
-    font-size: 44px;
+    font-size: 58px;
 }
 
 .text--150.skin--basant .cards--large .hand .card__court {
@@ -5023,12 +5023,12 @@
 }
 
 .text--200.skin--basant .hand .card__rank {
-    font-size: 52px;
+    font-size: 58px;
 }
 
 .text--200.skin--basant .hand .card__suit,
 .text--200.skin--basant .hand .card__index-suit {
-    font-size: 38px;
+    font-size: 50px;
 }
 
 .text--200.skin--basant .hand .card__pip {
@@ -5040,12 +5040,12 @@
 }
 
 .text--200.skin--basant .cards--large .hand .card__rank {
-    font-size: 60px;
+    font-size: 66px;
 }
 
 .text--200.skin--basant .cards--large .hand .card__suit,
 .text--200.skin--basant .cards--large .hand .card__index-suit {
-    font-size: 44px;
+    font-size: 58px;
 }
 
 .text--200.skin--basant .cards--large .hand .card__court {

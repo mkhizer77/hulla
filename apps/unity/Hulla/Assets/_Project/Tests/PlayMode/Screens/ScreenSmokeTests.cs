@@ -167,7 +167,7 @@ namespace Hulla.Screens.Tests
 
             var refused = "";
             view.CardRefused += card => refused = card;
-            var heart = cards.First(c => !c.ClassListContains("card--legal") && c.Q<Label>(className: "card__suit").text == "♥");
+            var heart = cards.First(c => !c.ClassListContains("card--legal") && c.Q<Hulla.Presentation.TableKit.SuitMark>(className: "card__suit").Suit == 'H');
             using (var up = PointerUpEvent.GetPooled())
             {
                 up.target = heart;

@@ -19,10 +19,10 @@ namespace Hulla.Presentation.TableKit
         private static readonly Color Frame = new Color32(0xC9, 0x8F, 0x10, 0xFF);
 
         private readonly Label _rank = new Label();
-        private readonly Label _suit = new Label();
+        private readonly SuitMark _suit = new SuitMark();
         private readonly Label _court = new Label();
         private readonly Label _rankBottom = new Label();
-        private readonly Label _suitBottom = new Label();
+        private readonly SuitMark _suitBottom = new SuitMark();
         private readonly VisualElement _field = new VisualElement();
         private readonly VisualElement _courtArt = new VisualElement();
         private bool _fourColour;
@@ -83,11 +83,10 @@ namespace Hulla.Presentation.TableKit
         {
             Card = card;
             var rank = card[0] == 'T' ? "10" : card.Substring(0, 1);
-            var suit = SuitGlyph(card[1]);
             _rank.text = rank;
-            _suit.text = suit;
+            _suit.Show(card[1]);
             _rankBottom.text = rank;
-            _suitBottom.text = suit;
+            _suitBottom.Show(card[1]);
             var court = card[0] == 'J' || card[0] == 'Q' || card[0] == 'K';
             _court.text = court ? rank : "";
             _court.style.display = court ? DisplayStyle.Flex : DisplayStyle.None;
