@@ -46,10 +46,6 @@
     flex-direction: row-reverse;
 }
 
-.rtl .hand__row {
-    flex-direction: row-reverse;
-}
-
 .rtl .card__pip {
     -unity-text-align: middle-center;
 }

@@ -95,7 +95,7 @@ GDD §14.3 stands. Changes:
 - **Comms row:** mic (hidden until voice lands), emotes, chat. Left-handed mirrors it.
 
 ### 7.2 Hand and card interaction (GDD §14.4)
-- Touch down lifts the card 12 px and scales it 1.05 in 120 ms; drag along the fan magnifies the card under the thumb; release raises it (24 px, 1.08). Tap again or flick up plays. One-tap play as a setting.
+- Touch down holds the card under the finger: it comes to the front of the hand, lifted 96 px and scaled 1.2 in 120 ms, so the thumb never covers it. Sliding along the row moves the hold from card to card, each 48 dp wide to the finger; release raises the held card. Tap again or flick up plays. One-tap play as a setting. A long hand goes into up to three rows, whole suits to a row where they fit, with every index showing (`HandLayout`).
 - Legal cards rise 20 px with a saffron edge; illegal cards dim to 40% and show the reason on tap ("Must follow ♥"), the reason pill opens the rulebook's "why not" section.
 - A single legal card raises itself and plays after 700 ms unless the player touches the hand (R44, GDD §14.4). The tutorial turns this off.
 - Cards that arrive after a pick-up are highlighted in the fan for 1 s after the re-sort.

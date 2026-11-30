@@ -30,40 +30,5 @@ namespace Hulla.Presentation.Tests
             Assert.AreEqual(1, SeatArc.IndexOf(0, 2, 4));
             Assert.AreEqual(2, SeatArc.IndexOf(1, 2, 4));
         }
-
-        [Test]
-        public void AnEighteenCardHandFitsOneRowOnAPhone()
-        {
-            var fan = HandFan.For(18, 1032f, 120f);
-            Assert.AreEqual(1, fan.Rows);
-            Assert.GreaterOrEqual(fan.Strip, HandFan.MinStrip);
-            Assert.LessOrEqual(120f + 17 * fan.Strip, 1032f + 0.01f);
-        }
-
-        [Test]
-        public void AHugeHandWrapsSoEveryCardKeepsItsStrip()
-        {
-            var fan = HandFan.For(52, 1032f, 120f);
-            Assert.Greater(fan.Rows, 1);
-            Assert.GreaterOrEqual(fan.Strip, HandFan.MinStrip);
-            Assert.GreaterOrEqual(fan.Rows * fan.PerRow, 52);
-        }
-
-        [Test]
-        public void ABigHandInANarrowBoxStillFansInAtMostThreeRows()
-        {
-            // 22 cards in barely more than a card's width once stacked them one per row.
-            var fan = HandFan.For(22, 200f, 180f);
-            Assert.LessOrEqual(fan.Rows, HandFan.MaxRows);
-            Assert.Greater(fan.PerRow, 1);
-            Assert.GreaterOrEqual(fan.Rows * fan.PerRow, 22);
-        }
-
-        [Test]
-        public void AShortHandDoesNotSpreadWiderThanACardApart()
-        {
-            var fan = HandFan.For(3, 1032f, 120f);
-            Assert.LessOrEqual(fan.Strip, 128f);
-        }
     }
 }

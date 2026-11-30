@@ -4076,10 +4076,12 @@
     flex-shrink: 1;
 }
 
+/* A long hand in rows takes some of the rug's height on a short phone (HandView.TableReserve). */
 .skin--basant.size--compact .table__zone {
     flex-grow: 0;
-    flex-shrink: 0;
+    flex-shrink: 1;
     height: 1000px;
+    min-height: 720px;
 }
 
 .skin--basant.size--compact .table__gap {
@@ -7236,7 +7238,7 @@
 }
 
 .skin--basant .card--dim > .card__shade {
-    background-color: rgba(92, 88, 98, 0.52);
+    background-color: rgba(112, 92, 72, 0.30);
 }
 
 /* ---------- The coach as a speech bubble with a Next pill (concept: Tutorial) ---------- */

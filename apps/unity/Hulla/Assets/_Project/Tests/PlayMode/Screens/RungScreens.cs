@@ -94,7 +94,7 @@ namespace Hulla.Screens.Tests
             }
         }
 
-        private static void DeliverPlay(Fakes.Gateway gateway)
+        internal static void DeliverPlay(Fakes.Gateway gateway)
         {
             var plays = new List<RungPlay> { new RungPlay { Seat = 2, Card = "KH" }, new RungPlay { Seat = 3, Card = "6H" } };
             gateway.Deliver(MessageTypes.TableState, 5, Table(GameId.Rung, View(RungPhase.Play, Thirteen, 2, Suit.S, 0, plays, pile: 2, lastWinner: 2, us: 3, them: 2), 5,
@@ -564,20 +564,17 @@ namespace Hulla.Screens.Tests
                 var bounds = root.worldBound;
                 var hand = screen.Q(className: "hand");
                 Assert.IsNotNull(hand, "the table has a hand");
-                foreach (var row in hand.Query<VisualElement>(className: "hand__row").ToList())
+                var cards = hand.Query<VisualElement>(className: "card").ToList();
+                for (var i = 0; i < cards.Count; i++)
                 {
-                    var cards = row.Query<VisualElement>(className: "card").ToList();
-                    for (var i = 0; i < cards.Count; i++)
+                    var box = cards[i].worldBound;
+                    Assert.GreaterOrEqual(box.xMin, bounds.xMin - 1f, locale + ": card " + i + " starts on the screen");
+                    Assert.LessOrEqual(box.xMax, bounds.xMax + 1f, locale + ": card " + i + " ends on the screen");
+                    Assert.LessOrEqual(box.yMax, bounds.yMax + 1f, locale + ": card " + i + " ends above the bottom edge");
+                    // In a row the next card lies to the right and leaves the strip with the index showing.
+                    if (i > 0 && cards[i].layout.x > cards[i - 1].layout.x)
                     {
-                        var box = cards[i].layout;
-                        var left = row.worldBound.x + box.x;
-                        Assert.GreaterOrEqual(left, bounds.xMin - 1f, locale + ": card " + i + " starts on the screen");
-                        Assert.LessOrEqual(left + box.width, bounds.xMax + 1f, locale + ": card " + i + " ends on the screen");
-                        if (i > 0)
-                        {
-                            // The next card lies to the right and leaves the strip with the index showing.
-                            Assert.GreaterOrEqual(box.x - cards[i - 1].layout.x, Hulla.Presentation.TableKit.HandFan.MinStrip - 0.5f, locale + ": the index of card " + (i - 1) + " shows");
-                        }
+                        Assert.GreaterOrEqual(cards[i].layout.x - cards[i - 1].layout.x, Hulla.Presentation.TableKit.HandLayout.MinStripFor(cards[i].layout.width) - 0.5f, locale + ": the index of card " + (i - 1) + " shows");
                     }
                 }
 

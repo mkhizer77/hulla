@@ -485,13 +485,9 @@
     padding: 44px 0 var(--space-2) 0;
 }
 
-.hand__row {
-    flex-direction: row;
-    justify-content: center;
-}
-
-.hand__row--stacked {
-    margin-bottom: -60px;
+/* The cards sit at slots HandView gives them (HandLayout); the fan is only their frame. */
+.hand__fan {
+    flex-shrink: 0;
 }
 
 .hand .card {
@@ -565,9 +561,10 @@
     translate: 0 -34px;
 }
 
-.card--hover {
-    scale: 1.15 1.15;
-    translate: 0 -24px;
+/* The card under the finger: in front of the fan, lifted clear of the thumb and enlarged. */
+.hand .card.card--held {
+    scale: 1.2 1.2;
+    translate: 0 -96px;
 }
 
 /* A card that cannot be played, or the last trick at rest: a shade over the face, never transparency,
@@ -1437,11 +1434,6 @@
 
 .hand--left .quick-strip {
     flex-direction: row-reverse;
-}
-
-.card--pressed {
-    translate: 0 -12px;
-    scale: 1.05 1.05;
 }
 
 .card--new {
