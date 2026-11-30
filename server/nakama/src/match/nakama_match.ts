@@ -790,6 +790,7 @@ export function tableMatchHandler(
       }
       const batch = core.tick(state, now);
       send(dispatcher, state, batch, senders);
+      leaveVoice(ctx, logger, nk, batch, now);
       logAnalytics(logger, nk, state, batch, now);
       relabel(dispatcher, before, state);
       const closing = end || batch.end || state.phase === "closing";
@@ -802,6 +803,7 @@ export function tableMatchHandler(
       const seated = seatedUserIds(state);
       const batch = coreFor(ctx, nk, logger, state.gameId).close(state, "server", now);
       send(dispatcher, state, batch, []);
+      leaveVoice(ctx, logger, nk, batch, now);
       presenceSync(ctx, logger, nk, { ...state, phase: "closing" }, seated, now);
       return { state };
     },

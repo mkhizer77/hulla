@@ -32,6 +32,9 @@ namespace Hulla.Infrastructure.Voice
         /// <summary>A join that timed out may still connect; it is closed once it does, within this long.</summary>
         private const float LateConnectSeconds = 60f;
 
+        /// <summary>How long a hang-up waits for the mic to come off the room; the table never waits longer.</summary>
+        private const float UnpublishTimeoutSeconds = 1.5f;
+
         private readonly Dictionary<string, bool> _muted = new Dictionary<string, bool>();
         private readonly Dictionary<string, bool> _subscribed = new Dictionary<string, bool>();
         private readonly Dictionary<string, Listener> _listeners = new Dictionary<string, Listener>();
@@ -146,7 +149,12 @@ namespace Hulla.Infrastructure.Voice
         {
             if (_room != null)
             {
-                Drop(_room);
+                var room = _room;
+                await Unpublish(room);
+                if (_room == room)
+                {
+                    Drop(room);
+                }
             }
 
             foreach (var account in new List<string>(_speaking))
@@ -306,6 +314,40 @@ namespace Hulla.Infrastructure.Voice
             // The mic may have been switched on while the track was on its way.
             SetTransmit(_transmitting);
             return true;
+        }
+
+        /// <summary>
+        /// Takes the microphone off the room while the connection is up, so the hang-up that follows has
+        /// no track to remove. LiveKit's native layer aborts the app on iOS when it removes a track from
+        /// a connection the server already closed (OQ-073, livekit/client-sdk-unity#391).
+        /// </summary>
+        private async Awaitable Unpublish(Room room)
+        {
+            var track = _track;
+            if (track == null || room.ConnectionState != ConnectionState.ConnConnected || string.IsNullOrEmpty(track.Sid))
+            {
+                return;
+            }
+
+            Trace("unpublishing the mic");
+            try
+            {
+                var unpublish = room.LocalParticipant.UnpublishTrack(track, false);
+                var deadline = Time.realtimeSinceStartup + UnpublishTimeoutSeconds;
+                while (!unpublish.IsDone && Time.realtimeSinceStartup < deadline)
+                {
+                    await Awaitable.NextFrameAsync();
+                }
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"voice: the mic did not unpublish ({error.Message})");
+            }
+
+            if (_track == track)
+            {
+                _track = null;
+            }
         }
 
         private static bool StartRecording(MicrophoneSource mic)

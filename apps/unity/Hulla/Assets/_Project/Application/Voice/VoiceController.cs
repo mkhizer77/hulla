@@ -274,6 +274,22 @@ namespace Hulla.Application.Voice
             ResendMicIfLost();
         }
 
+        /// <summary>
+        /// Leaves voice and waits until it is gone, before the table hears that the player left: the
+        /// server drops leavers from the voice room, and LiveKit aborts the app on iOS when the server
+        /// ends a session that still sends a microphone (OQ-073).
+        /// </summary>
+        public async Awaitable HangUpAsync()
+        {
+            var wasIn = _inChannel && !_disposed;
+            _inChannel = false;
+            Dispose();
+            if (wasIn)
+            {
+                await _voice.LeaveAsync();
+            }
+        }
+
         public void Dispose()
         {
             if (_disposed)

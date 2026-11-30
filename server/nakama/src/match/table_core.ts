@@ -299,6 +299,31 @@ export function tableCore<S, M, V, E, R>(
     state.admissions = live;
   };
 
+  /**
+   * The server drops a leaver from voice a moment after they leave the table, so their phone has
+   * time to unpublish its mic and hang up first (OQ-073). Coming back cancels it.
+   */
+  const leaveVoiceLater = (state: TableState<S, M>, userId: string, now: number): void => {
+    state.voiceLeaving = { ...state.voiceLeaving, [userId]: now + config.voiceRemovalDelayMs };
+  };
+
+  const stayInVoice = (state: TableState<S, M>, userId: string): void => {
+    if (state.voiceLeaving?.[userId] === undefined) return;
+    state.voiceLeaving = without(state.voiceLeaving, userId);
+  };
+
+  /** Due removals go out with this batch; all of them when the table closes. */
+  const flushVoiceLeaving = (state: TableState<S, M>, batch: Batch, now: number, all: boolean): void => {
+    const pending = state.voiceLeaving;
+    if (pending === undefined) return;
+    const kept: Record<string, number> = {};
+    for (const [userId, dueTs] of Object.entries(pending)) {
+      if (all || now >= dueTs) batch.voiceRemovals.push(userId);
+      else kept[userId] = dueTs;
+    }
+    state.voiceLeaving = kept;
+  };
+
   /** The players a round would be dealt to, in seat order: who a per-player score belongs to. */
   const dealtPlayers = (state: TableState<S, M>): (string | null)[] =>
     activeSeats(state.seats).map((seat) => state.seats[seat]?.playerId ?? null);
@@ -905,7 +930,7 @@ export function tableCore<S, M, V, E, R>(
       case "leave_table": {
         state.presences = without(state.presences, presence.sessionId);
         emit.batch.kicks.push(presence.sessionId);
-        emit.batch.voiceRemovals.push(presence.userId);
+        leaveVoiceLater(state, presence.userId, now);
         if (seat === null || slot === undefined) {
           // Leaving on purpose gives up the place on the bench too.
           offBench(state, presence.userId);
@@ -1078,7 +1103,7 @@ export function tableCore<S, M, V, E, R>(
           state.presences = without(state.presences, watcher.sessionId);
           emit.batch.kicks.push(watcher.sessionId);
         }
-        emit.batch.voiceRemovals.push(target);
+        leaveVoiceLater(state, target, now);
         broadcastTableState(state, emit);
         return;
       }
@@ -1193,7 +1218,7 @@ export function tableCore<S, M, V, E, R>(
           return;
         }
         state.kicked.push(victim.playerId);
-        emit.batch.voiceRemovals.push(victim.playerId);
+        leaveVoiceLater(state, victim.playerId, now);
         const victimPresence =
           victim.sessionId === null ? undefined : state.presences[victim.sessionId];
         if (victimPresence !== undefined) {
@@ -1516,6 +1541,7 @@ export function tableCore<S, M, V, E, R>(
           if (gone) admission = { kind: "spectator", seatNext: true };
           else if (promised.bot) freeSlot(state, admission.seat);
         }
+        stayInVoice(state, info.userId);
         const displayName = nameOf(info.userId, info.username);
         const record: PresenceRecord = { ...info, node: info.node ?? "", seat: null, displayName };
         let status: "joined" | "reconnected" | "spectating" = "spectating";
@@ -1606,7 +1632,7 @@ export function tableCore<S, M, V, E, R>(
         const slot = seat === null ? undefined : state.seats[seat];
         if (seat === null || slot === undefined) {
           emit.public("presence", presencePayload({ ...record, seat: null }, null, "left"));
-          emit.batch.voiceRemovals.push(record.userId);
+          leaveVoiceLater(state, record.userId, now);
           continue;
         }
         if (slot.sessionId !== info.sessionId) {
@@ -1643,7 +1669,7 @@ export function tableCore<S, M, V, E, R>(
           const wasHost = isHost(state, seat);
           vacate(state, seat, now);
           emit.public("presence", presencePayload(record, slot.displayName, "left"));
-          emit.batch.voiceRemovals.push(record.userId);
+          leaveVoiceLater(state, record.userId, now);
           if (wasHost) {
             migrateHost(state);
             hostChanged(state, emit, "host_left");
@@ -1762,6 +1788,7 @@ export function tableCore<S, M, V, E, R>(
 
     tick(state, now) {
       const emit = emitFor(state, now);
+      flushVoiceLeaving(state, emit.batch, now, state.phase === "closing");
       if (state.phase === "closing") return emit.batch;
       dropStaleAdmissions(state, now);
       const coverAfterMs = host.coverAbsent?.afterDisconnectMs;
@@ -1873,6 +1900,7 @@ export function tableCore<S, M, V, E, R>(
     close(state, reason, now) {
       const emit = emitFor(state, now);
       closeTable(state, emit, reason, now);
+      flushVoiceLeaving(state, emit.batch, now, true);
       return emit.batch;
     },
   };

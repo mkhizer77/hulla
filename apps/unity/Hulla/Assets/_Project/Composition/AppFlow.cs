@@ -1664,6 +1664,12 @@ namespace Hulla.Composition
 
                 var leaving = _app.Session?.Table?.Client.Model;
                 _tracker?.Left(leaving?.RemovedByHost == true ? "removed" : leaving?.Closed == true ? "closed" : "left");
+                var voice = _app.Session?.Table?.Voice;
+                if (voice != null)
+                {
+                    await voice.HangUpAsync();
+                }
+
                 await _app.TableChat.LeaveAsync();
                 await _app.Tables.LeaveAsync();
                 betweenRounds = _app.Session?.Table?.Client.Model.InRound != true;
