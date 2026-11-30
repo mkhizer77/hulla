@@ -6,12 +6,13 @@
 
 :root {
   color-scheme: light;
-  --ink: #4a1520;
-  --ink-soft: #7a4a50;
-  --card: #fffaf0;
-  --yellow: #ffc928;
-  --yellow-edge: #e09a00;
-  --line: #f0dcc0;
+  /* hulla games: Hulla red, white and ink only (art-design/brand/hulla-games). */
+  --red: #e8412c;
+  --red-edge: #b5301f;
+  --ink: #1c1917;
+  --ink-soft: #57514d;
+  --card: #ffffff;
+  --line: #ece4e1;
 }
 
 * {
@@ -33,7 +34,7 @@ body {
   padding: 24px 16px;
   font-family: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   color: var(--ink);
-  background: #7cc8f2 url("/assets/sky.jpg") center top / cover no-repeat fixed;
+  background: var(--red);
 }
 
 main {
@@ -44,21 +45,19 @@ main {
 
 .logo {
   display: block;
-  width: 230px;
-  max-width: 64%;
+  width: 170px;
+  max-width: 48%;
   height: auto;
-  margin: 0 auto -18px;
-  position: relative;
-  filter: drop-shadow(0 6px 10px rgba(74, 21, 32, 0.25));
+  margin: 4px auto 22px;
 }
 
 .card {
   background: var(--card);
   border-radius: 28px;
-  padding: 34px 22px 22px;
+  padding: 28px 22px 22px;
   box-shadow:
-    0 10px 0 rgba(74, 21, 32, 0.12),
-    0 18px 40px rgba(20, 60, 90, 0.25);
+    0 8px 0 rgba(28, 25, 23, 0.12),
+    0 18px 40px rgba(28, 25, 23, 0.22);
 }
 
 h1 {
@@ -109,8 +108,9 @@ p {
 }
 
 .button.primary {
-  background: var(--yellow);
-  box-shadow: 0 5px 0 var(--yellow-edge);
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 5px 0 var(--red-edge);
 }
 
 .button:active {
@@ -135,7 +135,6 @@ footer {
   margin-top: 14px;
   font-size: 14px;
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 /* Privacy, terms, deletion and support pages: long text, left-aligned, wider card. */
@@ -244,7 +243,7 @@ body.test {
   margin-top: 18px;
   padding: 5px;
   border-radius: 18px;
-  background: #f6ead6;
+  background: #f4efed;
 }
 
 .one .tabs {
@@ -305,8 +304,9 @@ body.test {
   font-size: 20px;
   line-height: 31px;
   text-align: center;
-  background: var(--yellow);
-  box-shadow: 0 3px 0 var(--yellow-edge);
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 3px 0 var(--red-edge);
 }
 
 .steplist p,
@@ -495,8 +495,9 @@ body.test {
 
 .scale input:checked + label,
 .chips input:checked + label {
-  background: var(--yellow);
-  box-shadow: 0 3px 0 var(--yellow-edge);
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 3px 0 var(--red-edge);
 }
 
 .scale-ends {
