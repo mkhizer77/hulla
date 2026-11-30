@@ -21,6 +21,15 @@ namespace Hulla.Application.Voice
         /// <summary>A mic the server has not echoed back is sent again after this long (a rejoin forgets it).</summary>
         private const float ResendSeconds = 3f;
 
+        /// <summary>
+        /// A new connection waits this long after a hang-up, so the old one has left the server first.
+        /// Otherwise LiveKit drops the old session as a duplicate, which aborts the app on iOS (OQ-073).
+        /// </summary>
+        private const float RejoinSeconds = 2f;
+
+        /// <summary>The channel stays open this long after the last other player or mic went away, so a dropped socket does not hang everyone up.</summary>
+        private const float QuietSeconds = 5f;
+
         private readonly IVoiceService _voice;
         private readonly IVoiceTokens _tokens;
         private readonly TableClient _client;
@@ -40,6 +49,8 @@ namespace Hulla.Application.Voice
         private bool _noPermission;
         private bool _background;
         private float _resendIn;
+        private float _rejoinIn;
+        private float _quietFor;
         private string? _heldSignature;
         private bool _disposed;
 
@@ -271,7 +282,46 @@ namespace Hulla.Application.Voice
                 _resendIn -= deltaSeconds;
             }
 
+            var waited = false;
+            if (_rejoinIn > 0f)
+            {
+                _rejoinIn -= deltaSeconds;
+                waited = _rejoinIn <= 0f;
+            }
+
+            var quietEnded = false;
+            if (_inChannel && WantChannel() && !SomeoneToTalkTo())
+            {
+                _quietFor += deltaSeconds;
+                quietEnded = _quietFor >= QuietSeconds;
+            }
+            else
+            {
+                _quietFor = 0f;
+            }
+
+            if (waited || quietEnded)
+            {
+                Evaluate();
+            }
+
             ResendMicIfLost();
+        }
+
+        /// <summary>
+        /// Leaves voice and waits until it is gone, before the table hears that the player left: the
+        /// server drops leavers from the voice room, and LiveKit aborts the app on iOS when the server
+        /// ends a session that still sends a microphone (OQ-073).
+        /// </summary>
+        public async Awaitable HangUpAsync()
+        {
+            var wasIn = _inChannel && !_disposed;
+            _inChannel = false;
+            Dispose();
+            if (wasIn)
+            {
+                await _voice.LeaveAsync();
+            }
         }
 
         public void Dispose()
@@ -345,13 +395,14 @@ namespace Hulla.Application.Voice
             }
 
             var want = WantChannel();
-            if (want && !_inChannel && _state != VoiceState.Joining)
+            var someone = SomeoneToTalkTo();
+            if (want && someone && !_inChannel && _state != VoiceState.Joining && _rejoinIn <= 0f)
             {
                 _ = Join();
                 return;
             }
 
-            if (!want && _inChannel)
+            if (_inChannel && (!want || (!someone && _quietFor >= QuietSeconds)))
             {
                 _ = Leave();
                 return;
@@ -390,10 +441,14 @@ namespace Hulla.Application.Voice
                 return false;
             }
 
-            // One mic is enough: a player who turns theirs on is heard at once, and everyone with voices on
-            // listens. Alone at the table there is nobody to hear it.
-            return MicsOn() >= 1 && OthersConnected() >= 1;
+            return true;
         }
+
+        /// <summary>
+        /// One mic is enough: a player who turns theirs on is heard at once, and everyone with voices on
+        /// listens. Alone at the table there is nobody to hear it.
+        /// </summary>
+        private bool SomeoneToTalkTo() => MicsOn() >= 1 && OthersConnected() >= 1;
 
         /// <summary>Other seated players who are online.</summary>
         private int OthersConnected()
@@ -528,6 +583,8 @@ namespace Hulla.Application.Voice
         private async Awaitable Leave()
         {
             _inChannel = false;
+            _quietFor = 0f;
+            _rejoinIn = RejoinSeconds;
             _speaking.Clear();
             SetState(Compute());
             await _voice.LeaveAsync();

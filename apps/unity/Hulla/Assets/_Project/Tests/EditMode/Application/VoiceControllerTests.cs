@@ -61,6 +61,8 @@ namespace Hulla.Application.Tests
             Assert.AreEqual(VoiceState.Hidden, _controller.State);
             Assert.IsNull(_voice.Channel, "off leaves the room");
             settings.VoiceChat = true;
+            Assert.IsNull(_voice.Channel, "the old session leaves the server before a new one opens (OQ-073)");
+            _controller.Tick(2f);
             Assert.AreEqual(VoiceState.Live, _controller.State);
         }
 
@@ -92,11 +94,13 @@ namespace Hulla.Application.Tests
             Assert.IsFalse(_controller.OthersSpeaking, "nothing heard, nothing to duck");
             Assert.IsNull(_voice.Channel, "nothing to hear and the mic is off: no room");
             _controller.ToggleSpeaker();
+            _controller.Tick(2f);
             Assert.AreEqual(VoiceState.Live, _controller.State);
             Assert.IsTrue(_voice.Listening);
 
             _controller.ToggleMic();
             _controller.ToggleSpeaker();
+            _controller.Tick(2f);
             Assert.AreEqual(VoiceState.Live, _controller.State, "my mic still goes out");
             Assert.IsFalse(_voice.Listening);
         }
@@ -167,6 +171,7 @@ namespace Hulla.Application.Tests
             Assert.IsFalse(_voice.Published, "a listener never opens the microphone");
             _controller.ToggleMic();
             Deliver(mics: new[] { 0, 1, 2 });
+            _controller.Tick(2f);
             Assert.AreEqual(VoiceState.Live, _controller.State);
             Assert.AreEqual(2, _voice.Joins);
             Assert.IsTrue(_voice.Published);
@@ -220,6 +225,7 @@ namespace Hulla.Application.Tests
             _controller.SetBackground(true);
             Assert.IsNull(_voice.Channel, "the app went to the background");
             _controller.SetBackground(false);
+            _controller.Tick(2f);
             Assert.AreEqual(VoiceState.Live, _controller.State, "back by itself, no tap needed");
             Assert.AreEqual(2, _voice.Joins);
         }
@@ -295,6 +301,35 @@ namespace Hulla.Application.Tests
             Assert.AreEqual("token-2", _voice.Token);
             _controller.Dispose();
             Assert.IsNull(_voice.Channel);
+        }
+
+        [Test]
+        public void AShortDropOfTheOthersKeepsTheChannelOpen()
+        {
+            Deliver(mics: new[] { 1, 2 });
+            Assert.AreEqual(1, _voice.Joins);
+            Deliver(mics: new int[0]);
+            _controller.Tick(4f);
+            Assert.IsNotNull(_voice.Channel, "a socket blip does not hang everyone up (OQ-073)");
+            Deliver(mics: new[] { 1, 2 });
+            _controller.Tick(4f);
+            Assert.AreEqual(1, _voice.Joins, "no reconnect");
+            Deliver(mics: new int[0]);
+            _controller.Tick(3f);
+            _controller.Tick(3f);
+            Assert.IsNull(_voice.Channel, "nobody left to talk to: the room closes");
+        }
+
+        [Test]
+        public void HangingUpLeavesTheChannelAndNothingRejoinsIt()
+        {
+            Deliver(mics: new[] { 1, 2 });
+            Assert.IsNotNull(_voice.Channel);
+            _ = _controller.HangUpAsync();
+            Assert.IsNull(_voice.Channel, "voice is gone before the table hears the player left (OQ-073)");
+            Deliver(mics: new[] { 1, 2 });
+            Assert.IsNull(_voice.Channel);
+            _controller.Dispose();
         }
 
         [Test]

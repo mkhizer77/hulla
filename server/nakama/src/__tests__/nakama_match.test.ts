@@ -1,5 +1,5 @@
 import { OPCODES } from "@hulla/protocol/generated";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   labelFor,
@@ -91,8 +91,17 @@ describe("the Nakama binding", () => {
         LIVEKIT_API_SECRET: "local-only-livekit-secret-0123456789",
       },
     } as unknown as nkruntime.Context;
+    let clock = Date.now();
+    const now = vi.spyOn(Date, "now").mockImplementation(() => clock);
+    const later = (tick: number, context: nkruntime.Context): void => {
+      clock += 5_000;
+      b.handler.matchLoop(context, b.logger, b.nk, b.d.dispatcher, tick, b.state, []);
+    };
     const leave = matchMessage(p2, OPCODES.leave_table.opcode, b.envelope("leave_table", {}));
     b.handler.matchLoop(voiceCtx, b.logger, b.nk, b.d.dispatcher, 2, b.state, [leave]);
+    // The phone hangs up first; the server follows a few seconds later (OQ-073).
+    expect(requests).toEqual([]);
+    later(3, voiceCtx);
     expect(requests).toEqual([
       {
         url: "http://livekit:7880/twirp/livekit.RoomService/RemoveParticipant",
@@ -100,11 +109,14 @@ describe("the Nakama binding", () => {
       },
     ]);
     code = 500;
-    b.handler.matchLeave(voiceCtx, b.logger, b.nk, b.d.dispatcher, 3, b.state, [p1]);
+    b.handler.matchLeave(voiceCtx, b.logger, b.nk, b.d.dispatcher, 4, b.state, [p1]);
+    later(5, voiceCtx);
     expect(requests).toHaveLength(2);
     // Without LiveKit settings nothing is called.
-    b.handler.matchLeave(ctx, b.logger, b.nk, b.d.dispatcher, 4, b.state, [p0]);
+    b.handler.matchLeave(ctx, b.logger, b.nk, b.d.dispatcher, 6, b.state, [p0]);
+    later(7, ctx);
     expect(requests).toHaveLength(2);
+    now.mockRestore();
   });
 
   it("creates the table with the tick rate and a queryable label", () => {

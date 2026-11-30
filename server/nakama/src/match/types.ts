@@ -223,6 +223,7 @@ export interface TableConfig {
   readonly autoStartJoinWindowMs: number;
   /** How long a seat stays reserved for a client that was admitted and has not arrived. */
   readonly admissionTtlMs: number;
+  readonly voiceRemovalDelayMs: number;
 }
 
 /** GDD R43, R46, R52, 9.1 and 9.10. */
@@ -242,6 +243,7 @@ export const DEFAULT_TABLE_CONFIG: TableConfig = {
   autoStartCountdownMs: 5_000,
   autoStartJoinWindowMs: 20_000,
   admissionTtlMs: 15_000,
+  voiceRemovalDelayMs: 5_000,
 };
 
 export interface AppliedMove<M> {
@@ -343,6 +345,11 @@ export interface TableState<S, M> {
   admissions: Record<string, Admission>;
   /** User ids that may not rejoin: kicked players and removed watchers (GDD 9.9, OQ-050). */
   kicked: string[];
+  /**
+   * Users to drop from the voice room once the time passes. The phone leaves voice itself first:
+   * LiveKit's iOS SDK aborts when the server ends a session that still publishes a mic (OQ-073).
+   */
+  voiceLeaving?: Record<string, number>;
   series: SeriesState | null;
   /** The rules and the score each game was left with, so switching back resumes the evening. */
   rulesByGame?: Partial<Record<GameId, RulesSelection>>;
