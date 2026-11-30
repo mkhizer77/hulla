@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hulla playtest feedback</title>
+    <meta name="description" content="Two minutes on how the Hulla playtest went." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="How was Hulla?" />
+    <meta property="og:description" content="Two minutes on how the playtest went." />
+    <meta property="og:image" content="https://playhulla.pages.dev/assets/share.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#7cc8f2" />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body class="test">
+    <main>
+      <img class="logo" src="/assets/logo.webp" width="560" height="435" alt="Hulla" />
+      <div class="card">
+        <form id="fb" class="fb" novalidate>
+          <h1>How was Hulla?</h1>
+          <p>Two minutes. Be blunt: the annoying bits help most.</p>
+
+          <fieldset>
+            <legend>How likely are you to play Hulla again with friends?</legend>
+            <div class="scale" id="again">
+              <!-- 0 to 10, filled in by the script below -->
+            </div>
+            <div class="scale-ends"><span>Not at all</span><span>For sure</span></div>
+          </fieldset>
+
+          <label for="best">What was the best moment?</label>
+          <textarea id="best" rows="3" maxlength="1200"></textarea>
+
+          <label for="worst">What was the most annoying moment?</label>
+          <textarea id="worst" rows="3" maxlength="1200"></textarea>
+
+          <label for="broken">Anything that looked broken? <span class="opt">optional</span></label>
+          <textarea id="broken" rows="2" maxlength="1200"></textarea>
+
+          <fieldset>
+            <legend>Your phone</legend>
+            <div class="chips">
+              <input type="radio" name="phone" id="phone-iphone" value="iphone" />
+              <label for="phone-iphone">iPhone</label>
+              <input type="radio" name="phone" id="phone-android" value="android" />
+              <label for="phone-android">Android</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What did you play?</legend>
+            <div class="chips">
+              <input type="radio" name="game" id="game-thulla" value="thulla" />
+              <label for="game-thulla">Thulla</label>
+              <input type="radio" name="game" id="game-rung" value="rung" />
+              <label for="game-rung">Rung</label>
+              <input type="radio" name="game" id="game-both" value="both" />
+              <label for="game-both">Both</label>
+            </div>
+          </fieldset>
+
+          <label for="name">Your name <span class="opt">optional, so we can ask more</span></label>
+          <input id="name" type="text" maxlength="60" autocomplete="nickname" />
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <button id="send" class="button primary" type="submit">Send</button>
+          <p id="note" class="note" role="status"></p>
+          <p class="small">
+            We keep only what you type here, to improve the game. No phone or account details.
+          </p>
+        </form>
+
+        <div id="thanks" class="thanks hidden">
+          <h1>Thank you</h1>
+          <p>Got it. See you at the next table.</p>
+        </div>
+      </div>
+      <footer>
+        Hulla: desi games with friends · <a href="/privacy/">Privacy</a> ·
+        <a href="/terms/">Terms</a>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var scale = $("again");
+        for (var i = 0; i <= 10; i++) {
+          var input = document.createElement("input");
+          input.type = "radio";
+          input.name = "again";
+          input.id = "again-" + i;
+          input.value = String(i);
+          var label = document.createElement("label");
+          label.htmlFor = input.id;
+          label.textContent = String(i);
+          scale.appendChild(input);
+          scale.appendChild(label);
+        }
+
+        function checked(name) {
+          var el = document.querySelector('input[name="' + name + '"]:checked');
+          return el ? el.value : "";
+        }
+
+        var note = $("note");
+        var send = $("send");
+        $("fb").addEventListener("submit", function (event) {
+          event.preventDefault();
+          var again = checked("again");
+          var body = {
+            again: again === "" ? null : Number(again),
+            best: $("best").value,
+            worst: $("worst").value,
+            broken: $("broken").value,
+            phone: checked("phone"),
+            game: checked("game"),
+            name: $("name").value,
+            website: $("website").value,
+          };
+          if (
+            body.again === null &&
+            !body.best.trim() &&
+            !body.worst.trim() &&
+            !body.broken.trim()
+          ) {
+            note.textContent = "Pick a number or write one line first.";
+            return;
+          }
+          send.setAttribute("aria-disabled", "true");
+          note.textContent = "Sending…";
+          fetch("/api/feedback", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error(String(response.status));
+              $("fb").classList.add("hidden");
+              $("thanks").classList.remove("hidden");
+              window.scrollTo(0, 0);
+            })
+            .catch(function () {
+              note.textContent =
+                "That did not send. Check your connection and tap Send again; your answers are still here.";
+              send.removeAttribute("aria-disabled");
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>

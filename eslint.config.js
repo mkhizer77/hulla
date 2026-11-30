@@ -37,6 +37,8 @@ export default defineConfig([
       "**/*.cjs",
       // k6 scenarios run in k6's own runtime, outside the TypeScript project (infra/load/README.md).
       "infra/load/**/*.js",
+      // Cloudflare Pages functions run in Cloudflare's runtime, outside the TypeScript project.
+      "infra/cloudflare/**/functions/**/*.js",
     ],
   },
   eslint.configs.recommended,
