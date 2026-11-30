@@ -20,6 +20,9 @@ namespace Hulla.Application.ViewModels
 
         public event Action? Changed;
 
+        /// <summary>A new session was opened: the first sign-in of a launch, or again under a new name.</summary>
+        public event Action? SignedIn;
+
         public bool Busy { get; private set; }
 
         public string? ErrorCode { get; private set; }
@@ -79,6 +82,7 @@ namespace Hulla.Application.ViewModels
             if (signedIn.IsOk)
             {
                 LastName = name;
+                SignedIn?.Invoke();
             }
             else
             {
@@ -122,6 +126,7 @@ namespace Hulla.Application.ViewModels
                     }
 
                     LastName = name;
+                    SignedIn?.Invoke();
                 }
 
                 var ticket = code == null

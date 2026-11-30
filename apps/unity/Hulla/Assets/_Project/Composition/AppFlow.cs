@@ -122,6 +122,7 @@ namespace Hulla.Composition
             _app.Purchases.Granted += OnPurchaseGranted;
             _app.Purchases.Failed += OnPurchaseRefused;
             _app.RemoteConfig.Changed += ApplyShopSwitch;
+            _app.Home.SignedIn += OnSignedIn;
             WireAnalytics();
         }
 
@@ -508,6 +509,7 @@ namespace Hulla.Composition
             _app.Purchases.Granted -= OnPurchaseGranted;
             _app.Purchases.Failed -= OnPurchaseRefused;
             _app.RemoteConfig.Changed -= ApplyShopSwitch;
+            _app.Home.SignedIn -= OnSignedIn;
             UnwireAnalytics();
             _app.TableChat.Received -= OnText;
             _app.Tables.Disconnected -= OnDisconnected;
@@ -1222,9 +1224,42 @@ namespace Hulla.Composition
         }
 
         /// <summary>A returning player is signed in at launch so Home can show friends' tables (GDD 14.10).</summary>
+        /// <summary>
+        /// The server's switches arrive after the first sign-in of a launch, whichever way it happens: a new
+        /// player, an invite link or Quick Play sign in without <see cref="SignInQuietly"/>, and before this
+        /// they kept the built-in defaults (Rung "coming soon") until the next launch. The quiet path loads
+        /// them itself, before the rest of its work.
+        /// </summary>
+        private async void OnSignedIn()
+        {
+            if (_quietSignIn || _configLoading || _app.RemoteConfig.Loaded)
+            {
+                return;
+            }
+
+            _configLoading = true;
+            try
+            {
+                await _app.RemoteConfig.RefreshAsync(UnityEngine.Application.version, "*", _app.Lifetime);
+            }
+            finally
+            {
+                _configLoading = false;
+            }
+
+            if (_app.RemoteConfig.Loaded)
+            {
+                ApplyRemoteConfig();
+            }
+        }
+
+        private bool _quietSignIn;
+        private bool _configLoading;
+
         private async void SignInQuietly()
         {
             Result<PlayerSession> signedIn;
+            _quietSignIn = true;
             try
             {
                 signedIn = await _app.Home.SignInAsync(_app.Home.LastName, _app.Lifetime);
@@ -1232,6 +1267,7 @@ namespace Hulla.Composition
             finally
             {
                 _signInSettled = true;
+                _quietSignIn = false;
             }
 
             if (signedIn.IsOk)
