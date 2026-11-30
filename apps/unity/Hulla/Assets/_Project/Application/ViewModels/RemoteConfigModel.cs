@@ -23,6 +23,9 @@ namespace Hulla.Application.ViewModels
 
         public RemoteConfigSnapshot Current { get; private set; } = RemoteConfigSnapshot.Defaults;
 
+        /// <summary>Whether the server has answered at least once this launch.</summary>
+        public bool Loaded { get; private set; }
+
         /// <summary>The server is down for maintenance: no new searches or tables (GDD 20.15).</summary>
         public bool Maintenance => Current.Bool("maintenance", false);
 
@@ -50,6 +53,7 @@ namespace Hulla.Application.ViewModels
             }
 
             Current = fetched.Value;
+            Loaded = true;
             Changed?.Invoke();
         }
     }

@@ -54,6 +54,21 @@ namespace Hulla.Application.Tests
         }
 
         [Test]
+        public void LoadedOnlyOnceTheServerAnswersSoRungFollowsIt()
+        {
+            var service = new FakeConfig();
+            var model = new RemoteConfigModel(service);
+            Assert.IsFalse(model.Loaded);
+            Assert.IsFalse(model.Rung, "Rung waits for the server");
+            _ = model.RefreshAsync("0.1.3", "*", CancellationToken.None);
+            Assert.IsFalse(model.Loaded, "a failed fetch leaves it to the next sign-in");
+            service.Answer = Result<RemoteConfigSnapshot>.Ok(NakamaRemoteConfigService.Parse(Body.Replace(@"""voice"":true", @"""voice"":true,""rung"":true")));
+            _ = model.RefreshAsync("0.1.3", "*", CancellationToken.None);
+            Assert.IsTrue(model.Loaded);
+            Assert.IsTrue(model.Rung);
+        }
+
+        [Test]
         public void MaintenanceRestsQuickPlayAndAnOldClientMustUpdate()
         {
             var service = new FakeConfig { Answer = Result<RemoteConfigSnapshot>.Ok(NakamaRemoteConfigService.Parse(Body.Replace(@"""maintenance"":false", @"""maintenance"":true").Replace(@"""quick_play"":false", @"""quick_play"":true"))) };
