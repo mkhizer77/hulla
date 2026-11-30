@@ -50,6 +50,8 @@ namespace Hulla.Screens.Tests
             var size = (System.Environment.GetEnvironmentVariable("HULLA_SNAPSHOT_SIZE") ?? "1080x2400").Split('x');
             var task = CardRenderer.RenderAsync(settings, int.Parse(size[0]), int.Parse(size[1]), root =>
             {
+                // The one look the app ships.
+                ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
                 var screen = catalog.Table!.Instantiate();
                 screen.style.flexGrow = 1;
                 root.Add(screen);
