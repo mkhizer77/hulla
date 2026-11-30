@@ -4,6 +4,8 @@ Shared links look like `https://playhulla.pages.dev/j/K7Q2MX` (a table) and `htt
 
 The site is `infra/cloudflare/links`, plain files on Cloudflare Pages (free):
 
+- Every page carries the studio brand, hulla games (Hulla red, white, ink; files from `art-design/brand/hulla-games`): the white lockup, the favicons and the share image `assets/og-hulla-games.png`.
+
 - `open.html` serves `/j/*` and `/r/*` (`_redirects`).
 - `.well-known/assetlinks.json` lets Android open the links in the app (App Links). It lists the SHA-256 fingerprint of every key that signs the app.
 - `.well-known/apple-app-site-association` does the same for iOS (Universal Links).
