@@ -8,6 +8,7 @@ The site is `infra/cloudflare/links`, plain files on Cloudflare Pages (free):
 - `.well-known/assetlinks.json` lets Android open the links in the app (App Links). It lists the SHA-256 fingerprint of every key that signs the app.
 - `.well-known/apple-app-site-association` does the same for iOS (Universal Links).
 - `test/` is the testers' page, `https://playhulla.pages.dev/test`: TestFlight's public link for the external group "friends", and the Play internal testing steps (a tester sends their Google email, the owner adds it to an email list under Internal testing → Testers, then they opt in). `assets/test-qr.svg` is the QR code for that address. The page is kept out of search.
+- `feedback/` is the playtest form, `https://playhulla.pages.dev/feedback`; `functions/api/feedback.js` saves each answer to the KV namespace bound as `FEEDBACK` (production only). Reading them: `docs/runbooks/friends-playtest.md`.
 
 ## Set up (once)
 
