@@ -3,7 +3,7 @@
 One hour, four to six friends, on the tester builds against the phase 0 box. The goal is to see where people get stuck and whether they would play again, not to collect opinions.
 
 ## 1. A week before
-- Send the tester page: `https://playhulla.pages.dev/test` (QR code on the page).
+- Send the tester page: `https://playhulla.pages.dev/test` (install links for both phones and a feedback button).
   - **iPhone:** the page links TestFlight's public link for the external group "friends". A build sent to that group for the first time waits for Beta App Review (usually a day).
   - **Android:** the tester sends their Google email from the page; add it under Internal testing → Testers, then they opt in. Allow a few hours before Play shows them the app.
 - Ask everyone to install, open the app and get past the first screens **the day before**. Collect the ones who could not.
