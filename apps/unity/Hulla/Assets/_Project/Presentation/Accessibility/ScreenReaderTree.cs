@@ -131,6 +131,20 @@ namespace Hulla.Presentation.Accessibility
                     return;
             }
 
+            if (element.ClassListContains("hand__row"))
+            {
+                // The hand draws its playable cards in front of the rest, out of order: read it left to right.
+                var row = new List<Item>();
+                foreach (var child in element.hierarchy.Children())
+                {
+                    Walk(child, row);
+                }
+
+                row.Sort((a, b) => a.PanelRect.xMin.CompareTo(b.PanelRect.xMin));
+                items.AddRange(row);
+                return;
+            }
+
             foreach (var child in element.hierarchy.Children())
             {
                 Walk(child, items);
