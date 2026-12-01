@@ -1,8 +1,8 @@
 {
   "schema": "../tools/content-schemas/manifest.schema.json",
   "id": "content-manifest",
-  "version": 77,
-  "digest": "6593ac673b4f5c2cae73e504fad13a1c470b090fca23d2a7c9a0cabe5e7a167e",
+  "version": 79,
+  "digest": "bea1a92eeaa2dc8023a2ba96a7fa5e8400fe8ab9000cb6c2238cc2066df6ded7",
   "files": [
     {
       "path": "achievements/v1.json",
@@ -161,8 +161,8 @@
       "type": "strings",
       "id": "strings-en",
       "version": 1,
-      "sha256": "e05f5441490574c5e6893b1ca84c89366564375e75406d2b0f94d0125870fa92",
-      "bytes": 87496
+      "sha256": "4cb5b63993eab1d1e7f3128aabd2ab7d27407430835ff2e38c5a59ebc7ef8d8e",
+      "bytes": 90030
     }
   ]
 }

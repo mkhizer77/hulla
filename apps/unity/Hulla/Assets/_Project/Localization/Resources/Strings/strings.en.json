@@ -2299,12 +2299,12 @@
   },
   {
    "key": "preset.courtPiece.description",
-   "text": "Single Sar. Every trick counts. First to seven.",
+   "text": "Every trick counts at once, as in Court Piece.",
    "smart": false
   },
   {
    "key": "preset.courtPiece.name",
-   "text": "Court Piece",
+   "text": "Single Sar",
    "smart": false
   },
   {
@@ -2349,12 +2349,12 @@
   },
   {
    "key": "preset.rung.description",
-   "text": "Double Sar. Win two in a row to take the pile.",
+   "text": "Win two tricks in a row to take the pile.",
    "smart": false
   },
   {
    "key": "preset.rung.name",
-   "text": "Rung",
+   "text": "Double Sar",
    "smart": false
   },
   {
@@ -2474,7 +2474,12 @@
   },
   {
    "key": "push.table_invite_body",
-   "text": "{0} invites you to their table ({1}).",
+   "text": "{0} invites you to play Thulla ({1}).",
+   "smart": true
+  },
+  {
+   "key": "push.table_invite_rung_body",
+   "text": "{0} invites you to play Rung ({1}).",
    "smart": true
   },
   {
@@ -2844,12 +2849,12 @@
   },
   {
    "key": "rulebook.rung.courts2",
-   "text": "Rung: at seven tricks to nothing you choose to take the win or play on. Take all thirteen and it is a court. Lose a pile on the way and you keep the plain win.",
+   "text": "Double Sar: at seven tricks to nothing you choose to take the win or play on. Take all thirteen and it is a court. Lose a pile on the way and you keep the plain win.",
    "smart": false
   },
   {
    "key": "rulebook.rung.courts3",
-   "text": "Court Piece: the first seven tricks with the other pair on nothing is a court. Play on and take all thirteen for a 52-court, which wins the bazi at once.",
+   "text": "Single Sar: the first seven tricks with the other pair on nothing is a court. Play on and take all thirteen for a 52-court, which wins the bazi at once.",
    "smart": false
   },
   {
@@ -2874,7 +2879,7 @@
   },
   {
    "key": "rulebook.rung.deal3",
-   "text": "In Rung and Court Piece, a caller with no ace, king, queen or jack in the five may ask for new cards, twice at most.",
+   "text": "In Double Sar and Single Sar, a caller with no ace, king, queen or jack in the five may ask for new cards, twice at most.",
    "smart": false
   },
   {
@@ -2899,7 +2904,7 @@
   },
   {
    "key": "rulebook.rung.goal3",
-   "text": "Deals score points. The first pair to reach the target wins the bazi.",
+   "text": "Deals score points. The first pair to reach the target wins the bazi, the whole game.",
    "smart": false
   },
   {
@@ -2909,7 +2914,7 @@
   },
   {
    "key": "rulebook.rung.pile1",
-   "text": "In Rung (Double Sar) a won trick goes face down onto the pile in the centre. Nobody owns it yet.",
+   "text": "In Double Sar a won trick goes face down onto the pile in the centre. Nobody owns it yet.",
    "smart": false
   },
   {
@@ -2929,7 +2934,7 @@
   },
   {
    "key": "rulebook.rung.pile5",
-   "text": "Court Piece and Hokm have no pile: every trick counts for the pair that wins it.",
+   "text": "Single Sar and Hokm have no pile: every trick counts for the pair that wins it.",
    "smart": false
   },
   {
@@ -2964,7 +2969,7 @@
   },
   {
    "key": "rulebook.rung.scoring1",
-   "text": "Rung and Court Piece: a deal won by the caller's pair is 1 point, by the dealer's pair 2. A court is 3 for the caller's pair and 4 for the dealer's pair.",
+   "text": "Double Sar and Single Sar: a deal won by the caller's pair is 1 point, by the dealer's pair 2. A court is 3 for the caller's pair and 4 for the dealer's pair.",
    "smart": false
   },
   {
@@ -2989,17 +2994,52 @@
   },
   {
    "key": "rulebook.rung.sets1",
-   "text": "Rung (Double Sar): tricks go to the pile and two in a row takes it. A court is all thirteen tricks.",
+   "text": "Double Sar: tricks go to the pile and two in a row takes it. A court is all thirteen tricks.",
    "smart": false
   },
   {
    "key": "rulebook.rung.sets2",
-   "text": "Court Piece (Single Sar): every trick counts at once. A court is the first seven tricks, and all thirteen is a 52-court.",
+   "text": "Single Sar, the Court Piece most people know: every trick counts at once. A court is the first seven tricks, and all thirteen is a 52-court.",
    "smart": false
   },
   {
    "key": "rulebook.rung.sets3",
    "text": "Hokm: every trick counts at once, a deal stops at seven tricks, nobody may ask for new cards, and a court scores less.",
+   "smart": false
+  },
+  {
+   "key": "rulebook.rung.words",
+   "text": "Words at the table",
+   "smart": false
+  },
+  {
+   "key": "rulebook.rung.words1",
+   "text": "Rung: the trump suit the caller names. It beats the other three.",
+   "smart": false
+  },
+  {
+   "key": "rulebook.rung.words2",
+   "text": "Sar: a trick. Double Sar and Single Sar are named for how tricks are won.",
+   "smart": false
+  },
+  {
+   "key": "rulebook.rung.words3",
+   "text": "Kaat: a cut, a rung played on a suit you don't hold.",
+   "smart": false
+  },
+  {
+   "key": "rulebook.rung.words4",
+   "text": "Court (kot): the big win, with the other pair kept to nothing. A 52-court is all thirteen tricks.",
+   "smart": false
+  },
+  {
+   "key": "rulebook.rung.words5",
+   "text": "Goon court: a court won by the dealer's pair. It scores the most.",
+   "smart": false
+  },
+  {
+   "key": "rulebook.rung.words6",
+   "text": "Bazi: the whole game, deal after deal until one pair reaches the target points.",
    "smart": false
   },
   {
@@ -3193,6 +3233,11 @@
    "smart": false
   },
   {
+   "key": "rung.courts_line",
+   "text": "Courts {0} – {1}",
+   "smart": true
+  },
+  {
    "key": "rung.deal_lost",
    "text": "They won the deal",
    "smart": false
@@ -3269,7 +3314,12 @@
   },
   {
    "key": "rung.redeal",
-   "text": "New cards",
+   "text": "Ask for new cards",
+   "smart": false
+  },
+  {
+   "key": "rung.redeal_why",
+   "text": "Only when your five cards hold no ace, king, queen or jack.",
    "smart": false
   },
   {
@@ -3301,6 +3351,51 @@
    "key": "rung.searching",
    "text": "Finding a Rung table",
    "smart": false
+  },
+  {
+   "key": "rung.share_footer",
+   "text": "Play Rung on Hulla",
+   "smart": false
+  },
+  {
+   "key": "rung.share_pair",
+   "text": "{0} & {1}",
+   "smart": true
+  },
+  {
+   "key": "rung.share_result_referral",
+   "text": "{0} and {1} won at Rung! Play with me on Hulla: {2}",
+   "smart": true
+  },
+  {
+   "key": "rung.share_result_text",
+   "text": "{0} and {1} won at Rung! Play with us on Hulla.",
+   "smart": true
+  },
+  {
+   "key": "rung.share_result_with_code",
+   "text": "{0} and {1} won at Rung! Join our table on Hulla with code {2}: {3}",
+   "smart": true
+  },
+  {
+   "key": "rung.share_stamp_bazi",
+   "text": "Bazi won",
+   "smart": false
+  },
+  {
+   "key": "rung.share_stamp_deal",
+   "text": "Deal won",
+   "smart": false
+  },
+  {
+   "key": "rung.share_title",
+   "text": "Rung on Hulla",
+   "smart": false
+  },
+  {
+   "key": "rung.share_tricks",
+   "text": "Tricks {0} – {1}",
+   "smart": true
   },
   {
    "key": "rung.stat_bazis_won",
@@ -3381,6 +3476,16 @@
    "key": "rung.tricks_line",
    "text": "Us {0} – {1} Them",
    "smart": true
+  },
+  {
+   "key": "rung.turn_call",
+   "text": "Your turn · call the rung",
+   "smart": false
+  },
+  {
+   "key": "rung.turn_court",
+   "text": "Your turn · take the win or play on",
+   "smart": false
   },
   {
    "key": "rung.turn_of",
@@ -3494,7 +3599,7 @@
   },
   {
    "key": "rung.tutorial.step6_done",
-   "text": "That makes seven, so the deal is yours. Now play a real one.",
+   "text": "That makes seven, so the deal is yours. Deals score points, and the first pair to the target wins the bazi, the whole game. Now play a real one.",
    "smart": false
   },
   {
@@ -4734,7 +4839,7 @@
   },
   {
    "key": "ui.game_rung_line",
-   "text": "Court piece, in pairs",
+   "text": "Partners, trumps and courts",
    "smart": false
   },
   {
@@ -4879,7 +4984,12 @@
   },
   {
    "key": "ui.invite_received",
-   "text": "{0} invites you to their table ({1}).",
+   "text": "{0} invites you to play Thulla ({1}).",
+   "smart": true
+  },
+  {
+   "key": "ui.invite_received_rung",
+   "text": "{0} invites you to play Rung ({1}).",
    "smart": true
   },
   {
@@ -6168,6 +6278,11 @@
    "smart": true
   },
   {
+   "key": "ui.share_text_rung",
+   "text": "Rung khelo! Join my table on Hulla with code {0}: {1}",
+   "smart": true
+  },
+  {
    "key": "ui.share_title",
    "text": "Invite to Hulla",
    "smart": false
@@ -6669,7 +6784,7 @@
   },
   {
    "key": "ui.your_rung",
-   "text": "Your Rung · {0} bazis · {1}% won",
+   "text": "Your Rung · {0} bazis (games) · {1}% won",
    "smart": true
   },
   {
