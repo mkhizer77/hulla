@@ -20,6 +20,7 @@ import {
 import { rpcFavouriteSet, rpcFriendAddByCode } from "../rpc/social";
 import { rpcTableCreate } from "../rpc/table_create";
 import { nkBlockStore } from "../services/blocks";
+import { DEFAULT_CONFIG, nkConfigStore } from "../services/config";
 import {
   FCM_CLIENT_EMAIL_ENV,
   FCM_PRIVATE_KEY_ENV,
@@ -414,6 +415,48 @@ describe("the push RPCs, hooks and sweep against an in-memory Nakama", () => {
       parse(rpcPushUnregister(ctxFor("u1"), log, m.nk, JSON.stringify({ installId: "tablet" }))),
     ).toEqual({ ok: true, devices: 1 });
     expect(parse(rpcPushUnregister(ctxFor("u1"), log, m.nk, "{}"))).toMatchObject({ ok: false });
+  });
+
+  it("an invite to a Rung table keeps the plain push body until push_rung_invite is on", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(T_DAY);
+    const m = memoryNk();
+    const log = fakeLogger();
+    const rng = Xoshiro128StarStar.fromState(stateFromSeed(new Uint8Array([4, 5, 6])));
+    bootstrapProfile(nkProfileStore(m.nk, log), rng, "u1", "ali", T_DAY);
+    const created = parse(
+      rpcTableCreate(ctxFor("u1"), log, m.nk, JSON.stringify({ mode: "private", gameId: "rung" })),
+    );
+    seatTaken(nkPresenceStore(m.nk), "u1", created["matchId"] as string, T_DAY);
+    for (const u of ["u2", "u3"]) {
+      befriend(m, "u1", u);
+      register(m, u);
+    }
+    const bodyKeys = (): string[] =>
+      m.requests
+        .filter((r) => r.url === sendUrl("hulla-test"))
+        .map(
+          (r) =>
+            (
+              JSON.parse(r.body) as {
+                message: { android: { notification: { body_loc_key: string } } };
+              }
+            ).message.android.notification.body_loc_key,
+        );
+    expect(
+      parse(rpcTableInvite(ctxFor("u1"), log, m.nk, JSON.stringify({ userIds: ["u2"] }))),
+    ).toMatchObject({ ok: true, sent: ["u2"] });
+    // Builds already installed have no Rung key: the plain body for every game while the switch is off.
+    expect(bodyKeys()).toEqual(["push_table_invite_body"]);
+    nkConfigStore(m.nk).write({
+      ...DEFAULT_CONFIG,
+      version: 2,
+      flags: { ...DEFAULT_CONFIG.flags, push_rung_invite: [{ value: true }] },
+    });
+    expect(
+      parse(rpcTableInvite(ctxFor("u1"), log, m.nk, JSON.stringify({ userIds: ["u3"] }))),
+    ).toMatchObject({ ok: true, sent: ["u3"] });
+    expect(bodyKeys()).toEqual(["push_table_invite_body", "push_table_invite_rung_body"]);
   });
 
   it("invites players to the caller's table: in-app notice, push, friend bypass, mutes, blocks and the cap", () => {

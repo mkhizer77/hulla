@@ -3,6 +3,7 @@ import { ErrorCodes, ruleError } from "@hulla/shared-ts";
 import { METRICS, metrics } from "../infra/metrics";
 import { emitAnalyticsSafely } from "../services/analytics";
 import { isBlockedEitherWay, nkBlockStore } from "../services/blocks";
+import { nkConfigStore, resolveFlag } from "../services/config";
 import { parseLabel, nkPresenceStore } from "../services/presence";
 import { nkAreFriends } from "../services/profiles";
 import {
@@ -155,6 +156,9 @@ export function rpcTableInvite(
     });
   }
   const ports = nkPushPorts(nk, logger, ctx.env);
+  const rungWording =
+    resolveFlag(nkConfigStore(nk).read(), "push_rung_invite", { region: "*", cohort: "*" }) ===
+    true;
   const blocks = nkBlockStore(nk);
   const fromName = displayNameOf(nk, logger, userId);
   const sent: string[] = [];
@@ -203,8 +207,8 @@ export function rpcTableInvite(
       type: "table_invite",
       args: [fromName, label.code],
       data: { matchId: pointer.matchId, code: label.code, fromUserId: userId },
-      // The push names the game: a Rung table has its own wording, Thulla keeps the plain one.
-      ...(label.gameId === "rung" ? { variant: "rung" } : {}),
+      // A Rung table's own wording only once the switch is on; until then every game sends the plain body.
+      ...(label.gameId === "rung" && rungWording ? { variant: "rung" } : {}),
     };
     pushTo(ports.store, ports.sender, target, message, now, { bypassQuiet: friend });
     remaining -= 1;
