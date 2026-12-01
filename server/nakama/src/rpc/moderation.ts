@@ -2,6 +2,7 @@ import { ErrorCodes, ruleError } from "@hulla/shared-ts";
 
 import { log } from "../infra/log";
 import { emitAnalyticsSafely } from "../services/analytics";
+import { hidePhotoForReport, nkPhotoStore, PHOTO_HIDING_REASONS } from "../services/avatar_photos";
 import { nkBlockPorts, nkBlockStore, setBlock } from "../services/blocks";
 import { nkProfileStore } from "../services/profiles";
 import {
@@ -87,6 +88,10 @@ export function rpcReportCreate(
     now: Date.now(),
   });
   if (response.ok) {
+    // A friend or a room-mate saw the photo: a report on the profile hides it at once (OQ-074).
+    if (PHOTO_HIDING_REASONS.includes(str(input["reason"]))) {
+      hidePhotoForReport(nkPhotoStore(nk), str(input["userId"]), Date.now());
+    }
     log.info(logger, "report filed", {
       reportId: response.reportId,
       autoMuted: response.autoMuted,

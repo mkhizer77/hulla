@@ -195,6 +195,8 @@
     "error.economy.item_owned": "You already own that.",
     "error.economy.item_unknown": "That item isn't in the shop any more.",
     "error.profile.frame_locked": "Earn that frame first.",
+    "error.profile.photo_invalid": "That picture didn't work. Try another one.",
+    "error.profile.photo_locked": "Photos are turned off for your account after reports. Pick a face instead.",
     "error.profile.handle_taken": "That handle is taken.",
     "error.profile.invalid_handle": "Handles are 3 to 16 letters, numbers or _.",
     "error.profile.invalid_name": "That name can't be used.",

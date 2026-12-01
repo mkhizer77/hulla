@@ -3,6 +3,7 @@ import { ErrorCodes, ruleError, type RuleError } from "@hulla/shared-ts";
 
 import { log } from "../infra/log";
 import { runtimeFrom, type ServerRuntime } from "../infra/nk";
+import { nkPhotoStore, type StoredPhoto } from "../services/avatar_photos";
 import { isUserOnline } from "../services/presence";
 import {
   applyProfileUpdate,
@@ -28,6 +29,8 @@ export interface ProfileDeps {
   setAccountNames(userId: string, handle: string | null, displayName: string | null): boolean;
   /** Frames the player owns (rewards and purchases); absent, only the open frames can be chosen. */
   ownedFrames?(userId: string): readonly string[];
+  /** The player's photo record (OQ-074); absent, no photo is shown. */
+  photo?(userId: string): StoredPhoto | null;
   /** The player's level for the card (GDD 12.2); absent or null leaves it off. */
   level?(userId: string): number | null;
 }
@@ -64,7 +67,13 @@ export function profileGet(deps: ProfileDeps, payload: string): ProfileResponse 
   const profile = deps.store.read(target);
   if (profile === null) return { ok: false, error: ruleError(ErrorCodes.profile.notFound) };
   const relation = target === deps.userId ? "self" : deps.relation(deps.userId, target);
-  const view = profileView(target, profile, relation, deps.isOnline(target));
+  const view = profileView(
+    target,
+    profile,
+    relation,
+    deps.isOnline(target),
+    deps.photo?.(target) ?? null,
+  );
   if (view === null) return { ok: false, error: ruleError(ErrorCodes.profile.notVisible) };
   const level = deps.level?.(target) ?? null;
   return { ok: true, profile: level === null ? view : { ...view, level } };
@@ -104,7 +113,13 @@ export function profileUpdate(deps: ProfileDeps, payload: string): ProfileRespon
       };
   }
   deps.store.write(deps.userId, next);
-  const view = profileView(deps.userId, next, "self", deps.isOnline(deps.userId));
+  const view = profileView(
+    deps.userId,
+    next,
+    "self",
+    deps.isOnline(deps.userId),
+    deps.photo?.(deps.userId) ?? null,
+  );
   return view === null
     ? { ok: false, error: ruleError(ErrorCodes.profile.notFound) }
     : { ok: true, profile: view };
@@ -122,6 +137,7 @@ function nkDeps(
     relation: (viewerId, userId) => (nkAreFriends(nk, viewerId, userId) ? "friend" : "other"),
     isOnline: (userId) => isUserOnline(nk, userId),
     level: (userId) => nkProgressStore(nk).read(userId).level,
+    photo: (userId) => nkPhotoStore(nk).read(userId),
     userIdForHandle(handle) {
       try {
         return nk.usersGetUsername([handle])[0]?.userId ?? null;

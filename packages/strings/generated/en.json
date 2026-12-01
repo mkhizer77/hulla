@@ -237,6 +237,8 @@
   "error.profile.name_change_locked": "You changed your name recently; try again later.",
   "error.profile.not_found": "No player has that code.",
   "error.profile.not_visible": "Their profile is private.",
+  "error.profile.photo_invalid": "That picture didn't work. Try another one.",
+  "error.profile.photo_locked": "Photos are turned off for your account after reports. Pick a face instead.",
   "error.profile.too_young": "Hulla is for players 13 and over.",
   "error.profile.unknown_avatar": "That picture isn't available.",
   "error.rules.card_not_in_hand": "That card isn't in your hand any more.",

@@ -1,5 +1,6 @@
 import { ErrorCodes, ruleError, type RuleError } from "@hulla/shared-ts";
 
+import { nkPhotoStore, shownVersion } from "./avatar_photos";
 import { type Profile } from "./profiles";
 
 /**
@@ -48,6 +49,8 @@ export interface FriendPresence {
   readonly displayName: string | null;
   readonly handle: string | null;
   readonly avatar: string | null;
+  /** The friend's photo version (OQ-074), or null for the preset face. */
+  readonly photo: string | null;
   readonly favourite: boolean;
   readonly state: PresenceState;
   /** Null while online, or hidden by the friend's privacy choice. */
@@ -68,6 +71,8 @@ export interface PresencePorts {
   /** The live label of a match, or null once it is gone. */
   label(matchId: string): TableLabel | null;
   favourites(userId: string): readonly string[];
+  /** Shown photo versions by user id (OQ-074); absent, friends show their preset faces. */
+  photos?(userIds: readonly string[]): ReadonlyMap<string, string>;
 }
 
 export function parseLabel(label: string): TableLabel | null {
@@ -183,6 +188,7 @@ export function listFriendPresence(
   const records = store.readMany(ids);
   const profiles = ports.profiles(ids);
   const favourites = new Set(ports.favourites(userId));
+  const photos = ports.photos?.(ids) ?? new Map<string, string>();
   const friends = ids.map((id): FriendPresence => {
     const record = records.get(id) ?? EMPTY_PRESENCE;
     const profile = profiles.get(id) ?? null;
@@ -194,6 +200,7 @@ export function listFriendPresence(
       displayName: profile?.displayName ?? null,
       handle: profile?.handle ?? null,
       avatar: profile?.avatar ?? null,
+      photo: photos.get(id) ?? null,
       favourite: favourites.has(id),
       state,
       lastSeenTs: state === "offline" && record.lastSeenTs > 0 ? record.lastSeenTs : null,
@@ -332,5 +339,15 @@ export function nkPresencePorts(
       return match === null ? null : parseLabel(match.label);
     },
     favourites,
+    photos(userIds) {
+      const shown = new Map<string, string>();
+      for (const ids of chunks(userIds)) {
+        for (const [id, photo] of nkPhotoStore(nk).readMany(ids)) {
+          const version = shownVersion(photo);
+          if (version !== null) shown.set(id, version);
+        }
+      }
+      return shown;
+    },
   };
 }

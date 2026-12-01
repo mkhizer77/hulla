@@ -1183,6 +1183,16 @@
    "smart": false
   },
   {
+   "key": "error.profile.photo_invalid",
+   "text": "[Thåt pîçtûré dîdñ't wörk. Trý åñöthér öñé. · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "error.profile.photo_locked",
+   "text": "[Phötös åré tûrñéd öff för ýöûr åççöûñt åftér répörts. Pîçk å fåçé îñstéåd. · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "error.profile.too_young",
    "text": "[Hûllå îs för plåýérs 13 åñd övér. · · · · ·]",
    "smart": false

@@ -1183,6 +1183,16 @@
    "smart": false
   },
   {
+   "key": "error.profile.photo_invalid",
+   "text": "That picture didn't work. Try another one.",
+   "smart": false
+  },
+  {
+   "key": "error.profile.photo_locked",
+   "text": "Photos are turned off for your account after reports. Pick a face instead.",
+   "smart": false
+  },
+  {
    "key": "error.profile.too_young",
    "text": "Hulla is for players 13 and over.",
    "smart": false
