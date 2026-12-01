@@ -20,7 +20,7 @@ Players: the closed beta (#79) asks about the age question, the voice defaults a
 ## 4. Necessity and proportionality
 
 - Guest play needs no personal data. Linking is optional.
-- Only the age is asked, not a date of birth; the server keeps it as a birth year (OQ-075), which sets the age band and nothing else.
+- Only the age is asked, not a date of birth; the server keeps that age with the day it was given (and an approximate birth year), which sets the age band and nothing else (OQ-076).
 - Phone numbers and one-time codes are stored only as hashes; contacts are hashed, matched and dropped.
 - Analytics carry no user id and run only after consent; Amplitude gets a random per-install id and no IP address. Personalised ads need consent and are never shown under 18.
 - Voice runs only at a table, only while two microphones are on, and is never recorded; spectators only listen.

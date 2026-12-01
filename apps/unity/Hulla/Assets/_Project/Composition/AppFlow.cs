@@ -506,7 +506,7 @@ namespace Hulla.Composition
                 _app.Settings.BirthYear = given;
             }
 
-            if (_app.Settings.BirthYear == null && !await AskAgeAsync())
+            if (_app.Settings.BirthYear == null && _app.Settings.AgeGiven == null && !await AskAgeAsync())
             {
                 ShowAgeBlocked();
                 return;

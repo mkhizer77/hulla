@@ -3,9 +3,9 @@ using System;
 namespace Hulla.Application.Age
 {
     /// <summary>
-    /// The age question at first launch (GDD 24.6, 25.4, #87). The player gives their age; the server
-    /// keeps a birth year. A year gives two possible ages, so the rules use the youngest, as the server
-    /// does (`services/age.ts`), and the year sent for an age is the one whose youngest age is that age.
+    /// The age question at first launch (GDD 24.6, 25.4, #87). The player gives their age, which counts
+    /// as given and one more each year from the day it was given (OQ-076). Older installs kept a birth
+    /// year, which counts as the youngest age it allows, as the server does (`services/age.ts`).
     /// </summary>
     public static class AgeRules
     {
@@ -23,10 +23,24 @@ namespace Hulla.Application.Age
         public static bool ValidAge(int age) => age >= 1 && age <= OldestAge;
 
         /// <summary>
-        /// The birth year the server is told for an age typed today: the server then counts exactly that
-        /// age until the year ends, and one more from 1 January (OQ-075: up to a year early at the lines).
+        /// The age now for an age given on <paramref name="givenUtc"/>: one more on each anniversary of the
+        /// answer, so it is never older than the player can be (OQ-076, as the server's `ageNow`).
         /// </summary>
-        public static int BirthYearForAge(int age, DateTime utcNow) => utcNow.Year - age - 1;
+        public static int AgeNow(int ageGiven, DateTime givenUtc, DateTime utcNow)
+        {
+            var years = utcNow.Year - givenUtc.Year;
+            if (utcNow.Month < givenUtc.Month || (utcNow.Month == givenUtc.Month && utcNow.Day < givenUtc.Day))
+            {
+                years--;
+            }
+
+            return ageGiven + Math.Max(0, years);
+        }
+
+        /// <summary>Whole UTC days since 1970, how the answer's date is kept on the device.</summary>
+        public static int Day(DateTime utc) => (int)(utc - DateTime.UnixEpoch).TotalDays;
+
+        public static DateTime FromDay(int day) => DateTime.UnixEpoch.AddDays(day);
 
         public static bool TooYoung(int birthYear, DateTime utcNow) => YoungestAge(birthYear, utcNow) < MinimumAge;
 

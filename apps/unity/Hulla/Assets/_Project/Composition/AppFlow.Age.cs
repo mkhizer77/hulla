@@ -10,8 +10,8 @@ namespace Hulla.Composition
     /// The age question (GDD 24.6, 25.4, #87): "How old are you?" before anything else on the first
     /// launch, two digits on the number pad, with no hint of the age that matters. Under 13 asks once
     /// more, since one typo would close the app on this phone for good; then the app stays closed.
-    /// Otherwise a birth year goes to the server after sign-in (OQ-075), which applies the limits for
-    /// younger players.
+    /// Otherwise the age goes to the server after sign-in, which applies the limits for younger players
+    /// to exactly that age (OQ-076).
     /// </summary>
     public sealed partial class AppFlow
     {
@@ -58,10 +58,9 @@ namespace Hulla.Composition
                 }
 
                 _shell.CloseGate();
-                var now = DateTime.UtcNow;
-                var year = AgeRules.BirthYearForAge(age, now);
-                _app.Settings.BirthYear = year;
-                _app.Ads.UnderEighteen = AgeRules.UnderEighteen(year, now);
+                _app.Settings.AgeGiven = age;
+                _app.Settings.AgeGivenDay = AgeRules.Day(DateTime.UtcNow);
+                _app.Ads.UnderEighteen = age < AgeRules.AdultAge;
                 answered.SetResult(true);
             }) { text = UiText.Continue };
             go.AddToClassList("gate__go");
@@ -110,17 +109,31 @@ namespace Hulla.Composition
             plate.Add(Line(UiText.AgeBlockedLine, "gate__line"));
         }
 
-        /// <summary>After a sign-in: the year goes to the server once, and its answer sets the ads (GDD 25.7).</summary>
+        /// <summary>The player's age now, from the answer (or an older install's birth year); null before either.</summary>
+        private int? AgeNow()
+        {
+            var now = DateTime.UtcNow;
+            if (_app.Settings.AgeGiven is int given)
+            {
+                return AgeRules.AgeNow(given, AgeRules.FromDay(_app.Settings.AgeGivenDay), now);
+            }
+
+            return _app.Settings.BirthYear is int year ? AgeRules.YoungestAge(year, now) : (int?)null;
+        }
+
+        /// <summary>After a sign-in: the age (or an older install's year) goes to the server once, and its answer sets the ads (GDD 25.7).</summary>
         private async void SyncAge()
         {
-            var year = _app.Settings.BirthYear;
-            _app.Ads.UnderEighteen = AgeRules.UnderEighteen(year, DateTime.UtcNow);
-            if (year == null || _app.Settings.BirthYearSent)
+            var age = AgeNow();
+            _app.Ads.UnderEighteen = age == null || age < AgeRules.AdultAge;
+            if (age == null || _app.Settings.BirthYearSent)
             {
                 return;
             }
 
-            var sent = await _app.Age.SetAsync(year.Value, _app.Lifetime);
+            var sent = _app.Settings.AgeGiven != null
+                ? await _app.Age.SetAgeAsync(age.Value, _app.Lifetime)
+                : await _app.Age.SetAsync(_app.Settings.BirthYear!.Value, _app.Lifetime);
             if (sent.IsOk)
             {
                 _app.Settings.BirthYearSent = true;
@@ -128,7 +141,7 @@ namespace Hulla.Composition
             }
             else if (sent.Error.Code == "profile.age_locked")
             {
-                // The account already has a year from another phone; the server's limits apply.
+                // The account already has an age from another phone; the server's limits apply.
                 _app.Settings.BirthYearSent = true;
             }
         }

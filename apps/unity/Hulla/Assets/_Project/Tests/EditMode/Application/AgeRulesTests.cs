@@ -34,19 +34,14 @@ namespace Hulla.Application.Tests
         }
 
         [Test]
-        public void AnAgeBecomesTheYearTheServerCountsAsThatAge()
+        public void AnAgeCountsAsGivenAndOneMoreOnEachAnniversaryNeverOlder()
         {
-            // The server counts the youngest age a year allows (services/age.ts): the year sent must give the age typed.
-            foreach (var age in new[] { 13, 16, 18, 40 })
-            {
-                var year = AgeRules.BirthYearForAge(age, Now);
-                Assert.AreEqual(age, AgeRules.YoungestAge(year, Now), "age " + age);
-                Assert.IsTrue(AgeRules.Valid(year, Now));
-            }
-
-            Assert.IsFalse(AgeRules.TooYoung(AgeRules.BirthYearForAge(13, Now), Now), "13 may play");
-            Assert.IsTrue(AgeRules.UnderEighteen(AgeRules.BirthYearForAge(17, Now), Now));
-            Assert.IsFalse(AgeRules.UnderEighteen(AgeRules.BirthYearForAge(18, Now), Now));
+            // As the server's ageNow (OQ-076): a 17 stays 17 until a full year has passed, not 1 January.
+            Assert.AreEqual(17, AgeRules.AgeNow(17, Now, Now));
+            Assert.AreEqual(17, AgeRules.AgeNow(17, Now, new DateTime(2027, 1, 2, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.AreEqual(17, AgeRules.AgeNow(17, Now, new DateTime(2027, 11, 8, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.AreEqual(18, AgeRules.AgeNow(17, Now, new DateTime(2027, 11, 9, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.AreEqual(Now, AgeRules.FromDay(AgeRules.Day(Now)), "the date survives the device's whole-day store");
         }
 
         [Test]
