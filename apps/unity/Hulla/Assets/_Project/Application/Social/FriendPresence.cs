@@ -19,6 +19,9 @@ namespace Hulla.Application.Social
         /// <summary>The game at the friend's table by wire id ("thulla", "rung"); null away from a table.</summary>
         public string? Game { get; set; }
 
+        /// <summary>The friend's photo version (OQ-074); null shows their preset face.</summary>
+        public string? Photo { get; set; }
+
         public string UserId { get; }
 
         public string Name { get; }

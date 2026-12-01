@@ -117,6 +117,11 @@
           "pattern": "^[a-z0-9_]{1,32}$",
           "description": "The avatar this seat shows, assigned when the player sits and unique at the table (GDD 15.6)"
         },
+        "photo": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$",
+          "description": "The player's photo at a private room only (OQ-074); absent at public and ranked tables, where the avatar shows"
+        },
         "cosmetics": {
           "type": ["object", "null"],
           "description": "What the seat has equipped for this table, by catalog category; null until the inventory is read",

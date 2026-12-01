@@ -653,6 +653,55 @@ namespace Hulla.Screens.Tests
             Assert.AreEqual("khizer_k", root.Q<TextField>("handle").value);
         }
 
+        private static void Submit(VisualElement target)
+        {
+            using var submit = NavigationSubmitEvent.GetPooled();
+            submit.target = target;
+            target.SendEvent(submit);
+        }
+
+        [UnityTest]
+        public IEnumerator EditProfileOffersAPhotoAndTheLinkedAccountsPictures()
+        {
+            VisualElement root = null!;
+            var chose = 0;
+            var used = new List<SocialProvider>();
+            var model = new ProfileViewModel(new Fakes.Social(), new Fakes.Photos());
+            yield return Open(Catalog.Profile, r =>
+            {
+                root = r;
+                _ = new ProfileView(r, model, () => { }, (_, _, _) => { })
+                {
+                    ChoosePhoto = () => chose++,
+                    UseSocialPicture = used.Add,
+                    SocialPictureProviders = () => new[] { SocialProvider.Google },
+                    RemovePhoto = () => { },
+                };
+                _ = model.RefreshAsync(default);
+            });
+            Submit(root.Q<Button>("edit"));
+            yield return null;
+            var tree = root.panel.visualTree;
+            var choose = UQueryExtensions.Q<Button>(tree, "photo-choose");
+            Assert.IsNotNull(choose, "Edit profile offers a photo");
+            Assert.IsNull(UQueryExtensions.Q<Button>(tree, "photo-facebook"), "Facebook is not linked");
+            Assert.IsNotNull(UQueryExtensions.Q<Button>(tree, "photo-google"));
+            Assert.IsNull(UQueryExtensions.Q<Button>(tree, "photo-remove"), "nothing to remove without a photo");
+            Assert.IsNotNull(UQueryExtensions.Q<VisualElement>(tree, "avatar-picker"), "the faces stay as the choice others see");
+            Submit(choose);
+            Submit(UQueryExtensions.Q<Button>(tree, "photo-google"));
+            Assert.AreEqual(1, chose);
+            CollectionAssert.AreEqual(new[] { SocialProvider.Google }, used);
+
+            // With a photo saved, it is the ringed choice and Remove appears.
+            var picked = new Texture2D(300, 200, TextureFormat.RGBA32, false);
+            _ = model.SavePhotoAsync(picked, PhotoSource.Upload, default);
+            Object.Destroy(picked);
+            yield return null;
+            Assert.IsNotNull(UQueryExtensions.Q<Button>(tree, "photo-remove"));
+            Assert.IsNotNull(UQueryExtensions.Q<VisualElement>(tree, "avatar-photo"));
+        }
+
         [UnityTest]
         public IEnumerator FriendsShowsRequestsFriendsAndRecentPlayers()
         {

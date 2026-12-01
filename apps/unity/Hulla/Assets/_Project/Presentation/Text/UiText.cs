@@ -772,6 +772,13 @@ namespace Hulla.Presentation.Text
         public static string SeatsLabel => Strings.Text("ui.seats_label");
         public static string Cancel => Strings.Text("ui.cancel");
         public static string ChoosePicture => Strings.Text("ui.choose_picture");
+        public static string PhotoChoose => Strings.Text("ui.photo_choose");
+        public static string PhotoFacebook => Strings.Text("ui.photo_facebook");
+        public static string PhotoGoogle => Strings.Text("ui.photo_google");
+        public static string PhotoRemove => Strings.Text("ui.photo_remove");
+        public static string PhotoWho => Strings.Text("ui.photo_who");
+        public static string PhotoHidden => Strings.Text("ui.photo_hidden");
+        public static string PhotoSaving => Strings.Text("ui.photo_saving");
         public static string Searching => Strings.Text("ui.searching");
         public static string SearchingWider => Strings.Text("ui.searching_wider");
         public static string SearchingStart => Strings.Text("ui.searching_start");

@@ -72,6 +72,8 @@ export interface SeatSlot {
   emotePacks: readonly string[] | null;
   /** The avatar shown for this seat (GDD 15.6): assigned when the player sits, unique at the table. */
   avatar: string | null;
+  /** The player's photo version, set at private rooms only (OQ-074); absent shows the avatar. */
+  photo?: string | null;
   /** A bot holds this seat (match/bots.ts): it plays the game's bot policy, never away, earns nothing. */
   bot: boolean;
   /**

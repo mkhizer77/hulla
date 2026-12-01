@@ -905,7 +905,7 @@ namespace Hulla.Presentation.Screens.Lobby
                 }
 
                 seated++;
-                slot.Show(info.DisplayName ?? "", info.Seat == model.HostSeat, info.Ready, info.Avatar, seat == model.MySeat, info.Bot, pairs && i == 2 && !model.Spectating);
+                slot.Show(info.DisplayName ?? "", info.Seat == model.HostSeat, info.Ready, info.Avatar, seat == model.MySeat, info.Bot, pairs && i == 2 && !model.Spectating, info.PhotoRef);
                 if (info.PlayerId != null && _seen.Add(info.PlayerId) && !_firstRefresh)
                 {
                     slot.AddToClassList("seat--enter");

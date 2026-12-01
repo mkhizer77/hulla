@@ -133,7 +133,8 @@ namespace Hulla.Games.Shared
             var initial = new Label { pickingMode = PickingMode.Ignore };
             initial.AddToClassList("seat__initial");
             face.Add(initial);
-            AvatarArt.Apply(face, initial, avatar, name);
+            var photo = seat is long at && at < model.Seats.Count ? model.Seats[(int)at].PhotoRef : null;
+            AvatarArt.Apply(face, initial, avatar, name, photo);
             head.Add(face);
             var lines = new VisualElement();
             lines.AddToClassList("psheet__lines");

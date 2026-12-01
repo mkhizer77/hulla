@@ -191,7 +191,7 @@ namespace Hulla.Infrastructure.Nakama
                         (long?)table?["open"] ?? 0,
                         (bool?)table?["joinable"] == true,
                         (bool?)table?["watchable"] == true,
-                        (long?)item["lastSeenTs"]) { Game = (string?)table?["gameId"] });
+                        (long?)item["lastSeenTs"]) { Game = (string?)table?["gameId"], Photo = (string?)item["photo"] });
                 }
             }
 

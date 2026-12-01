@@ -178,6 +178,17 @@ namespace Hulla.Screens.Tests
             public Awaitable<Result<bool>> ReconnectAsync(CancellationToken cancellation) => Done(Result<bool>.Fail("fake"));
         }
 
+        /// <summary>The photo RPCs: every save is accepted, nobody else has a photo.</summary>
+        public sealed class Photos : IAvatarPhotos
+        {
+            public Awaitable<Result<string>> SetAsync(byte[] jpeg, PhotoSource source, CancellationToken cancellation) => Done(Result<string>.Ok("abcdef012345"));
+
+            public Awaitable<Result<bool>> ClearAsync(CancellationToken cancellation) => Done(Result<bool>.Ok(true));
+
+            public Awaitable<Result<IReadOnlyList<AvatarPhoto>>> GetAsync(IReadOnlyList<string> userIds, CancellationToken cancellation) =>
+                Done(Result<IReadOnlyList<AvatarPhoto>>.Ok(new AvatarPhoto[0]));
+        }
+
         public sealed class Social : ISocialService
         {
             /// <summary>The server cannot be reached: these calls fail as the real service does.</summary>
@@ -186,7 +197,7 @@ namespace Hulla.Screens.Tests
             /// <summary>No friends, requests or recent players yet.</summary>
             public bool NoFriends;
 
-            public Awaitable<Result<Profile>> MyProfileAsync(CancellationToken c) => Down ? Done(Result<Profile>.Fail("social.unavailable")) : Done(Result<Profile>.Ok(new Profile { DisplayName = "Khizer", Handle = "khizer_k", Bio = "", FriendCode = "K7Q2MXRP", Stats = new ProfileStats { Rounds = 3 } }));
+            public Awaitable<Result<Profile>> MyProfileAsync(CancellationToken c) => Down ? Done(Result<Profile>.Fail("social.unavailable")) : Done(Result<Profile>.Ok(new Profile { UserId = "me", DisplayName = "Khizer", Handle = "khizer_k", Bio = "", FriendCode = "K7Q2MXRP", Stats = new ProfileStats { Rounds = 3 } }));
 
             public Awaitable<Result<Profile>> UpdateProfileAsync(ProfileUpdate u, CancellationToken c) => MyProfileAsync(c);
 

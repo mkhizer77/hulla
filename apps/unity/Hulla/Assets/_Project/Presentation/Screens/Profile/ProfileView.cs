@@ -152,7 +152,8 @@ namespace Hulla.Presentation.Screens.Profile
                 _code.text = card.FriendCode;
                 _stats.text = Strings.Format(UiText.StatsLine, card.Rounds, card.Escapes, card.Bhabhis, card.ThullasGiven);
                 _displayName.text = card.DisplayName;
-                AvatarArt.Apply(_face, _faceInitial, card.Avatar ?? FallbackAvatar, card.DisplayName);
+                AvatarArt.Apply(_face, _faceInitial, card.Avatar ?? FallbackAvatar, card.DisplayName, _model.Photo);
+                DrawPhotoBlock();
                 var level = Level?.Invoke();
                 _line.text = level == null
                     ? "@" + card.Handle
@@ -269,7 +270,23 @@ namespace Hulla.Presentation.Screens.Profile
         {
             var row = new VisualElement { name = "avatar-picker" };
             row.AddToClassList("avatar-picker");
-            var current = _model.Avatar ?? FallbackAvatar;
+            // With a photo on, the photo is the ringed choice and the faces are what others see instead.
+            var current = _model.Photo != null ? null : _model.Avatar ?? FallbackAvatar;
+            if (_model.Photo is { } photo)
+            {
+                var mine = new VisualElement { name = "avatar-photo" };
+                mine.AddToClassList("avatar-picker__tile");
+                mine.AddToClassList("avatar-picker__tile--on");
+                var photoFace = new VisualElement { pickingMode = PickingMode.Ignore };
+                photoFace.AddToClassList("seat__avatar");
+                photoFace.AddToClassList("avatar-picker__face");
+                var photoInitial = new Label { pickingMode = PickingMode.Ignore };
+                photoFace.Add(photoInitial);
+                AvatarArt.Apply(photoFace, photoInitial, _model.Avatar ?? FallbackAvatar, "", photo);
+                mine.Add(photoFace);
+                row.Add(mine);
+            }
+
             foreach (var id in AvatarArt.Ids)
             {
                 var avatar = id;
@@ -301,6 +318,72 @@ namespace Hulla.Presentation.Screens.Profile
         /// <summary>Saves the picked face; set by the flow, which owns the save.</summary>
         public System.Action<string>? PickAvatar { get; set; }
 
+        /// <summary>Opens the phone's gallery for a photo (OQ-074); null hides the button.</summary>
+        public Action? ChoosePhoto { get; set; }
+
+        /// <summary>Uses the linked account's picture as the photo; null hides those buttons.</summary>
+        public Action<Hulla.Application.Services.SocialProvider>? UseSocialPicture { get; set; }
+
+        /// <summary>The linked providers that have a picture to offer (Facebook, Google), in the order shown.</summary>
+        public Func<IReadOnlyList<Hulla.Application.Services.SocialProvider>>? SocialPictureProviders { get; set; }
+
+        /// <summary>Back to the preset face; set by the flow.</summary>
+        public Action? RemovePhoto { get; set; }
+
+        private VisualElement? _photoBlock;
+
+        /// <summary>
+        /// The photo buttons under the faces (OQ-074): choose one, use a linked account's picture, remove it,
+        /// and a line on who sees it. Redrawn when the profile changes, so Remove follows the photo.
+        /// </summary>
+        private void DrawPhotoBlock()
+        {
+            if (_photoBlock == null || _photoBlock.panel == null)
+            {
+                return;
+            }
+
+            _photoBlock.Clear();
+            _photoBlock.Add(AvatarPicker());
+            if (ChoosePhoto == null && UseSocialPicture == null)
+            {
+                return;
+            }
+
+            var saving = _model.SavingPhoto;
+            if (ChoosePhoto != null)
+            {
+                var choose = Sheet.Button(UiText.PhotoChoose, () => ChoosePhoto?.Invoke());
+                choose.name = "photo-choose";
+                choose.SetEnabled(!saving);
+                _photoBlock.Add(choose);
+            }
+
+            if (UseSocialPicture != null && SocialPictureProviders != null)
+            {
+                foreach (var provider in SocialPictureProviders())
+                {
+                    var which = provider;
+                    var text = which == Hulla.Application.Services.SocialProvider.Facebook ? UiText.PhotoFacebook : UiText.PhotoGoogle;
+                    var use = Sheet.Button(text, () => UseSocialPicture?.Invoke(which));
+                    use.name = which == Hulla.Application.Services.SocialProvider.Facebook ? "photo-facebook" : "photo-google";
+                    use.SetEnabled(!saving);
+                    _photoBlock.Add(use);
+                }
+            }
+
+            if (_model.Photo != null)
+            {
+                var remove = Sheet.Button(UiText.PhotoRemove, () => RemovePhoto?.Invoke(), "danger");
+                remove.name = "photo-remove";
+                remove.SetEnabled(!saving);
+                _photoBlock.Add(remove);
+            }
+
+            var note = _model.PhotoHidden ? UiText.PhotoHidden : saving ? UiText.PhotoSaving : UiText.PhotoWho;
+            _photoBlock.Add(Sheet.Line(note, "edit-profile__rule"));
+        }
+
         /// <summary>The edit sheet (design: Edit profile): the fields move into the sheet and back when it closes.</summary>
         private void OpenEdit()
         {
@@ -314,7 +397,10 @@ namespace Hulla.Presentation.Screens.Profile
             });
             panel.AddToClassList("edit-profile");
             panel.Add(Sheet.Line(UiText.ChoosePicture, "edit-profile__rule"));
-            panel.Add(AvatarPicker());
+            _photoBlock = new VisualElement { name = "photo-block" };
+            _photoBlock.AddToClassList("photo-block");
+            panel.Add(_photoBlock);
+            DrawPhotoBlock();
             panel.Add(_name);
             panel.Add(_handle);
             panel.Add(Sheet.Line(UiText.HandleRule, "edit-profile__rule"));

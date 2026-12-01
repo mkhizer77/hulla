@@ -1158,6 +1158,21 @@
    "smart": false
   },
   {
+   "key": "error.photo.download_failed",
+   "text": "[Thé pîçtûré dîdñ't döwñlöåd. Trý ågåîñ. · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "error.photo.none",
+   "text": "[Thåt åççöûñt hås ñö pîçtûré tö ûsé. · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "error.photo.unavailable",
+   "text": "[Phötös çåñ't bé pîçkéd öñ thîs dévîçé. · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "error.profile.age_locked",
    "text": "[Ýöûr ågé îs ålréådý sét. Wrîté tö sûppört tö çhåñgé ît. · · · · · · · · ·]",
    "smart": false
@@ -1195,6 +1210,16 @@
   {
    "key": "error.profile.not_visible",
    "text": "[Théîr pröfîlé îs prîvåté. · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "error.profile.photo_invalid",
+   "text": "[Thåt pîçtûré dîdñ't wörk. Trý åñöthér öñé. · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "error.profile.photo_locked",
+   "text": "[Phötös åré tûrñéd öff för ýöûr åççöûñt åftér répörts. Pîçk å fåçé îñstéåd. · · · · · · · · · · · ·]",
    "smart": false
   },
   {
@@ -5560,6 +5585,41 @@
   {
    "key": "ui.phone_placeholder",
    "text": "[+92 300 1234567 · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_choose",
+   "text": "[Çhöösé å phötö · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_facebook",
+   "text": "[Ûsé mý Fåçéböök pîçtûré · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_google",
+   "text": "[Ûsé mý Gööglé pîçtûré · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_hidden",
+   "text": "[Söméöñé répörtéd ýöûr phötö, sö öthérs séé ýöûr fåçé för ñöw. Çhöösé åñöthér phötö tö shöw öñé ågåîñ. · · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_remove",
+   "text": "[Rémövé phötö · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_saving",
+   "text": "[Såvîñg ýöûr phötö… · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_who",
+   "text": "[Öñlý frîéñds åñd péöplé îñ ýöûr prîvåté rööms séé ýöûr phötö. Évérýöñé élsé séés thé fåçé ýöû pîçkéd. · · · · · · · · · · · · · · · ·]",
    "smart": false
   },
   {
