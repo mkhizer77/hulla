@@ -11,6 +11,8 @@ import { describe, expect, it } from "vitest";
 import {
   decodeThullaMove,
   encodeThullaEvents,
+  THULLA_MOMENT_MS,
+  THULLA_TRICK_MS,
   thullaHost,
   withPresetSettings,
 } from "../games/thulla/host";
@@ -466,8 +468,23 @@ describe("the Thulla host at the table core", () => {
       thullaHost.presentationDelayMs([
         { type: "card_played", seat: 3, card: "KS", trickIndex: 4, thulla: true },
       ]),
-    ).toBe(1_200);
+    ).toBe(THULLA_MOMENT_MS);
     expect(thullaHost.presentationDelayMs([{ type: "escape", seat: 1, rank: 1 }])).toBe(0);
+    // A plain trick rests on the table too, so everyone sees who played what (playtest, 30 Nov).
+    expect(
+      thullaHost.presentationDelayMs([
+        {
+          type: "trick_resolved",
+          trickIndex: 2,
+          ledSuit: "S",
+          cards: ["9S", "KS", "2S"],
+          thullaBy: null,
+          picker: null,
+          nextLeader: 1,
+          handCounts: [4, 4, 4],
+        },
+      ]),
+    ).toBe(THULLA_TRICK_MS);
   });
 });
 

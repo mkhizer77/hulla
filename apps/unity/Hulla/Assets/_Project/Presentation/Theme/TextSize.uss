@@ -1901,6 +1901,38 @@
     font-size: 34px;
 }
 
+.text--125.skin--basant .lobby .lobby__bubble {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .gate__round,
+.text--125.skin--basant .gate__round:hover,
+.text--125.skin--basant .gate__round:active {
+    font-size: 60px;
+}
+
+.text--125.skin--basant .seat__count,
+.text--125.skin--basant .table .seat .seat__count {
+    font-size: 35px;
+}
+
+.text--125.skin--basant .table .discard .discard__count {
+    font-size: 58px;
+}
+
+.text--125.skin--basant .table .discard .discard__label {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .hint,
+.text--125.skin--basant .banner {
+    font-size: 45px;
+}
+
+.text--125.skin--basant .banner {
+    font-size: 50px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -3807,6 +3839,38 @@
     font-size: 34px;
 }
 
+.text--150.skin--basant .lobby .lobby__bubble {
+    font-size: 48px;
+}
+
+.text--150.skin--basant .gate__round,
+.text--150.skin--basant .gate__round:hover,
+.text--150.skin--basant .gate__round:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .seat__count,
+.text--150.skin--basant .table .seat .seat__count {
+    font-size: 42px;
+}
+
+.text--150.skin--basant .table .discard .discard__count {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .table .discard .discard__label {
+    font-size: 45px;
+}
+
+.text--150.skin--basant .hint,
+.text--150.skin--basant .banner {
+    font-size: 54px;
+}
+
+.text--150.skin--basant .banner {
+    font-size: 60px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -5711,6 +5775,38 @@
 
 .text--200.skin--basant .table .pile__note {
     font-size: 34px;
+}
+
+.text--200.skin--basant .lobby .lobby__bubble {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .gate__round,
+.text--200.skin--basant .gate__round:hover,
+.text--200.skin--basant .gate__round:active {
+    font-size: 64px;
+}
+
+.text--200.skin--basant .seat__count,
+.text--200.skin--basant .table .seat .seat__count {
+    font-size: 56px;
+}
+
+.text--200.skin--basant .table .discard .discard__count {
+    font-size: 61px;
+}
+
+.text--200.skin--basant .table .discard .discard__label {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .hint,
+.text--200.skin--basant .banner {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .banner {
+    font-size: 60px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

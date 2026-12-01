@@ -29,8 +29,8 @@ import type {
 import type { Result, RuleError, SeatIndex } from "@hulla/shared-ts";
 
 /** How long clients show a finished trick, a taken pile and the call before the next turn starts. */
-export const RUNG_TRICK_MS = 900;
-export const RUNG_PILE_MS = 1_200;
+export const RUNG_TRICK_MS = 1_500;
+export const RUNG_PILE_MS = 1_800;
 export const RUNG_CALL_MS = 1_200;
 
 /** RG41: the caller's clock and the court choice's; the turn timer is a table setting. */

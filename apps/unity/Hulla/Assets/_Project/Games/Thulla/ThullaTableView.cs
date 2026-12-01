@@ -28,14 +28,17 @@ namespace Hulla.Games.Thulla
     public sealed class ThullaTableView : CardTableView, IEventPresenter, IRoundResults, IDisposable
     {
         /// <summary>The thulla moment never delays the next turn by more than this (GDD 14.6).</summary>
-        private const float ThullaMomentSeconds = 1.2f;
+        private const float ThullaMomentSeconds = 2.2f;
 
         /// <summary>When the pile starts flying to the picker, and when the picker's sting plays (GDD 14.6).</summary>
-        private const float PickupStartSeconds = 0.45f;
-        private const float StingSeconds = 0.9f;
+        private const float PickupStartSeconds = 1.0f;
+        private const float StingSeconds = 1.45f;
+
+        /// <summary>A finished trick holds the stage this long; the server waits as long (THULLA_TRICK_MS).</summary>
+        private const float TrickSeconds = 1.4f;
 
         /// <summary>A trick nobody picked up rests this long before it slides to the discard.</summary>
-        private const float DiscardStartSeconds = 0.55f;
+        private const float DiscardStartSeconds = 1.0f;
 
         /// <summary>A pile this big gets the louder stamp and the big-pick-up phrases (GDD 14.6).</summary>
         private const int BigPickup = 5;
@@ -79,6 +82,7 @@ namespace Hulla.Games.Thulla
         private float _recapLeft;
         private long _shownSeconds = -1;
         private long _turnStartMs;
+        private int _turnCount;
         private long _turnDeadlineMs;
         private long _turnLengthMs;
         private long? _opponentTurnSeat;
@@ -136,9 +140,15 @@ namespace Hulla.Games.Thulla
             _felt = root.Q<VisualElement>("felt");
             _rail = root.Q<VisualElement>("rail");
             _pile = new PileView(root.Q<VisualElement>("pile")) { ReduceMotion = reduceMotion };
+            _pile.SeatBadge = seat => seat == _client.Model.MySeat ? (UnityEngine.Rect?)null : _ring.BadgeFor(seat)?.worldBound;
             _pile.CardArrived += OnPileCardArrived;
             _discard = new DiscardView(root.Q<VisualElement>("discard"), UiText.DiscardPile);
             _pileNote = root.Q<Label>("pile-note");
+            // "Last trick" on the felt's corner, across from the discard; hidden until a trick has ended.
+            _lastTrickButton = new Button(OpenLastTrick) { text = UiText.LastTrick, name = "last-trick" };
+            _lastTrickButton.AddToClassList("table__last-trick");
+            _lastTrickButton.style.display = DisplayStyle.None;
+            _pileNote.parent?.Add(_lastTrickButton);
             _handArea = root.Q<VisualElement>("hand");
             _hand = new HandView(_handArea) { OneTap = oneTap };
             _hand.Played += card =>
@@ -300,6 +310,7 @@ namespace Hulla.Games.Thulla
 
                     return 0.2f;
                 case TrickResolved resolved when resolved.Picker != null:
+                    Remember(resolved);
                     // The pick-up: the pile flies to the picker, the count bumps as each card lands;
                     // when the picker is me each card glides into the slot the hand made for it.
                     var picker = resolved.Picker.Value;
@@ -326,15 +337,22 @@ namespace Hulla.Games.Thulla
                         SetContext("big_pickup");
                     }
 
-                    return resolved.ThullaBy != null ? ThullaMomentSeconds : 0.8f;
-                case TrickResolved _:
+                    return resolved.ThullaBy != null ? ThullaMomentSeconds : TrickSeconds;
+                case TrickResolved plain:
+                    Remember(plain);
                     // Nobody picked up: the trick rests a moment, then slides onto the discard stack.
                     _flight = PileView.Flight.Discard;
                     _flightTarget = _ => null;
                     _flightFallback = _discard.Target;
                     _flightLeft = DiscardStartSeconds;
-                    return 1.3f;
+                    return TrickSeconds;
                 case RoundStart _:
+                    _previous.Clear();
+                    if (_lastTrickButton != null)
+                    {
+                        _lastTrickButton.style.display = DisplayStyle.None;
+                    }
+
                     _voted = false;
                     _leftThisRound.Clear();
                     _escapes = 0;
@@ -435,6 +453,7 @@ namespace Hulla.Games.Thulla
             if (asked.Asker == model.MySeat)
             {
                 _hint.text = Strings.Format(UiText.AskedWaiting, NameOf(asked.Target));
+                _hint.RemoveFromClassList("hint--refused");
                 _hint.style.display = DisplayStyle.Flex;
                 _hintLeft = SaySeconds;
                 return;
@@ -473,6 +492,7 @@ namespace Hulla.Games.Thulla
             }
 
             _hint.text = back ? Strings.Format(UiText.PlayerBack, name) : Strings.Format(UiText.BotPlaysFor, name);
+            _hint.RemoveFromClassList("hint--refused");
             _hint.style.display = DisplayStyle.Flex;
             _hintLeft = SaySeconds;
             // The seat's own tag already says "Bot playing"; only the return gets a bubble.
@@ -506,6 +526,7 @@ namespace Hulla.Games.Thulla
             if (answered.Asker == model.MySeat)
             {
                 _hint.text = Strings.Format(UiText.KeepsCards, NameOf(answered.Target));
+                _hint.RemoveFromClassList("hint--refused");
                 _hint.style.display = DisplayStyle.Flex;
                 _hintLeft = SaySeconds;
                 return;
@@ -600,6 +621,13 @@ namespace Hulla.Games.Thulla
         {
             var model = _client.Model;
             _pulseElapsed += deltaSeconds;
+            if (model.MyTurn && !model.Timed)
+            {
+                _me.ShowUntimed(TimerPhase.Breath(_pulseElapsed, _reduceMotion));
+                _statusSecs.style.display = DisplayStyle.None;
+                return;
+            }
+
             if (model.MyTurn)
             {
                 var now = _nowMs();
@@ -625,7 +653,7 @@ namespace Hulla.Games.Thulla
 
             // Opponents' deadlines are theirs alone (turn_start goes to the acting seat), so the ring on
             // their badge drains over the length of this player's last turn: a close estimate at one table.
-            if (!model.InRound || model.TurnSeat == null || _turnLengthMs <= 0)
+            if (!model.InRound || model.TurnSeat == null)
             {
                 return;
             }
@@ -633,6 +661,13 @@ namespace Hulla.Games.Thulla
             var badge = _ring.BadgeFor(model.TurnSeat.Value);
             if (badge == null)
             {
+                return;
+            }
+
+            // No timer at this table (or none known yet): the full ring still marks whose turn it is.
+            if (_turnLengthMs <= 0)
+            {
+                badge.ShowUntimed(TimerPhase.Breath(_pulseElapsed, _reduceMotion));
                 return;
             }
 
@@ -652,6 +687,7 @@ namespace Hulla.Games.Thulla
             _reduceMotion = reduceMotion;
             _pile.ReduceMotion = reduceMotion;
             _haptics = haptics;
+            TurnPointer.Still = reduceMotion;
             _hideRecapForGood = hideRecapForGood;
         }
 
@@ -685,6 +721,7 @@ namespace Hulla.Games.Thulla
             }
 
             _hint.text = text;
+            _hint.AddToClassList("hint--refused");
             _hint.style.display = DisplayStyle.Flex;
             _hintLeft = SaySeconds;
         }
@@ -1087,6 +1124,78 @@ namespace Hulla.Games.Thulla
             _pileNote.text = showingLast && model.LastPicker != null ? Strings.Format(UiText.PickedUp, NameOf(model.LastPicker.Value)) : "";
         }
 
+        private readonly List<(string Card, long Seat, string Name)> _previous = new List<(string, long, string)>();
+        private long? _previousThullaBy;
+        private long? _previousPicker;
+        private Button? _lastTrickButton;
+
+        /// <summary>Keeps the trick that just ended, so "Last trick" can show it after the table moved on.</summary>
+        private void Remember(TrickResolved resolved)
+        {
+            _previous.Clear();
+            foreach (var play in _client.Model.LastTrick)
+            {
+                _previous.Add((play.Card, play.Seat, NameOf(play.Seat)));
+            }
+
+            _previousThullaBy = resolved.ThullaBy;
+            _previousPicker = resolved.Picker;
+            if (_lastTrickButton != null)
+            {
+                _lastTrickButton.style.display = _previous.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+        }
+
+        /// <summary>
+        /// The trick before this one, each card with its player, the thulla card marked and where the
+        /// pile went (playtest, 30 Nov: tricks went by before anyone saw who played what).
+        /// </summary>
+        public void OpenLastTrick()
+        {
+            if (_previous.Count == 0)
+            {
+                return;
+            }
+
+            var panel = Hulla.Presentation.Navigation.Sheet.Open(_root, UiText.LastTrick);
+            var row = new VisualElement();
+            row.AddToClassList("last-trick");
+            string? thullaCard = null;
+            foreach (var (card, seat, name) in _previous)
+            {
+                var cell = new VisualElement();
+                cell.AddToClassList("last-trick__cell");
+                var thulla = _previousThullaBy == seat;
+                if (thulla)
+                {
+                    thullaCard = card;
+                    var tag = new Label(UiText.ThullaFlag);
+                    tag.AddToClassList("last-trick__tag");
+                    cell.Add(tag);
+                }
+
+                var face = new CardElement().Show(card);
+                face.AddToClassList("last-trick__card");
+                face.EnableInClassList("last-trick__card--thulla", thulla);
+                cell.Add(face);
+                var who = new Label(seat == _client.Model.MySeat ? UiText.You : name);
+                who.AddToClassList("last-trick__name");
+                cell.Add(who);
+                row.Add(cell);
+            }
+
+            panel.Add(row);
+            if (thullaCard != null && _previousThullaBy is long by)
+            {
+                panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(UiText.LastTrickThulla, by == _client.Model.MySeat ? UiText.You : NameOf(by)), "last-trick__line"));
+            }
+
+            panel.Add(Hulla.Presentation.Navigation.Sheet.Line(_previousPicker is long picker
+                ? Strings.Format(UiText.LastTrickPicked, picker == _client.Model.MySeat ? UiText.You : NameOf(picker), _previous.Count)
+                : UiText.LastTrickDiscard, "last-trick__line"));
+            Hulla.Presentation.Navigation.Sheet.Answers(panel).Add(Hulla.Presentation.Navigation.Sheet.Button(UiText.Close, () => Hulla.Presentation.Navigation.Sheet.Close(panel), "yes"));
+        }
+
         /// <summary>Where a card played by <paramref name="seat"/> starts its flight: the badge, or the hand for the player.</summary>
         private Rect? SeatOrigin(long seat)
         {
@@ -1167,14 +1276,16 @@ namespace Hulla.Games.Thulla
             _shownSeconds = -1;
             if (model.MyTurn)
             {
-                if (_turnDeadlineMs != model.DeadlineTs)
+                // A new turn, timed or not: with the timer off every deadline is 0, so the deadline alone
+                // could not tell one turn from the next (playtest, 30 Nov: no cue without a timer).
+                if (_turnCount != model.MyTurnCount)
                 {
+                    _turnCount = model.MyTurnCount;
                     _turnDeadlineMs = model.DeadlineTs;
                     _turnStartMs = _nowMs();
                     _turnLengthMs = Math.Max(0, _turnDeadlineMs - _turnStartMs);
                     _tickedAt = -1;
-                    Buzz(Haptic.TurnStart);
-                    ScreenReader.Say(Speech.YourTurn);
+                    TurnCue();
                 }
             }
             else

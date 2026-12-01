@@ -24,8 +24,11 @@ namespace Hulla.Presentation.TableKit
         /// <summary>Held cards show themselves after this even if their flight never lands.</summary>
         public const int HoldMaxMs = 2500;
 
-        /// <summary>Space kept at each side of the hand for the tilted end cards.</summary>
-        private const float ArcMargin = 36f;
+        /// <summary>
+        /// Space kept at each side of the hand for the tilted end cards: small, so a long hand spreads
+        /// over the whole width (playtest, 30 Nov: thirteen Rung cards overlapped more than they needed).
+        /// </summary>
+        private const float ArcMargin = 10f;
         private const float FlickPixels = 40f;
 
         private readonly VisualElement _hand;
@@ -266,7 +269,7 @@ namespace Hulla.Presentation.TableKit
                 // A gentle arc, as a hand is held: cards tilt away from the middle and sit lower.
                 var inRow = Math.Min(fan.PerRow, _shown.Count - (i / fan.PerRow) * fan.PerRow);
                 var offset = (i % fan.PerRow) - (inRow - 1) / 2f;
-                var spread = Math.Min(3f, 30f / Math.Max(inRow, 1));
+                var spread = Math.Min(2.5f, 20f / Math.Max(inRow, 1));
                 element.style.rotate = new Rotate(offset * spread);
                 element.style.marginTop = Math.Min(offset * offset * spread * 0.9f, 40f);
 

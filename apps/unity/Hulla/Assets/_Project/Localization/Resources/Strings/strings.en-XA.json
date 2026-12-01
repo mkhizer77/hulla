@@ -4938,6 +4938,26 @@
    "smart": false
   },
   {
+   "key": "ui.last_trick",
+   "text": "[Låst trîçk · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.last_trick_discard",
+   "text": "[Ît wéñt tö thé dîsçård. · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.last_trick_picked",
+   "text": "[{0} pîçkéd ûp {1} çårds. · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.last_trick_thulla",
+   "text": "[{0} gåvé thé thûllå wîth thîs çård. · · · · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.lead",
    "text": "[Léåds ·]",
    "smart": false
@@ -6340,6 +6360,11 @@
   {
    "key": "ui.turn_any",
    "text": "[Ýöûr tûrñ · plåý åñý çård · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.turn_buzz_label",
+   "text": "[Bûzz öñ mý tûrñ · · ·]",
    "smart": false
   },
   {

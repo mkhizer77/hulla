@@ -40,6 +40,10 @@ namespace Hulla.Presentation.TableKit
             }
         }
 
+        /// <summary>The glow of a turn with no timer: a slow breath, so the ring still says whose turn it is.</summary>
+        public static float Breath(float elapsedSeconds, bool reduceMotion) =>
+            reduceMotion ? 1.04f : 1f + 0.08f * Wave(elapsedSeconds, 0.8f);
+
         /// <summary>The seconds at which a soft tick plays, once each (GDD 16.2): 5 and 2.</summary>
         public static bool TickAt(long shownSeconds) => shownSeconds == 5 || shownSeconds == 2;
 

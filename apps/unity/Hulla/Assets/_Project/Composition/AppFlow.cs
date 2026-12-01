@@ -479,7 +479,13 @@ namespace Hulla.Composition
             // and the consent question wait for the next launch.
             if (!invited && PlayerPrefs.GetInt(Hulla.Infrastructure.Settings.DeviceProfile.Key(TutorialSeenPrefKey), 0) == 0 && !returning)
             {
-                AskName(AskBhabhi);
+                // Sign in behind the welcome questions, so the server's switches (Rung among them) are
+                // in before the player reaches Home; until then Rung read "Coming soon" (playtest, 30 Nov).
+                AskName(() =>
+                {
+                    SignInQuietly();
+                    AskBhabhi();
+                });
             }
             else if (!invited && _app.Settings.AnalyticsConsent == null)
             {
@@ -2062,6 +2068,7 @@ namespace Hulla.Composition
                 var settings = _app.Settings;
                 _rungView = new Hulla.Games.Rung.RungTableView(_shell.Show(_shell.Catalog.Table), client, _app.Chat, () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Leave, _sounds, settings.ReduceMotion, settings.OneTapPlay, OpenSettings, OpenRules, text => _app.TableChat.SendAsync(text, _app.Lifetime));
                 _rungView.ApplySettings(settings.OneTapPlay, settings.ReduceMotion, settings.LargeCards, settings.Haptics);
+                _rungView.TurnBuzz = settings.TurnBuzz;
                 _rungView.UseEmotePacks(OwnsEmotePack);
                 LoadEmotePacks();
                 _rungView.UseMutes(_app.Mutes.IsMuted, (id, muted) => _ = _app.Mutes.SetAsync(id, muted, _app.Lifetime));
@@ -2706,6 +2713,15 @@ namespace Hulla.Composition
             _sounds.Volume = settings.SfxVolume / 100f;
             _tableView?.ApplySettings(settings.OneTapPlay, settings.ReduceMotion, settings.LargeCards, settings.Haptics, settings.ShowRulesRecap ? HideRecap : null);
             _rungView?.ApplySettings(settings.OneTapPlay, settings.ReduceMotion, settings.LargeCards, settings.Haptics);
+            if (_tableView != null)
+            {
+                _tableView.TurnBuzz = settings.TurnBuzz;
+            }
+
+            if (_rungView != null)
+            {
+                _rungView.TurnBuzz = settings.TurnBuzz;
+            }
             _app.Session?.Table?.Client.Model.SetSort(settings.HandSort == HandSort.RankThenSuit ? CardOrder.CompareByRank : CardOrder.Compare);
         }
 

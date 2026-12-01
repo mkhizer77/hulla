@@ -4938,6 +4938,26 @@
    "smart": false
   },
   {
+   "key": "ui.last_trick",
+   "text": "Last trick",
+   "smart": false
+  },
+  {
+   "key": "ui.last_trick_discard",
+   "text": "It went to the discard.",
+   "smart": false
+  },
+  {
+   "key": "ui.last_trick_picked",
+   "text": "{0} picked up {1} cards.",
+   "smart": true
+  },
+  {
+   "key": "ui.last_trick_thulla",
+   "text": "{0} gave the thulla with this card.",
+   "smart": true
+  },
+  {
    "key": "ui.lead",
    "text": "Leads",
    "smart": false
@@ -6340,6 +6360,11 @@
   {
    "key": "ui.turn_any",
    "text": "Your turn · play any card",
+   "smart": false
+  },
+  {
+   "key": "ui.turn_buzz_label",
+   "text": "Buzz on my turn",
    "smart": false
   },
   {

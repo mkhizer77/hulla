@@ -19,6 +19,10 @@ namespace Hulla.Presentation.Screens.Lobby
         private readonly VisualElement _tick;
         private readonly Label _name;
         private readonly Label _tag;
+        private readonly Label _bubble;
+
+        /// <summary>How long a phrase or an emote stays over the seat.</summary>
+        public const int BubbleMs = 3000;
 
         public LobbySeat()
         {
@@ -47,6 +51,34 @@ namespace Hulla.Presentation.Screens.Lobby
             _tag = new Label { pickingMode = PickingMode.Ignore };
             _tag.AddToClassList("lobby__tag");
             Add(_tag);
+            _bubble = new Label { pickingMode = PickingMode.Ignore };
+            _bubble.AddToClassList("bubble");
+            _bubble.AddToClassList("lobby__bubble");
+            _bubble.style.display = DisplayStyle.None;
+            Add(_bubble);
+        }
+
+        private IVisualElementScheduledItem? _hide;
+
+        /// <summary>A phrase over the seat for a moment, as at the table.</summary>
+        public void Say(string text) => ShowBubble(text, null);
+
+        /// <summary>An emote's sticker over the seat for a moment (GDD 11.3), never its name in words.</summary>
+        public void SayEmote(string emoteId) => ShowBubble("", emoteId);
+
+        public bool ShowsEmote(string emoteId) => _bubble.style.display == DisplayStyle.Flex && _bubble.ClassListContains(Theme.EmoteArt.Prefix + emoteId);
+
+        private void ShowBubble(string text, string? emoteId)
+        {
+            SeatBadge.ShowEmote(_bubble, emoteId);
+            if (emoteId == null)
+            {
+                _bubble.text = text;
+            }
+
+            _bubble.style.display = DisplayStyle.Flex;
+            _hide?.Pause();
+            _hide = schedule.Execute(() => _bubble.style.display = DisplayStyle.None).StartingIn(BubbleMs);
         }
 
         /// <summary>The empty seat: dashed circle, Invite on the plate.</summary>

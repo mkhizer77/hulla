@@ -28,6 +28,7 @@ namespace Hulla.Presentation.TableKit
         private readonly VisualElement _voids = new VisualElement();
         private readonly Label _bubble = new Label();
         private readonly TimerRing _timer = new TimerRing();
+        private readonly TurnPointer _pointer = new TurnPointer();
         private float _bubbleLeft;
         private float _flagLeft;
         private float _bumpLeft;
@@ -42,6 +43,7 @@ namespace Hulla.Presentation.TableKit
             _avatar.Add(_timer);
             _initial.AddToClassList("seat__initial");
             _avatar.Add(_initial);
+            _pointer.style.display = DisplayStyle.None;
 
             // The theme's frame round the face (docs/design/table-themes.md), over the picture.
             var frame = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -77,6 +79,7 @@ namespace Hulla.Presentation.TableKit
             Add(_state);
             Add(_voids);
             Add(_flag);
+            Add(_pointer);
             _bubble.AddToClassList("bubble");
             _bubble.style.display = DisplayStyle.None;
             Add(_bubble);
@@ -147,8 +150,18 @@ namespace Hulla.Presentation.TableKit
 
         public void HideTimer() => _timer.style.display = DisplayStyle.None;
 
+        /// <summary>The ring while it is this seat's turn and the table has no timer.</summary>
+        public void ShowUntimed(float pulse)
+        {
+            _timer.style.display = DisplayStyle.Flex;
+            _timer.ShowUntimed(pulse);
+        }
+
+        public bool ShowsPointer => _pointer.style.display == DisplayStyle.Flex;
+
         public void Tick(float deltaSeconds)
         {
+            _pointer.Tick(deltaSeconds);
             if (_bubbleLeft > 0f)
             {
                 _bubbleLeft -= deltaSeconds;
@@ -205,6 +218,7 @@ namespace Hulla.Presentation.TableKit
             _state.style.display = state.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
             _crown.style.display = leader ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList("seat--turn", turn);
+            _pointer.style.display = turn ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList("seat--leader", leader);
             _state.EnableInClassList("seat__state--ready", false);
             _state.EnableInClassList("seat__state--away", state == Text.UiText.SeatAwayAutoPlay || state == Text.UiText.SeatAutoPlay);
@@ -227,6 +241,7 @@ namespace Hulla.Presentation.TableKit
             var empty = name == null;
             EnableInClassList("seat--empty", empty);
             EnableInClassList("seat--turn", false);
+            _pointer.style.display = DisplayStyle.None;
             EnableInClassList("seat--leader", host && !empty);
             EnableInClassList("seat--out", false);
             HideTimer();

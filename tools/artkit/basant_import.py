@@ -45,12 +45,16 @@ KIT_WIDTH = {
     "medal_gold": 150, "medal_grey": 150, "tier_cell": 160, "icon_lock": 48, "knob_slider": 56, "bar_fill_green": 700,
     "btn_danger": 300, "btn_circle": 260, "logo_hulla": 700, "icon_kite_break": 160, "icon_kite_update": 160,
     "icon_coins_stack": 160,
+    # Playtest feedback, 1 Dec: a round close button with its cross drawn in.
+    "btn_close": 124,
 }
 SCREEN_WIDTH = {
     "Lobby": {"rug_table": 760},
     "Table": {"plate_turn": 540, "card_back": 110, "podium": 480, "stamp_bhabhi": 260,
               # The Rung scoreboard and its result stamps.
-              "plate_team": 340, "rung_medallion": 180, "pile_cards": 120, "stamp_court": 300},
+              "plate_team": 340, "rung_medallion": 180, "pile_cards": 120, "stamp_court": 300,
+              # Playtest feedback, 1 Dec: the discard pile's mat and ribbon, and the seats' card-count badge.
+              "discard_mat": 210, "ribbon_label": 200, "count_badge": 72},
 }
 
 # Display height on the 1080 canvas for each text sprite (written at twice this).

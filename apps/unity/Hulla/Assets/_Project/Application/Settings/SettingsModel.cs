@@ -37,6 +37,13 @@ namespace Hulla.Application.Settings
             set => Set("haptics", value ? 1 : 0);
         }
 
+        /// <summary>Two taps when my turn starts (playtest, 30 Nov); needs <see cref="Haptics"/> on too.</summary>
+        public bool TurnBuzz
+        {
+            get => Get("turn_buzz", 1) == 1;
+            set => Set("turn_buzz", value ? 1 : 0);
+        }
+
         public bool FourColourDeck
         {
             get => Get("four_colour", 0) == 1;

@@ -6,7 +6,7 @@ namespace Hulla.Presentation.TableKit
     /// <summary>The table's haptic events (GDD 16.4).</summary>
     public enum Haptic
     {
-        /// <summary>Turn start: a light tick.</summary>
+        /// <summary>Turn start: two firm taps (its own setting, Buzz on my turn).</summary>
         TurnStart,
 
         /// <summary>A card played: soft.</summary>
@@ -51,7 +51,7 @@ namespace Hulla.Presentation.TableKit
         {
             switch (kind)
             {
-                case Haptic.TurnStart: return (new long[] { 0, 18 }, new[] { 0, 90 });
+                case Haptic.TurnStart: return (new long[] { 0, 35, 90, 35 }, new[] { 0, 150, 0, 150 });
                 case Haptic.CardPlay: return (new long[] { 0, 10 }, new[] { 0, 60 });
                 case Haptic.ThullaGiven: return (new long[] { 0, 30, 60, 30 }, new[] { 0, 160, 0, 160 });
                 case Haptic.ThullaReceived: return (new long[] { 0, 60 }, new[] { 0, 255 });

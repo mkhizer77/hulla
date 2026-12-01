@@ -41,6 +41,41 @@ namespace Hulla.Presentation.TableKit
 
         public bool ReduceMotion { get; set; }
 
+        /// <summary>
+        /// Where each seat's badge is, in panel space, or null for the player's own seat. When set, every
+        /// card lands in front of the seat that played it, so the trick shows who played what (playtest,
+        /// 30 Nov: in a fan at the centre nobody could tell); unset keeps the fan.
+        /// </summary>
+        public Func<long, Rect?>? SeatBadge { get; set; }
+
+        /// <summary>How far a card sits from the centre toward its player.</summary>
+        public const float Reach = 96f;
+
+        /// <summary>The size of a card in the trick (.card in the theme).</summary>
+        public const float CardWidth = 150f;
+        public const float CardHeight = 210f;
+
+        /// <summary>The offset from the centre toward the seat that played: down for the player's own card.</summary>
+        public Vector2 OffsetFor(long seat)
+        {
+            var pile = _pile.worldBound;
+            var badge = SeatBadge?.Invoke(seat);
+            if (badge == null || float.IsNaN(pile.width))
+            {
+                return new Vector2(0f, Reach);
+            }
+
+            var toward = badge.Value.center - pile.center;
+            if (toward.sqrMagnitude < 1f)
+            {
+                return Vector2.zero;
+            }
+
+            toward.Normalize();
+            // A little wider than tall: side seats sit further out than the top one on a portrait table.
+            return new Vector2(toward.x * Reach * 1.25f, toward.y * Reach);
+        }
+
         /// <summary>Raised with the card as it lands at the end of a flight.</summary>
         public event Action<string>? CardArrived;
 
@@ -163,7 +198,23 @@ namespace Hulla.Presentation.TableKit
 
             // Cards land a little askew, as on a real table; the angle depends only on the seat and
             // the position, so a redraw lays the trick out the same way.
-            slot.style.rotate = new Rotate(((play.Seat * 7 + _shown.Count * 11) % 17) - 8);
+            if (SeatBadge != null)
+            {
+                // In front of its player, a little askew; the centre of the pile is the table's centre.
+                var offset = OffsetFor(play.Seat);
+                slot.AddToClassList("pile__slot--placed");
+                slot.style.position = Position.Absolute;
+                slot.style.left = Length.Percent(50);
+                slot.style.top = Length.Percent(50);
+                slot.style.marginLeft = offset.x - CardWidth / 2f;
+                slot.style.marginTop = offset.y - CardHeight / 2f;
+                slot.style.rotate = new Rotate(((play.Seat * 7 + _shown.Count * 11) % 11) - 5);
+            }
+            else
+            {
+                slot.style.rotate = new Rotate(((play.Seat * 7 + _shown.Count * 11) % 17) - 8);
+            }
+
             var card = new CardElement().Show(play.Card);
             card.EnableInClassList("card--faded", faded);
             slot.Add(card);

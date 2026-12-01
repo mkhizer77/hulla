@@ -222,6 +222,16 @@ namespace Hulla.Presentation.Screens.Lobby
 
             var emote = line.PhraseId == null && !string.IsNullOrEmpty(line.EmoteId) ? line.EmoteId : null;
             var text = line.PhraseId != null ? _catalog?.TextFor(line.PhraseId) ?? line.PhraseId : UiText.EmoteLabel(line.EmoteId ?? "");
+            var slot = SlotOf(line.Seat);
+            if (emote != null)
+            {
+                slot?.SayEmote(emote);
+            }
+            else
+            {
+                slot?.Say(text);
+            }
+
             AddLine(seat.PlayerId, seat.Seat == model.MySeat ? UiText.You : seat.DisplayName ?? "", text, seat.Seat == model.MySeat, emote);
         }
 
@@ -324,9 +334,32 @@ namespace Hulla.Presentation.Screens.Lobby
             AddLine(line.SenderId, name, line.Text, line.SenderId == _client.Model.UserId);
         }
 
+        /// <summary>The slot that shows table seat <paramref name="seat"/>, or null while it is off the rug.</summary>
+        private LobbySeat? SlotOf(long seat)
+        {
+            for (var i = 0; i < _slots.Count; i++)
+            {
+                if (_slots[i].style.display != DisplayStyle.None && SeatAt(i, _client.Model) == seat)
+                {
+                    return _slots[i];
+                }
+            }
+
+            return null;
+        }
+
         private void AddLine(string? senderId, string name, string text, bool mine, string? emote = null)
         {
-            _chatLast.text = name + ": " + text;
+            // An emote shows as its sticker after the name, never as its name in words (playtest, 30 Nov).
+            _chatLast.text = emote != null ? name + ":" : name + ": " + text;
+            _chatSticker ??= NewChatSticker();
+            Theme.EmoteArt.Apply(_chatSticker, emote);
+            _chatSticker.style.display = emote != null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (emote != null)
+            {
+                var size = _chatLast.MeasureTextSize(_chatLast.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
+                _chatSticker.style.left = _chatLast.layout.x + size.x + 12f;
+            }
             _chatLast.RemoveFromClassList("lobby__strip-text--empty");
             _lines.Add((senderId, name, text, mine, emote));
             while (_lines.Count > 30)
@@ -354,6 +387,17 @@ namespace Hulla.Presentation.Screens.Lobby
             }
 
             return null;
+        }
+
+        private VisualElement? _chatSticker;
+
+        private VisualElement NewChatSticker()
+        {
+            var sticker = new VisualElement { pickingMode = PickingMode.Ignore };
+            sticker.AddToClassList("lobby__strip-sticker");
+            var strip = _chatLast.parent;
+            strip.Insert(strip.IndexOf(_chatLast) + 1, sticker);
+            return sticker;
         }
 
         private readonly List<(string? Id, string Name, string Text, bool Mine, string? Emote)> _lines = new List<(string?, string, string, bool, string?)>();
