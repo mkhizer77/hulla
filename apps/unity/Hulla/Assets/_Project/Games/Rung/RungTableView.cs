@@ -457,7 +457,7 @@ namespace Hulla.Games.Rung
         public const float BoardLift = 96f;
 
         /// <summary>What the board, the won tricks and the bazi ribbon need under the rug's edge.</summary>
-        private const float BelowBoard = 150f;
+        private const float BelowBoard = 190f;
 
         /// <summary>
         /// The board straddles the bottom edge of the table, on my side: the partner's seat covers the top

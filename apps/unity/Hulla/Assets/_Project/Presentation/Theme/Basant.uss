@@ -14634,3 +14634,128 @@
     width: 136px;
     height: 136px;
 }
+
+/* ==================== Redesign, 1 Dec: review fixes ==================== */
+/* The pile in the felt's centre-left, beside the trick, clear of the side seats; the pill above it on
+   one line at a reading size. */
+.skin--basant .table .felt > .rung-pile {
+    left: 22%;
+    top: 40%;
+    width: 170px;
+    height: 150px;
+}
+
+.skin--basant .rung-pile > .rung-pile__cards {
+    left: 0;
+    top: 16px;
+    width: 150px;
+    height: 116px;
+}
+
+.skin--basant .rung-pile > .rung-pile__note {
+    left: -20px;
+    top: -84px;
+    width: auto;
+    min-width: 0;
+    height: 72px;
+    min-height: 0;
+    padding: 0 64px 0 26px;
+    font-size: 34px;
+    white-space: nowrap;
+    -unity-text-auto-size: none;
+}
+
+.skin--basant .rung-pile__note > .rung-pile__note-icon {
+    right: 20px;
+    top: 15px;
+}
+
+/* The scoreboard and the bazi at the concept's proportions. */
+.skin--basant .rung-bar .rung-bar__board {
+    width: 760px;
+    height: 170px;
+}
+
+.skin--basant .rung-bar .rung-bar__board .rung-bar__team {
+    width: 400px;
+    height: 144px;
+}
+
+.skin--basant .rung-bar .rung-bar__board .rung-bar__team .rung-bar__team-name {
+    height: 44px;
+    font-size: 38px;
+}
+
+.skin--basant .rung-bar .rung-bar__board .rung-bar__team .rung-bar__team-count {
+    height: 84px;
+    font-size: 80px;
+}
+
+.skin--basant .rung-bar .rung-bar__board > .rung-bar__medallion {
+    left: 280px;
+    top: -56px;
+    width: 200px;
+    height: 241px;
+    padding-top: 42px;
+}
+
+.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
+    font-size: 124px;
+}
+
+.skin--basant .rung-bar .rung-bar__under > .rung-bar__ribbon {
+    height: 76px;
+    padding: 0 26px;
+    border-top-left-radius: 38px;
+    border-top-right-radius: 38px;
+    border-bottom-left-radius: 38px;
+    border-bottom-right-radius: 38px;
+}
+
+.skin--basant .rung-bar .rung-bar__ribbon > .rung-bar__bazi {
+    height: 66px;
+    font-size: 46px;
+}
+
+.skin--basant .rung-bar__ribbon > .rung-bar__bazi-dot {
+    width: 26px;
+    height: 26px;
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+    border-bottom-left-radius: 13px;
+    border-bottom-right-radius: 13px;
+}
+
+/* The pile's spot spans the felt: the stack sits just left of the centred trick, the pill is centred
+   over both and sized to its words, inside the felt's round edge. */
+.skin--basant .table .felt > .rung-pile {
+    left: 0;
+    right: 0;
+    top: 40%;
+    width: auto;
+    height: 150px;
+}
+
+.skin--basant .rung-pile > .rung-pile__cards {
+    left: 50%;
+    top: 14px;
+    width: 150px;
+    height: 116px;
+    margin-left: -205px;
+}
+
+.skin--basant .rung-pile > .rung-pile__note {
+    left: 50%;
+    top: -86px;
+    translate: -50% 0;
+}
+
+.skin--basant .rung-pile > .rung-pile__note {
+    width: 540px;
+    padding: 0 70px 0 30px;
+    -unity-text-auto-size: best-fit 22px 34px;
+}
+
+.skin--basant .rung-pile > .rung-pile__cards {
+    margin-left: -235px;
+}
