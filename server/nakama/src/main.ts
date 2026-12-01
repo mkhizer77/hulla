@@ -42,6 +42,7 @@ import {
 } from "./rpc/admin";
 import { rpcAdReward, rpcAdsGet } from "./rpc/ads";
 import { rpcAgeGet, rpcAgeSet } from "./rpc/age";
+import { rpcAvatarPhotoClear, rpcAvatarPhotoGet, rpcAvatarPhotoSet } from "./rpc/avatar_photos";
 import { rpcChatFiltersGet, rpcChatFiltersSet } from "./rpc/chat_filters";
 import { rpcConfigGet, rpcConfigSet } from "./rpc/config";
 import { rpcContentGet, rpcContentManifest } from "./rpc/content";
@@ -137,6 +138,9 @@ function InitModule(
   initializer.registerRpc("tutorial_complete", rpcTutorialComplete);
   initializer.registerRpc("profile_get", rpcProfileGet);
   initializer.registerRpc("profile_update", rpcProfileUpdate);
+  initializer.registerRpc("avatar_photo_set", rpcAvatarPhotoSet);
+  initializer.registerRpc("avatar_photo_clear", rpcAvatarPhotoClear);
+  initializer.registerRpc("avatar_photo_get", rpcAvatarPhotoGet);
   initializer.registerRpc("account_delete", rpcAccountDelete);
   initializer.registerRpc("account_delete_cancel", rpcAccountDeleteCancel);
   initializer.registerRpc("account_export", rpcAccountExport);

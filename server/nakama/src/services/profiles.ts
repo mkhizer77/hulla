@@ -9,6 +9,7 @@ import {
 } from "../content/avatars";
 import { log } from "../infra/log";
 
+import { shownVersion, type StoredPhoto } from "./avatar_photos";
 import { applyRungToStats } from "./rung_progress";
 
 import type { RoundRecord } from "../match/types";
@@ -202,6 +203,7 @@ export function profileView(
   profile: Profile,
   relation: Relation,
   online: boolean,
+  photo: StoredPhoto | null = null,
 ): ProfileView | null {
   if (relation === "other" && profile.privacy.visibility === "friends") return null;
   const card: ProfileView = {
@@ -217,14 +219,25 @@ export function profileView(
   };
   const withOnline = relation === "self" || profile.privacy.showOnline ? { ...card, online } : card;
   if (relation === "self") {
+    // The owner sees their photo even while a report hides it, and is told so.
+    const own = photo?.jpeg == null ? {} : { photo: photo.version };
     return {
       ...withOnline,
+      ...own,
+      ...(photo?.jpeg != null && photo.hidden ? { photoHidden: true } : {}),
       friendCode: profile.friendCode,
       privacy: profile.privacy,
       nameChanges: profile.nameChanges,
     };
   }
-  return relation === "friend" ? { ...withOnline, friendCode: profile.friendCode } : withOnline;
+  if (relation !== "friend") return withOnline;
+  // Photos show to friends only here; room-mates get theirs from the seat (OQ-074).
+  const shown = shownVersion(photo);
+  return {
+    ...withOnline,
+    friendCode: profile.friendCode,
+    ...(shown === null ? {} : { photo: shown }),
+  };
 }
 
 /** The stats card after a round: counts from the result and the game's per-seat highlights. */

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Hulla.Application.Social;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -209,9 +210,9 @@ namespace Hulla.Presentation.TableKit
         /// <param name="voids">Suits the seat is known to be void in, or empty when the assist is off (GDD 14.7).</param>
         /// <param name="avatar">The seat's avatar id (GDD 15.6); null keeps the tinted initial.</param>
         /// <param name="me">The player's own seat: tagged "You".</param>
-        public void Show(string name, long cards, bool turn, string state, bool leader = false, IReadOnlyCollection<char>? voids = null, string? avatar = null, bool me = false)
+        public void Show(string name, long cards, bool turn, string state, bool leader = false, IReadOnlyCollection<char>? voids = null, string? avatar = null, bool me = false, PhotoRef? photo = null)
         {
-            Identity(name, avatar, me);
+            Identity(name, avatar, me, photo);
             RemoveFromClassList("seat--empty");
             _chip.style.display = DisplayStyle.Flex;
             _count.text = cards.ToString();
@@ -269,10 +270,10 @@ namespace Hulla.Presentation.TableKit
             _state.EnableInClassList("seat__state--out", false);
         }
 
-        private void Identity(string name, string? avatar, bool me)
+        private void Identity(string name, string? avatar, bool me, PhotoRef? photo = null)
         {
             _name.text = name;
-            AvatarArt.Apply(_avatar, _initial, avatar, name);
+            AvatarArt.Apply(_avatar, _initial, avatar, name, photo);
             _you.style.display = me ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList("seat--me", me);
         }

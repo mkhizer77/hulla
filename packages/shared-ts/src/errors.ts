@@ -95,6 +95,8 @@ export const ErrorCodes = {
     unknownAvatar: "profile.unknown_avatar",
     notFound: "profile.not_found",
     frameLocked: "profile.frame_locked",
+    photoInvalid: "profile.photo_invalid",
+    photoLocked: "profile.photo_locked",
     tooYoung: "profile.too_young",
     ageLocked: "profile.age_locked",
   },

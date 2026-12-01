@@ -97,7 +97,13 @@ namespace Hulla.Composition
             Pass = new PassViewModel(new NakamaPassService(_connection));
             Missions = new MissionsViewModel(new NakamaMissionsService(_connection));
             Friends = new FriendsViewModel(social);
-            Profile = new ProfileViewModel(social);
+            // Photo avatars (OQ-074): fetched in batches of a frame's requests, shown where the server allows.
+            var photos = new NakamaAvatarPhotos(_connection);
+            Photos = new AvatarPhotoCache(photos, null, cancellation => UnityEngine.Awaitable.NextFrameAsync(cancellation)) { Lifetime = _lifetime.Token };
+            Hulla.Presentation.TableKit.AvatarArt.Photos = Photos;
+            PhotoPicker = new Hulla.Infrastructure.Photos.GalleryPhotoPicker();
+            SocialPictures = new Hulla.Infrastructure.Photos.SocialPictures(signIn);
+            Profile = new ProfileViewModel(social, photos, Photos);
             QuickPlay = new QuickPlayViewModel(_matchmaker);
             VoiceTokens = new NakamaVoiceTokens(_connection);
             Voice = CreateVoice();
@@ -229,6 +235,13 @@ namespace Hulla.Composition
 
         public ProfileViewModel Profile { get; }
 
+        /// <summary>Players' photos where the server allows them (OQ-074).</summary>
+        public AvatarPhotoCache Photos { get; }
+
+        public IPhotoPicker PhotoPicker { get; }
+
+        public ISocialPicture SocialPictures { get; }
+
         public IShareSheet ShareSheet { get; } = new Hulla.Infrastructure.Platform.NativeShareSheet();
 
         public IPushDevice PushDevice { get; }
@@ -258,6 +271,7 @@ namespace Hulla.Composition
             Progress.Reset();
             Shop.Reset();
             Profile.Reset();
+            Photos.Clear();
             Friends.Reset();
             HomeFriends.Reset();
             Missions.Reset();

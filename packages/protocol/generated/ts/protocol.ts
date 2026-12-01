@@ -16,6 +16,7 @@ export type RungOutcomeKind = "win" | "court" | "court52";
  * Per seat, in seat order
  */
 export type Points = number[];
+export type AvatarPhotoSource = "upload" | "facebook" | "google";
 
 export interface Protocol {
   envelope?: MessageEnvelope;
@@ -41,6 +42,8 @@ export interface Protocol {
   profileStats?: ProfileStats;
   profileUpdate?: ProfileUpdate;
   profileGet?: ProfileGet;
+  avatarPhotoSet?: AvatarPhotoSet;
+  avatarPhotoGet?: AvatarPhotoGet;
   pushData?: PushData;
   tableInviteNotice?: TableInvite;
   phoneStart?: PhoneStart;
@@ -337,6 +340,14 @@ export interface Profile {
    */
   friendCode?: string;
   avatar: string;
+  /**
+   * The player's photo, present only for the owner and their friends and only while it is not hidden (OQ-074); fetch it with avatar_photo_get
+   */
+  photo?: string;
+  /**
+   * Owner only: a report hid the photo, so others see the preset face (OQ-074)
+   */
+  photoHidden?: boolean;
   frame: string;
   flag: string | null;
   title: string | null;
@@ -442,6 +453,50 @@ export interface ProfileGet {
   userId?: string;
   handle?: string;
   friendCode?: string;
+}
+/**
+ * Sets the caller's photo: a square JPEG of at most 512 px a side and 48 KB, base64 encoded (OQ-074)
+ */
+export interface AvatarPhotoSet {
+  jpeg: string;
+  source: AvatarPhotoSource;
+}
+/**
+ * Asks for players' photos; the answer holds only those the caller may see (the owner, friends, the same private room)
+ */
+export interface AvatarPhotoGet {
+  /**
+   * @minItems 1
+   * @maxItems 12
+   *
+   * Items: Server-issued; no length constraint because nullable constrained strings crash quicktype's generated converter
+   */
+  userIds:
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string]
+    | [string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string]
+    | [string, string, string, string, string, string, string, string, string, string, string]
+    | [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string
+      ];
 }
 /**
  * The data block of every push; values are strings as FCM requires. The title and body travel as localisation keys (push.<type>.title, push.<type>.body) with their arguments, so the device renders them in its own language.
@@ -812,6 +867,10 @@ export interface Seat {
    * The avatar this seat shows, assigned when the player sits and unique at the table (GDD 15.6)
    */
   avatar?: string | null;
+  /**
+   * The player's photo at a private room only (OQ-074); absent at public and ranked tables, where the avatar shows
+   */
+  photo?: string;
   /**
    * What the seat has equipped for this table, by catalog category; null until the inventory is read
    */

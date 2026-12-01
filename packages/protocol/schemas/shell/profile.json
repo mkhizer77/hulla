@@ -202,6 +202,11 @@
         }
       }
     },
+    "photoVersion": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{12}$",
+      "description": "Names one stored photo (the start of its SHA-256); it changes when the photo does, so clients cache by it (OQ-074)"
+    },
     "profile": {
       "type": "object",
       "additionalProperties": false,
@@ -236,6 +241,14 @@
         "avatar": {
           "type": "string",
           "pattern": "^[a-z0-9_]{1,32}$"
+        },
+        "photo": {
+          "$ref": "#/definitions/photoVersion",
+          "description": "The player's photo, present only for the owner and their friends and only while it is not hidden (OQ-074); fetch it with avatar_photo_get"
+        },
+        "photoHidden": {
+          "type": "boolean",
+          "description": "Owner only: a report hid the photo, so others see the preset face (OQ-074)"
         },
         "frame": {
           "type": "string",
@@ -324,6 +337,42 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 16
+        }
+      }
+    },
+    "avatar_photo_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jpeg", "source"],
+      "description": "Sets the caller's photo: a square JPEG of at most 512 px a side and 48 KB, base64 encoded (OQ-074)",
+      "properties": {
+        "jpeg": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 65536,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+        },
+        "source": {
+          "title": "AvatarPhotoSource",
+          "type": "string",
+          "enum": ["upload", "facebook", "google"]
+        }
+      }
+    },
+    "avatar_photo_get": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["userIds"],
+      "description": "Asks for players' photos; the answer holds only those the caller may see (the owner, friends, the same private room)",
+      "properties": {
+        "userIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.json#/definitions/playerId"
+          }
         }
       }
     }

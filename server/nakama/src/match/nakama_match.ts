@@ -12,6 +12,7 @@ import {
   withSeasonRound,
 } from "../services/achievements";
 import { emitAnalyticsSafely } from "../services/analytics";
+import { nkPhotoStore, shownVersion } from "../services/avatar_photos";
 import { equippedFor, nkCatalogStore, ownedEmotePacks } from "../services/catalog";
 import { clientTooOld, nkConfigStore } from "../services/config";
 import { postCoinsEarned, postRoundPoints } from "../services/leaderboards";
@@ -41,7 +42,13 @@ import { nkSocialStore, recordRecentPlayers } from "../services/social";
 import { payWelcome } from "../services/welcome";
 
 import { analyticsFromBatch, type TableEvent } from "./analytics";
-import { fillSeatAvatars, needsSeatAvatars, pickSeatAvatar } from "./avatars";
+import {
+  fillSeatAvatars,
+  fillSeatPhotos,
+  needsSeatAvatars,
+  pickSeatAvatar,
+  seatPhoto,
+} from "./avatars";
 import { tableCore, type PresenceInfo, type TableCore } from "./table_core";
 import { DEFAULT_TABLE_CONFIG } from "./types";
 import { freeSeat, occupiedSeats, spectatorCount, tableStatus } from "./view";
@@ -632,6 +639,24 @@ export function tableMatchHandler(
     }
   };
 
+  /** Shown photo versions for these players (OQ-074); empty when they cannot be read. */
+  const shownPhotos = (
+    nk: nkruntime.Nakama,
+    logger: nkruntime.Logger,
+    userIds: readonly string[],
+  ): ReadonlyMap<string, string> => {
+    const out = new Map<string, string>();
+    try {
+      for (const [id, photo] of nkPhotoStore(nk).readMany(userIds)) {
+        const version = shownVersion(photo);
+        if (version !== null) out.set(id, version);
+      }
+    } catch (error: unknown) {
+      log.warn(logger, "photos not read", { error: String(error) });
+    }
+    return out;
+  };
+
   /** The avatar a player chose on their profile, or null when it cannot be read. */
   const ownAvatar = (
     nk: nkruntime.Nakama,
@@ -715,6 +740,11 @@ export function tableMatchHandler(
             ownAvatar(nk, logger, presence.userId),
           );
         }
+        const photo =
+          state.mode === "private"
+            ? (shownPhotos(nk, logger, [presence.userId]).get(presence.userId) ?? null)
+            : null;
+        slot.photo = seatPhoto(state.mode, { ...slot, playerId: presence.userId }, photo);
       }
       const batch = coreFor(ctx, nk, logger, state.gameId).join(state, presences.map(info), now);
       presenceSync(
@@ -758,12 +788,17 @@ export function tableMatchHandler(
       const now = Date.now();
       const senders = messages.map((m) => m.sender);
       // A spectator seated by the host or at a round end gets an avatar before the next broadcast.
-      if (needsSeatAvatars(state))
+      if (needsSeatAvatars(state)) {
         fillSeatAvatars(state, (userId) => ownAvatar(nk, logger, userId));
+        fillSeatPhotos(state, (ids) => shownPhotos(nk, logger, ids));
+      }
       let end = false;
       for (const message of messages) {
-        if (typeByOpcode[message.opCode] === "start_round")
+        if (typeByOpcode[message.opCode] === "start_round") {
           refreshCosmetics(nk, logger, state, null);
+          // A photo set or hidden since the last round shows from this one.
+          fillSeatPhotos(state, (ids) => shownPhotos(nk, logger, ids));
+        }
         try {
           // A kicked player or removed watcher leaves the state in the same callback; their
           // socket must still be found to drop it.

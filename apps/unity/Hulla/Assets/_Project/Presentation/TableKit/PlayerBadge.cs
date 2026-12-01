@@ -1,3 +1,4 @@
+using Hulla.Application.Social;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -63,14 +64,14 @@ namespace Hulla.Presentation.TableKit
         /// <param name="turn">It is this player's turn: the ring lights up.</param>
         /// <param name="leader">This player leads the trick: the crown (GDD 14.5).</param>
         /// <param name="state">A line under the name, such as "Out · watching" once the hand is empty (R25).</param>
-        public void Show(string name, string? avatar, bool me, bool turn, bool leader = false, string state = "")
+        public void Show(string name, string? avatar, bool me, bool turn, bool leader = false, string state = "", PhotoRef? photo = null)
         {
             _name.text = name;
             _state.text = state;
             _state.style.display = state.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
             _state.EnableInClassList("seat__state--out", state.Length > 0);
             EnableInClassList("seat--out", state.Length > 0);
-            AvatarArt.Apply(_avatar, _initial, avatar, name);
+            AvatarArt.Apply(_avatar, _initial, avatar, name, photo);
             _you.style.display = me ? DisplayStyle.Flex : DisplayStyle.None;
             _crown.style.display = leader ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList("seat--me", me);

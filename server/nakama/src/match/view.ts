@@ -110,6 +110,7 @@ function seatPayload(slot: SeatSlot, index: number): SeatPayload {
     mic: slot.mic,
     party: slot.party,
     avatar: slot.avatar,
+    ...(typeof slot.photo === "string" && !slot.bot ? { photo: slot.photo } : {}),
     cosmetics: slot.cosmetics,
     ...(slot.bot ? { bot: true } : {}),
   };

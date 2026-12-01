@@ -62,6 +62,7 @@ From `docs/legal/data-inventory.md`. Data is encrypted in transit: yes. Users ca
 | User ids (account id, sign-in ids) | Yes | Yes (ad networks get the Hulla id for rewarded ads) | No | App functionality, account management, advertising |
 | Phone number | Yes | Yes (Meta, Twilio, to send codes) | Yes | Account management |
 | Other info: age (asked at first launch) | Yes | No | No | App functionality (age limits) |
+| Photos (one profile picture, if the player picks one) | Yes | No | Yes | App functionality |
 | In-app messages (text chat) | Yes | No | Yes | App functionality, safety |
 | Audio (voice chat) | No (not stored; live only) | — | — | — |
 | Contacts | Yes (hashed and matched, not stored) | No | Yes | App functionality (find friends) |
@@ -74,7 +75,7 @@ Families policy: not enrolled; target audience 13 and over, not designed for chi
 ## App Store privacy labels
 
 - **Data used to track you:** advertising data and device id, only after the tracking prompt (ATT) is allowed.
-- **Data linked to you:** contact info (phone number, if linked), user content (chat, gameplay), identifiers (user id, device id), purchases, other data (age, asked at first launch).
+- **Data linked to you:** contact info (phone number, if linked), user content (chat, gameplay, a profile photo if picked), identifiers (user id, device id), purchases, other data (age, asked at first launch).
 - **Data not linked to you:** usage data and diagnostics (analytics and crash reports carry no user id; Amplitude gets a random per-install id).
 - Account deletion: in the app, Settings > Account > Delete account.
 

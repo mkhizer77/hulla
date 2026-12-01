@@ -43,6 +43,25 @@ export function base64(bytes: Uint8Array): string {
   return out;
 }
 
+/** Standard base64 back to bytes; null for anything but the padded standard alphabet. */
+export function fromBase64(text: string): Uint8Array | null {
+  if (text.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(text)) return null;
+  const pad = text.endsWith("==") ? 2 : text.endsWith("=") ? 1 : 0;
+  const out = new Uint8Array((text.length / 4) * 3 - pad);
+  let o = 0;
+  for (let i = 0; i < text.length; i += 4) {
+    let triple = 0;
+    for (let j = 0; j < 4; j += 1) {
+      const ch = text.charAt(i + j);
+      triple = (triple << 6) | (ch === "=" ? 0 : BASE64.indexOf(ch));
+    }
+    if (o < out.length) out[o++] = (triple >>> 16) & 255;
+    if (o < out.length) out[o++] = (triple >>> 8) & 255;
+    if (o < out.length) out[o++] = triple & 255;
+  }
+  return out;
+}
+
 /** Base64 with the URL alphabet and no padding (RFC 4648 §5), as JWTs use. */
 export function base64Url(bytes: Uint8Array): string {
   return base64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

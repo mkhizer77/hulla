@@ -50,6 +50,7 @@
     "com.unity.render-pipelines.universal": "17.4.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.ugui": "2.0.0",
+    "com.yasirkula.nativegallery": "https://github.com/yasirkula/UnityNativeGallery.git#v1.9.5",
     "io.livekit.livekit-sdk": "2.1.0"
   },
   "scopedRegistries": [

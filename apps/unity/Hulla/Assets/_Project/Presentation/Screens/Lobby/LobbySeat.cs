@@ -108,11 +108,11 @@ namespace Hulla.Presentation.Screens.Lobby
 
         public string Tag => _tag.style.display == DisplayStyle.None ? "" : _tag.text;
 
-        public void Show(string name, bool host, bool ready, string? avatar, bool me, bool bot = false, bool partner = false)
+        public void Show(string name, bool host, bool ready, string? avatar, bool me, bool bot = false, bool partner = false, Hulla.Application.Social.PhotoRef? photo = null)
         {
             EnableInClassList("lobby__seat--empty", false);
             EnableInClassList("lobby__seat--me", me);
-            AvatarArt.Apply(_avatar, _initial, avatar, name);
+            AvatarArt.Apply(_avatar, _initial, avatar, name, photo);
             _name.text = me ? UiText.You : name;
             // The Host tag says who hosts; a crown over the rug read as part of the table (UI audit, 1 Dec).
             _crown.style.display = DisplayStyle.None;
