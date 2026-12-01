@@ -1062,10 +1062,15 @@ namespace Hulla.Protocol
     }
 
     /// <summary>
-    /// Nothing for the caller's own profile; a userId or a handle for someone else's
+    /// Nothing for the caller's own profile; a userId, a handle or a friend code (from a
+    /// referral link) for someone else's
     /// </summary>
     public partial class ProfileGet
     {
+        [JsonProperty("friendCode", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonConverter(typeof(AmbitiousMinMaxLengthCheckConverter))]
+        public string? FriendCode { get; set; }
+
         [JsonProperty("handle", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
         public string? Handle { get; set; }
 
@@ -3436,6 +3441,34 @@ namespace Hulla.Protocol
         }
 
         public static readonly VisibilityConverter Singleton = new VisibilityConverter();
+    }
+
+    internal class AmbitiousMinMaxLengthCheckConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(string);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            var value = serializer.Deserialize<string>(reader);
+            if (value.Length >= 1 && value.Length <= 16)
+            {
+                return value;
+            }
+            throw new Exception("Cannot unmarshal type string");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            var value = (string)untypedValue;
+            if (value.Length >= 1 && value.Length <= 16)
+            {
+                serializer.Serialize(writer, value);
+                return;
+            }
+            throw new Exception("Cannot marshal type string");
+        }
+
+        public static readonly AmbitiousMinMaxLengthCheckConverter Singleton = new AmbitiousMinMaxLengthCheckConverter();
     }
 
     internal class PushRouteConverter : JsonConverter

@@ -82,9 +82,16 @@ namespace Hulla.Application.ViewModels
         /// <summary>The table found is the one with bots (for the search's analytics outcome).</summary>
         public bool WithBots { get; private set; }
 
+        /// <summary>The Rung rule set searched for ("rung", "courtPiece" or "hokm").</summary>
+        public string RungPreset { get; private set; } = "rung";
+
         /// <summary>A Rung search: four seats only, then a table with bots after 15 s.</summary>
-        public async Awaitable StartRungAsync(CancellationToken cancellation)
+        public Awaitable StartRungAsync(CancellationToken cancellation) => StartRungAsync(RungPreset, cancellation);
+
+        /// <summary>A Rung search for the rule set picked on Rung's page; the bots' table plays it too.</summary>
+        public async Awaitable StartRungAsync(string preset, CancellationToken cancellation)
         {
+            RungPreset = preset;
             Game = "rung";
             Ranked = false;
             WithBots = false;
@@ -94,7 +101,7 @@ namespace Hulla.Application.ViewModels
             _cancellation = cancellation;
             Current = Stage.Strict;
             Changed?.Invoke();
-            var started = await _matchmaker.SearchRungAsync(cancellation);
+            var started = await _matchmaker.SearchRungAsync(preset, cancellation);
             if (!started.IsOk && Current == Stage.Strict)
             {
                 Fail(started.Error.Code);
@@ -218,7 +225,7 @@ namespace Hulla.Application.ViewModels
             }
 
             var again = Ranked ? await _matchmaker.SearchRankedAsync(Band, cancellation)
-                : Game == "rung" ? await _matchmaker.SearchRungAsync(cancellation)
+                : Game == "rung" ? await _matchmaker.SearchRungAsync(RungPreset, cancellation)
                 : await _matchmaker.SearchAsync(Seats, Current != Stage.Strict, cancellation);
             if (!again.IsOk && Searching)
             {
@@ -294,7 +301,9 @@ namespace Hulla.Application.ViewModels
             Current = Stage.Bots;
             Changed?.Invoke();
             await _matchmaker.CancelAsync();
-            var table = await _matchmaker.BotTableAsync(Seats, Game, _cancellation);
+            var table = Game == "rung"
+                ? await _matchmaker.BotTableAsync(Seats, Game, RungPreset, _cancellation)
+                : await _matchmaker.BotTableAsync(Seats, Game, _cancellation);
             if (Current != Stage.Bots)
             {
                 return;

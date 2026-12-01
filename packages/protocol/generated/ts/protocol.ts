@@ -433,7 +433,7 @@ export interface ProfilePrivacy1 {
   visibility: "everyone" | "friends";
 }
 /**
- * Nothing for the caller's own profile; a userId or a handle for someone else's
+ * Nothing for the caller's own profile; a userId, a handle or a friend code (from a referral link) for someone else's
  */
 export interface ProfileGet {
   /**
@@ -441,6 +441,7 @@ export interface ProfileGet {
    */
   userId?: string;
   handle?: string;
+  friendCode?: string;
 }
 /**
  * The data block of every push; values are strings as FCM requires. The title and body travel as localisation keys (push.<type>.title, push.<type>.body) with their arguments, so the device renders them in its own language.
