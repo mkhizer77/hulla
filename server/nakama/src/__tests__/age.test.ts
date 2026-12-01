@@ -2,7 +2,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { rpcAgeGet, rpcAgeSet } from "../rpc/age";
 import { voiceToken } from "../rpc/voice_token";
-import { AGE_COLLECTION, AGE_KEY, checkBirthYear, limitsFor, youngestAge } from "../services/age";
+import {
+  AGE_COLLECTION,
+  AGE_KEY,
+  ageNow,
+  checkAge,
+  checkBirthYear,
+  fullYearsSince,
+  limitsFor,
+  youngestAge,
+} from "../services/age";
 
 import { fakeLogger, memoryNk } from "./fake-nk";
 
@@ -102,6 +111,51 @@ describe("age_set and age_get", () => {
       error: { code: "table.not_authorised" },
     });
     expect(set(m, "u2", {})).toMatchObject({ ok: false, error: { code: "table.invalid_payload" } });
+  });
+});
+
+describe("age_set with an age (OQ-076)", () => {
+  it("applies the limits to exactly the age given, never an older one", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    const m = memoryNk();
+    expect(set(m, "a17", { age: 17 })).toMatchObject({
+      ok: true,
+      strangersLocked: false,
+      personalisedAds: false,
+    });
+    expect(set(m, "a15", { age: 15 })).toMatchObject({ ok: true, strangersLocked: true });
+    expect(set(m, "a13", { age: 13 })).toMatchObject({ ok: true, strangersLocked: true });
+    expect(set(m, "a18", { age: 18 })).toMatchObject({ ok: true, personalisedAds: true });
+    const [stored] = m.nk.storageRead([
+      { collection: AGE_COLLECTION, key: AGE_KEY, userId: "a17" },
+    ]);
+    expect(stored?.value).toMatchObject({ age: 17, setTs: NOW, birthYear: 2009 });
+  });
+
+  it("refuses under 13 and nonsense, and a different age later", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    const m = memoryNk();
+    expect(set(m, "kid", { age: 12 })).toMatchObject({ error: { code: "profile.too_young" } });
+    expect(get(m, "kid")).toMatchObject({ known: false });
+    expect(set(m, "x", { age: 0 })).toMatchObject({ error: { code: "table.invalid_payload" } });
+    expect(set(m, "x", { age: 100 })).toMatchObject({ error: { code: "table.invalid_payload" } });
+    expect(set(m, "x", { age: "20" })).toMatchObject({ error: { code: "table.invalid_payload" } });
+    expect(set(m, "u", { age: 16 })).toMatchObject({ ok: true });
+    expect(set(m, "u", { age: 16 })).toMatchObject({ ok: true });
+    expect(set(m, "u", { age: 19 })).toMatchObject({ error: { code: "profile.age_locked" } });
+  });
+
+  it("counts one more year on each anniversary of the answer, not on 1 January", () => {
+    const record = { birthYear: 2009, setTs: NOW, age: 17 };
+    expect(ageNow(record, Date.UTC(2027, 0, 2))).toBe(17);
+    expect(ageNow(record, Date.UTC(2027, 10, 8))).toBe(17);
+    expect(ageNow(record, Date.UTC(2027, 10, 9))).toBe(18);
+    expect(limitsFor(record, Date.UTC(2027, 5, 1)).personalisedAds).toBe(false);
+    expect(limitsFor(record, Date.UTC(2027, 10, 9)).personalisedAds).toBe(true);
+    expect(fullYearsSince(NOW, NOW - 1)).toBe(0);
+    expect(checkAge(13)).toEqual({ ok: true, age: 13 });
   });
 });
 

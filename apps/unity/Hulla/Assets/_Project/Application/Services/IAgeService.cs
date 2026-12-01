@@ -4,11 +4,14 @@ using UnityEngine;
 
 namespace Hulla.Application.Services
 {
-    /// <summary>The birth year on the server (GDD 24.6, #87): stored once, server-only, and what it allows.</summary>
+    /// <summary>The age (or an older install's birth year) on the server (GDD 24.6, #87): stored once, server-only, and what it allows.</summary>
     public interface IAgeService
     {
         /// <summary>Sends the year given at first launch; the answer is what the age allows.</summary>
         Awaitable<Result<AgeLimits>> SetAsync(int birthYear, CancellationToken cancellation);
+
+        /// <summary>Sends the age given at first launch (as it stands now); the server applies the limits to exactly that age (OQ-076).</summary>
+        Awaitable<Result<AgeLimits>> SetAgeAsync(int age, CancellationToken cancellation);
     }
 
     /// <summary>What the player's age allows, as the server decides it.</summary>

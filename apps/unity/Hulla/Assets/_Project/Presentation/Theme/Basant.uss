@@ -13707,4 +13707,106 @@
 
 .skin--basant .pass__body .pass__cell {
     width: 156px;
+/* ==================== Audit, 1 Dec: the Rung table catches up with Thulla's ==================== */
+/* Every Rung seat wears its pair's colour, as on the scoreboard and in the lobby: the name plate is
+   tinted and the face has a ring (my pair green, the other pair magenta). My own badge keeps its plate. */
+.skin--basant .seat--team-us .seat__name {
+    -unity-background-image-tint-color: rgb(170, 225, 120);
+}
+
+.skin--basant .seat--team-them .seat__name {
+    -unity-background-image-tint-color: rgb(245, 150, 200);
+}
+
+.skin--basant .seat--team-us .seat__avatar,
+.skin--basant .me-badge.seat--team-us .seat__avatar {
+    border-width: 7px;
+    border-color: rgb(70, 160, 52);
+}
+
+.skin--basant .seat--team-them .seat__avatar {
+    border-width: 7px;
+    border-color: rgb(206, 52, 132);
+}
+
+/* "One more takes the pile" sits under the pile and the bazi score, on a plate, not over the trick. */
+.skin--basant .rung-bar__note {
+    height: 52px;
+    margin-top: 6px;
+    padding: 0 30px;
+    font-size: 28px;
+    color: rgb(74, 30, 14);
+    -unity-text-align: middle-center;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/plate-name.png");
+    -unity-slice-left: 100;
+    -unity-slice-right: 100;
+    -unity-slice-scale: 0.433px;
+}
+
+/* New cards is a full button under the four suits; greyed, with its reason, when this hand can't ask. */
+.skin--basant .rung-ask__buttons > .rung-ask__redeal {
+    width: 88%;
+    margin-top: 14px;
+}
+
+.skin--basant .rung-ask__buttons > .rung-ask__redeal:disabled {
+    opacity: 0.45;
+}
+
+.skin--basant .rung-ask__buttons > .rung-ask__why {
+    width: 88%;
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    white-space: normal;
+    color: rgb(74, 30, 14);
+    -unity-text-align: middle-center;
+}
+
+/* Last trick (both games): a small plate low on the felt, clear of the cards in the trick and above
+   the Rung scoreboard, which covers the rug's bottom edge. */
+.skin--basant .table .felt > .table__last-trick,
+.skin--basant .table .felt > .table__last-trick:hover,
+.skin--basant .table .felt > .table__last-trick:active {
+    position: absolute;
+    left: 50%;
+    bottom: 23%;
+    translate: -50% 0;
+    height: 58px;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0 30px;
+    border-width: 0;
+    border-radius: 0;
+    font-size: 28px;
+    color: rgb(74, 30, 14);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/plate-name.png");
+    -unity-slice-left: 100;
+    -unity-slice-right: 100;
+    -unity-slice-scale: 0.483px;
+}
+
+.skin--basant .table .felt > .table__last-trick:active {
+    scale: 0.96 0.96;
+}
+
+/* The deal result's quiet buttons in an even grid: two to a row, one width, one height. */
+.skin--basant .rung-result__quiet.rung-result__grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: stretch;
+    margin: 10px 20px 0 20px;
+}
+
+.skin--basant .rung-result__grid > .button,
+.skin--basant .rung-result__grid > .button:hover,
+.skin--basant .rung-result__grid > .button:active {
+    width: 47%;
+    min-width: 0;
+    height: 80px;
+    min-height: 0;
+    margin: 6px 1.5%;
+    padding: 0 16px;
+    -unity-text-auto-size: best-fit 22px 32px;
 }

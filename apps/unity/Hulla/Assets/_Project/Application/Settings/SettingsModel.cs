@@ -108,7 +108,21 @@ namespace Hulla.Application.Settings
             set => Set("birth_year", value ?? 0);
         }
 
-        /// <summary>The server has the birth year (age_set answered, or it already had one).</summary>
+        /// <summary>The age from the first-launch question (GDD 24.6, OQ-076); null until it is answered (older installs kept a birth year).</summary>
+        public int? AgeGiven
+        {
+            get => Get("age_given", 0) is var age && age > 0 ? age : (int?)null;
+            set => Set("age_given", value ?? 0);
+        }
+
+        /// <summary>When the age was given, in whole UTC days since 1970, so it grows by a year on each anniversary.</summary>
+        public int AgeGivenDay
+        {
+            get => Get("age_given_day", 0);
+            set => Set("age_given_day", value);
+        }
+
+        /// <summary>The server has the age or birth year (age_set answered, or it already had one).</summary>
         public bool BirthYearSent
         {
             get => Get("birth_year_sent", 0) == 1;

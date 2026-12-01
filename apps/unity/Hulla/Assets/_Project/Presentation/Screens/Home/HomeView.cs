@@ -186,7 +186,7 @@ namespace Hulla.Presentation.Screens.Home
             {
                 if (Page == Rung)
                 {
-                    PlayRung?.Invoke(name, null);
+                    PlayRung?.Invoke(name, RungSet, null);
                     return;
                 }
 
@@ -575,8 +575,11 @@ namespace Hulla.Presentation.Screens.Home
         /// <summary>Raised when a game's page opens or closes, so the shell hides or shows the dock.</summary>
         public event Action<bool>? PageChanged;
 
-        /// <summary>Rung Quick Play from its page (name, server).</summary>
-        public Action<string, string?>? PlayRung { get; set; }
+        /// <summary>Rung Quick Play from its page with the rule set chosen there (name, rule set, server).</summary>
+        public Action<string, string, string?>? PlayRung { get; set; }
+
+        /// <summary>A tap on Rung's "Coming soon" card: ask the server's switches again; null does nothing.</summary>
+        public Action? RetryRung { get; set; }
 
         /// <summary>A private Rung room with the chosen rule set (name, rule set, server).</summary>
         public Action<string, string, string?>? CreateRung { get; set; }
@@ -633,7 +636,11 @@ namespace Hulla.Presentation.Screens.Home
                 if (_rungLive)
                 {
                     OpenPage(Rung);
+                    return;
                 }
+
+                // "Coming soon" is often a server that wasn't reached at launch: a tap asks again.
+                RetryRung?.Invoke();
             };
             var back = root.Q<Button>("page-back");
             back.text = "";
@@ -715,6 +722,15 @@ namespace Hulla.Presentation.Screens.Home
             _page.Q<Label>("page-rule-2").text = Strings.Text(rung ? "rulebook.rung.goal2" : "rulebook.basic2");
             _page.Q<Label>("page-rule-3").text = Strings.Text(rung ? "rulebook.rung.goal3" : "rulebook.basic3");
             PageChanged?.Invoke(true);
+        }
+
+        /// <summary>The open page's numbers again, once the profile has loaded.</summary>
+        public void RefreshNumbers()
+        {
+            if (Page != null)
+            {
+                _pageStats.text = MyNumbers?.Invoke(Page) ?? UiText.YourGameNew;
+            }
         }
 
         public void ClosePage()

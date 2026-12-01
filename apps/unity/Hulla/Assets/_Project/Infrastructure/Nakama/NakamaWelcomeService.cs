@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Hulla.Infrastructure.Nakama
 {
-    /// <summary>tutorial_complete (GDD 17.2).</summary>
+    /// <summary>tutorial_complete (GDD 17.2): each game's tutorial pays its bonus once.</summary>
     public sealed class NakamaWelcomeService : IWelcomeService
     {
         private readonly NakamaConnection _connection;
@@ -17,7 +17,9 @@ namespace Hulla.Infrastructure.Nakama
             _connection = connection;
         }
 
-        public async Awaitable<Result<long>> TutorialCompleteAsync(CancellationToken cancellation)
+        public Awaitable<Result<long>> TutorialCompleteAsync(CancellationToken cancellation) => TutorialCompleteAsync("thulla", cancellation);
+
+        public async Awaitable<Result<long>> TutorialCompleteAsync(string game, CancellationToken cancellation)
         {
             var session = _connection.Session;
             if (session == null)
@@ -27,7 +29,7 @@ namespace Hulla.Infrastructure.Nakama
 
             try
             {
-                var response = await _connection.Client.RpcAsync(session, "tutorial_complete", "{}", null, cancellation);
+                var response = await _connection.Client.RpcAsync(session, "tutorial_complete", new JObject { ["game"] = game }.ToString(Newtonsoft.Json.Formatting.None), null, cancellation);
                 var body = JObject.Parse(response.Payload);
                 return (bool?)body["ok"] == true
                     ? Result<long>.Ok((long?)body["coins"] ?? 0)

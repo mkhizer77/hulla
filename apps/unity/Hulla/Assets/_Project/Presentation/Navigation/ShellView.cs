@@ -301,6 +301,15 @@ namespace Hulla.Presentation.Navigation
         public VisualElement ShowGate(string title, string? picture = null)
         {
             CloseGate();
+            var (overlay, plate) = Gate(title, picture);
+            Root.Add(overlay);
+            Decorate(overlay);
+            return plate;
+        }
+
+        /// <summary>The first-launch plate on its sky, not yet on screen (renders and tests use it too).</summary>
+        public static (VisualElement Overlay, VisualElement Plate) Gate(string title, string? picture = null)
+        {
             var overlay = new VisualElement { name = "shell-gate" };
             overlay.AddToClassList("overlay");
             overlay.AddToClassList("gate");
@@ -319,15 +328,16 @@ namespace Hulla.Presentation.Navigation
             label.AddToClassList("gate__title");
             plate.Add(label);
             overlay.Add(plate);
-            Root.Add(overlay);
-            Decorate(overlay);
-            return plate;
+            return (overlay, plate);
         }
 
         public void CloseGate() => Root.Q("shell-gate")?.RemoveFromHierarchy();
 
         /// <summary>A pill at the top of whatever screen is showing (GDD 14.5: pills, never modals); null hides it.</summary>
-        public void SetBanner(string? text, BannerTone tone = BannerTone.Normal)
+        public void SetBanner(string? text, BannerTone tone = BannerTone.Normal) => SetBanner(text, tone, null);
+
+        /// <summary>A pill that does something when tapped (an invite kept while the player was seated: Join).</summary>
+        public void SetBanner(string? text, BannerTone tone, Action? onTap)
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
             var banner = root.Q<Label>("shell-banner");
@@ -341,9 +351,13 @@ namespace Hulla.Presentation.Navigation
             {
                 banner = new Label { name = "shell-banner" };
                 banner.AddToClassList("banner");
+                var created = banner;
+                created.RegisterCallback<ClickEvent>(_ => (created.userData as Action)?.Invoke());
                 root.Add(banner);
             }
 
+            banner.userData = onTap;
+            banner.EnableInClassList("banner--action", onTap != null);
             banner.text = text;
             banner.EnableInClassList("banner--good", tone == BannerTone.Good);
             banner.EnableInClassList("banner--error", tone == BannerTone.Error);

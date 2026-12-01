@@ -6,7 +6,7 @@ What Hulla collects, where it lives, who gets it and how long it stays (#87, GDD
 |---|---|---|---|---|---|
 | Device id (random GUID, the guest credential) | C `Infrastructure/Nakama/NakamaSessionService.cs` | Nakama user device | — | needed | with the account |
 | Display name, handle, bio, avatar, frame, flag, title, privacy toggles, stats, friend code | profile screens | `profiles`, `friend_codes` (S `services/profiles.ts`) | other players see the public card | bio and flag optional | with the account; the friend code is freed |
-| Birth year | first launch (C `Composition/AppFlow.Age.cs`) | `age/birth_year`, server-only, set once (S `services/age.ts`, `age_set`) | — | needed (age gate) | with the account |
+| Age, the day it was given, approximate birth year | first launch, age question (C `Composition/AppFlow.Age.cs`, sent as `age_set { age }`) | `age/birth_year`, server-only, set once (S `services/age.ts`, `age_set`) | — | needed (age gate) | with the account |
 | Friends, favourites, recent players, mutes, blocks | Friends | Nakama friends, `favourites`, `recent_players`, `mutes`, `blocks` | — | optional | with the account; the id stays in other players' lists until they change |
 | Presence and last seen | sign-in, `presence_set` | `presence` | friends | `privacy.showOnline` | with the account |
 | Phone number | Phone sign-in | only `ph_` + SHA-256(pepper:number) as the custom id (S `services/phone_otp.ts`) | Meta WhatsApp Cloud API, Twilio Verify | optional | unlinked with the account |

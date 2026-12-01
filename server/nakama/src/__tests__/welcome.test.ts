@@ -37,4 +37,30 @@ describe("the first session's one-time rewards (GDD 17.2, OQ-042)", () => {
       ok: false,
     });
   });
+
+  it("Rung's tutorial pays its own one-time reward, once, beside Thulla's", () => {
+    const m = memoryNk();
+    const rung = JSON.stringify({ game: "rung" });
+    const call = (payload?: string): Record<string, unknown> =>
+      JSON.parse(rpcTutorialComplete(ctxFor("u1"), fakeLogger(), m.nk, payload)) as Record<
+        string,
+        unknown
+      >;
+    expect(call(rung)).toEqual({
+      ok: true,
+      applied: true,
+      coins: WELCOME_REWARDS.tutorialRung.coins,
+    });
+    expect(call(rung)).toEqual({ ok: true, applied: false, coins: 0 });
+    expect(call("{}")).toEqual({ ok: true, applied: true, coins: WELCOME_REWARDS.tutorial.coins });
+    expect(call(JSON.stringify({ game: "thulla" }))).toEqual({
+      ok: true,
+      applied: false,
+      coins: 0,
+    });
+    expect(call("not json")).toEqual({ ok: true, applied: false, coins: 0 });
+    expect(m.wallets.get("u1")).toMatchObject({
+      coins: WELCOME_REWARDS.tutorial.coins + WELCOME_REWARDS.tutorialRung.coins,
+    });
+  });
 });

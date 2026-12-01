@@ -51,3 +51,16 @@ export function withPresetSettings(
   const merged = { ...(preset?.settings ?? {}), ...(selection.settings ?? {}) };
   return Object.keys(merged).length === 0 ? selection : { ...selection, settings: merged };
 }
+
+/**
+ * The rule set a Rung Quick Play ticket asked for (Rung design 4): one of Rung's presets, else the
+ * Rung rule set. Tickets name it as the `preset` property and search for it, so a group agrees; a
+ * group that does not (an older client without the property) plays the Rung rule set.
+ */
+export function rungQuickPreset(asked: readonly (string | undefined)[]): Preset["id"] {
+  const ids = new Set<string>(presetsFor("rung").map((p) => p.id));
+  const first = asked[0];
+  return first !== undefined && ids.has(first) && asked.every((p) => p === first)
+    ? (first as Preset["id"])
+    : "rung";
+}

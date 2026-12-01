@@ -110,7 +110,14 @@ namespace Hulla.Presentation.Screens.Leaderboard
 
             if (page.Rows.Count == 0 && !_model.Loading)
             {
-                ListState.Empty(_list, UiText.BoardEmpty, PlayNow == null ? null : UiText.PlayNow, PlayNow);
+                // The way onto the board is the board's own game's (a Rung board counts bazis, not rounds).
+                var empty = _model.Game switch
+                {
+                    Hulla.Application.Progress.GameFilter.Rung => UiText.BoardEmptyRung,
+                    Hulla.Application.Progress.GameFilter.All => UiText.BoardEmptyAll,
+                    _ => UiText.BoardEmpty,
+                };
+                ListState.Empty(_list, empty, PlayNow == null ? null : UiText.PlayNow, PlayNow);
             }
 
             LeaderboardRow? above = null;

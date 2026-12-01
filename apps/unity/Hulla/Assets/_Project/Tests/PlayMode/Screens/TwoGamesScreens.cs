@@ -39,7 +39,7 @@ namespace Hulla.Screens.Tests
             var friends = new HomeFriendsViewModel(new Fakes.Social());
             var home = new HomeView(root, new HomeViewModel(new Fakes.Session(), new Fakes.Gateway()) { LastName = "Khizer" }, null,
                 (name, _) => calls.Created = name, (_, _, _) => { }, (name, seats, _) => calls.QuickPlayed = name + ":" + seats, () => { }, (_, _) => { }, (_, _) => { }, friends, () => { }, TutorialText.HowToPlay);
-            home.PlayRung = (name, _) => calls.RungPlayed = name;
+            home.PlayRung = (name, set, _) => calls.RungPlayed = name + ":" + set;
             home.CreateRung = (name, set, _) => calls.RungCreated = name + ":" + set;
             home.MyNumbers = game => game == HomeView.Rung ? Strings.Format(UiText.YourRung, 12, 58) : Strings.Format(UiText.YourThulla, 142);
             home.RungLive = rungLive;
@@ -155,7 +155,7 @@ namespace Hulla.Screens.Tests
             Assert.AreEqual(Strings.Text("preset.hokm.description"), root.Q<Label>("rung-set-line").text);
             Tap(root.Q<Button>("quick"));
             Tap(root.Q<Button>("create"));
-            Assert.AreEqual("Khizer", calls.RungPlayed);
+            Assert.AreEqual("Khizer:hokm", calls.RungPlayed, "Play now uses the rule set picked on the page");
             Assert.AreEqual("Khizer:hokm", calls.RungCreated);
         }
 
@@ -187,8 +187,25 @@ namespace Hulla.Screens.Tests
             var root = Catalog.Home!.Instantiate();
             var home = NewHome(root, new Calls(), rungLive: false);
             Assert.AreEqual(UiText.ComingSoon, root.Q<Label>("game-rung-players").text);
+            var retried = 0;
+            home.RetryRung = () => retried++;
             Tap(root.Q<Button>("card-rung"));
             Assert.IsNull(home.Page);
+            Assert.AreEqual(1, retried, "a tap on Coming soon asks the server's switches again");
+        }
+
+        [Test]
+        public void APagesNumbersWaitForTheProfileInsteadOfSayingFirstGame()
+        {
+            var root = Catalog.Home!.Instantiate();
+            var home = NewHome(root, new Calls());
+            string? numbers = "";
+            home.MyNumbers = _ => numbers;
+            home.OpenPage(HomeView.Rung);
+            Assert.AreEqual("", root.Q<Label>("page-stats").text, "nothing while the profile loads");
+            numbers = null;
+            home.RefreshNumbers();
+            Assert.AreEqual(UiText.YourGameNew, root.Q<Label>("page-stats").text);
         }
 
         [UnityTest, Explicit]

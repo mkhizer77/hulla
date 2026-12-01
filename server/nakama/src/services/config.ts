@@ -60,6 +60,9 @@ export const DEFAULT_CONFIG: RemoteConfig = {
     looks_test: [{ value: true }],
     // Rung on the Home shelf and in the room's game switch; off until the client has its table.
     rung: [{ value: false }],
+    // A Rung table's invite push uses its own wording (push_table_invite_rung_body). Off until most
+    // installed builds carry that key: older ones would show the bare key (OQ-075).
+    push_rung_invite: [{ value: false }],
   },
   updatedTs: 0,
 };

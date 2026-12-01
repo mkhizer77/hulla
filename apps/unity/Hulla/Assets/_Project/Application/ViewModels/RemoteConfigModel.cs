@@ -44,17 +44,19 @@ namespace Hulla.Application.ViewModels
 
         public bool UpdateRequired => Current.UpdateRequired;
 
-        public async Awaitable RefreshAsync(string clientVersion, string cohort, CancellationToken cancellation)
+        /// <returns>False when the server could not be reached; the last switches stay.</returns>
+        public async Awaitable<bool> RefreshAsync(string clientVersion, string cohort, CancellationToken cancellation)
         {
             var fetched = await _service.FetchAsync(clientVersion, cohort, cancellation);
             if (!fetched.IsOk)
             {
-                return;
+                return false;
             }
 
             Current = fetched.Value;
             Loaded = true;
             Changed?.Invoke();
+            return true;
         }
     }
 }

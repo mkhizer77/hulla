@@ -7,7 +7,7 @@ namespace Hulla.Games.Rung
 {
     /// <summary>
     /// The Rung rulebook (Rung design 2 and 3) in short plain sections: the goal and the pairs (RG1,
-    /// RG24), the deal and the call (RG5 to RG9), following suit and the kaat (RG10 to RG14), the pile
+    /// RG24), the words at the table (rung, sar, kaat, court, goon court, bazi), the deal and the call (RG5 to RG9), following suit and the kaat (RG10 to RG14), the pile
     /// (RG15 to RG20), courts (RG26, RG27, RG31), scoring a bazi (RG32 to RG36), the three rule sets and
     /// what happens on a timeout (RG42, RG43). At a table it closes with that room's rule set.
     /// </summary>
@@ -18,6 +18,8 @@ namespace Hulla.Games.Rung
             var sections = new List<RulebookSection>
             {
                 Section("goal", 3),
+                // The table's words early, so "bazi", "sar" and "kaat" are known before the sections use them.
+                Section("words", 6),
                 Section("deal", 4),
                 Section("play", 4),
                 Section("pile", 5),

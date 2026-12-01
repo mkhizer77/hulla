@@ -30,8 +30,14 @@ namespace Hulla.Application.Services
         /// <summary>A Rung search: exactly four seats; two who queue as a party sit as partners (Rung design 4).</summary>
         Awaitable<Result<bool>> SearchRungAsync(CancellationToken cancellation) => SearchAsync(4, false, cancellation);
 
+        /// <summary>A Rung search for one rule set ("rung", "courtPiece" or "hokm"); the server opens the table with it.</summary>
+        Awaitable<Result<bool>> SearchRungAsync(string preset, CancellationToken cancellation) => SearchRungAsync(cancellation);
+
         /// <summary>A table with bots for the named game ("thulla" or "rung").</summary>
         Awaitable<Result<TableTicket>> BotTableAsync(int seats, string gameId, CancellationToken cancellation) => BotTableAsync(seats, cancellation);
+
+        /// <summary>A table with bots for the named game and rule set (Rung's page picks one).</summary>
+        Awaitable<Result<TableTicket>> BotTableAsync(int seats, string gameId, string? preset, CancellationToken cancellation) => BotTableAsync(seats, gameId, cancellation);
 
         Awaitable CancelAsync();
     }

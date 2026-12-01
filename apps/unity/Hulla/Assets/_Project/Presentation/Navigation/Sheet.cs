@@ -117,6 +117,30 @@ namespace Hulla.Presentation.Navigation
             return button;
         }
 
+        /// <summary>
+        /// One question before an action that can't be taken back (design: Dialogs): the title, an optional
+        /// line, the safe answer left and the action right, red unless <paramref name="kind"/> says otherwise.
+        /// </summary>
+        /// <returns>The sheet's panel.</returns>
+        public static VisualElement Confirm(VisualElement anyInside, string title, string? line, string safe, string act, Action onAct, string kind = "danger")
+        {
+            var panel = Open(anyInside, title);
+            panel.AddToClassList("confirm-sheet");
+            if (!string.IsNullOrEmpty(line))
+            {
+                panel.Add(Line(line!));
+            }
+
+            var answers = Answers(panel);
+            answers.Add(Button(safe, () => Close(panel)));
+            answers.Add(Button(act, () =>
+            {
+                Close(panel);
+                onAct();
+            }, kind));
+            return panel;
+        }
+
         /// <summary>A plain line of text in the sheet.</summary>
         public static Label Line(string text, string? extraClass = null)
         {

@@ -311,7 +311,7 @@
     "profile_get": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Nothing for the caller's own profile; a userId or a handle for someone else's",
+      "description": "Nothing for the caller's own profile; a userId, a handle or a friend code (from a referral link) for someone else's",
       "properties": {
         "userId": {
           "$ref": "../common.json#/definitions/playerId"
@@ -319,6 +319,11 @@
         "handle": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_]{3,16}$"
+        },
+        "friendCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
         }
       }
     }

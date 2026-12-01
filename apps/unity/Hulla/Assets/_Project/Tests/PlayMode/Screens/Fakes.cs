@@ -192,11 +192,21 @@ namespace Hulla.Screens.Tests
 
             public Awaitable<Result<Profile>> ProfileAsync(string userId, CancellationToken c) => MyProfileAsync(c);
 
-            public Awaitable<Result<IReadOnlyList<FriendEntry>>> FriendsAsync(CancellationToken c) => Down ? Done(Result<IReadOnlyList<FriendEntry>>.Fail("social.unavailable")) : NoFriends ? Done(Result<IReadOnlyList<FriendEntry>>.Ok(new List<FriendEntry>())) : Done(Result<IReadOnlyList<FriendEntry>>.Ok(new List<FriendEntry>
-            {
-                new FriendEntry("1", "Ayesha", "ayesha", true, FriendState.Friend, true),
-                new FriendEntry("2", "Sana", "sana", false, FriendState.Received, false),
-            }));
+            /// <summary>Adds an offline friend, for the Invite that goes as a notification.</summary>
+            public bool WithOffline;
+
+            public Awaitable<Result<IReadOnlyList<FriendEntry>>> FriendsAsync(CancellationToken c) => Down ? Done(Result<IReadOnlyList<FriendEntry>>.Fail("social.unavailable")) : NoFriends ? Done(Result<IReadOnlyList<FriendEntry>>.Ok(new List<FriendEntry>())) : Done(Result<IReadOnlyList<FriendEntry>>.Ok(WithOffline
+                ? new List<FriendEntry>
+                {
+                    new FriendEntry("1", "Ayesha", "ayesha", true, FriendState.Friend, true),
+                    new FriendEntry("2", "Sana", "sana", false, FriendState.Received, false),
+                    new FriendEntry("3", "Bilal", "bilal", false, FriendState.Friend, false),
+                }
+                : new List<FriendEntry>
+                {
+                    new FriendEntry("1", "Ayesha", "ayesha", true, FriendState.Friend, true),
+                    new FriendEntry("2", "Sana", "sana", false, FriendState.Received, false),
+                }));
 
             public Awaitable<Result<IReadOnlyList<FriendEntry>>> RecentAsync(CancellationToken c) => Down ? Done(Result<IReadOnlyList<FriendEntry>>.Fail("social.unavailable")) : NoFriends ? Done(Result<IReadOnlyList<FriendEntry>>.Ok(new List<FriendEntry>())) : Done(Result<IReadOnlyList<FriendEntry>>.Ok(new List<FriendEntry> { new FriendEntry("5", "Noor", "noor", false, null, false, 3) }));
 

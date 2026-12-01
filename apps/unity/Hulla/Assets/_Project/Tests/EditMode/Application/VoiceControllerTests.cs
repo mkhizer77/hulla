@@ -293,6 +293,18 @@ namespace Hulla.Application.Tests
         }
 
         [Test]
+        public void AMicThePhoneWontAskForAgainOffersTheAppsSettings()
+        {
+            _voice.AllowMic = false;
+            _controller.ToggleMic();
+            Assert.IsFalse(_controller.MicBlocked, "a plain refusal asks again next time");
+            _voice.MicrophoneBlocked = true;
+            Assert.IsTrue(_controller.MicBlocked);
+            _controller.OpenMicSettings();
+            Assert.AreEqual(1, _voice.SettingsOpened);
+        }
+
+        [Test]
         public void ATokenNearItsEndIsRenewedAndLeavingTheTableLeavesTheChannel()
         {
             Deliver(mics: new[] { 1, 2 });
@@ -436,6 +448,12 @@ namespace Hulla.Application.Tests
             public void FailMic() => MicrophoneFailed?.Invoke();
 
             public Awaitable<bool> AskMicrophoneAsync() => Done(AllowMic);
+
+            public bool MicrophoneBlocked { get; set; }
+
+            public int SettingsOpened { get; private set; }
+
+            public void OpenMicrophoneSettings() => SettingsOpened++;
 
             public Awaitable<Result<bool>> JoinAsync(VoiceTicket ticket, bool publish, CancellationToken cancellation)
             {

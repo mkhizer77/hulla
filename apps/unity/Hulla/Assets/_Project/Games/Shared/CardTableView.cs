@@ -706,7 +706,18 @@ namespace Hulla.Games.Shared
                 Item(SpeakerNote, ToggleVoices);
             }
 
+            if (InviteFromTable != null && _tutorialHeader == null && _client.Model.IsPrivate && _client.Model.Code.Length > 0)
+            {
+                Item(UiText.InviteFriends, InviteFromTable);
+            }
+
             AddMenuItems(Item);
+            if (_tutorialHeader == null && (_client.Model.Commitment.Length > 0 || _client.Model.FairDealCommitted))
+            {
+                // What the ✓ on the code plate means, for anyone who never taps the plate.
+                Item(UiText.FairDealShort, OpenFairDeal);
+            }
+
             if (_openSettings != null)
             {
                 Item(UiText.Settings, _openSettings);
@@ -1103,6 +1114,8 @@ namespace Hulla.Games.Shared
             moreButton.tooltip = UiText.More;
             moreButton.clicked += OpenMenu;
             var plate = root.Q<VisualElement>("info-plate");
+            // The ✓ after the code is the fair deal (ADR-0009): the plate says so and opens it.
+            plate.tooltip = UiText.FairDealCheck;
             plate.RegisterCallback<ClickEvent>(_ => OpenFairDeal());
             _watchCount = root.Q<Label>("watch-count");
             _watchIcon = root.Q<VisualElement>("watch-icon");
@@ -1204,6 +1217,65 @@ namespace Hulla.Games.Shared
 
         /// <summary>After a deal, a game explains the revealed seed itself; true when it did.</summary>
         protected virtual bool ExplainFinishedDeal() => false;
+
+        /// <summary>Shares the room's code from the ⋯ menu so a friend can join (private rooms); null hides it.</summary>
+        public Action? InviteFromTable { get; set; }
+
+        /// <summary>
+        /// "Last trick" on the felt, under the trick; hidden until a trick has ended. Each game fills the
+        /// sheet it opens from what it kept of the trick.
+        /// </summary>
+        protected Button AddLastTrickButton(VisualElement parent, Action open)
+        {
+            var button = new Button(open) { text = UiText.LastTrick, name = "last-trick" };
+            button.AddToClassList("button");
+            button.AddToClassList("button--quiet");
+            button.AddToClassList("button--small");
+            button.AddToClassList("table__last-trick");
+            button.style.display = DisplayStyle.None;
+            parent.Add(button);
+            return button;
+        }
+
+        /// <summary>
+        /// The Last trick sheet: each card with who played it, one card marked (the thulla, the winner)
+        /// with an optional tag over it, then the game's lines about where the trick went.
+        /// </summary>
+        protected void ShowTrickSheet(IReadOnlyList<(string Card, long Seat, string Name)> plays, long? marked, string? tag, IEnumerable<string> lines)
+        {
+            var panel = Hulla.Presentation.Navigation.Sheet.Open(_root, UiText.LastTrick);
+            var row = new VisualElement();
+            row.AddToClassList("last-trick");
+            foreach (var (card, seat, name) in plays)
+            {
+                var cell = new VisualElement();
+                cell.AddToClassList("last-trick__cell");
+                var mark = marked == seat;
+                if (mark && tag != null)
+                {
+                    var label = new Label(tag);
+                    label.AddToClassList("last-trick__tag");
+                    cell.Add(label);
+                }
+
+                var face = new CardElement().Show(card);
+                face.AddToClassList("last-trick__card");
+                face.EnableInClassList("last-trick__card--thulla", mark);
+                cell.Add(face);
+                var who = new Label(seat == _client.Model.MySeat ? UiText.You : name);
+                who.AddToClassList("last-trick__name");
+                cell.Add(who);
+                row.Add(cell);
+            }
+
+            panel.Add(row);
+            foreach (var line in lines)
+            {
+                panel.Add(Hulla.Presentation.Navigation.Sheet.Line(line, "last-trick__line"));
+            }
+
+            Hulla.Presentation.Navigation.Sheet.Answers(panel).Add(Hulla.Presentation.Navigation.Sheet.Button(UiText.Close, () => Hulla.Presentation.Navigation.Sheet.Close(panel), "yes"));
+        }
 
         /// <summary>Add friend on the player sheet for players who are not friends or pending yet.</summary>
         public void UseFriendActions(Func<string, bool> canAdd, Action<string> addFriend)

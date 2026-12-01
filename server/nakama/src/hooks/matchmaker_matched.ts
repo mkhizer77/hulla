@@ -6,6 +6,7 @@ import {
   Xoshiro128StarStar,
 } from "@hulla/shared-ts";
 
+import { rungQuickPreset } from "../content/presets";
 import { log } from "../infra/log";
 import { runtimeFrom, type ServerRuntime } from "../infra/nk";
 import { gameEntry } from "../match/registry";
@@ -66,9 +67,15 @@ export function tableForMatch(deps: MatchmakerDeps, entries: readonly MatchedEnt
     code,
     gameId,
     mode: "public",
-    // Rung's Quick Play is the Rung rule set to five points (Rung design 4); a party of two sits
-    // as partners (the table core seats party members opposite each other).
-    rules: { gameId, preset: gameId === "rung" ? "rung" : "standard" },
+    // Rung's Quick Play plays the rule set picked on Rung's page, the Rung rule set by default (Rung
+    // design 4); a party of two sits as partners (the table core seats party members opposite each other).
+    rules: {
+      gameId,
+      preset:
+        gameId === "rung"
+          ? rungQuickPreset(entries.map((e) => e.properties["preset"]))
+          : "standard",
+    },
     autoStart: { expected: entries.length },
     parties,
   });

@@ -64,4 +64,25 @@ describe("the matchmaker hook", () => {
     tableForMatch(deps, [entry("u1", null, { game: "rung", mode: "ranked" })]);
     expect(params[2]).toMatchObject({ gameId: "rung", mode: "public" });
   });
+
+  it("a Rung group plays the rule set its tickets asked for, the Rung rules when they differ", () => {
+    const params: { rules: { preset?: string } }[] = [];
+    const deps = {
+      runtime: fakeRuntime(),
+      matchCreate: (_m: string, p: unknown) => (params.push(p as never), "m"),
+    };
+    const group = (...presets: (string | undefined)[]): MatchedEntry[] =>
+      presets.map((preset, i) =>
+        entry(
+          `u${String(i)}`,
+          null,
+          preset === undefined ? { game: "rung" } : { game: "rung", preset },
+        ),
+      );
+    tableForMatch(deps, group("hokm", "hokm", "hokm", "hokm"));
+    tableForMatch(deps, group("courtPiece", "courtPiece", "courtPiece", "courtPiece"));
+    tableForMatch(deps, group("rung", undefined, "rung", "rung"));
+    tableForMatch(deps, group("standard", "standard", "standard", "standard"));
+    expect(params.map((p) => p.rules.preset)).toEqual(["hokm", "courtPiece", "rung", "rung"]);
+  });
 });

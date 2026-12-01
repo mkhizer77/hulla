@@ -680,7 +680,74 @@ namespace Hulla.Presentation.Text
 
         public static string AgeInvalid => Strings.Text("age.invalid");
 
+        public static string AgeConfirm => Strings.Text("age.confirm");
+
+        public static string AgeConfirmYes => Strings.Text("age.confirm_yes");
+
+        public static string AgeChange => Strings.Text("age.change");
+
         public static string AgePlaceholder => Strings.Text("age.placeholder");
+
+        public static string ServerUnreachable => Strings.Text("ui.server_unreachable");
+
+        /// <summary>{0} the friend's name.</summary>
+        public static string InviteSentNotice => Strings.Text("ui.invite_sent_notice");
+
+        /// <summary>{0} the friend's name.</summary>
+        public static string InviteSentOffline => Strings.Text("ui.invite_sent_offline");
+
+        /// <summary>{0} the friend's name, {1} why it didn't go.</summary>
+        public static string InviteNotSentNotice => Strings.Text("ui.invite_not_sent_notice");
+
+        public static string InviteByNotification => Strings.Text("ui.invite_by_notification");
+
+        /// <summary>{0} the friend's name.</summary>
+        public static string RemoveFriendAsk => Strings.Text("ui.remove_friend_ask");
+
+        /// <summary>{0} the player's name.</summary>
+        public static string BlockAsk => Strings.Text("ui.block_ask");
+
+        public static string BlockAskLine => Strings.Text("ui.block_ask_line");
+
+        /// <summary>{0} the game's name.</summary>
+        public static string SwitchRoomAsk => Strings.Text("ui.switch_room_ask");
+
+        public static string SwitchRoomLine => Strings.Text("ui.switch_room_line");
+
+        /// <summary>{0} the game's name.</summary>
+        public static string SwitchRoomTo => Strings.Text("ui.switch_room_to");
+
+        /// <summary>{0} the bot's name.</summary>
+        public static string RemoveBotAsk => Strings.Text("ui.remove_bot_ask");
+
+        public static string RemoveBot => Strings.Text("rung.remove_bot");
+
+        public static string SwitchMidBaziAsk => Strings.Text("ui.switch_mid_bazi_ask");
+
+        public static string LeaveMidBaziAsk => Strings.Text("ui.leave_mid_bazi_ask");
+
+        public static string MidBaziLine => Strings.Text("ui.mid_bazi_line");
+
+        /// <summary>{0} inviter's name, {1} room code.</summary>
+        public static string HeldInvite => Strings.Text("ui.held_invite");
+
+        /// <summary>{0} room code.</summary>
+        public static string HeldInviteLink => Strings.Text("ui.held_invite_link");
+
+        public static string RungShowRules => Strings.Text("ui.rung_show_rules");
+
+        public static string RungTutorialOffer => Strings.Text("ui.rung_tutorial_offer");
+
+        public static string HowToPlayWhich => Strings.Text("ui.how_to_play_which");
+
+        public static string BoardEmptyRung => Strings.Text("ui.board_empty_rung");
+
+        public static string BoardEmptyAll => Strings.Text("ui.board_empty_all");
+
+        /// <summary>{0} the app version.</summary>
+        public static string VersionOnly => Strings.Text("ui.version_only");
+
+        public static string VoiceBlocked => Strings.Text("ui.voice.blocked");
 
         public static string AgeBlocked => Strings.Text("age.blocked");
 
@@ -767,6 +834,9 @@ namespace Hulla.Presentation.Text
 
         /// <summary>{0} inviter's name, {1} room code.</summary>
         public static string InviteReceived => Strings.Text("ui.invite_received");
+        public static string InviteReceivedRung => Strings.Text("ui.invite_received_rung");
+        /// <summary>"Switch to {0}", a game's name: the host's move to the other game from either game's results.</summary>
+        public static string SwitchToGame => Strings.Text("rung.switch_to");
         public static string InviteLinkWhileSeated => Strings.Text("ui.invite_link_while_seated");
         public static string ReferralWhileSeated => Strings.Text("ui.referral_while_seated");
 
@@ -948,6 +1018,7 @@ namespace Hulla.Presentation.Text
 
         /// <summary>The bilingual invite (GDD 10.5) with the code and the link that opens the app at the table.</summary>
         public static string ShareText => Strings.Text("ui.share_text");
+        public static string ShareTextRung => Strings.Text("ui.share_text_rung");
 
         public static string ShareFriendText => Strings.Text("ui.share_friend_text");
         public static string Friends => Strings.Text("ui.friends");

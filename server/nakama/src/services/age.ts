@@ -16,14 +16,56 @@ export const ADULT_AGE = 18;
 
 const EARLIEST_YEAR = 1900;
 
+/**
+ * What the player told us. New clients ask "How old are you?" and send `age`: the record keeps that
+ * age and when it was given (`setTs`), and the player counts as that age plus each full year since,
+ * so the count is never older than the player can be. `birthYear` is then only an approximation
+ * (the year given minus the age) kept for older readers. Older clients send a birth year, counted
+ * as the youngest age it allows (OQ-076).
+ */
 export interface AgeRecord {
   readonly birthYear: number;
   readonly setTs: number;
+  readonly age?: number;
 }
 
 /** The youngest the player can be in the year of `nowMs`. */
 export function youngestAge(birthYear: number, nowMs: number): number {
   return new Date(nowMs).getUTCFullYear() - birthYear - 1;
+}
+
+/** Full years from `fromMs` to `nowMs`, by the UTC calendar (a birthday-style count). */
+export function fullYearsSince(fromMs: number, nowMs: number): number {
+  const from = new Date(fromMs);
+  const now = new Date(nowMs);
+  let years = now.getUTCFullYear() - from.getUTCFullYear();
+  const beforeAnniversary =
+    now.getUTCMonth() < from.getUTCMonth() ||
+    (now.getUTCMonth() === from.getUTCMonth() && now.getUTCDate() < from.getUTCDate());
+  if (beforeAnniversary) years -= 1;
+  return Math.max(0, years);
+}
+
+/** The age the rules use now: the given age plus full years since, else the youngest a birth year allows. */
+export function ageNow(record: AgeRecord, nowMs: number): number {
+  return typeof record.age === "number"
+    ? record.age + fullYearsSince(record.setTs, nowMs)
+    : youngestAge(record.birthYear, nowMs);
+}
+
+/** The oldest age the question takes (two digits). */
+const OLDEST_AGE = 99;
+
+export type AgeCheck =
+  | { readonly ok: true; readonly age: number }
+  | { readonly ok: false; readonly reason: "age" | "too_young" };
+
+export function checkAge(value: unknown): AgeCheck {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > OLDEST_AGE) {
+    return { ok: false, reason: "age" };
+  }
+  if (value < MINIMUM_AGE) return { ok: false, reason: "too_young" };
+  return { ok: true, age: value };
 }
 
 export type BirthYearCheck =
@@ -55,7 +97,7 @@ export interface AgeLimits {
 
 export function limitsFor(record: AgeRecord | null, nowMs: number): AgeLimits {
   if (record === null) return { known: false, strangersLocked: true, personalisedAds: false };
-  const age = youngestAge(record.birthYear, nowMs);
+  const age = ageNow(record, nowMs);
   return {
     known: true,
     strangersLocked: age < STRANGER_CHAT_AGE,
@@ -73,9 +115,11 @@ export function nkAgeStore(nk: nkruntime.Nakama): AgeStore {
     read(userId) {
       const [object] = nk.storageRead([{ collection: AGE_COLLECTION, key: AGE_KEY, userId }]);
       const value = object?.value as Partial<AgeRecord> | undefined;
-      return typeof value?.birthYear === "number"
-        ? { birthYear: value.birthYear, setTs: typeof value.setTs === "number" ? value.setTs : 0 }
-        : null;
+      if (typeof value?.birthYear !== "number") return null;
+      const setTs = typeof value.setTs === "number" ? value.setTs : 0;
+      return typeof value.age === "number"
+        ? { birthYear: value.birthYear, setTs, age: value.age }
+        : { birthYear: value.birthYear, setTs };
     },
     write(userId, record) {
       nk.storageWrite([

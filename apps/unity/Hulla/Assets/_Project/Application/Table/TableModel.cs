@@ -202,6 +202,15 @@ namespace Hulla.Application.Table
 
         public RoundEnd? LastResult { get; private set; }
 
+        private readonly Dictionary<string, int> _bhabhiTally = new Dictionary<string, int>();
+        private readonly HashSet<string> _talliedRounds = new HashSet<string>();
+
+        /// <summary>Thulla rounds finished at this table while this client has been here (the Score sheet).</summary>
+        public int ThullaRoundsPlayed { get; private set; }
+
+        /// <summary>How often the player was the Bhabhi at this table; it lasts through the lobby and a rejoin.</summary>
+        public int BhabhiCount(string playerId) => _bhabhiTally.TryGetValue(playerId, out var count) ? count : 0;
+
         public string? LastErrorCode { get; private set; }
 
         public string? PendingCard { get; private set; }
@@ -295,6 +304,7 @@ namespace Hulla.Application.Table
                     break;
                 case RoundEnd end:
                     PendingAsk = null;
+                    TallyRound(end);
                     LastResult = end;
                     InRound = false;
                     TurnSeat = null;
@@ -341,6 +351,58 @@ namespace Hulla.Application.Table
             }
 
             Raise();
+        }
+
+        /// <summary>One Thulla round's Bhabhi, counted once by round id.</summary>
+        private void TallyRound(RoundEnd end)
+        {
+            if (IsRung || string.IsNullOrEmpty(end.RoundId) || !_talliedRounds.Add(end.RoundId))
+            {
+                return;
+            }
+
+            ThullaRoundsPlayed++;
+            if (end.BhabhiSeat >= 0 && end.BhabhiSeat < _seats.Count && _seats[(int)end.BhabhiSeat].PlayerId is string id)
+            {
+                _bhabhiTally[id] = BhabhiCount(id) + 1;
+            }
+        }
+
+        /// <summary>
+        /// A table joined or rejoined part way through: the server's series has more rounds than this client
+        /// saw, so its Bhabhi counts (one per dealt seat, in seat order) take over.
+        /// </summary>
+        private void SeedTally(SeriesState? series)
+        {
+            if (series == null || series.RoundsPlayed <= ThullaRoundsPlayed || series.LoserTally == null)
+            {
+                return;
+            }
+
+            var players = new List<string>();
+            foreach (var seat in _seats)
+            {
+                if (seat.PlayerId != null)
+                {
+                    players.Add(seat.PlayerId);
+                }
+            }
+
+            if (players.Count != series.LoserTally.Count)
+            {
+                return;
+            }
+
+            _bhabhiTally.Clear();
+            for (var i = 0; i < players.Count; i++)
+            {
+                if (series.LoserTally[i] > 0)
+                {
+                    _bhabhiTally[players[i]] = (int)series.LoserTally[i];
+                }
+            }
+
+            ThullaRoundsPlayed = (int)series.RoundsPlayed;
         }
 
         /// <summary>True when the events cannot rebuild this client's hand and a snapshot is needed.</summary>
@@ -402,6 +464,7 @@ namespace Hulla.Application.Table
             }
 
             Rung.Reset();
+            SeedTally(state.Series);
             var round = state.Round;
             PendingCard = null;
             if (round == null)

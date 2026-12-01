@@ -62,6 +62,29 @@ namespace Hulla.Infrastructure.Voice
 
         public event Action? MicrophoneFailed;
 
+        private bool _microphoneBlocked;
+
+        public bool MicrophoneBlocked => _microphoneBlocked && !MicrophoneAllowed();
+
+        public void OpenMicrophoneSettings()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+                using var uriClass = new AndroidJavaClass("android.net.Uri");
+                using var uri = uriClass.CallStatic<AndroidJavaObject>("fromParts", "package", activity.Call<string>("getPackageName"), null);
+                using var intent = new AndroidJavaObject("android.content.Intent", "android.settings.APPLICATION_DETAILS_SETTINGS", uri);
+                activity.Call("startActivity", intent);
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"voice: could not open the app's settings: {error.Message}");
+            }
+#endif
+        }
+
         public async Awaitable<bool> AskMicrophoneAsync()
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -72,8 +95,18 @@ namespace Hulla.Infrastructure.Voice
 
             var answer = new AwaitableCompletionSource<bool>();
             var callbacks = new UnityEngine.Android.PermissionCallbacks();
-            callbacks.PermissionGranted += _ => answer.TrySetResult(true);
+            callbacks.PermissionGranted += _ =>
+            {
+                _microphoneBlocked = false;
+                answer.TrySetResult(true);
+            };
             callbacks.PermissionDenied += _ => answer.TrySetResult(false);
+            // After "Don't ask again" Android answers at once without asking: only Settings can allow it.
+            callbacks.PermissionDeniedAndDontAskAgain += _ =>
+            {
+                _microphoneBlocked = true;
+                answer.TrySetResult(false);
+            };
             UnityEngine.Android.Permission.RequestUserPermission(UnityEngine.Android.Permission.Microphone, callbacks);
             return await answer.Awaitable;
 #elif (UNITY_IOS || UNITY_STANDALONE_OSX) && !UNITY_EDITOR
