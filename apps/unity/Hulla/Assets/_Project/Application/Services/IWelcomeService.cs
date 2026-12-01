@@ -9,5 +9,8 @@ namespace Hulla.Application.Services
     {
         /// <summary>Reports the finished tutorial; the coins paid now, 0 when it was paid before.</summary>
         Awaitable<Result<long>> TutorialCompleteAsync(CancellationToken cancellation);
+
+        /// <summary>Reports a game's finished tutorial ("thulla" or "rung"); each pays once per account.</summary>
+        Awaitable<Result<long>> TutorialCompleteAsync(string game, CancellationToken cancellation);
     }
 }

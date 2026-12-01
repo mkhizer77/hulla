@@ -34,6 +34,7 @@ namespace Hulla.Presentation.Text
         {
             "push_table_invite_title",
             "push_table_invite_body",
+            "push_table_invite_rung_body",
             "push_friend_request_title",
             "push_friend_request_body",
             "push_friend_online_title",

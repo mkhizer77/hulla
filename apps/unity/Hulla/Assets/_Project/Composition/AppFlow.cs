@@ -254,7 +254,9 @@ namespace Hulla.Composition
             }
 
             var (from, code, _) = invite.Value;
-            var text = Strings.Format(UiText.InviteReceived, from, code);
+            // The invite names the game: a Rung table says Rung.
+            var rungInvite = Hulla.Infrastructure.Nakama.ServerNotices.InviteGame(content) == "rung";
+            var text = Strings.Format(rungInvite ? UiText.InviteReceivedRung : UiText.InviteReceived, from, code);
             if (_screen == Screen.Table || _screen == Screen.Lobby)
             {
                 _shell.SetBanner(text);
@@ -1163,6 +1165,11 @@ namespace Hulla.Composition
             {
                 PayTutorial();
             }
+
+            if (_app.Store.GetInt(RungTutorialBonusDueKey, 0) == 1)
+            {
+                PayTutorial(RungGame);
+            }
         }
 
         /// <summary>
@@ -2051,7 +2058,7 @@ namespace Hulla.Composition
             _shell.HideNav();
             if (wanted == Screen.Lobby)
             {
-                _lobbyView = new LobbyView(_shell.Show(_shell.Catalog.Lobby), client, () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Leave, code => ShareCode(code), text => _app.TableChat.SendAsync(text, _app.Lifetime), () => client.Model.IsRung ? Hulla.Games.Rung.RungRulesEditor.Summary(client.Model) : ThullaRulesEditor.Summary(client.Model, _app.Presets), () => OpenRulesEditor(client), () => OpenRules(null));
+                _lobbyView = new LobbyView(_shell.Show(_shell.Catalog.Lobby), client, () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Leave, code => ShareCode(code, client.Model.IsRung), text => _app.TableChat.SendAsync(text, _app.Lifetime), () => client.Model.IsRung ? Hulla.Games.Rung.RungRulesEditor.Summary(client.Model) : ThullaRulesEditor.Summary(client.Model, _app.Presets), () => OpenRulesEditor(client), () => OpenRules(null));
                 _lobbyView.RungOffered = _app.RemoteConfig.Rung || client.Model.IsRung;
                 _lobbyView.IsMuted = _app.Mutes.IsMuted;
                 _lobbyView.OwnsEmotePack = OwnsEmotePack;
@@ -2094,6 +2101,15 @@ namespace Hulla.Composition
                 _rungView.LookUpProfile = LookUpProfileAsync;
                 _rungView.SeatSpectator = client.SeatSpectator;
                 _rungView.RemoveSpectator = client.RemoveSpectator;
+                // What Thulla's table has too: invite from the menu, Share, the fair deal and the host's Change rules.
+                _rungView.InviteFromTable = () => ShareCode(client.Model.Code, true);
+                _rungView.UseShare(() => AskShareRatio(client));
+                _rungView.UseFairness(ExplainFairDeal);
+                if (client.Model.IsPrivate)
+                {
+                    _rungView.UseChangeRules(() => OpenRulesEditor(client));
+                }
+
                 _scheduler = new AnimationScheduler(client.Events, _rungView);
                 _view = _rungView;
                 return;
@@ -2101,6 +2117,7 @@ namespace Hulla.Composition
 
             _tableView = new ThullaTableView(_shell.Show(_shell.Catalog.Table), client, _app.Chat, () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Leave, openSettings: OpenSettings, openRules: OpenRules, sendText: text => _app.TableChat.SendAsync(text, _app.Lifetime), sounds: _sounds);
             _tableView.Invite = () => ShareCode(client.Model.Code);
+            _tableView.InviteFromTable = () => ShareCode(client.Model.Code);
             _tableView.UseEmotePacks(OwnsEmotePack);
             LoadEmotePacks();
             ApplySettings();
@@ -2128,6 +2145,11 @@ namespace Hulla.Composition
             if (client.Model.IsPrivate)
             {
                 _tableView.UseChangeRules(() => OpenRulesEditor(client));
+                if (_app.RemoteConfig.Rung)
+                {
+                    // The mirror of Rung's "Switch to Thulla" on its deal result.
+                    _tableView.UseSwitchGame(Strings.Format(UiText.SwitchToGame, UiText.GameRung), () => client.ChangeGame(GameId.Rung));
+                }
             }
 
             _scheduler = new AnimationScheduler(client.Events, _tableView);
@@ -2151,10 +2173,13 @@ namespace Hulla.Composition
         }
 
         /// <summary>The fair deal in plain words (ADR-0009): the commitment, the seed, and a copy of the seed to check elsewhere.</summary>
-        private void ExplainFairDeal(Fairness fairness)
+        private void ExplainFairDeal(Fairness fairness) => ExplainFairDeal(fairness.Commitment, fairness.Seed);
+
+        /// <summary>The same for any game's deal: the commitment before it and the seed revealed after it.</summary>
+        private void ExplainFairDeal(string commitment, string seed)
         {
-            var text = Strings.Format(UiText.FairDealExplained, Short(fairness.Commitment), Short(fairness.Seed));
-            _shell.ShowDialog(text, UiText.Close, UiText.CopySeed, () => { }, () => GUIUtility.systemCopyBuffer = fairness.Seed);
+            var text = Strings.Format(UiText.FairDealExplained, Short(commitment), Short(seed));
+            _shell.ShowDialog(text, UiText.Close, UiText.CopySeed, () => { }, () => GUIUtility.systemCopyBuffer = seed);
 
             static string Short(string value) => value.Length > 16 ? value.Substring(0, 8) + "…" + value.Substring(value.Length - 8) : value;
         }
@@ -2224,6 +2249,12 @@ namespace Hulla.Composition
         private async void ShareResult(TableClient client, CardRatio ratio)
         {
             var model = client.Model;
+            if (model.IsRung)
+            {
+                ShareRungResult(client, ratio);
+                return;
+            }
+
             var result = model.LastResult;
             if (result == null)
             {
@@ -2242,6 +2273,35 @@ namespace Hulla.Composition
                 : friendCode != null ? Strings.Format(UiText.ShareResultReferral, loser, title, InviteLink.ReferralFor(friendCode))
                 : Strings.Format(UiText.ShareResultText, loser, title);
             var shared = _app.ShareSheet.ShareImage(UiText.ShareResultTitle, text, png, "hulla-" + result.RoundId + ".png");
+            _app.Analytics.Track(AnalyticsEvents.ShareResult(ratio == CardRatio.Story ? "story" : "feed", shared));
+            if (!shared)
+            {
+                ShowCopied();
+            }
+        }
+
+        /// <summary>The Rung deal result as a card (GDD 10.9): the winning pair, the tricks and the bazi, with the code or a referral.</summary>
+        private async void ShareRungResult(TableClient client, CardRatio ratio)
+        {
+            var model = client.Model;
+            var result = model.Rung.LastResult;
+            if (result == null)
+            {
+                return;
+            }
+
+            var code = model.IsPrivate && model.Code.Length > 0 ? model.Code : null;
+            var friendCode = code == null ? await MyFriendCodeAsync() : null;
+            var footer = code != null ? Strings.Format(UiText.ShareFooterCode, code)
+                : friendCode != null ? Strings.Format(UiText.ShareFooterFriend, friendCode)
+                : Hulla.Games.Rung.RungText.ShareFooter;
+            var png = await CardRenderer.RenderAsync(_shell.PanelSettings, ratio, root => Hulla.Games.Rung.RungShareCard.Build(root, model, seat => SeatName(model, seat), footer, ratio == CardRatio.Story));
+            var first = SeatName(model, result.WinnerTeam);
+            var second = SeatName(model, result.WinnerTeam + 2);
+            var text = code != null ? Strings.Format(Hulla.Games.Rung.RungText.ShareResultWithCode, first, second, code, InviteLink.For(code))
+                : friendCode != null ? Strings.Format(Hulla.Games.Rung.RungText.ShareResultReferral, first, second, InviteLink.ReferralFor(friendCode))
+                : Strings.Format(Hulla.Games.Rung.RungText.ShareResultText, first, second);
+            var shared = _app.ShareSheet.ShareImage(Hulla.Games.Rung.RungText.ShareTitle, text, png, "hulla-" + result.RoundId + ".png");
             _app.Analytics.Track(AnalyticsEvents.ShareResult(ratio == CardRatio.Story ? "story" : "feed", shared));
             if (!shared)
             {
@@ -2328,9 +2388,10 @@ namespace Hulla.Composition
             }
         }
 
-        private bool ShareCode(string code)
+        /// <summary>Shares the room's code as a link; the line names the game the room plays.</summary>
+        private bool ShareCode(string code, bool rung = false)
         {
-            var shared = _app.ShareSheet.Share(UiText.ShareTitle, Strings.Format(UiText.ShareText, code, InviteLink.For(code)));
+            var shared = _app.ShareSheet.Share(UiText.ShareTitle, Strings.Format(rung ? UiText.ShareTextRung : UiText.ShareText, code, InviteLink.For(code)));
             _app.Analytics.Track(AnalyticsEvents.InviteSent(shared ? "share" : "copy"));
             return shared;
         }
@@ -2817,7 +2878,7 @@ namespace Hulla.Composition
             AskKnowGame(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, Hulla.Games.Rung.RungTutorialText.GateNo, new[] { "AS", "KH", "AD" }, () => { }, StartRungTutorial);
         }
 
-        /// <summary>Rung's six scripted moments through the normal Rung table; it pays nothing.</summary>
+        /// <summary>Rung's six scripted moments through the normal Rung table; its end pays the tutorial bonus once.</summary>
         private void StartRungTutorial()
         {
             CloseView();
@@ -2861,7 +2922,21 @@ namespace Hulla.Composition
         {
             MarkRungTutorialSeen();
             ShowHome();
+            // The same one-time bonus as Thulla's tutorial, paid once per account for Rung's own (OQ-075).
+            if (_app.Sessions.Current != null)
+            {
+                PayTutorial(RungGame);
+                return;
+            }
+
+            _app.Store.SetInt(RungTutorialBonusDueKey, 1);
+            _app.Store.Save();
         }
+
+        private const string RungGame = "rung";
+
+        /// <summary>1 while a finished Rung tutorial's bonus is still to be claimed after the next sign-in.</summary>
+        public const string RungTutorialBonusDueKey = "hulla.tutorial_rung_bonus_due";
 
         private static void MarkRungTutorialSeen()
         {
@@ -2893,18 +2968,19 @@ namespace Hulla.Composition
         public const string TutorialBonusDueKey = "hulla.tutorial_bonus_due";
 
         /// <summary>The tutorial's one-time reward (GDD 17.2), said in the top pill for a few seconds.</summary>
-        private async void PayTutorial()
+        private async void PayTutorial(string game = "thulla")
         {
-            var paid = await _app.Welcome.TutorialCompleteAsync(_app.Lifetime);
+            var due = game == RungGame ? RungTutorialBonusDueKey : TutorialBonusDueKey;
+            var paid = await _app.Welcome.TutorialCompleteAsync(game, _app.Lifetime);
             if (!paid.IsOk)
             {
                 // Still owed: the next sign-in asks again (the server pays it once whatever happens).
-                _app.Store.SetInt(TutorialBonusDueKey, 1);
+                _app.Store.SetInt(due, 1);
                 _app.Store.Save();
                 return;
             }
 
-            _app.Store.SetInt(TutorialBonusDueKey, 0);
+            _app.Store.SetInt(due, 0);
             _app.Store.Save();
             if (paid.Value <= 0)
             {
