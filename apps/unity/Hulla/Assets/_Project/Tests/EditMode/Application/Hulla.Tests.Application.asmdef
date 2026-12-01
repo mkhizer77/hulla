@@ -3,6 +3,7 @@
     "rootNamespace": "Hulla.Application.Tests",
     "references": [
         "Hulla.Application",
+        "Hulla.Composition",
         "Hulla.Domain",
         "Hulla.Protocol",
         "Hulla.Infrastructure",

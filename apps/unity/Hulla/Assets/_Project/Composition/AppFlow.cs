@@ -389,9 +389,11 @@ namespace Hulla.Composition
                 return;
             }
 
+            // The round's game, not the table's: the notice can arrive after the player moved on.
+            var game = Hulla.Infrastructure.Nakama.ServerNotices.UnlockedGame(content);
             foreach (var id in Hulla.Infrastructure.Nakama.ServerNotices.UnlockedIds(content))
             {
-                _app.Analytics.Track(AnalyticsEvents.AchievementUnlock(id));
+                _app.Analytics.Track(AnalyticsEvents.AchievementUnlock(id, game));
                 var text = Strings.Format(UiText.AchievementUnlocked, AchievementText.Name(id, "", 0));
                 _shell.SetBanner(text, BannerTone.Good);
                 await Awaitable.WaitForSecondsAsync(4f);

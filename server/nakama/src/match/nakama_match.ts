@@ -273,6 +273,7 @@ function rewardPlayer(
         counted,
         achievements.list(),
         record.endedTs,
+        record.gameId,
       );
     });
   } catch (error: unknown) {

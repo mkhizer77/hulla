@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 
@@ -19,6 +20,19 @@ namespace Hulla.Infrastructure.Nakama
                 return string.IsNullOrEmpty(code) ? null : ((string?)notice["fromName"] ?? "?", code!, (long?)notice["openSeats"] ?? 0);
             }
             catch (Newtonsoft.Json.JsonException)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>The game of the round behind an achievement_unlocked notice (<c>"game"</c>); null when it has none.</summary>
+        public static string? UnlockedGame(string content)
+        {
+            try
+            {
+                return (string?)JObject.Parse(content)["game"];
+            }
+            catch (Exception error) when (error is Newtonsoft.Json.JsonException || error is ArgumentException)
             {
                 return null;
             }

@@ -1,11 +1,12 @@
 # Status
 
-Updated: 30 November 2026
+Updated: 1 December 2026
 
 ## Phase
 M0 complete: the Thulla rulebook runs in TypeScript with full traceability. M1, the vertical slice, starts with the protocol schemas.
 
 ## Done
+- Analytics from the 30 Nov playtest (1 Dec, this PR): a round rejoined midway sent an empty `round_end` (0 seats, a duration from the app's start); it now counts from the rejoin and carries `rejoined`. Achievement unlocks carry the game of the round that unlocked them, so a Thulla unlock arriving at a Rung table is no longer tagged Rung. The playtest's `ArgumentNullException` in LiveKit's `MicrophoneSource` is harmless (a mic start cut short by a hang-up) and waits on the SDK. Two of yesterday's four Amplitude users were Play's pre-launch emulators.
 - Release 0.1.4 (7) for testers (30 Nov, PRs 366 to 368): Rung was "coming soon" on a first launch or an invite link because the app read the server's switches on one sign-in path only (PR 367); the corner suit is a bold drawn shape nearly as tall as the rank and hand cards are 9% bigger, after a friend could not read the suits (PR 368). Android 7 is on Play internal testing and installed on the owner's Pixel from Play (the old debug copy was removed). iOS 7 is in TestFlight for "Team" and added to the external group "friends", waiting for Beta App Review. Built from `c46d1b3`; no server change. Also: the playtest feedback form at `playhulla.pages.dev/feedback` saving to Cloudflare KV, `docs/runbooks/friends-playtest.md`, and the links site in the hulla games brand (PR 369). The owner's form answer reports "FTUE breaking rung opening", not yet reproduced.
 - Release 0.1.3 (6) for testers (30 Nov): built from `cd9ccec` against the phase 0 box after the deploy below, with Rung's quick chat and sounds (PR 362). Android 0.1.3 (6) is on Play internal testing. iOS 0.1.3 (6) is on TestFlight for Team and for the external group "friends"; Apple approved builds 5 and 6 for beta testing, so the public link `https://testflight.apple.com/join/uz1H8H6v` now installs 0.1.3 (6). Not yet played on a phone; nobody has heard the Rung sounds or proofread the Rung phrases.
 - Server deploy (30 Nov): the phase 0 box runs the server image of `8ed5986` (was `f5ac7cc`), on the owner's word. A backup ran first; rollback is the previous image in `box.env.prev`. Healthcheck, device sign-in, `hello` and `economy_products` (with the new `pass` field) checked from outside. Live now: the second-pass refusal, test receipts on test boxes only (the box is `phase0`, so testers' purchases still grant), and quick-chat phrases per game. Build 5 has no Rung phrases of its own and offers a few Thulla-only lines at a Rung table that the server now refuses; build 6 replaces it.

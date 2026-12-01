@@ -275,6 +275,7 @@ export function settleUnlocks(
   record: AchievementRecord,
   list: AchievementList,
   now: number,
+  gameId?: string,
 ): Unlock[] {
   const unlocks = newlyUnlocked(record, list);
   if (unlocks.length === 0) {
@@ -306,7 +307,11 @@ export function settleUnlocks(
     nk.notificationSend(
       userId,
       "achievement_unlocked",
-      { unlocked: unlocks.map((u) => u.id) },
+      // The round's game, when a round caused it: the notice can reach the player at another
+      // table, so the app tags the unlock with this rather than the table it is at.
+      gameId === undefined
+        ? { unlocked: unlocks.map((u) => u.id) }
+        : { unlocked: unlocks.map((u) => u.id), game: gameId },
       ACHIEVEMENT_NOTIFICATION_CODE,
       null,
       true,

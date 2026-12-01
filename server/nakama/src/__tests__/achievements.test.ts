@@ -123,7 +123,9 @@ describe("achievements (GDD 12.7)", () => {
     const first = settleUnlocks(m.nk, ledger, store, "u1", rec, BUNDLED_ACHIEVEMENTS, T0);
     expect(first.map((u) => u.id).sort()).toEqual(["first_thulla", "thullas_100"]);
     expect(ledger.balances("u1")).toEqual({ coins: 0, gems: 25 });
-    expect(m.notifications.filter((n) => n.subject === "achievement_unlocked")).toHaveLength(1);
+    const notices = m.notifications.filter((n) => n.subject === "achievement_unlocked");
+    expect(notices).toHaveLength(1);
+    expect(notices[0]?.content).toEqual({ unlocked: ["first_thulla", "thullas_100"] });
     const again = settleUnlocks(
       m.nk,
       ledger,
@@ -243,8 +245,11 @@ describe("achievements (GDD 12.7)", () => {
       counted,
       BUNDLED_ACHIEVEMENTS,
       T0,
+      "thulla",
     );
     expect(unlocked.map((u) => u.id)).toContain("houdini");
+    const notice = m.notifications.find((n) => n.subject === "achievement_unlocked");
+    expect(notice?.content).toMatchObject({ game: "thulla" });
     expect(m.object("progress", "state", "u0")).toMatchObject({
       titles: ["naya_khiladi", "houdini"],
     });
