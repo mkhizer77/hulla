@@ -1977,6 +1977,20 @@
     font-size: 40px;
 }
 
+.text--125.skin--basant .rung-bar__note {
+    font-size: 35px;
+}
+
+.text--125.skin--basant .rung-ask__buttons > .rung-ask__why {
+    font-size: 33px;
+}
+
+.text--125.skin--basant .table .felt > .table__last-trick,
+.text--125.skin--basant .table .felt > .table__last-trick:hover,
+.text--125.skin--basant .table .felt > .table__last-trick:active {
+    font-size: 35px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -3959,6 +3973,20 @@
     font-size: 48px;
 }
 
+.text--150.skin--basant .rung-bar__note {
+    font-size: 42px;
+}
+
+.text--150.skin--basant .rung-ask__buttons > .rung-ask__why {
+    font-size: 39px;
+}
+
+.text--150.skin--basant .table .felt > .table__last-trick,
+.text--150.skin--basant .table .felt > .table__last-trick:hover,
+.text--150.skin--basant .table .felt > .table__last-trick:active {
+    font-size: 42px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -5939,6 +5967,20 @@
 .text--200.skin--basant .rung-result__quiet > .button:hover,
 .text--200.skin--basant .rung-result__quiet > .button:active {
     font-size: 60px;
+}
+
+.text--200.skin--basant .rung-bar__note {
+    font-size: 56px;
+}
+
+.text--200.skin--basant .rung-ask__buttons > .rung-ask__why {
+    font-size: 52px;
+}
+
+.text--200.skin--basant .table .felt > .table__last-trick,
+.text--200.skin--basant .table .felt > .table__last-trick:hover,
+.text--200.skin--basant .table .felt > .table__last-trick:active {
+    font-size: 56px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

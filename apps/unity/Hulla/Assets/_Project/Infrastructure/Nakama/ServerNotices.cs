@@ -25,6 +25,19 @@ namespace Hulla.Infrastructure.Nakama
             }
         }
 
+        /// <summary>The game of the table a table_invite notice is for (<c>"gameId"</c>); null when it has none.</summary>
+        public static string? InviteGame(string content)
+        {
+            try
+            {
+                return (string?)JObject.Parse(content)["gameId"];
+            }
+            catch (Exception error) when (error is Newtonsoft.Json.JsonException || error is ArgumentException)
+            {
+                return null;
+            }
+        }
+
         /// <summary>The game of the round behind an achievement_unlocked notice (<c>"game"</c>); null when it has none.</summary>
         public static string? UnlockedGame(string content)
         {

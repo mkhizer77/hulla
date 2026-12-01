@@ -18,7 +18,10 @@ namespace Hulla.Presentation.Tests
                 Assert.IsTrue(PushText.Keyed.ContainsKey("push_" + type + "_body"), type);
             }
 
-            Assert.AreEqual(Types.Length * 2, PushText.Keyed.Count);
+            // The server's variants (PushMessage.variant): an invite to a Rung table has its own body.
+            Assert.IsTrue(PushText.Keyed.ContainsKey("push_table_invite_rung_body"));
+            StringAssert.Contains("Rung", PushText.Keyed["push_table_invite_rung_body"]);
+            Assert.AreEqual(Types.Length * 2 + 1, PushText.Keyed.Count);
         }
 
         [Test]

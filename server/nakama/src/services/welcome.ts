@@ -7,6 +7,8 @@ import { credit, type LedgerPorts } from "./ledger";
  */
 export const WELCOME_REWARDS = {
   tutorial: { coins: 100 },
+  /** Rung's own tutorial pays the same, once (OQ-075): learning the second game is worth it too. */
+  tutorialRung: { coins: 100 },
   firstRound: { coins: 250 },
 } as const;
 

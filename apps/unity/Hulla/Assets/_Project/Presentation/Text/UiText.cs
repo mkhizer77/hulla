@@ -735,6 +735,9 @@ namespace Hulla.Presentation.Text
 
         /// <summary>{0} inviter's name, {1} room code.</summary>
         public static string InviteReceived => Strings.Text("ui.invite_received");
+        public static string InviteReceivedRung => Strings.Text("ui.invite_received_rung");
+        /// <summary>"Switch to {0}", a game's name: the host's move to the other game from either game's results.</summary>
+        public static string SwitchToGame => Strings.Text("rung.switch_to");
         public static string InviteLinkWhileSeated => Strings.Text("ui.invite_link_while_seated");
         public static string ReferralWhileSeated => Strings.Text("ui.referral_while_seated");
 
@@ -916,6 +919,7 @@ namespace Hulla.Presentation.Text
 
         /// <summary>The bilingual invite (GDD 10.5) with the code and the link that opens the app at the table.</summary>
         public static string ShareText => Strings.Text("ui.share_text");
+        public static string ShareTextRung => Strings.Text("ui.share_text_rung");
 
         public static string ShareFriendText => Strings.Text("ui.share_friend_text");
         public static string Friends => Strings.Text("ui.friends");
