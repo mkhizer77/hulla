@@ -31,8 +31,9 @@ namespace Hulla.Screens.Tests
             var catalog = AssetDatabase.LoadAssetAtPath<ScreenCatalog>("Assets/Settings/UI/ScreenCatalog.asset");
             var settings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/Settings/UI/PanelSettings.asset");
             var model = new RankedViewModel(new Fakes.Ranked { Placed = placed });
-            var task = CardRenderer.RenderAsync(settings, CardRatio.Story, root =>
+            var task = CardRenderer.RenderAsync(settings, CardRenderer.Width, SnapSize.Height(1920), root =>
             {
+                ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
                 var instance = catalog.Ranked!.Instantiate();
                 instance.style.flexGrow = 1;
                 root.Add(instance);
