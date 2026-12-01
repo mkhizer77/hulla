@@ -32,5 +32,32 @@ namespace Hulla.Application.Tests
             Assert.IsTrue(AgeRules.UnderEighteen(2008, Now));
             Assert.IsFalse(AgeRules.UnderEighteen(2007, Now));
         }
+
+        [Test]
+        public void AnAgeBecomesTheYearTheServerCountsAsThatAge()
+        {
+            // The server counts the youngest age a year allows (services/age.ts): the year sent must give the age typed.
+            foreach (var age in new[] { 13, 16, 18, 40 })
+            {
+                var year = AgeRules.BirthYearForAge(age, Now);
+                Assert.AreEqual(age, AgeRules.YoungestAge(year, Now), "age " + age);
+                Assert.IsTrue(AgeRules.Valid(year, Now));
+            }
+
+            Assert.IsFalse(AgeRules.TooYoung(AgeRules.BirthYearForAge(13, Now), Now), "13 may play");
+            Assert.IsTrue(AgeRules.UnderEighteen(AgeRules.BirthYearForAge(17, Now), Now));
+            Assert.IsFalse(AgeRules.UnderEighteen(AgeRules.BirthYearForAge(18, Now), Now));
+        }
+
+        [Test]
+        public void OnlyTwoDigitAgesAreAcceptedAndUnderThirteenIsTooYoung()
+        {
+            Assert.IsFalse(AgeRules.ValidAge(0));
+            Assert.IsTrue(AgeRules.ValidAge(1));
+            Assert.IsTrue(AgeRules.ValidAge(99));
+            Assert.IsFalse(AgeRules.ValidAge(100));
+            Assert.IsTrue(AgeRules.AgeTooYoung(12));
+            Assert.IsFalse(AgeRules.AgeTooYoung(13));
+        }
     }
 }

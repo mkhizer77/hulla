@@ -20,7 +20,7 @@ Players: the closed beta (#79) asks about the age question, the voice defaults a
 ## 4. Necessity and proportionality
 
 - Guest play needs no personal data. Linking is optional.
-- Only the birth year is asked, not a date of birth; it sets the age band and nothing else.
+- Only the age is asked, not a date of birth; the server keeps it as a birth year (OQ-075), which sets the age band and nothing else.
 - Phone numbers and one-time codes are stored only as hashes; contacts are hashed, matched and dropped.
 - Analytics carry no user id and run only after consent; Amplitude gets a random per-install id and no IP address. Personalised ads need consent and are never shown under 18.
 - Voice runs only at a table, only while two microphones are on, and is never recorded; spectators only listen.
@@ -31,7 +31,7 @@ Players: the closed beta (#79) asks about the age question, the voice defaults a
 
 | Risk | Likelihood | Severity | Measures | Residual |
 |---|---|---|---|---|
-| A child under 13 plays | Possible | Significant | Neutral birth-year question at first launch; under-13s are stopped; a reported under-age account is closed ("Seems under age" report reason) | Low |
+| A child under 13 plays | Possible | Significant | Neutral age question at first launch; an answer under 13 is asked once more, then the player is stopped; a reported under-age account is closed ("Seems under age" report reason) | Low |
 | A teenager is contacted or groomed by a stranger | Possible | Severe | Under 16: no voice and no free text with players who aren't friends; quick chat and emotes only. Spectators must be a seated player's friend. Block and report everywhere; reports carry the chat | Medium: needs the moderation runbook staffed (#91) |
 | Abuse in voice chat | Likely | Significant | Push-to-talk outside private rooms; per-player mute; block; report. Voice is not recorded, so a voice report rests on the reporter's account and the table's other signals | Medium: the 30-second report buffer (GDD 25.5) is not built; if it is, this DPIA is updated first |
 | Abuse or doxxing in text chat | Likely | Significant | Filters in six scripts; links and phone numbers refused; 140 characters; 2-second rate limit; mutes; auto-mute after reports; guests and under-16s can't free-text strangers | Low |

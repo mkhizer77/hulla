@@ -10,7 +10,7 @@ The submission checklist of GDD 25.8 (#87), with the evidence for each row. The 
 | ATT and consent flows verified | Analytics consent prompt and Settings toggle; MAX's consent flow with the iOS tracking text (`ProjectSettings/AppLovinInternalSettings.json`) | In the code; to verify on both phones once the AppLovin account exists |
 | IARC questionnaire filed | Answers in `store/README.md` | Owner, in the consoles |
 | Screenshots free of gambling language | `store/screenshots`, checked by `store.test.ts` for the text | Done |
-| Age gate verified | Birth-year question at first launch; under-13s stopped; under-16 and under-18 limits on the server | In the code; to verify on both phones |
+| Age gate verified | Age question at first launch (kept as a birth year); under-13s stopped after one check; under-16 and under-18 limits on the server | In the code; to verify on both phones |
 | India legal review done or India geofenced | #88 | Open |
 | DPIA complete | `dpia.md` | Drafted; sign-off by the owner |
 | Vendor DPAs signed | `dpia.md`, section 6 | Owner |
