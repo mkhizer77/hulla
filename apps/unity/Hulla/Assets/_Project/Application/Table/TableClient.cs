@@ -106,6 +106,9 @@ namespace Hulla.Application.Table
         public void SeatSpectator(string userId) => Send(MessageTypes.SeatSpectator, new SeatSpectator { UserId = userId });
 
         /// <summary>The host removes a watcher for the rest of the table's life (OQ-050).</summary>
+        /// <summary>The host moves a seated player to the watchers between rounds (stand_up).</summary>
+        public void StandUp(string userId) => Send(MessageTypes.StandUp, new StandUp { UserId = userId });
+
         public void RemoveSpectator(string userId) => Send(MessageTypes.RemoveSpectator, new RemoveSpectator { UserId = userId });
 
         /// <summary>The host's rules for the next deal; the server checks the host and the lobby phase.</summary>

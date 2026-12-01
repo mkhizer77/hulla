@@ -151,8 +151,8 @@ describe("lobby: ready, rules and host", () => {
     expect(h.state.seats[1]?.mic).toBe(false);
   });
 
-  it("refuses a mic from a spectator", () => {
-    const h = harness();
+  it("refuses a mic from a spectator at a public table", () => {
+    const h = harness({ mode: "public" });
     h.join(presence(0));
     h.join(presence(1), { asSpectator: "true" });
     expect(sentTo(h.send("s1", "set_mic", { mic: true }), "s1")[0]?.payload).toMatchObject({
@@ -359,6 +359,41 @@ describe("spectators are friends of the table (GDD 7.6, 7.7, 9.10)", () => {
     const state = payloadOf<TableStateFor<ToyView>>(sentTo(batch, "s9").at(-1));
     expect(state.spectators).toEqual([]);
     expect(state.resumeToken).not.toBeNull();
+  });
+
+  it("lets the host stand a player up to watch between rounds, and seat them again (playtest, 1 Dec)", () => {
+    const h = harness();
+    for (let i = 0; i < 3; i += 1) h.join(presence(i));
+    expect(sentTo(h.send("s1", "stand_up", { userId: "u2" }), "s1")[0]?.payload).toMatchObject({
+      code: "table.not_host",
+    });
+    expect(sentTo(h.send("s0", "stand_up", { userId: "u0" }), "s0")[0]?.payload).toMatchObject({
+      code: "table.invalid_payload",
+    });
+    const batch = h.send("s0", "stand_up", { userId: "u2" });
+    expect(h.state.seats[2]?.playerId).toBeNull();
+    expect(h.state.presences["s2"]).toMatchObject({ seat: null });
+    expect(h.state.bench).toContain("u2");
+    const state = payloadOf<TableStateFor<ToyView>>(sentTo(batch, "s2").at(-1));
+    expect(state.spectators.map((w) => w.userId)).toEqual(["u2"]);
+    h.send("s0", "seat_spectator", { userId: "u2" });
+    expect(h.state.presences["s2"]?.seat).toBe(2);
+    expect(h.state.bench ?? []).not.toContain("u2");
+  });
+
+  it("lets a watcher in a private room turn their mic on, and nowhere else", () => {
+    const h = harness();
+    h.join(presence(0));
+    h.join(presence(9), { asSpectator: "true" });
+    const batch = h.send("s9", "set_mic", { mic: true });
+    const state = payloadOf<TableStateFor<ToyView>>(sentTo(batch, "s0").at(-1));
+    expect(state.spectators[0]).toMatchObject({ userId: "u9", mic: true });
+    const pub = harness({ mode: "public" });
+    pub.join(presence(0));
+    pub.join(presence(9), { asSpectator: "true" });
+    expect(sentTo(pub.send("s9", "set_mic", { mic: true }), "s9")[0]?.payload).toMatchObject({
+      code: "table.not_authorised",
+    });
   });
 
   it("seats a late arrival and a host-picked spectator when the round ends, in arrival order", () => {

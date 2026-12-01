@@ -332,18 +332,15 @@ namespace Hulla.Screens.Tests
             var badge = root.Query<SeatBadge>().ToList().Single(b => b.ShowsSpeaking);
             StringAssert.Contains("Bilal", badge.Name);
 
-            // The speaker under the pill: voices on, then off with the mic still going out.
-            Assert.AreEqual("Voices on", view.SpeakerNote);
-            var speaker = root.Q<Button>("voice-speaker");
-            using (var click = NavigationSubmitEvent.GetPooled())
-            {
-                click.target = speaker;
-                speaker.SendEvent(click);
-            }
-
+            // No floating speaker button: the mic's ring says voice is live, and the menu mutes everyone.
+            Assert.AreEqual(DisplayStyle.None, root.Q<Button>("voice-speaker").resolvedStyle.display);
+            Assert.IsTrue(view.ShowsVoiceLive);
+            Assert.AreEqual("Mute all voices", view.SpeakerNote);
+            view.ToggleVoices();
             yield return null;
             Assert.IsFalse(controller.SpeakerOn);
-            Assert.AreEqual("Voices off", view.SpeakerNote);
+            Assert.IsFalse(view.ShowsVoiceLive, "muted: the ring goes out");
+            Assert.AreEqual("Hear voices again", view.SpeakerNote);
             controller.Dispose();
             view.Dispose();
         }
@@ -407,7 +404,7 @@ namespace Hulla.Screens.Tests
                 gateway.Deliver(MessageTypes.TableState, 5, state);
                 lobby.UseVoice(controller);
             });
-            Shown(root.Q<Button>("voice-speaker"), "the speaker chip whenever voice exists");
+            Assert.AreEqual(DisplayStyle.None, root.Q<Button>("voice-speaker").style.display.value, "no floating speaker button");
             var mic = root.Q<Button>("mic");
             using (var click = NavigationSubmitEvent.GetPooled())
             {

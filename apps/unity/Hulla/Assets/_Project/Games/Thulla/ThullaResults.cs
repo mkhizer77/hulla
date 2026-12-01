@@ -165,7 +165,13 @@ namespace Hulla.Games.Thulla
             _changeRules.style.display = _onChangeRules != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
             _title.text = Strings.Format(UiText.LoserIs, _nameOf(result.BhabhiSeat), LoserTitle(model));
             _stamp.text = LoserTitle(model).ToUpperInvariant();
-            Podium(model, result);
+            // Drawn once a round, so a vote or a countdown does not rebuild it mid-entrance.
+            if (_podiumRound != result.RoundId)
+            {
+                _podiumRound = result.RoundId;
+                Podium(model, result);
+                Animate();
+            }
             _body.Clear();
             if (result.EscapeOrder.Count > 3)
             {
@@ -193,6 +199,41 @@ namespace Hulla.Games.Thulla
             _playAgain.SetEnabled(!voted);
             _shownSeconds = -1;
             UpdateStatus(model, voted, 0);
+        }
+
+        private string? _podiumRound;
+
+        /// <summary>Set from the Reduce motion setting: the results then show without their entrance.</summary>
+        public bool ReduceMotion { get; set; }
+
+        /// <summary>
+        /// The results come in one part after another (playtest, 1 Dec): the panel, the headline, the
+        /// podium from first place to third, the Bhabhi's column last with the stamp slammed onto it.
+        /// </summary>
+        private void Animate()
+        {
+            var panel = _root.Q(className: "results__panel");
+            if (panel != null)
+            {
+                Hulla.Presentation.Theme.Entrance.Play(panel, Hulla.Presentation.Theme.Entrance.Kind.Rise, 0, ReduceMotion);
+            }
+
+            var delays = new Dictionary<string, int> { { "podium__col--1", 220 }, { "podium__col--2", 360 }, { "podium__col--3", 480 }, { "podium__col--loser", 640 } };
+            foreach (var column in _podium.Query(className: "podium__col").ToList())
+            {
+                foreach (var (cls, delay) in delays)
+                {
+                    if (column.ClassListContains(cls))
+                    {
+                        Hulla.Presentation.Theme.Entrance.Play(column, Hulla.Presentation.Theme.Entrance.Kind.Rise, delay, ReduceMotion);
+                    }
+                }
+            }
+
+            Hulla.Presentation.Theme.Entrance.Play(_title, Hulla.Presentation.Theme.Entrance.Kind.Pop, 820, ReduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_stamp, Hulla.Presentation.Theme.Entrance.Kind.Slam, 980, ReduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_body, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1100, ReduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_playAgain, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1200, ReduceMotion);
         }
 
         /// <summary>

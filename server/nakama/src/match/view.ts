@@ -141,6 +141,7 @@ export function tableStateFor<S, M, V, E, R>(
         displayName: p.displayName ?? displayNameOf(p.username),
         seatNext: p.seatNext === true,
         friendOfSeat: friendOfSeat(state.seats, p.friendOf ?? []),
+        ...(p.mic === true ? { mic: true } : {}),
       })),
     series: seriesPayload(state.series ?? emptySeries(state.seats.length, state.hostSeat ?? 0)),
     round,

@@ -63,6 +63,24 @@ namespace Hulla.Application.ViewModels
             Changed?.Invoke();
         }
 
+        /// <summary>The player's chosen face, or null before the profile loads.</summary>
+        public string? Avatar => Profile?.Avatar;
+
+        /// <summary>The player picks one of the preset faces (GDD 15.6); the seats show it from the next table state.</summary>
+        public async Awaitable SaveAvatarAsync(string avatar, CancellationToken cancellation)
+        {
+            if (Profile != null && Profile.Avatar == avatar)
+            {
+                return;
+            }
+
+            var result = await _social.UpdateProfileAsync(new ProfileUpdate { Avatar = avatar }, cancellation);
+            Saved = result.IsOk;
+            Profile = result.IsOk ? result.Value : Profile;
+            ErrorCode = result.IsOk ? null : result.Error.Code;
+            Changed?.Invoke();
+        }
+
         /// <summary>Saves only what changed; an unchanged field is left out of the update.</summary>
         public async Awaitable SaveAsync(string displayName, string handle, string bio, CancellationToken cancellation)
         {

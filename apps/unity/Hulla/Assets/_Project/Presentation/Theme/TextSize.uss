@@ -1913,7 +1913,7 @@
 
 .text--125.skin--basant .seat__count,
 .text--125.skin--basant .table .seat .seat__count {
-    font-size: 35px;
+    font-size: 45px;
 }
 
 .text--125.skin--basant .table .discard .discard__count {
@@ -1931,6 +1931,54 @@
 
 .text--125.skin--basant .banner {
     font-size: 50px;
+}
+
+.text--125.skin--basant .lobby .lobby__note {
+    font-size: 35px;
+}
+
+.text--125.skin--basant .lobby .lobby__game-pick .segment__item {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .table .recap .turn {
+    font-size: 53px;
+}
+
+.text--125.skin--basant .table .recap .recap__text {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .table .recap .button,
+.text--125.skin--basant .table .recap .button:hover,
+.text--125.skin--basant .table .recap .button:active {
+    font-size: 45px;
+}
+
+.text--125.skin--basant .rung-result__panel > .rung-result__again {
+    font-size: 55px;
+}
+
+.text--125.skin--basant .rung-result__panel > .rung-result__title {
+    font-size: 65px;
+}
+
+.text--125.skin--basant .rung-result__score .rung-bar__team-count {
+    font-size: 74px;
+}
+
+.text--125.skin--basant .rung-result__medallion > .rung-bar__trump {
+    font-size: 100px;
+}
+
+.text--125.skin--basant .rung-result__panel > .rung-result__bazi {
+    font-size: 48px;
+}
+
+.text--125.skin--basant .rung-result__quiet > .button,
+.text--125.skin--basant .rung-result__quiet > .button:hover,
+.text--125.skin--basant .rung-result__quiet > .button:active {
+    font-size: 40px;
 }
 
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
@@ -3851,7 +3899,7 @@
 
 .text--150.skin--basant .seat__count,
 .text--150.skin--basant .table .seat .seat__count {
-    font-size: 42px;
+    font-size: 54px;
 }
 
 .text--150.skin--basant .table .discard .discard__count {
@@ -3869,6 +3917,54 @@
 
 .text--150.skin--basant .banner {
     font-size: 60px;
+}
+
+.text--150.skin--basant .lobby .lobby__note {
+    font-size: 42px;
+}
+
+.text--150.skin--basant .lobby .lobby__game-pick .segment__item {
+    font-size: 40px;
+}
+
+.text--150.skin--basant .table .recap .turn {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .table .recap .recap__text {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .table .recap .button,
+.text--150.skin--basant .table .recap .button:hover,
+.text--150.skin--basant .table .recap .button:active {
+    font-size: 54px;
+}
+
+.text--150.skin--basant .rung-result__panel > .rung-result__again {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .rung-result__panel > .rung-result__title {
+    font-size: 70px;
+}
+
+.text--150.skin--basant .rung-result__score .rung-bar__team-count {
+    font-size: 79px;
+}
+
+.text--150.skin--basant .rung-result__medallion > .rung-bar__trump {
+    font-size: 107px;
+}
+
+.text--150.skin--basant .rung-result__panel > .rung-result__bazi {
+    font-size: 57px;
+}
+
+.text--150.skin--basant .rung-result__quiet > .button,
+.text--150.skin--basant .rung-result__quiet > .button:hover,
+.text--150.skin--basant .rung-result__quiet > .button:active {
+    font-size: 48px;
 }
 
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
@@ -5789,7 +5885,7 @@
 
 .text--200.skin--basant .seat__count,
 .text--200.skin--basant .table .seat .seat__count {
-    font-size: 56px;
+    font-size: 60px;
 }
 
 .text--200.skin--basant .table .discard .discard__count {
@@ -5806,6 +5902,54 @@
 }
 
 .text--200.skin--basant .banner {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__note {
+    font-size: 56px;
+}
+
+.text--200.skin--basant .lobby .lobby__game-pick .segment__item {
+    font-size: 40px;
+}
+
+.text--200.skin--basant .table .recap .turn {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .table .recap .recap__text {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .table .recap .button,
+.text--200.skin--basant .table .recap .button:hover,
+.text--200.skin--basant .table .recap .button:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .rung-result__panel > .rung-result__again {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .rung-result__panel > .rung-result__title {
+    font-size: 80px;
+}
+
+.text--200.skin--basant .rung-result__score .rung-bar__team-count {
+    font-size: 91px;
+}
+
+.text--200.skin--basant .rung-result__medallion > .rung-bar__trump {
+    font-size: 123px;
+}
+
+.text--200.skin--basant .rung-result__panel > .rung-result__bazi {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .rung-result__quiet > .button,
+.text--200.skin--basant .rung-result__quiet > .button:hover,
+.text--200.skin--basant .rung-result__quiet > .button:active {
     font-size: 60px;
 }
 

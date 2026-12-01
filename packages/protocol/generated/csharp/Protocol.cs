@@ -231,6 +231,9 @@ namespace Hulla.Protocol
         [JsonProperty("snapshotPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
         public Snapshot? SnapshotPayload { get; set; }
 
+        [JsonProperty("standUpPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        public StandUp? StandUpPayload { get; set; }
+
         [JsonProperty("startRoundPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
         public StartRound? StartRoundPayload { get; set; }
 
@@ -2199,9 +2202,25 @@ namespace Hulla.Protocol
         [JsonProperty("friendOfSeat")]
         public long? FriendOfSeat { get; set; }
 
+        /// <summary>
+        /// A watcher in a private room may talk: their mic is on
+        /// </summary>
+        [JsonProperty("mic", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        public bool? Mic { get; set; }
+
         [JsonProperty("seatNext", Required = Required.Always)]
         public bool SeatNext { get; set; }
 
+        [JsonProperty("userId", Required = Required.Always)]
+        public string UserId { get; set; }
+    }
+
+    /// <summary>
+    /// Host only, between rounds in a private room: a seated player moves to the watchers and
+    /// keeps the room's voice and chat
+    /// </summary>
+    public partial class StandUp
+    {
         [JsonProperty("userId", Required = Required.Always)]
         public string UserId { get; set; }
     }

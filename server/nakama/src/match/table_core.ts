@@ -976,7 +976,15 @@ export function tableCore<S, M, V, E, R>(
       }
       case "set_mic": {
         if (slot === undefined) {
-          reject(ruleError(ErrorCodes.table.notAuthorised));
+          // A watcher in a private room talks too (playtest, 1 Dec); at a public table only seats do.
+          if (state.mode !== "private") {
+            reject(ruleError(ErrorCodes.table.notAuthorised));
+            return;
+          }
+          const on = payload["mic"] === true;
+          if ((presence.mic === true) === on) return;
+          state.presences[presence.sessionId] = { ...presence, mic: on };
+          broadcastTableState(state, emit);
           return;
         }
         const mic = payload["mic"] === true;
@@ -1082,6 +1090,46 @@ export function tableCore<S, M, V, E, R>(
           return;
         }
         seatSpectator(state, watcher, free, emit, now);
+        broadcastTableState(state, emit);
+        return;
+      }
+      case "stand_up": {
+        // The host moves a seated player to the watchers between rounds (playtest, 1 Dec). They stay
+        // in the room on the bench, keep its voice and chat, and the host can seat them again.
+        if (!isHost(state, seat)) {
+          reject(ruleError(ErrorCodes.table.notHost));
+          return;
+        }
+        if (state.mode !== "private" || !inLobby) {
+          reject(ruleError(ErrorCodes.table.locked, { reason: "phase" }));
+          return;
+        }
+        const target = payload["userId"];
+        const at = state.seats.findIndex((s) => s.playerId === target && !s.bot);
+        const standing = state.seats[at];
+        if (typeof target !== "string" || at < 0 || standing === undefined || at === seat) {
+          reject(ruleError(ErrorCodes.table.invalidPayload, { reason: "user_id" }));
+          return;
+        }
+        const sessions = Object.values(state.presences).filter((p) => p.seat === at);
+        freeSlot(state, at);
+        for (const record of sessions) {
+          state.presences[record.sessionId] = {
+            ...record,
+            seat: null,
+            seatNext: false,
+            mic: false,
+          };
+        }
+        onBench(state, target);
+        emit.public(
+          "presence",
+          presencePayload(
+            { ...(sessions[0] ?? presence), seat: null },
+            standing.displayName,
+            "left",
+          ),
+        );
         broadcastTableState(state, emit);
         return;
       }

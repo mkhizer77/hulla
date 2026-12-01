@@ -371,7 +371,17 @@ namespace Hulla.Games.Shared
         }
 
         /// <summary>The speaker toggle's text; empty when it is hidden. Read by tests.</summary>
-        public string SpeakerNote => _speaker.style.display == DisplayStyle.Flex ? _speaker.text : "";
+        public string SpeakerNote => _voice == null || _voice.State == VoiceState.Hidden || _voice.State == VoiceState.Suspended ? "" : _voice.SpeakerOn ? UiText.MuteVoices : UiText.HearVoices;
+
+        /// <summary>Whether the mic wears the live ring (the voice room is open and heard). Read by tests.</summary>
+        public bool ShowsVoiceLive => _mic.ClassListContains("table__mic--live");
+
+        /// <summary>The ⋯ menu's voice line: mute everyone at the table, or hear them again.</summary>
+        public void ToggleVoices()
+        {
+            _voice?.ToggleSpeaker();
+            ShowVoice();
+        }
 
         /// <summary>The voice pill's text; empty when it is hidden. Read by tests.</summary>
         public string VoiceNote => _voicePill.style.display == DisplayStyle.Flex ? _voicePill.text : "";
@@ -404,11 +414,10 @@ namespace Hulla.Games.Shared
             var note = MicControl.Line(voice, _micControl.Render());
             _voicePill.text = note;
             _voicePill.style.display = note.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
-            // The speaker: hear the table or not, whenever voice exists here.
-            var speakerShown = !hidden && state != VoiceState.Suspended;
-            _speaker.style.display = speakerShown ? DisplayStyle.Flex : DisplayStyle.None;
-            _speaker.text = voice.SpeakerOn ? UiText.VoicesOn : UiText.VoicesOff;
-            _speaker.EnableInClassList("voice-speaker--off", !voice.SpeakerOn);
+            // No floating speaker button (playtest, 1 Dec): the mic turns voice on, a green ring round it
+            // says the voice room is live, and muting everyone lives in the ⋯ menu.
+            _speaker.style.display = DisplayStyle.None;
+            _mic.EnableInClassList("table__mic--live", state == VoiceState.Live && voice.SpeakerOn);
             var model = _client.Model;
             _me.SetSpeaking(!hidden && voice.IsSpeaking(model.UserId));
             foreach (var seat in model.Seats)
@@ -690,6 +699,11 @@ namespace Hulla.Games.Shared
             if (_openRules != null)
             {
                 Item(Strings.Text("rulebook.title"), () => _openRules(null));
+            }
+
+            if (SpeakerNote.Length > 0)
+            {
+                Item(SpeakerNote, ToggleVoices);
             }
 
             AddMenuItems(Item);

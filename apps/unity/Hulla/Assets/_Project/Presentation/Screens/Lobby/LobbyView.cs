@@ -283,9 +283,9 @@ namespace Hulla.Presentation.Screens.Lobby
             var note = MicControl.Line(voice, _micControl.Render());
             _voicePill.text = note;
             _voicePill.style.display = note.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
-            _speaker.style.display = hidden || state == VoiceState.Suspended ? DisplayStyle.None : DisplayStyle.Flex;
-            _speaker.text = voice.SpeakerOn ? UiText.VoicesOn : UiText.VoicesOff;
-            _speaker.EnableInClassList("lobby__voice-speaker--off", !voice.SpeakerOn);
+            // No floating speaker button: a green ring on the mic says the voice room is live (playtest, 1 Dec).
+            _speaker.style.display = DisplayStyle.None;
+            _mic.EnableInClassList("lobby__mic--live", state == VoiceState.Live && voice.SpeakerOn);
             ShowSpeaking();
         }
 
@@ -676,8 +676,17 @@ namespace Hulla.Presentation.Screens.Lobby
             _client.SwapSeats((mine + first) % 4, (mine + first + 1) % 4);
         }
 
-        /// <summary>Whether the host's switch-game chip shows; read by tests.</summary>
-        public bool ShowsSwitchGame => _switchGame.style.display == DisplayStyle.Flex;
+        private VisualElement? _stage;
+        private string _noteShown = "";
+        private IVisualElementScheduledItem? _noteHide;
+
+        /// <summary>How long a note such as "Khizer switched the room to Rung" stays up.</summary>
+        public const int NoteMs = 4000;
+        private Navigation.SegmentBar? _gamePick;
+        private bool? _pickShowsRung;
+
+        /// <summary>Whether the host's game switch (Thulla | Rung in the title's place) shows; read by tests.</summary>
+        public bool ShowsSwitchGame => _gamePick != null && _gamePick.style.display == DisplayStyle.Flex;
 
         public bool ShowsAddBot => _addBot.style.display == DisplayStyle.Flex;
 
@@ -689,6 +698,7 @@ namespace Hulla.Presentation.Screens.Lobby
         /// </summary>
         private void BuildGameRow(VisualElement? stage)
         {
+            _stage = stage;
             _games.style.position = Position.Absolute;
             _games.style.left = 60;
             _games.style.top = 1452;
@@ -727,8 +737,11 @@ namespace Hulla.Presentation.Screens.Lobby
         {
             var host = model.IsHost && model.IsPrivate && !model.Spectating;
             var other = model.IsRung ? UiText.GameThulla : UiText.GameRung;
-            _switchGame.style.display = host && RungOffered ? DisplayStyle.Flex : DisplayStyle.None;
+            // The switch is a Thulla | Rung control where the room's title sits, the game in play lit
+            // (playtest, 1 Dec: a small "Switch to Rung" chip was easy to miss and hard to read).
+            _switchGame.style.display = DisplayStyle.None;
             _switchGame.text = Strings.Format(UiText.SwitchGameTo, other);
+            ShowGamePick(host && RungOffered, model.IsRung);
             var bots = 0;
             foreach (var seat in model.Seats)
             {
@@ -743,6 +756,47 @@ namespace Hulla.Presentation.Screens.Lobby
             _swap.style.display = host && model.IsRung && seated >= 3 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        private void ShowGamePick(bool show, bool rung)
+        {
+            var title = _root.Q<Label>("title");
+            if (!show)
+            {
+                if (_gamePick != null)
+                {
+                    _gamePick.style.display = DisplayStyle.None;
+                }
+
+                title.style.visibility = Visibility.Visible;
+                return;
+            }
+
+            title.style.visibility = Visibility.Hidden;
+            if (_gamePick == null || _pickShowsRung != rung)
+            {
+                _gamePick?.RemoveFromHierarchy();
+                _pickShowsRung = rung;
+                _gamePick = new Navigation.SegmentBar(new[]
+                {
+                    new Navigation.SegmentBar.Entry("thulla", UiText.GameThulla, () => Pick(false)),
+                    new Navigation.SegmentBar.Entry("rung", UiText.GameRung, () => Pick(true)),
+                }, rung ? "rung" : "thulla");
+                _gamePick.name = "game-pick";
+                _gamePick.AddToClassList("lobby__game-pick");
+                (_stage ?? _root).Add(_gamePick);
+            }
+
+            _gamePick.style.display = DisplayStyle.Flex;
+        }
+
+        /// <summary>The host taps a game: the room moves to it unless it is already there.</summary>
+        private void Pick(bool rung)
+        {
+            if (_client.Model.IsRung != rung)
+            {
+                _client.SwitchGame();
+            }
+        }
+
         /// <summary>Bots a room may hold (server `match/bots.ts`).</summary>
         private const int MaxBots = 3;
 
@@ -755,10 +809,16 @@ namespace Hulla.Presentation.Screens.Lobby
             var model = _client.Model;
             if (seat < model.Seats.Count && model.Seats[(int)seat].Occupied)
             {
+                var info = model.Seats[(int)seat];
                 // The host sends a bot home by tapping its seat.
-                if (model.Seats[(int)seat].Bot && model.IsHost && model.IsPrivate)
+                if (info.Bot && model.IsHost && model.IsPrivate)
                 {
                     _client.RemoveBot(seat);
+                }
+                else if (model.IsHost && model.IsPrivate && seat != model.MySeat && info.PlayerId is string player)
+                {
+                    // And moves a player to the watchers, who keep the room's voice and chat (playtest, 1 Dec).
+                    OfferStandUp(player, info.DisplayName ?? "");
                 }
 
                 return;
@@ -774,6 +834,19 @@ namespace Hulla.Presentation.Screens.Lobby
                 click.target = _shareButton;
                 _shareButton.SendEvent(click);
             }
+        }
+
+        private void OfferStandUp(string player, string name)
+        {
+            var panel = Navigation.Sheet.Open(_root, name);
+            panel.Add(Navigation.Sheet.Line(Strings.Format(UiText.MoveToWatchersLine, name)));
+            var answers = Navigation.Sheet.Answers(panel);
+            answers.Add(Navigation.Sheet.Button(UiText.Cancel, () => Navigation.Sheet.Close(panel)));
+            answers.Add(Navigation.Sheet.Button(UiText.MoveToWatchers, () =>
+            {
+                Navigation.Sheet.Close(panel);
+                _client.StandUp(player);
+            }, "yes"));
         }
 
         /// <summary>The seats around the rug, the player's own at the bottom and the rest clockwise from it.</summary>
@@ -894,9 +967,26 @@ namespace Hulla.Presentation.Screens.Lobby
 
             _editRules.style.display = model.IsHost && model.IsPrivate && _openEditor != null && !model.Spectating ? DisplayStyle.Flex : DisplayStyle.None;
             var changedBy = model.RulesChangedBy;
-            _rulesChanged.text = changedBy == null || changedBy == model.MySeat
-                ? ""
-                : Strings.Format(UiText.RulesChangedBy, changedBy < model.Seats.Count ? model.Seats[(int)changedBy.Value].DisplayName ?? "?" : "?");
+            string SeatName(long seat) => seat < model.Seats.Count ? model.Seats[(int)seat].DisplayName ?? "?" : "?";
+            var switchedBy = model.GameChangedBy;
+            // Everyone but the host hears that the room moved to the other game; a rules change says who.
+            _rulesChanged.text = switchedBy is long by && by != model.MySeat
+                ? Strings.Format(UiText.GameSwitchedBy, SeatName(by), model.IsRung ? UiText.GameRung : UiText.GameThulla)
+                : changedBy == null || changedBy == model.MySeat
+                    ? ""
+                    : Strings.Format(UiText.RulesChangedBy, SeatName(changedBy.Value));
+            // A new note shows for a few seconds, then gets out of the way.
+            if (_rulesChanged.text != _noteShown)
+            {
+                _noteShown = _rulesChanged.text;
+                _rulesChanged.style.display = _noteShown.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+                _noteHide?.Pause();
+                if (_noteShown.Length > 0)
+                {
+                    _rulesChanged.BringToFront();
+                    _noteHide = _rulesChanged.schedule.Execute(() => _rulesChanged.style.display = DisplayStyle.None).StartingIn(NoteMs);
+                }
+            }
 
             // One yellow button: READY for a player, START for a host who is ready (three or more seated).
             var ready = MeReady();

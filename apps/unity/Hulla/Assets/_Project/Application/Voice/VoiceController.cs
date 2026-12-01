@@ -91,7 +91,8 @@ namespace Hulla.Application.Voice
         public bool Talking => _talking;
 
         /// <summary>Spectators listen only (GDD 11.4).</summary>
-        public bool CanSpeak => _client.Model.MySeat != null;
+        /// <summary>Seats speak; in a private room the watchers do too (playtest, 1 Dec).</summary>
+        public bool CanSpeak => _client.Model.MySeat != null || (_client.Model.IsPrivate && _client.Model.Spectating);
 
         /// <summary>The table's preset decides; without one, open mic in private rooms and push-to-talk elsewhere.</summary>
         public VoiceMode Mode => _client.Model.Selection?.Settings?.VoiceDefault switch
@@ -462,6 +463,18 @@ namespace Hulla.Application.Voice
                 }
             }
 
+            // Watchers in a private room are company too: they hear and may talk.
+            if (_client.Model.IsPrivate)
+            {
+                foreach (var watcher in _client.Model.Spectators)
+                {
+                    if (watcher.UserId != _client.Model.UserId)
+                    {
+                        count++;
+                    }
+                }
+            }
+
             return count;
         }
 
@@ -504,6 +517,14 @@ namespace Hulla.Application.Voice
             foreach (var seat in _client.Model.Seats)
             {
                 if (seat.Seat != _client.Model.MySeat && seat.Occupied && seat.Connected && seat.Mic)
+                {
+                    count++;
+                }
+            }
+
+            foreach (var watcher in _client.Model.Spectators)
+            {
+                if (watcher.Mic && watcher.UserId != _client.Model.UserId)
                 {
                     count++;
                 }

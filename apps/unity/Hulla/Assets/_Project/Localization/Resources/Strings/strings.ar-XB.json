@@ -4273,6 +4273,11 @@
    "smart": false
   },
   {
+   "key": "ui.choose_picture",
+   "text": "Your picture",
+   "smart": false
+  },
+  {
    "key": "ui.claim",
    "text": "Claim",
    "smart": false
@@ -4733,6 +4738,11 @@
    "smart": false
   },
   {
+   "key": "ui.game_switched_by",
+   "text": "{0} switched the room to {1}",
+   "smart": true
+  },
+  {
    "key": "ui.game_thulla",
    "text": "Thulla",
    "smart": false
@@ -5110,6 +5120,16 @@
   {
    "key": "ui.most_thullas",
    "text": "Most thullas · {0}, {1}",
+   "smart": true
+  },
+  {
+   "key": "ui.move_to_watchers",
+   "text": "Move to watchers",
+   "smart": false
+  },
+  {
+   "key": "ui.move_to_watchers_line",
+   "text": "{0} keeps watching, talking and chatting, and you can seat them again.",
    "smart": true
   },
   {
@@ -6458,6 +6478,11 @@
    "smart": false
   },
   {
+   "key": "ui.voice.mute_all",
+   "text": "Mute all voices",
+   "smart": false
+  },
+  {
    "key": "ui.voice.no_permission",
    "text": "Mic not allowed · turn on Hulla's microphone in Settings to talk",
    "smart": false
@@ -6485,6 +6510,11 @@
   {
    "key": "ui.voice.talking",
    "text": "Talking",
+   "smart": false
+  },
+  {
+   "key": "ui.voice.unmute_all",
+   "text": "Hear voices again",
    "smart": false
   },
   {

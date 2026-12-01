@@ -102,6 +102,9 @@ namespace Hulla.Application.Table
         /// <summary>The last switch of game, for the lobby's note; null when the room never switched.</summary>
         public GameChanged? LastGameChange { get; private set; }
 
+        /// <summary>The seat that last switched this room's game, or null when it has not changed.</summary>
+        public long? GameChangedBy => LastGameChange?.ChangedBy;
+
         /// <summary>Whether the table screen has something to show: a round, or the result of the last one.</summary>
         public bool ShowsTable => InRound || LastResult != null || Rung.LastResult != null;
 
@@ -357,7 +360,7 @@ namespace Hulla.Application.Table
             {
                 foreach (var watcher in state.Spectators)
                 {
-                    _spectators.Add(new SpectatorInfo(watcher.UserId, watcher.DisplayName ?? "?", watcher.SeatNext, watcher.FriendOfSeat));
+                    _spectators.Add(new SpectatorInfo(watcher.UserId, watcher.DisplayName ?? "?", watcher.SeatNext, watcher.FriendOfSeat, watcher.Mic == true));
                 }
             }
             RematchDeadlineTs = state.Rematch?.DeadlineTs;

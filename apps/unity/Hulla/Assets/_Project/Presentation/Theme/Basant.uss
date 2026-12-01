@@ -11957,3 +11957,336 @@
     background-color: rgb(255, 240, 232);
     color: rgb(110, 22, 18);
 }
+
+/* ==================== Playtest feedback, 1 Dec: a flatter lobby bottom ==================== */
+/* The chat field, the mic and chat buttons and the host's chips take the Join by code sheet's look:
+   flat cream, a thin warm-brown outline, softly rounded corners, no gloss. */
+.skin--basant .lobby .lobby__strip {
+    background-image: none;
+    background-color: rgb(255, 247, 234);
+    border-width: 4px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.skin--basant .lobby .lobby__mic .lobby__face,
+.skin--basant .lobby .lobby__chat .lobby__face {
+    background-image: none;
+    background-color: rgb(255, 247, 234);
+    border-width: 4px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.skin--basant .lobby .lobby__mic:active .lobby__face,
+.skin--basant .lobby .lobby__chat:active .lobby__face {
+    background-image: none;
+    background-color: rgb(246, 230, 206);
+}
+
+.skin--basant .lobby .lobby__game-chip,
+.skin--basant .lobby .lobby__game-chip:hover,
+.skin--basant .lobby .lobby__game-chip:active {
+    margin: 0 10px;
+    background-image: none;
+    background-color: rgb(255, 247, 234);
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    color: rgb(74, 30, 14);
+    -unity-font-style: bold;
+}
+
+.skin--basant .lobby .lobby__game-chip:active {
+    background-color: rgb(246, 230, 206);
+}
+
+/* The rules line reads as one flat label under the seats. */
+.skin--basant .lobby .lobby__rules {
+    left: 100px;
+    width: 800px;
+    height: 56px;
+    color: rgb(110, 40, 40);
+    background-color: rgb(255, 247, 234);
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    -unity-text-auto-size: best-fit 24px 32px;
+}
+
+/* Notes ("Khizer switched the room to Rung") show for a few seconds as a notice card over the top of
+   the lobby; the watchers sit in the gap between the room code and the rug; the countdown in the middle
+   of the felt. None of them lands on the host's chips any more (playtest: a line showed under
+   "Switch to Rung" when a player dropped). */
+.skin--basant .lobby .lobby__note {
+    left: 90px;
+    top: 330px;
+    width: 900px;
+    height: auto;
+    min-height: 0;
+    padding: 22px 32px 22px 40px;
+    font-size: 36px;
+    -unity-font-style: bold;
+    white-space: normal;
+    -unity-text-align: middle-left;
+    color: rgb(74, 30, 14);
+    background-color: rgb(255, 246, 228);
+    border-width: 5px;
+    border-bottom-width: 10px;
+    border-left-width: 18px;
+    border-color: rgb(74, 30, 14);
+    border-left-color: rgb(244, 163, 0);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+}
+
+.skin--basant .lobby .lobby__countdown {
+    left: 350px;
+    top: 900px;
+    width: 380px;
+}
+
+.skin--basant .lobby .lobby__watchers {
+    left: 60px;
+    top: 546px;
+    width: 960px;
+}
+
+/* ==================== Playtest feedback, 1 Dec: the first-round tip ==================== */
+/* The rules recap with "Don't show again" is the same yellow bubble as the tutorial and in-game hints:
+   cream-yellow face, the warm-brown outline, the words on the left and the yellow button. */
+.skin--basant .table .recap {
+    top: auto;
+    bottom: 700px;
+    left: 5%;
+    right: 5%;
+}
+
+.skin--basant .table .recap > .panel {
+    padding: 30px 36px 30px 40px;
+    background-image: none;
+    background-color: rgb(255, 245, 204);
+    border-width: 5px;
+    border-color: rgb(120, 58, 24);
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+.skin--basant .table .recap .turn {
+    margin: 0 0 6px 0;
+    font-size: 42px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(62, 26, 12);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.skin--basant .table .recap .recap__text {
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(62, 26, 12);
+}
+
+.skin--basant .table .recap .button,
+.skin--basant .table .recap .button:hover,
+.skin--basant .table .recap .button:active {
+    align-self: flex-end;
+    min-width: 220px;
+    min-height: 96px;
+    margin-top: 10px;
+    padding: 0 40px;
+    border-width: 0;
+    border-radius: 0;
+    font-size: 36px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/btn-play-normal.png");
+    -unity-slice-left: 176;
+    -unity-slice-right: 176;
+    -unity-slice-scale: 0.417px;
+}
+
+/* ==================== Playtest feedback, 1 Dec: the Rung deal result ==================== */
+/* The table dims behind the result; the title in deep rose; the two pairs' plates with their tricks and
+   the rung's medallion between them; the bazi under it; Next deal, then Switch and Leave side by side. */
+.skin--basant .rung-result {
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 48px;
+    background-color: rgba(34, 12, 22, 0.62);
+}
+
+.skin--basant .rung-result__panel > .rung-result__again {
+    font-size: 44px;
+}
+
+.skin--basant .rung-result__panel > .rung-result__title {
+    margin: 6px 0 4px 0;
+    font-size: 60px;
+    -unity-font-style: bold;
+    color: rgb(150, 30, 64);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 2px 0 rgba(255, 220, 160, 0.9);
+}
+
+.skin--basant .rung-result__panel > .rung-result__line {
+    display: none;
+}
+
+.skin--basant .rung-result__score {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    height: 190px;
+    margin: 8px 0 4px 0;
+}
+
+.skin--basant .rung-result__score > .rung-result__team {
+    width: 300px;
+    height: 132px;
+}
+
+.skin--basant .rung-result__score > .rung-bar__team--us {
+    margin-right: -34px;
+    padding-right: 56px;
+}
+
+.skin--basant .rung-result__score > .rung-bar__team--them {
+    margin-left: -34px;
+    padding-left: 56px;
+}
+
+.skin--basant .rung-result__score .rung-bar__team-count {
+    height: 70px;
+    font-size: 68px;
+}
+
+.skin--basant .rung-result__medallion {
+    width: 150px;
+    height: 181px;
+    padding-top: 26px;
+    align-items: center;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Table/rung-medallion.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.skin--basant .rung-result__medallion > .rung-bar__trump {
+    font-size: 92px;
+    color: rgb(34, 24, 26);
+    -unity-text-align: middle-center;
+}
+
+.skin--basant .rung-result__medallion > .rung-bar__trump.rung-bar__trump--red {
+    color: rgb(212, 46, 46);
+}
+
+.skin--basant .rung-result__panel > .rung-result__bazi {
+    margin: 2px 0 6px 0;
+    font-size: 38px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .rung-result__panel > .rung-result__again {
+    width: 600px;
+    margin-top: 14px;
+}
+
+.skin--basant .rung-result__quiet {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.skin--basant .rung-result__quiet > .button,
+.skin--basant .rung-result__quiet > .button:hover,
+.skin--basant .rung-result__quiet > .button:active {
+    min-width: 280px;
+    height: 80px;
+    margin: 0 10px;
+    padding: 0 30px;
+    border-width: 0;
+    border-radius: 0;
+    font-size: 32px;
+    color: rgb(74, 30, 14);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-pill-normal.png");
+    -unity-slice-left: 130;
+    -unity-slice-right: 130;
+    -unity-slice-scale: 0.59px;
+}
+
+.skin--basant .rung-result__quiet > .button:active {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-pill-pressed.png");
+}
+
+/* Both results share the headline: deep rose on the cream panel instead of yellow on cream. */
+.skin--basant .results .results__title,
+.skin--basant .results__panel .results__title {
+    color: rgb(150, 30, 64);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 2px 0 rgba(255, 220, 160, 0.9);
+}
+
+/* ==================== Playtest feedback, 1 Dec: choose your picture ==================== */
+.skin--basant .avatar-picker {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 4px 0 18px 0;
+}
+
+.skin--basant .avatar-picker__tile,
+.skin--basant .avatar-picker__tile:hover,
+.skin--basant .avatar-picker__tile:active {
+    width: 140px;
+    height: 140px;
+    margin: 8px;
+    padding: 6px;
+    border-width: 5px;
+    border-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 70px;
+    border-top-right-radius: 70px;
+    border-bottom-left-radius: 70px;
+    border-bottom-right-radius: 70px;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+}
+
+.skin--basant .avatar-picker__tile.avatar-picker__tile--on {
+    border-color: rgb(46, 200, 80);
+}
+
+.skin--basant .avatar-picker__face {
+    width: 118px;
+    height: 118px;
+    margin: 0;
+    border-width: 4px;
+    border-color: rgb(92, 40, 22);
+    border-top-left-radius: 59px;
+    border-top-right-radius: 59px;
+    border-bottom-left-radius: 59px;
+    border-bottom-right-radius: 59px;
+}

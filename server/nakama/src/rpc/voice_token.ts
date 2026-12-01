@@ -85,9 +85,8 @@ export function voiceToken(deps: VoiceTokenDeps, payload: string): VoiceTokenRes
     identity: deps.userId,
     issueTs: Math.floor(now / 1000),
     expireSeconds: VOICE_TOKEN_SECONDS,
-    publishAudio:
-      membership.seat !== null ||
-      (membership.bench === true && deps.privateTable?.(matchId) === true),
+    // Seats speak everywhere; in a private room the bench and the watchers speak too (playtest, 1 Dec).
+    publishAudio: membership.seat !== null || deps.privateTable?.(matchId) === true,
   });
   return {
     ok: true,

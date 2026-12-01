@@ -64,6 +64,16 @@ namespace Hulla.Games.Rung
         private readonly Label _resultTitle = new Label { name = "rung-result-title" };
         private readonly Label _resultLine = new Label { name = "rung-result-line" };
         private readonly Label _resultBazi = new Label { name = "rung-result-bazi" };
+        private readonly VisualElement _resultPanel = new VisualElement { name = "rung-result-panel" };
+        private readonly VisualElement _scoreRow = new VisualElement { name = "rung-result-score" };
+        private readonly VisualElement _scoreUs = new VisualElement();
+        private readonly VisualElement _scoreThem = new VisualElement();
+        private readonly Label _scoreUsCount = new Label { name = "rung-result-us" };
+        private readonly Label _scoreThemCount = new Label { name = "rung-result-them" };
+        private readonly VisualElement _scoreMedal = new VisualElement();
+        private readonly Label _scoreTrump = new Label();
+        private readonly VisualElement _resultQuiet = new VisualElement();
+        private string? _animatedRound;
         private readonly Button _again = new Button { name = "rung-again" };
         private readonly Button _switch = new Button { name = "rung-switch" };
         private readonly Button _resultLeave = new Button { name = "rung-leave" };
@@ -452,13 +462,18 @@ namespace Hulla.Games.Rung
 
         private void BuildResult(VisualElement root, Action leave)
         {
+            // The deal result (playtest, 1 Dec redesign): the table dims, the title, then the two pairs'
+            // plates with their tricks and the rung's medallion between them, the bazi score, what the
+            // deal paid, Next deal, and Switch and Leave side by side. Each part comes in in turn.
             _result.AddToClassList("rung-result");
-            var panel = new VisualElement();
+            var panel = _resultPanel;
             panel.AddToClassList("panel");
             panel.AddToClassList("rung-result__panel");
             _resultTitle.AddToClassList("title");
             _resultTitle.AddToClassList("title--small");
+            _resultTitle.AddToClassList("rung-result__title");
             _resultLine.AddToClassList("turn");
+            _resultLine.AddToClassList("rung-result__line");
             _resultBazi.AddToClassList("rung-result__bazi");
             foreach (var button in new[] { _again, _switch, _resultLeave })
             {
@@ -466,6 +481,7 @@ namespace Hulla.Games.Rung
             }
 
             _again.AddToClassList("button--primary");
+            _again.AddToClassList("rung-result__again");
             _switch.AddToClassList("button--quiet");
             _switch.AddToClassList("button--small");
             _resultLeave.AddToClassList("button--quiet");
@@ -477,8 +493,32 @@ namespace Hulla.Games.Rung
             _resultLeave.clicked += leave;
             _resultStamp.AddToClassList("rung-result__stamp");
             _resultStamp.pickingMode = PickingMode.Ignore;
+
+            _scoreRow.AddToClassList("rung-result__score");
+            _scoreRow.pickingMode = PickingMode.Ignore;
+            _scoreUs.Add(new Label(RungText.Us));
+            _scoreUs.Add(_scoreUsCount);
+            _scoreThem.Add(new Label(RungText.Them));
+            _scoreThem.Add(_scoreThemCount);
+            foreach (var (plate, side) in new[] { (_scoreUs, "rung-bar__team--us"), (_scoreThem, "rung-bar__team--them") })
+            {
+                plate.AddToClassList("rung-bar__team");
+                plate.AddToClassList(side);
+                plate.AddToClassList("rung-result__team");
+                plate[0].AddToClassList("rung-bar__team-name");
+                plate[1].AddToClassList("rung-bar__team-count");
+            }
+
+            _scoreMedal.AddToClassList("rung-result__medallion");
+            _scoreTrump.AddToClassList("rung-bar__trump");
+            _scoreMedal.Add(_scoreTrump);
+            _scoreRow.Add(_scoreUs);
+            _scoreRow.Add(_scoreMedal);
+            _scoreRow.Add(_scoreThem);
+
             panel.Add(_resultStamp);
             panel.Add(_resultTitle);
+            panel.Add(_scoreRow);
             panel.Add(_resultLine);
             panel.Add(_resultBazi);
             // What the deal paid, the 2x offer, the level bar and Add chips: the same rows as Thulla's result.
@@ -486,11 +526,33 @@ namespace Hulla.Games.Rung
             _resultFriends.AddToClassList("rung-result__friends");
             panel.Add(_resultFriends);
             panel.Add(_again);
-            panel.Add(_switch);
-            panel.Add(_resultLeave);
+            _resultQuiet.AddToClassList("rung-result__quiet");
+            _resultQuiet.Add(_switch);
+            _resultQuiet.Add(_resultLeave);
+            panel.Add(_resultQuiet);
             _result.Add(panel);
             _result.style.display = DisplayStyle.None;
             root.Add(_result);
+        }
+
+        /// <summary>The result's parts come in one after another, once a deal (playtest, 1 Dec).</summary>
+        private void AnimateResult(long us, long them, bool court)
+        {
+            Hulla.Presentation.Theme.Entrance.Play(_resultPanel, Hulla.Presentation.Theme.Entrance.Kind.Rise, 0, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_resultTitle, Hulla.Presentation.Theme.Entrance.Kind.Pop, 140, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_scoreUs, Hulla.Presentation.Theme.Entrance.Kind.FromLeft, 260, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_scoreThem, Hulla.Presentation.Theme.Entrance.Kind.FromRight, 260, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_scoreMedal, Hulla.Presentation.Theme.Entrance.Kind.Slam, 420, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Count(_scoreUsCount, us, "{0}", 520, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Count(_scoreThemCount, them, "{0}", 520, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_resultBazi, Hulla.Presentation.Theme.Entrance.Kind.Rise, 760, _reduceMotion);
+            if (court)
+            {
+                Hulla.Presentation.Theme.Entrance.Play(_resultStamp, Hulla.Presentation.Theme.Entrance.Kind.Slam, 900, _reduceMotion);
+            }
+
+            Hulla.Presentation.Theme.Entrance.Play(_again, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1000, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_resultQuiet, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1100, _reduceMotion);
         }
 
         private void Refresh()
@@ -733,6 +795,7 @@ namespace Hulla.Games.Rung
             ShowFriendChips(model, result.RoundId);
 
             _result.style.display = DisplayStyle.Flex;
+            _result.BringToFront();
             var team = RungModel.TeamOf(model.MySeat ?? 0);
             var won = result.WinnerTeam == team;
             var finished = rung.BaziFinished;
@@ -753,6 +816,13 @@ namespace Hulla.Games.Rung
             _resultStamp.style.display = court ? DisplayStyle.Flex : DisplayStyle.None;
             _resultStamp.EnableInClassList("rung-result__stamp--52", result.Kind == RungOutcomeKind.Court52);
             _resultLine.text = Strings.Format(RungText.TricksLine, result.Counts[team], result.Counts[1 - team]);
+            _scoreTrump.text = rung.Trump == null ? "" : CardElement.SuitGlyph(rung.Trump.Value);
+            _scoreTrump.EnableInClassList("rung-bar__trump--red", rung.Trump == 'H' || rung.Trump == 'D');
+            if (_animatedRound != result.RoundId)
+            {
+                _animatedRound = result.RoundId;
+                AnimateResult(result.Counts[team], result.Counts[1 - team], court);
+            }
             var points = rung.Teams?.Points;
             _resultBazi.text = points != null && points.Count >= 2 ? Strings.Format(RungText.Bazi, points[team], points[1 - team]) : "";
             var votes = model.RematchVotes.Count;

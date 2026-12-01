@@ -1042,6 +1042,7 @@ namespace Hulla.Composition
             _screen = Screen.Home;
             var profile = _app.Profile;
             var profileView = new ProfileView(_shell.Show(_shell.Catalog.Profile), profile, ShowHome, (display, handle, bio) => SaveProfile(display, handle, bio), () => OpenAchievements(name, server, () => OnProfile(name, server)));
+            profileView.PickAvatar = avatar => _ = profile.SaveAvatarAsync(avatar, _app.Lifetime);
             _view = profileView;
             profileView.ShareCode = () => InviteFriend(name, server);
             profileView.Retry = () => _ = profile.RefreshAsync(_app.Lifetime);
@@ -1407,12 +1408,18 @@ namespace Hulla.Composition
         }
 
         /// <summary>First launch, step two: "Do you know Bhabhi?" with two round answers.</summary>
-        private void AskBhabhi()
+        private void AskBhabhi() =>
+            AskKnowGame(TutorialText.Gate, TutorialText.GateYes, TutorialText.GateNo, new[] { "JD", "KS", "QH" }, OfferRefresher, () => StartTutorial(false));
+
+        /// <summary>
+        /// "Do you know this game?" on the first-launch card: a fan of three cards drawn with the table's
+        /// own faces, Yes on the left and No on the right (concept: First launch). Thulla and Rung ask it
+        /// the same way (playtest, 1 Dec: Rung asked on a plain sheet with the answers swapped).
+        /// </summary>
+        private void AskKnowGame(string question, string yesText, string noText, string[] faces, Action yes, Action no)
         {
-            var plate = _shell.ShowGate(TutorialText.Gate, "fan");
+            var plate = _shell.ShowGate(question, "fan");
             var fan = UnityEngine.UIElements.UQueryExtensions.Q(plate, className: "gate__picture");
-            // A fan of three court cards (concept: First launch), drawn with the table's own card faces.
-            string[] faces = { "JD", "KS", "QH" };
             for (var i = 0; i < faces.Length; i++)
             {
                 var card = new Hulla.Presentation.TableKit.CardElement().Show(faces[i]);
@@ -1424,21 +1431,21 @@ namespace Hulla.Composition
 
             var row = new UnityEngine.UIElements.VisualElement();
             row.AddToClassList("gate__answers");
-            var yes = new UnityEngine.UIElements.Button(() =>
+            var yesButton = new UnityEngine.UIElements.Button(() =>
             {
                 _shell.CloseGate();
-                OfferRefresher();
-            }) { text = TutorialText.GateYes };
-            yes.AddToClassList("gate__round");
-            yes.AddToClassList("gate__round--yes");
-            var no = new UnityEngine.UIElements.Button(() =>
+                yes();
+            }) { text = yesText };
+            yesButton.AddToClassList("gate__round");
+            yesButton.AddToClassList("gate__round--yes");
+            var noButton = new UnityEngine.UIElements.Button(() =>
             {
                 _shell.CloseGate();
-                StartTutorial(false);
-            }) { text = TutorialText.GateNo };
-            no.AddToClassList("gate__round");
-            row.Add(yes);
-            row.Add(no);
+                no();
+            }) { text = noText };
+            noButton.AddToClassList("gate__round");
+            row.Add(yesButton);
+            row.Add(noButton);
             plate.Add(row);
         }
 
@@ -2807,7 +2814,7 @@ namespace Hulla.Composition
 
             // Asked once whatever the answer: "How to play" on the page starts it again.
             MarkRungTutorialSeen();
-            _shell.ShowDialog(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, Hulla.Games.Rung.RungTutorialText.GateNo, () => { }, StartRungTutorial);
+            AskKnowGame(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, Hulla.Games.Rung.RungTutorialText.GateNo, new[] { "AS", "KH", "AD" }, () => { }, StartRungTutorial);
         }
 
         /// <summary>Rung's six scripted moments through the normal Rung table; it pays nothing.</summary>
