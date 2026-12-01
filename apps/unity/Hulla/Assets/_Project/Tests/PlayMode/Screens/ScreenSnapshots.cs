@@ -282,6 +282,70 @@ namespace Hulla.Screens.Tests
             });
         }
 
+        /// <summary>
+        /// The lobby and the table with photo avatars (OQ-074): every seat but one has a photo, which takes the
+        /// preset's place in the same rim; the seat without one keeps its face or initial.
+        /// </summary>
+        [UnityTest, Explicit]
+        public IEnumerator WithPhotos()
+        {
+            var cache = new Hulla.Application.Social.AvatarPhotoCache(new Fakes.Photos());
+            var previous = Presentation.TableKit.AvatarArt.Photos;
+            Presentation.TableKit.AvatarArt.Photos = cache;
+            var ids = new[] { "me", "u1", "u2", "u3", "u4" };
+            for (var n = 0; n < ids.Length; n++)
+            {
+                var id = ids[n];
+                var copy = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                copy.LoadImage(File.ReadAllBytes("Assets/_Project/Presentation/Art/Avatars/a0" + (8 - n) + ".png"));
+                var pixels = copy.GetPixels32();
+                for (var p = 0; p < pixels.Length; p++)
+                {
+                    // A tinted copy reads as a different picture from the preset faces.
+                    pixels[p] = new Color32((byte)(pixels[p].r * 0.8f), pixels[p].g, (byte)System.Math.Min(255, pixels[p].b + 40), 255);
+                }
+
+                copy.SetPixels32(pixels);
+                cache.Put(id, "v1", copy.EncodeToJPG());
+            }
+
+            var gateway = new Fakes.Gateway();
+            var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
+            yield return Snap("photos-table", TableSkin.Basant, Catalog.Table, r =>
+            {
+                new ThullaTableView(r, client, new Fakes.Chat(), () => 5000, () => { });
+                var state = Fakes.InRound(5, 5);
+                state.Mode = TableMode.Private;
+                foreach (var seat in state.Seats)
+                {
+                    seat.Photo = seat.PlayerId == "u3" ? null : "v1";
+                }
+
+                state.Round!.Seats[0].Hand = new List<string> { "AS", "KS", "9S", "QH", "8H", "2H", "JD" };
+                state.Round.Seats[0].HandCount = 7;
+                state.Round.TurnSeat = 2;
+                gateway.Deliver(MessageTypes.TableState, 5, state);
+            });
+
+            var lobbyGateway = new Fakes.Gateway();
+            var lobbyClient = new TableClient(lobbyGateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
+            yield return Snap("photos-lobby", TableSkin.Basant, Catalog.Lobby, r =>
+            {
+                new LobbyView(r, lobbyClient, () => 0, () => { }, _ => true, null, () => "", () => { });
+                var state = Fakes.InRound(3, 4);
+                state.Status = TableStatus.Open;
+                state.Round = null;
+                state.Mode = TableMode.Private;
+                foreach (var seat in state.Seats)
+                {
+                    seat.Photo = seat.PlayerId == "u2" ? null : "v1";
+                }
+
+                lobbyGateway.Deliver(MessageTypes.TableState, 3, state);
+            });
+            Presentation.TableKit.AvatarArt.Photos = previous;
+        }
+
         /// <summary>The Thulla table at 3 to 6 seats, on my turn and waiting: the seat pods at every count.</summary>
         [UnityTest, Explicit]
         public IEnumerator TableAtEachCount()

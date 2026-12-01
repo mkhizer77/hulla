@@ -13979,7 +13979,7 @@
 
 /* The host's tools: Thulla's Add bot full width; Rung's Swap partners and Add bot side by side. */
 .skin--basant .lobby .lobby__lower > .lobby__tools {
-    margin-top: 14px;
+    margin: 14px -8px 0 -8px;
     flex-direction: row;
 }
 
@@ -13994,13 +13994,6 @@
     -unity-text-align: middle-center;
 }
 
-.skin--basant .lobby .lobby__tools > .lobby__game-chip:first-child {
-    margin-left: 0;
-}
-
-.skin--basant .lobby .lobby__tools > .lobby__game-chip:last-child {
-    margin-right: 0;
-}
 
 .skin--basant .lobby .lobby__game-chip .lobby__tool-icon {
     position: absolute;
