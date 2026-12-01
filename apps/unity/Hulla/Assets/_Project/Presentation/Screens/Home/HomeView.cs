@@ -64,6 +64,7 @@ namespace Hulla.Presentation.Screens.Home
         private readonly Label _rejoinText;
         private Action? _onRejoin;
         private readonly VisualElement _party;
+        private readonly Action _inviteFriends;
         private readonly Button _quick;
         private bool _quickAvailable = true;
         private string? _note;
@@ -169,7 +170,8 @@ namespace Hulla.Presentation.Screens.Home
             var inviteButton = root.Q<Button>("invite");
             inviteButton.text = "";
             inviteButton.tooltip = UiText.Invite;
-            inviteButton.clicked += () => (invite ?? openFriends)?.Invoke(_name.value, null);
+            _inviteFriends = () => (invite ?? openFriends)?.Invoke(_name.value, null);
+            inviteButton.clicked += _inviteFriends;
             _join2 = join;
             _watch = watch;
             _openFriends = openFriends;
@@ -360,6 +362,22 @@ namespace Hulla.Presentation.Screens.Home
                     return;
                 }
 
+                // A landscape tablet: two columns, the header and friends on the left and the games on the
+                // right, so Home uses the width instead of a narrow strip in the middle (UI audit, 1 Dec).
+                var wide = size.x > size.y * 1.15f;
+                stage.EnableInClassList("home__stage--wide", wide);
+                if (wide)
+                {
+                    FitWide(stage, size, top, body, banners);
+                    return;
+                }
+
+                if (stage.style.width.keyword != StyleKeyword.Null)
+                {
+                    stage.style.width = StyleKeyword.Null;
+                    stage.style.height = StyleKeyword.Null;
+                }
+
                 var scale = Math.Min(size.x / StageWidth, size.y / StageHeight);
                 stage.style.scale = new Scale(new UnityEngine.Vector3(scale, scale, 1f));
                 var spare = (size.y - (StageHeight * scale)) / 2f;
@@ -397,6 +415,54 @@ namespace Hulla.Presentation.Screens.Home
             });
         }
 
+        /// <summary>How much of a tall phone's spare height goes above a game page's options (the rest below them).</summary>
+        private const float OptionsShare = 0.3f;
+
+        /// <summary>The body's height on the stage: the Thulla card's kite tip to the daily card's foot.</summary>
+        private const float BodyHeight = StageHeight - BodyTop;
+
+        /// <summary>
+        /// Two columns side by side: the stage doubles in width and is as tall as the body; the header
+        /// column sits in the middle of its height, the games keep their own order on the right.
+        /// </summary>
+        private static void FitWide(VisualElement stage, UnityEngine.Vector2 size, VisualElement?[] top, VisualElement?[] body, VisualElement?[] banners)
+        {
+            const float width = StageWidth * 2f;
+            const float height = BodyHeight + 60f;
+            if (Math.Abs(stage.resolvedStyle.width - width) > 1f)
+            {
+                stage.style.width = width;
+                stage.style.height = height;
+            }
+
+            var scale = Math.Min(size.x / width, size.y / height);
+            stage.style.scale = new Scale(new UnityEngine.Vector3(scale, scale, 1f));
+            var down = (height - BannerMiddle - 90f) / 2f;
+            foreach (var element in top)
+            {
+                if (element != null)
+                {
+                    element.style.translate = new Translate(0, down);
+                }
+            }
+
+            foreach (var element in banners)
+            {
+                if (element != null)
+                {
+                    element.style.translate = new Translate(0, down);
+                }
+            }
+
+            foreach (var element in body)
+            {
+                if (element != null)
+                {
+                    element.style.translate = new Translate(StageWidth - 60f, 30f - BodyTop);
+                }
+            }
+        }
+
         /// <summary>
         /// A game's page hangs from the top like every screen; on a tall phone the spare height goes
         /// under the options (half) and under Play now, Create Room and the numbers (all), so the buttons
@@ -406,7 +472,7 @@ namespace Hulla.Presentation.Screens.Home
         {
             var holder = root.Q<VisualElement>("page-holder");
             var stage = root.Q<VisualElement>("page-stage");
-            var options = new[] { stage.Q(className: "home__seat-panel"), stage.Q("mode"), stage.Q("rung-sets"), stage.Q("rung-set-line"), stage.Q(className: "home__page-pairs") };
+            var options = new[] { stage.Q(className: "home__seat-panel"), stage.Q("mode"), stage.Q("rung-sets"), stage.Q("rung-set-line"), stage.Q(className: "home__page-pairs"), stage.Q("page-rules") };
             var buttons = new[] { stage.Q("page-how"), stage.Q("quick"), stage.Q("create"), stage.Q("page-stats") };
             holder.RegisterCallback<GeometryChangedEvent>(_ =>
             {
@@ -423,7 +489,7 @@ namespace Hulla.Presentation.Screens.Home
                 {
                     if (element != null)
                     {
-                        element.style.translate = new Translate(0, extra / 2f);
+                        element.style.translate = new Translate(0, extra * OptionsShare);
                     }
                 }
 
@@ -434,7 +500,41 @@ namespace Hulla.Presentation.Screens.Home
                         element.style.translate = new Translate(0, extra);
                     }
                 }
+
+                FitRules(stage, extra);
             });
+            stage.Q("page-rules")?.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                var size = holder.contentRect.size;
+                var scale = Math.Min(size.x / StageWidth, size.y / StageHeight);
+                if (scale > 0f)
+                {
+                    FitRules(stage, Math.Max(0f, (size.y / scale) - StageHeight));
+                }
+            });
+        }
+
+        /// <summary>
+        /// How the game goes fills the middle of a tall phone's page (UI audit, 1 Dec); where the options
+        /// and the buttons leave no room for it, it stays out of the way.
+        /// </summary>
+        private static void FitRules(VisualElement stage, float extra)
+        {
+            var rules = stage.Q("page-rules");
+            var play = stage.Q("quick");
+            if (rules == null || play == null || float.IsNaN(rules.layout.height) || rules.layout.height <= 0f)
+            {
+                return;
+            }
+
+            // Room down to How to play, which sits just over Play now.
+            var room = play.layout.y - 106f + extra - (rules.layout.y + (extra * OptionsShare));
+            var fits = rules.layout.height <= room;
+            var visibility = fits ? Visibility.Visible : Visibility.Hidden;
+            if (rules.style.visibility != visibility)
+            {
+                rules.style.visibility = visibility;
+            }
         }
 
         /// <summary>The two game cards (docs/design/two-games.md): each game's name in its own lettering, its line and who it seats.</summary>
@@ -558,6 +658,14 @@ namespace Hulla.Presentation.Screens.Home
             };
             _pageHow = root.Q<Button>("page-how");
             _pageHow.text = Strings.Text("tutorial.how_to_play");
+            // A ghost button with the book, so it reads as something to tap (UI audit, 1 Dec).
+            var howIcon = new ChunkyIcon(ChunkyIconKind.Book);
+            howIcon.AddToClassList("home__page-how-icon");
+            _pageHow.Add(howIcon);
+            // The page's middle: how the game goes in three lines, under the book.
+            var rulesIcon = new ChunkyIcon(ChunkyIconKind.Book);
+            rulesIcon.AddToClassList("home__page-rules-icon");
+            root.Q<VisualElement>("page-rules-head").Insert(0, rulesIcon);
             _pageHow.style.display = DisplayStyle.None;
             _pageHow.clicked += () =>
             {
@@ -606,7 +714,13 @@ namespace Hulla.Presentation.Screens.Home
             _pageLine.ClearClassList();
             _pageLine.AddToClassList("home__page-line");
             TextArt.Mark(_pageLine, Page == Rung ? "tagline-rung" : "tagline-thulla");
-            _pageStats.text = MyNumbers?.Invoke(Page) ?? UiText.YourGameNew;
+            var numbers = MyNumbers?.Invoke(Page);
+            _pageStats.text = numbers == null ? UiText.YourGameNew : UiText.BigNumbers(numbers);
+            var rung = Page == Rung;
+            _page.Q<Label>("page-rules-title").text = Strings.Text(rung ? "rulebook.rung.goal" : "rulebook.basics");
+            _page.Q<Label>("page-rule-1").text = Strings.Text(rung ? "rulebook.rung.goal1" : "rulebook.basic1");
+            _page.Q<Label>("page-rule-2").text = Strings.Text(rung ? "rulebook.rung.goal2" : "rulebook.basic2");
+            _page.Q<Label>("page-rule-3").text = Strings.Text(rung ? "rulebook.rung.goal3" : "rulebook.basic3");
             PageChanged?.Invoke(true);
         }
 
@@ -651,7 +765,7 @@ namespace Hulla.Presentation.Screens.Home
                 }
             }
 
-            root.Q<Label>("seats-label").text = UiText.SeatSize;
+            root.Q<Label>("seats-label").text = UiText.Players;
             var seats = root.Q<VisualElement>("seats");
             for (var n = 3; n <= 6; n++)
             {
@@ -852,13 +966,14 @@ namespace Hulla.Presentation.Screens.Home
         {
             var info = _progress?.Info;
             _level.text = info == null ? "" : Strings.Format("{0}", info.Level);
-            _level.style.display = info == null ? DisplayStyle.None : DisplayStyle.Flex;
-            // Before the first sign-in the balance is unknown: no pill rather than an empty one.
+            // Until the numbers arrive the star and the pills stay in place, greyed (UI audit, 1 Dec):
+            // the header keeps its shape instead of filling in a second later.
+            _level.EnableInClassList("home__level--loading", info == null);
             var known = _progress?.BalancesKnown == true;
             _coins.text = known ? _progress!.Coins.ToString("N0", Strings.Culture) : "";
             _gems.text = known ? _progress!.Gems.ToString("N0", Strings.Culture) : "";
             _wallet.tooltip = known ? Strings.Format(UiText.Balances, _progress!.Coins, _progress.Gems) : "";
-            _wallet.style.visibility = known ? Visibility.Visible : Visibility.Hidden;
+            _wallet.EnableInClassList("home__wallet--loading", !known);
         }
 
         /// <summary>Friends online as faces with a green dot, the table banner under them when a friend has seats open.</summary>
@@ -906,14 +1021,20 @@ namespace Hulla.Presentation.Screens.Home
                 dot.AddToClassList("party__dot");
                 dot.EnableInClassList("party__dot--busy", friend.TableCode != null);
                 face.Add(dot);
+                // The name under each face, first word only, so the panel says who is online.
+                var first = friend.Name.Split(' ')[0];
+                var label = new Label(first) { pickingMode = PickingMode.Ignore };
+                label.AddToClassList("party__name");
+                face.Add(label);
                 _party.Add(face);
             }
 
+            // Nobody online: the panel's one action is a full "Invite friends" button (UI audit, 1 Dec).
+            _party.parent.EnableInClassList("home__friends--empty", shown == 0);
             if (shown == 0)
             {
-                // An empty panel reads as broken: say why, beside Invite.
-                var empty = new Label(UiText.PartyEmpty) { pickingMode = PickingMode.Ignore };
-                empty.AddToClassList("party__empty");
+                var empty = new Button(_inviteFriends) { text = UiText.InviteFriends };
+                empty.AddToClassList("party__invite");
                 _party.Add(empty);
             }
         }

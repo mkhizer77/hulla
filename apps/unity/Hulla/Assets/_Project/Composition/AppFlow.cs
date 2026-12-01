@@ -1159,7 +1159,7 @@ namespace Hulla.Composition
 
         /// <summary>A tab screen's top: the gear for Settings and the tab's own name as the title.</summary>
         private void TabTop(UnityEngine.UIElements.VisualElement root, Hulla.Presentation.Navigation.NavTab tab) =>
-            Hulla.Presentation.Navigation.TopBar.Tab(root, UiText.NavLabel(tab), OpenSettings);
+            Hulla.Presentation.Navigation.TopBar.Tab(root, tab == Hulla.Presentation.Navigation.NavTab.Shop ? UiText.Bazaar : UiText.NavLabel(tab), OpenSettings);
 
         /// <summary>The segments under Trophies (docs/design/basant-tabs.md).</summary>
         private Hulla.Presentation.Navigation.SegmentBar.Entry[] TrophiesSegments(string name, string? server) => new[]
@@ -1596,6 +1596,11 @@ namespace Hulla.Composition
         private void AskName(Action next)
         {
             var plate = _shell.ShowGate(UiText.YourName);
+            // The hulla mark over the card, which sits a little higher (UI audit, 1 Dec).
+            var mark = new UnityEngine.UIElements.VisualElement { pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            mark.AddToClassList("gate__mark");
+            plate.parent.Insert(0, mark);
+            plate.parent.AddToClassList("gate--name");
             plate.Add(Line(UiText.ChangeAnyTime, "gate__line"));
             var field = new UnityEngine.UIElements.TextField { maxLength = 16, value = _app.Home.LastName };
             field.AddToClassList("gate__name");
@@ -1611,7 +1616,7 @@ namespace Hulla.Composition
                 guard.text = "";
             }) { text = UiText.AnotherName };
             another.AddToClassList("gate__small");
-            another.Add(GateIcon("gate__icon--refresh"));
+            another.Add(GateIcon(Hulla.Presentation.Theme.ChunkyIconKind.Refresh));
             row.Add(another);
             var own = new UnityEngine.UIElements.Button(() =>
             {
@@ -1620,7 +1625,7 @@ namespace Hulla.Composition
                 field.Focus();
             }) { text = UiText.TypeMyOwn };
             own.AddToClassList("gate__small");
-            own.Add(GateIcon("gate__icon--pencil"));
+            own.Add(GateIcon(Hulla.Presentation.Theme.ChunkyIconKind.Pencil));
             row.Add(own);
             plate.Add(row);
             plate.Add(guard);
@@ -1690,11 +1695,10 @@ namespace Hulla.Composition
         }
 
         /// <summary>A small icon after the word on a first-launch choice (design: First launch).</summary>
-        private static UnityEngine.UIElements.VisualElement GateIcon(string cls)
+        private static UnityEngine.UIElements.VisualElement GateIcon(Hulla.Presentation.Theme.ChunkyIconKind kind)
         {
-            var icon = new UnityEngine.UIElements.VisualElement { pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            var icon = new Hulla.Presentation.Theme.ChunkyIcon(kind);
             icon.AddToClassList("gate__icon");
-            icon.AddToClassList(cls);
             return icon;
         }
 
@@ -3178,7 +3182,7 @@ namespace Hulla.Composition
         private void OfferRefresher()
         {
             MarkTutorialSeen();
-            _shell.ShowDialog(TutorialText.RefresherAsk, TutorialText.Next, TutorialText.Skip, () => StartTutorial(true), () => { });
+            _shell.ShowDialog(TutorialText.RefresherAsk, TutorialText.ShowMe, TutorialText.Skip, () => StartTutorial(true), () => { });
         }
 
         /// <summary>The scripted mini-hands through the normal table (GDD 17.3); the refresher is the thulla steps only.</summary>

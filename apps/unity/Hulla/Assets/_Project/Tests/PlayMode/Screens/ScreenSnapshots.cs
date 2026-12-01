@@ -37,11 +37,12 @@ namespace Hulla.Screens.Tests
         public static IEnumerable<TableSkin> Skins => new[] { TableSkin.Basant };
 
         private static IEnumerator Snap(string name, TableSkin skin, VisualTreeAsset? screen, System.Action<VisualElement> bind, bool nav = false) =>
-            Snap(name, skin, screen, bind, nav, CardRenderer.Width, CardRenderer.HeightOf(CardRatio.Story), null);
+            Snap(name, skin, screen, bind, nav, CardRenderer.Width, SnapSize.Height(1920), null);
 
         /// <summary>At a canvas size in panel units, with that size's class and, when given, safe-area padding.</summary>
         private static IEnumerator Snap(string name, TableSkin skin, VisualTreeAsset? screen, System.Action<VisualElement> bind, bool nav, int width, int height, Insets? insets)
         {
+            SnapSize.UseFaces();
             name += "-" + skin.ToString().ToLowerInvariant();
             var task = CardRenderer.RenderAsync(Settings, width, height, root =>
             {
@@ -374,6 +375,52 @@ namespace Hulla.Screens.Tests
                 Presentation.Text.UiText.NotNow,
                 () => { },
                 () => { })));
+        }
+
+        /// <summary>First launch's name card as AppFlow.AskName builds it: the mark, the field and its two pills.</summary>
+        [UnityTest, Explicit]
+        public IEnumerator NameCard()
+        {
+            yield return Snap("name-card", TableSkin.Basant, Catalog.Loading, r =>
+            {
+                var overlay = new VisualElement();
+                overlay.AddToClassList("overlay");
+                overlay.AddToClassList("gate");
+                overlay.AddToClassList("gate--name");
+                overlay.AddToClassList(Backdrop.CalmClass);
+                var mark = new VisualElement();
+                mark.AddToClassList("gate__mark");
+                overlay.Add(mark);
+                var plate = new VisualElement();
+                plate.AddToClassList("gate__plate");
+                var title = new Label(Presentation.Text.UiText.YourName);
+                title.AddToClassList("gate__title");
+                plate.Add(title);
+                var line = new Label(Presentation.Text.UiText.ChangeAnyTime);
+                line.AddToClassList("gate__line");
+                plate.Add(line);
+                var field = new TextField { value = "Pindi Peacock 32", isReadOnly = true };
+                field.AddToClassList("gate__name");
+                plate.Add(field);
+                var row = new VisualElement();
+                row.AddToClassList("gate__row");
+                foreach (var (text, kind) in new[] { (Presentation.Text.UiText.AnotherName, ChunkyIconKind.Refresh), (Presentation.Text.UiText.TypeMyOwn, ChunkyIconKind.Pencil) })
+                {
+                    var button = new Button { text = text };
+                    button.AddToClassList("gate__small");
+                    var icon = new ChunkyIcon(kind);
+                    icon.AddToClassList("gate__icon");
+                    button.Add(icon);
+                    row.Add(button);
+                }
+
+                plate.Add(row);
+                var go = new Button { text = Presentation.Text.UiText.Continue };
+                go.AddToClassList("gate__go");
+                plate.Add(go);
+                overlay.Add(plate);
+                r.Add(overlay);
+            });
         }
     }
 }

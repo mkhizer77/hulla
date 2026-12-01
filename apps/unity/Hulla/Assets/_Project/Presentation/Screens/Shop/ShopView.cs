@@ -31,7 +31,7 @@ namespace Hulla.Presentation.Screens.Shop
             _buy = buy;
             _equip = equip;
             _root = root;
-            root.Q<Label>("title").text = UiText.Shop;
+            root.Q<Label>("title").text = UiText.Bazaar;
             var backButton = root.Q<Button>("back");
             backButton.text = UiText.Back;
             backButton.clicked += back;
@@ -54,6 +54,13 @@ namespace Hulla.Presentation.Screens.Shop
                 chip.AddToClassList("chip");
                 chip.AddToClassList("shop__chip");
                 _categories.Add(chip);
+            }
+
+            // The row scrolls sideways: its right end fades so the cut-off chip reads as "more".
+            var tabs = root.Q<ScrollView>("tabs");
+            if (tabs != null)
+            {
+                Theme.EdgeFade.On(tabs);
             }
 
             _model.Changed += Refresh;
@@ -218,6 +225,15 @@ namespace Hulla.Presentation.Screens.Shop
             {
                 art.AddToClassList("shop__art--picture");
                 CosmeticArt.Apply(art, item.Id);
+                if (item.Category == "table")
+                {
+                    // A table reads as a table with a hand of cards on its felt, not as an empty frame
+                    // (UI audit, 1 Dec: the Marble spotlight looked like a missing picture).
+                    var cards = new VisualElement { pickingMode = PickingMode.Ignore };
+                    cards.AddToClassList("shop__table-cards");
+                    art.Add(cards);
+                }
+
                 return art;
             }
 

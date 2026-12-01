@@ -75,6 +75,7 @@ namespace Hulla.Presentation.TableKit
             _flag.AddToClassList("seat__flag");
             _flag.style.display = DisplayStyle.None;
             _voids.AddToClassList("seat__voids");
+            _voids.style.display = DisplayStyle.None;
             Add(_avatar);
             Add(_name);
             Add(_state);
@@ -299,6 +300,14 @@ namespace Hulla.Presentation.TableKit
             _voidsShown = key;
             _voids.Clear();
             _voids.style.display = key.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            // "Out of ♥": the grey suit chips alone read as decoration (UI audit, 1 Dec).
+            if (key.Length > 0)
+            {
+                var lead = new Label(Text.UiText.OutOfSuits);
+                lead.AddToClassList("seat__void-lead");
+                _voids.Add(lead);
+            }
+
             foreach (var suit in key)
             {
                 var chip = new Label(CardElement.SuitGlyph(suit));

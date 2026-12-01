@@ -389,6 +389,14 @@
     -unity-text-align: middle-center;
 }
 
+.rtl .ranked__banner {
+    -unity-text-align: middle-right;
+}
+
 .rtl .ranked__step {
     flex-direction: row-reverse;
+}
+
+.rtl .ranked__step-detail {
+    -unity-text-align: middle-left;
 }

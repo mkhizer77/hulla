@@ -211,11 +211,12 @@ namespace Hulla.Screens.Tests
         [UnityTest, Explicit]
         public IEnumerator Render()
         {
+            SnapSize.UseFaces();
             var settings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/Settings/UI/PanelSettings.asset");
             var folder = System.Environment.GetEnvironmentVariable("HULLA_SNAPSHOT_OUT") ?? "Temp";
             foreach (var (name, page) in new[] { ("two-home", (string?)null), ("two-page-thulla", HomeView.Thulla), ("two-page-rung", HomeView.Rung) })
             {
-                var task = CardRenderer.RenderAsync(settings, 1080, 2400, root =>
+                var task = CardRenderer.RenderAsync(settings, 1080, SnapSize.Height(2400), root =>
                 {
                     ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
                     var screen = Catalog.Home!.Instantiate();
@@ -250,7 +251,7 @@ namespace Hulla.Screens.Tests
             try
             {
                 var model = new AchievementsViewModel(new TwoGameMedals());
-                var medals = CardRenderer.RenderAsync(settings, 1080, 2400, root =>
+                var medals = CardRenderer.RenderAsync(settings, 1080, SnapSize.Height(2400), root =>
                 {
                     ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
                     var screen = Catalog.Achievements!.Instantiate();

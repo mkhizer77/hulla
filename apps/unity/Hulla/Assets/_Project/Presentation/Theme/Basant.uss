@@ -12291,6 +12291,1424 @@
     border-bottom-right-radius: 59px;
 }
 
+/* ==================== UI audit, 1 Dec: lobby ==================== */
+/* The room code in Lilita One, whose Q has a clear tail (codes use no O, 0, 1 or I, so Q is the one
+   letter that could pass for another). */
+.skin--basant .lobby .lobby__code {
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/LilitaOne.ttf");
+    -unity-font-style: normal;
+    top: 84px;
+    height: 96px;
+    font-size: 80px;
+}
+
+/* A note never covers the code: it shows under the card, over the gap above the rug. */
+.skin--basant .lobby .lobby__note {
+    top: 420px;
+}
+
+/* The host's Thulla | Rung switch sits in the title slot, between Leave and the book. */
+.skin--basant .lobby .lobby__game-pick {
+    left: 262px;
+    top: 38px;
+    width: 556px;
+    height: 132px;
+    padding: 0 10px;
+}
+
+.skin--basant .lobby .lobby__game-pick > .segment__item,
+.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    position: relative;
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 132px;
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/Baloo2.ttf");
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+    border-width: 0;
+}
+
+.skin--basant .lobby .lobby__game-pick > .segment__item--on,
+.skin--basant .lobby .lobby__game-pick > .segment__item--on:hover,
+.skin--basant .lobby .lobby__game-pick > .segment__item--on:active {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/segment-on.png");
+    background-size: 100% 88px;
+    background-position: center;
+    -unity-slice-left: 100;
+    -unity-slice-right: 100;
+    -unity-slice-scale: 0.5px;
+}
+
+/* The rules as a small card under the seats; the host's pencil sits inside its right end. */
+.skin--basant .lobby .lobby__rules {
+    left: 90px;
+    top: 1390px;
+    width: 900px;
+    height: 60px;
+    padding: 0 28px;
+    font-size: 30px;
+    -unity-text-auto-size: best-fit 22px 30px;
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(255, 247, 234);
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.skin--basant .lobby .lobby__rules--host {
+    padding-right: 84px;
+}
+
+.skin--basant .lobby .lobby__edit-rules {
+    left: 918px;
+    top: 1378px;
+    width: 72px;
+    height: 84px;
+}
+
+.skin--basant .lobby .lobby__edit-rules .lobby__face {
+    left: 6px;
+    top: 15px;
+    width: 54px;
+    height: 54px;
+    background-image: none;
+    background-color: rgb(255, 222, 120);
+    border-width: 3px;
+    border-color: rgb(196, 140, 60);
+    border-top-left-radius: 27px;
+    border-top-right-radius: 27px;
+    border-bottom-left-radius: 27px;
+    border-bottom-right-radius: 27px;
+}
+
+.skin--basant .lobby .lobby__edit-rules:active .lobby__face {
+    background-image: none;
+    background-color: rgb(244, 196, 80);
+}
+
+.skin--basant .lobby .lobby__edit-rules .lobby__icon--pencil {
+    left: 12px;
+    top: 8px;
+    width: 26px;
+    height: 32px;
+}
+
+/* Swap partners and Add bot are full-size teal buttons. */
+.skin--basant .lobby .lobby__game-chip,
+.skin--basant .lobby .lobby__game-chip:hover,
+.skin--basant .lobby .lobby__game-chip:active {
+    position: relative;
+    height: 96px;
+    min-width: 330px;
+    margin: 0 12px;
+    padding: 0 44px 6px 44px;
+    font-size: 38px;
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/Baloo2.ttf");
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 3px 0 rgb(16, 92, 96);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-teal-normal.png");
+    -unity-slice-left: 100;
+    -unity-slice-right: 100;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 0.636px;
+    border-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.skin--basant .lobby .lobby__game-chip:active {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-teal-pressed.png");
+}
+
+/* The chat bar steps down to make room for the host's buttons. */
+.skin--basant .lobby .lobby__strip {
+    top: 1570px;
+    height: 96px;
+}
+
+.skin--basant .lobby .lobby__strip-text {
+    height: 88px;
+}
+
+/* The host already wears a Host tag; a crown over the rug read as part of the table. */
+.skin--basant .lobby .lobby__crown {
+    display: none;
+}
+
+/* The hint under the yellow button reads as a line of text, a little larger. */
+.skin--basant .lobby .lobby__hint {
+    font-size: 36px;
+    height: 56px;
+}
+
+.skin--basant .lobby .lobby__hint--alone {
+    top: 1720px;
+    height: 110px;
+    font-size: 40px;
+}
+
+/* ==================== UI audit, 1 Dec: avatars ==================== */
+/* A seat without a face shows a white initial on a warm mid-tone circle, dark enough for 4.5:1, the
+   same on every screen; the letter is centred in its circle wherever it sits. */
+.skin--basant .seat__avatar--a { -unity-background-image-tint-color: #8A5AB8; background-color: #8A5AB8; background-image: none; }
+.skin--basant .seat__avatar--b { -unity-background-image-tint-color: #3470AA; background-color: #3470AA; background-image: none; }
+.skin--basant .seat__avatar--c { -unity-background-image-tint-color: #A85A14; background-color: #A85A14; background-image: none; }
+.skin--basant .seat__avatar--d { -unity-background-image-tint-color: #16796B; background-color: #16796B; background-image: none; }
+.skin--basant .seat__avatar--e { -unity-background-image-tint-color: #B23E32; background-color: #B23E32; background-image: none; }
+.skin--basant .seat__avatar--f { -unity-background-image-tint-color: #5C6873; background-color: #5C6873; background-image: none; }
+
+.skin--basant.skinned .seat__avatar .seat__initial,
+.skin--basant.skinned .screen .seat__avatar .seat__initial,
+.skin--basant.skinned .screen .table__strip .me-badge .seat__initial,
+.skin--basant.skinned .screen .settings__scroll .seat__initial,
+.skin--basant.skinned .lobby .lobby__avatar .lobby__initial,
+.skin--basant.skinned .seat__initial {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 3px 2px rgba(40, 16, 8, 0.35);
+    -unity-text-outline-width: 0;
+}
+
+/* ==================== UI audit, 1 Dec: section headings ==================== */
+/* A heading over the rooftop art sits on a pale plate, one style for every list screen. */
+.skin--basant.skinned .settings .settings__heading,
+.skin--basant.skinned .settings .settings__heading.missions__heading,
+.skin--basant.skinned .settings .profile__medals-title {
+    align-self: flex-start;
+    flex-grow: 0;
+    flex-shrink: 1;
+    margin: 26px 0 12px 8px;
+    padding: 4px 26px 6px 26px;
+    font-size: 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: normal;
+    color: rgb(74, 30, 14);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    background-color: rgba(255, 247, 234, 0.94);
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+/* ==================== UI audit, 1 Dec: first launch name card ==================== */
+/* The hulla mark over the card; the pair sits above the middle, clear of the rooftops. */
+.skin--basant .gate.gate--name {
+    justify-content: flex-start;
+    padding-top: 6%;
+}
+
+.skin--basant .gate__mark {
+    width: 520px;
+    height: 404px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/logo-hulla.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* The name reads as a field: white, a warm outline, a softer corner than the pills. */
+.skin--basant .gate .gate__name TextInput,
+.skin--basant .gate .gate__name .unity-base-text-field__input {
+    min-height: 150px;
+    background-color: rgb(255, 255, 255);
+    border-width: 5px;
+    border-color: rgb(196, 150, 112);
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+}
+
+/* Another and Type my own: the same flat pill in every state, the drawn icon on the right. */
+.skin--basant .gate .gate__row .gate__small,
+.skin--basant .gate .gate__row .gate__small:hover,
+.skin--basant .gate .gate__row .gate__small:focus,
+.skin--basant .gate .gate__row .gate__small:active {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 132px;
+    margin: 0 10px;
+    padding: 0 96px 0 36px;
+    border-width: 4px;
+    border-color: rgb(214, 186, 156);
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+    background-color: rgb(246, 228, 206);
+    background-image: none;
+    font-size: 42px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .gate .gate__row .gate__small:active {
+    background-color: rgb(232, 210, 186);
+}
+
+.skin--basant .gate .gate__row .gate__icon {
+    position: absolute;
+    right: 28px;
+    top: 30px;
+    width: 64px;
+    height: 64px;
+    background-image: none;
+}
+
+/* ==================== UI audit, 1 Dec: Home ==================== */
+/* Loading: the level star and the coin and gem pills keep their place, greyed, until the numbers come. */
+.skin--basant .home .home__level.home__level--loading {
+    opacity: 0.45;
+    -unity-background-image-tint-color: rgb(200, 190, 180);
+}
+
+.skin--basant .home .home__wallet.home__wallet--loading .home__coin,
+.skin--basant .home .home__wallet.home__wallet--loading .home__gem {
+    opacity: 0.4;
+    -unity-background-image-tint-color: rgb(190, 180, 170);
+}
+
+.skin--basant .home .home__wallet.home__wallet--loading .home__coins {
+    left: 90px;
+    width: 140px;
+    background-color: rgba(150, 120, 90, 0.22);
+}
+
+.skin--basant .settings__top .top__wallet.top__wallet--loading .top__coin-amount {
+    min-width: 110px;
+    min-height: 34px;
+    background-color: rgba(150, 120, 90, 0.22);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+.skin--basant .settings__top .top__wallet.top__wallet--loading .top__coin-icon {
+    opacity: 0.4;
+}
+
+/* The daily card shows only once it knows the day (the app shows it then, inline). */
+.skin--basant .home .home__stage > .home__daily {
+    display: none;
+}
+
+/* Friends online: a name under each face; with nobody online, one Invite friends button. */
+.skin--basant .home .party {
+    top: 62px;
+}
+
+.skin--basant .home .party__face {
+    width: 120px;
+    height: 132px;
+    margin-right: 14px;
+}
+
+.skin--basant .home .party__avatar {
+    left: 16px;
+    top: 4px;
+    width: 80px;
+    height: 80px;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+.skin--basant .home .party__frame {
+    left: 6px;
+    top: -6px;
+    width: 100px;
+    height: 100px;
+}
+
+.skin--basant .home .party__dot {
+    left: 78px;
+    top: 66px;
+    width: 28px;
+    height: 28px;
+}
+
+.skin--basant .home .party__initial {
+    font-size: 40px;
+}
+
+.skin--basant .home .party .party__face > .party__name {
+    left: -4px;
+    top: 96px;
+    width: 120px;
+    height: 34px;
+    font-size: 26px;
+    -unity-text-align: middle-center;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .home .home__friends.home__friends--empty > .home__invite {
+    display: none;
+}
+
+.skin--basant .home .party .party__invite,
+.skin--basant .home .party .party__invite:hover,
+.skin--basant .home .party .party__invite:active {
+    position: relative;
+    width: 600px;
+    height: 104px;
+    margin: 8px 0 0 0;
+    padding: 0 0 6px 0;
+    font-size: 42px;
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/Baloo2.ttf");
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 3px 0 rgb(16, 92, 96);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-teal-normal.png");
+    -unity-slice-left: 100;
+    -unity-slice-right: 100;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 0.69px;
+    border-width: 0;
+}
+
+.skin--basant .home .party .party__invite:active {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-teal-pressed.png");
+}
+
+/* "3 to 6 players" sits under the card fan, not on it. */
+.skin--basant .home .home__game--thulla .home__fan {
+    top: 224px;
+    height: 124px;
+}
+
+.skin--basant .home .home__game .home__players {
+    top: 364px;
+    height: 60px;
+    font-size: 32px;
+}
+
+/* ==================== UI audit, 1 Dec: leaderboard and ranked ==================== */
+/* Your row has the same columns as everyone's: rank, face, "You" with the climb under it, points. */
+.skin--basant .settings .board__me .board__me-row {
+    min-height: 168px;
+}
+
+.skin--basant .settings .board__me .board__me-row .board__face {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    margin: 0 28px 0 12px;
+    border-top-left-radius: 56px;
+    border-top-right-radius: 56px;
+    border-bottom-left-radius: 56px;
+    border-bottom-right-radius: 56px;
+}
+
+.skin--basant .settings .board__me .board__me-row .leaderboard__rank {
+    min-width: 80px;
+    font-size: 56px;
+    -unity-text-align: middle-center;
+}
+
+.skin--basant .settings .board__me .board__me-row .leaderboard__name {
+    font-size: 64px;
+}
+
+.skin--basant .settings .board__me .board__me-row .leaderboard__points {
+    display: flex;
+}
+
+.skin--basant .settings .board__me .board__me-row .board__climb {
+    font-size: 34px;
+    color: rgb(110, 62, 36);
+}
+
+/* The board's reset, over the list. */
+.skin--basant .settings .board__reset {
+    align-self: center;
+    margin: 0 0 12px 0;
+    padding: 4px 26px 6px 26px;
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    background-color: rgba(255, 247, 234, 0.94);
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+}
+
+/* Ranked's top list: the leaderboard's rows. */
+.skin--basant .settings .ranked__top-list .leaderboard__row {
+    margin: 0 26px 14px 26px;
+}
+
+/* ==================== UI audit, 1 Dec: achievements ==================== */
+/* One grid of identical tiles, two a row: the medal, the name on one line, the goal, the progress. */
+.skin--basant .settings .medals__grid.medals__grid--all {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0 26px;
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile.medal-tile--card,
+.skin--basant .settings .medals__grid--all .medal-tile.medal-tile--card:hover,
+.skin--basant .settings .medals__grid--all .medal-tile.medal-tile--card:active {
+    width: 48.5%;
+    height: 420px;
+    margin: 0 0 22px 0;
+    padding: 14px 22px 22px 22px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-image: none;
+    background-color: rgb(255, 238, 220);
+    border-width: 6px;
+    border-color: rgb(110, 44, 30);
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__medal {
+    width: 190px;
+    height: 190px;
+    margin: 0 0 6px 0;
+    flex-shrink: 0;
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__name {
+    align-self: stretch;
+    height: 56px;
+    font-size: 44px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-auto-size: best-fit 28px 44px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(40, 22, 18);
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__goal {
+    align-self: stretch;
+    height: 44px;
+    margin: 2px 0 0 0;
+    font-size: 32px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    -unity-text-auto-size: best-fit 22px 32px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(110, 62, 36);
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__foot {
+    align-self: stretch;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    height: 44px;
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__bar {
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: auto;
+    height: 30px;
+    margin: 0 14px 0 0;
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__count {
+    flex-shrink: 0;
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card.medal-tile--locked .medal-tile__name {
+    color: rgb(74, 30, 14);
+}
+
+/* ==================== UI audit, 1 Dec: lobby, second pass ==================== */
+/* The pencil's touch area is a full 132 px; the yellow disc drawn inside sits in the card's end. */
+.skin--basant .lobby .lobby__edit-rules {
+    left: 888px;
+    top: 1354px;
+    width: 132px;
+    height: 132px;
+}
+
+.skin--basant .lobby .lobby__edit-rules .lobby__face {
+    left: 36px;
+    top: 36px;
+    width: 58px;
+    height: 58px;
+    border-top-left-radius: 29px;
+    border-top-right-radius: 29px;
+    border-bottom-left-radius: 29px;
+    border-bottom-right-radius: 29px;
+}
+
+.skin--basant .lobby .lobby__edit-rules .lobby__icon--pencil {
+    left: 14px;
+    top: 10px;
+    width: 24px;
+    height: 32px;
+}
+
+/* With no yellow button, the hint reads as a pale card in its place. */
+.skin--basant .lobby .lobby__hint.lobby__hint--alone {
+    left: 110px;
+    width: 860px;
+    height: auto;
+    min-height: 110px;
+    padding: 16px 36px;
+    font-size: 38px;
+    -unity-text-outline-width: 0;
+    color: rgb(74, 30, 14);
+    background-color: rgba(255, 247, 234, 0.96);
+    border-width: 4px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+}
+
+.skin--basant .gate .gate__row .gate__small,
+.skin--basant .gate .gate__row .gate__small:hover,
+.skin--basant .gate .gate__row .gate__small:focus,
+.skin--basant .gate .gate__row .gate__small:active {
+    padding: 0 90px 0 24px;
+    font-size: 38px;
+}
+
+.skin--basant .gate .gate__row .gate__icon {
+    right: 24px;
+    top: 32px;
+    width: 60px;
+    height: 60px;
+}
+
+/* Headings over the art: the plate's words at a reading size. */
+.skin--basant.skinned .screen.settings .settings__heading,
+.skin--basant.skinned .screen.settings .settings__heading.missions__heading,
+.skin--basant.skinned .screen.settings .profile__medals-title {
+    font-size: 40px;
+}
+
+/* ==================== UI audit, 1 Dec: a game's page ==================== */
+/* One balanced column: the options in a card, how the game goes, then How to play, Play now,
+   Create Room and the numbers. The back button is the kit's single chevron, never stretched. */
+.skin--basant .home .home__round-icon {
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.skin--basant .home .home__page .home__seat-panel {
+    left: 140px;
+    top: 762px;
+    width: 800px;
+    height: 220px;
+    background-image: none;
+    background-color: rgb(255, 238, 222);
+    border-width: 6px;
+    border-color: rgb(110, 44, 30);
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+}
+
+.skin--basant .home .home__page .home__seat-panel .home__seats-label {
+    left: 0;
+    top: 8px;
+    width: 788px;
+    height: 52px;
+    font-size: 40px;
+    color: rgb(74, 30, 14);
+    background-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.skin--basant .home .home__page .home__seat-panel .home__seats {
+    left: 125px;
+    top: 64px;
+}
+
+.skin--basant .home .home__page .home__page-pairs {
+    display: none;
+}
+
+/* How the game goes, in three lines under the book. */
+.skin--basant .home .home__page .home__page-rules {
+    left: 70px;
+    top: 1078px;
+    width: 940px;
+    padding: 16px 32px 20px 32px;
+    background-color: rgba(255, 247, 234, 0.96);
+    border-width: 4px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+.skin--basant .home .home__page--rung .home__page-rules {
+    top: 930px;
+}
+
+.skin--basant .home .home__page-rules > * {
+    position: relative;
+}
+
+.skin--basant .home .home__page-rules-head {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.skin--basant .home .home__page-rules-icon {
+    width: 56px;
+    height: 56px;
+    margin-right: 16px;
+}
+
+.skin--basant .home .home__page-rules-title {
+    font-size: 40px;
+    color: rgb(110, 20, 50);
+}
+
+.skin--basant .home .home__page-rule {
+    margin: 4px 0 0 0;
+    padding-left: 24px;
+    font-size: 28px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-left;
+    white-space: normal;
+    color: rgb(74, 30, 14);
+    border-left-width: 6px;
+    border-left-color: rgb(244, 163, 0);
+}
+
+/* How to play: a ghost button with the book. */
+.skin--basant .home .home__page-how,
+.skin--basant .home .home__page-how:hover {
+    left: 290px;
+    top: 1196px;
+    width: 500px;
+    height: 80px;
+    padding: 0 0 0 64px;
+    font-size: 38px;
+    color: rgb(110, 20, 50);
+    background-color: rgba(255, 247, 234, 0.6);
+    border-width: 4px;
+    border-color: rgb(166, 30, 74);
+    border-top-left-radius: 42px;
+    border-top-right-radius: 42px;
+    border-bottom-left-radius: 42px;
+    border-bottom-right-radius: 42px;
+}
+
+.skin--basant .home .home__page-how .home__page-how-icon {
+    position: absolute;
+    left: 104px;
+    top: 14px;
+    width: 46px;
+    height: 46px;
+}
+
+/* The player's numbers as a plain line, the numbers larger. */
+.skin--basant .home .home__page-stats {
+    height: 84px;
+    font-size: 36px;
+    background-image: none;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .settings .ranked__banner.ranked__banner--on {
+    height: auto;
+    min-height: 120px;
+    background-image: none;
+    background-color: rgb(255, 246, 228);
+}
+
+/* Achievements: the tile's name and goal at a readable size on one line. */
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__name {
+    height: 66px;
+    -unity-text-auto-size: best-fit 32px 44px;
+}
+
+.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__goal {
+    height: 50px;
+    -unity-text-auto-size: best-fit 24px 32px;
+}
+
+/* ==================== UI audit, 1 Dec: the Thulla table ==================== */
+/* Room under the header for the top seat's crown, clear of the room-code pill. */
+.skin--basant .table > .table__gap--top {
+    min-height: 64px;
+}
+
+/* The turn pill: the theme's warm green on my turn, a calm cream while waiting, soft edges both. */
+.skin--basant .table__strip .table__status,
+.skin--basant .table__status {
+    background-image: none;
+    background-color: rgb(255, 244, 228);
+    border-width: 4px;
+    border-color: rgb(214, 186, 156);
+    border-top-left-radius: 58px;
+    border-top-right-radius: 58px;
+    border-bottom-left-radius: 58px;
+    border-bottom-right-radius: 58px;
+}
+
+.skin--basant .table__strip .table__status .table__status-text,
+.skin--basant .table__status .table__status-text {
+    color: rgb(92, 52, 30);
+}
+
+.skin--basant .table__status.table__status--mine,
+.skin--basant .table__strip .table__status.table__status--mine {
+    background-color: rgb(204, 236, 160);
+    border-width: 4px;
+    border-color: rgb(110, 172, 76);
+}
+
+.skin--basant .table__status.table__status--mine .table__status-text,
+.skin--basant .table__strip .table__status.table__status--mine .table__status-text {
+    color: rgb(30, 74, 20);
+    -unity-font-style: bold;
+}
+
+.skin--basant .table__strip .table__status .table__status-secs {
+    color: rgb(74, 30, 14);
+    background-color: rgba(74, 30, 14, 0.1);
+}
+
+/* My own face beside the pill: smaller, so the pill has the room. */
+.skin--basant .table .table__strip .me-badge .seat__avatar {
+    width: 140px;
+    height: 140px;
+    border-top-left-radius: 70px;
+    border-top-right-radius: 70px;
+    border-bottom-left-radius: 70px;
+    border-bottom-right-radius: 70px;
+}
+
+/* Quick chat looks like chat: white speech bubbles with a corner for the tail. */
+.skin--basant .table .quick-strip__chip,
+.skin--basant .table .quick-strip__more,
+.skin--basant .table .quick-strip__chip:hover,
+.skin--basant .table .quick-strip__chip:active {
+    min-height: 88px;
+    padding: 0 30px;
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(255, 255, 255);
+    border-width: 4px;
+    border-color: rgb(214, 186, 156);
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
+    border-bottom-left-radius: 8px;
+}
+
+.skin--basant .table .quick-strip__chip:active {
+    background-color: rgb(246, 236, 222);
+}
+
+/* The THULLA flag fits over the face instead of running off the screen's edge. */
+.skin--basant .table .seat .seat__flag {
+    top: -30px;
+    left: 50px;
+    right: 50px;
+    height: 40px;
+    padding: 0 6px;
+    font-size: 24px;
+    -unity-text-auto-size: best-fit 16px 24px;
+    letter-spacing: 1px;
+    overflow: visible;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+/* The suits a player has run out of: "Out of ♥ ♣" on one small cream chip. */
+.skin--basant .table .seat .seat__voids {
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+    padding: 0 10px;
+    height: 40px;
+    background-color: rgba(255, 243, 218, 0.95);
+    border-width: 2px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.skin--basant .table .seat .seat__void-lead {
+    margin-right: 4px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(92, 52, 30);
+}
+
+.skin--basant .table .seat .seat__void {
+    min-width: 0;
+    margin: 0 2px;
+    padding: 0;
+    font-size: 26px;
+    color: rgb(74, 30, 14);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* ==================== UI audit, 1 Dec: a landscape tablet's table ==================== */
+/* The quick chat stands in the sky beside the rug, and the rug takes the room it left. */
+.skin--basant.size--expanded .table > .table__bar {
+    position: absolute;
+    right: 40px;
+    top: 220px;
+    width: 340px;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.skin--basant.size--expanded .table > .table__bar .quick-strip {
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.skin--basant.size--expanded .table > .table__bar .quick-strip__chip,
+.skin--basant.size--expanded .table > .table__bar .quick-strip__more {
+    margin: 6px 0;
+}
+
+.skin--basant.size--expanded .table__zone > .rail {
+    top: 2%;
+    bottom: 3%;
+}
+
+/* ==================== UI audit, 1 Dec: Thulla results ==================== */
+/* Over the dimmed table and the calm sky; the rug and seats stay faintly under the card. */
+.skin--basant .table .results {
+    background-color: rgba(40, 20, 12, 0.55);
+}
+
+.skin--basant .table--results > .table__zone {
+    visibility: visible;
+}
+
+/* Third place's step is tall enough for its tag and its plate, so the plates line up. */
+.skin--basant .results .podium__col--3 .podium__block {
+    height: 212px;
+    padding-top: 30px;
+}
+
+/* The stamp stays inside the card, over the Bhabhi's face. */
+.skin--basant .results .podium__col--loser .results__stamp {
+    left: -64px;
+    top: 70px;
+    width: 250px;
+    height: 114px;
+}
+
+/* Change rules, How was this dealt? and Share: words that fit their buttons; Share has its label. */
+.skin--basant .results .results__quiet .button,
+.skin--basant .results .results__quiet .button:hover,
+.skin--basant .results .results__quiet .button:active {
+    padding: 0 14px;
+    font-size: 40px;
+    -unity-text-auto-size: best-fit 26px 40px;
+}
+
+.skin--basant .results .results__quiet .results__share,
+.skin--basant .results .results__quiet .results__share:hover,
+.skin--basant .results .results__quiet .results__share:active {
+    width: auto;
+    min-width: 200px;
+    padding: 0 26px 0 86px;
+    color: rgb(255, 255, 255);
+}
+
+.skin--basant .results .results__quiet .results__share .results__share-icon {
+    position: absolute;
+    left: 24px;
+    top: 34px;
+    width: 52px;
+    height: 52px;
+}
+
+/* ==================== UI audit, 1 Dec: shop ==================== */
+/* A table cosmetic as a mini table: a fan of cards on its felt. */
+.skin--basant .shop__art--picture.shop__art--table {
+    justify-content: center;
+    align-items: center;
+}
+
+.skin--basant .shop__art--table .shop__table-cards {
+    width: 56%;
+    height: 24%;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/cards-fan.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* A sideways row's right end fades into the sky, so a cut-off chip reads as "more this way". */
+.skin--basant .edge-fade {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 140px;
+    color: rgb(108, 204, 252);
+}
+
+/* Every dismissible bottom sheet has a close button in its top right corner. */
+.skin--basant .sheet > .sheet__close,
+.skin--basant .sheet > .sheet__close:hover,
+.skin--basant .sheet > .sheet__close:active {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 132px;
+    height: 132px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+}
+
+.skin--basant .sheet > .sheet__close .sheet__close-icon {
+    position: absolute;
+    left: 38px;
+    top: 38px;
+    width: 56px;
+    height: 56px;
+    background-color: rgb(246, 228, 206);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-close.png");
+    background-size: 28px 28px;
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+}
+
+.skin--basant .sheet > .sheet__close:active .sheet__close-icon {
+    background-color: rgb(232, 210, 186);
+}
+
+/* ==================== UI audit, 1 Dec: season pass ==================== */
+/* Row names on the left, the track beside them with the fifth tier peeking at the edge. */
+.skin--basant .pass__body {
+    flex-direction: row;
+    margin-top: 12px;
+}
+
+.skin--basant .pass__side {
+    width: 150px;
+    flex-shrink: 0;
+}
+
+.skin--basant .pass__side-gap {
+    height: 82px;
+}
+
+.skin--basant .pass__side .pass__side-label {
+    height: 240px;
+    margin: 10px 0 0 0;
+    font-size: 34px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.skin--basant .pass__body > .pass__track {
+    flex-grow: 1;
+    flex-shrink: 1;
+    height: 590px;
+}
+
+.skin--basant .pass__body .pass__col {
+    width: 176px;
+    margin-right: 6px;
+    padding: 0 4px 10px 4px;
+}
+
+.skin--basant .pass__body .pass__num {
+    height: 72px;
+    font-size: 48px;
+}
+
+.skin--basant .pass__body .pass__cell {
+    width: 166px;
+    height: 240px;
+    margin-top: 10px;
+    padding: 14px 8px 64px 8px;
+    justify-content: flex-start;
+}
+
+/* The reward large enough to tell what it is; a card back stands as a card. */
+.skin--basant .pass__body .pass__art,
+.skin--basant .pass__body .pass__cell--claim .pass__art {
+    width: 118px;
+    height: 118px;
+}
+
+.skin--basant .pass__body .pass__art--item,
+.skin--basant .pass__body .pass__cell--claim .pass__art--item {
+    width: 96px;
+    height: 136px;
+}
+
+.skin--basant .pass__body .pass__reward--amount,
+.skin--basant .pass__body .pass__cell--claim .pass__reward--amount {
+    display: flex;
+    margin-top: 4px;
+    font-size: 32px;
+}
+
+/* Claim sits under its reward, at the cell's foot (its touch area reaches past the edge). */
+.skin--basant .pass__body .pass__claim,
+.skin--basant .pass__body .pass__claim:hover,
+.skin--basant .pass__body .pass__claim:active {
+    left: 6px;
+    right: 6px;
+    bottom: -38px;
+    height: 132px;
+    min-height: 132px;
+    padding: 0;
+    font-size: 30px;
+    background-size: 100% 56px;
+    background-position: center;
+}
+
+.skin--basant .pass__count {
+    align-self: flex-end;
+    margin: 6px 10px 0 0;
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(110, 62, 36);
+}
+
+/* ==================== UI audit, 1 Dec: profile ==================== */
+/* Each game's name over its own four numbers. */
+.skin--basant .settings .profile__tiles > .profile__game {
+    width: 100%;
+    margin: 6px 0 14px 0;
+    padding: 6px 28px 8px 28px;
+    font-size: 40px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(74, 30, 14);
+    background-color: rgba(255, 247, 234, 0.94);
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+/* ==================== UI audit, 1 Dec: friends ==================== */
+.skin--basant .settings .friend-row .friend-row__name-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.skin--basant .settings .friend-row .friend-row__name-row > Label {
+    flex-shrink: 1;
+    font-size: 64px;
+    -unity-font-style: bold;
+    color: rgb(40, 22, 18);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.skin--basant .settings .friend-row .friend-row__name-row > .friend-row__fav {
+    flex-shrink: 0;
+    margin-left: 14px;
+    padding: 2px 16px 4px 16px;
+    font-size: 28px;
+    color: rgb(120, 76, 0);
+    background-color: rgb(255, 228, 140);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+/* "Find from contacts" on one line; once searched it reads as done, in quiet green. */
+.skin--basant .find-button .find-button__text {
+    white-space: nowrap;
+    -unity-text-auto-size: best-fit 28px 42px;
+}
+
+.skin--basant .find-button.find-button--done,
+.skin--basant .find-button.find-button--done:hover,
+.skin--basant .find-button.find-button--done:active {
+    -unity-background-image-tint-color: rgb(214, 240, 196);
+}
+
+.skin--basant .find-button.find-button--done .find-button__text {
+    color: rgb(40, 100, 30);
+}
+
+/* ==================== UI audit, 1 Dec: Quick Play ==================== */
+/* An empty seat is a dashed ring with a pale middle, not a "+" button. */
+.skin--basant .quick__seat {
+    background-image: none;
+}
+
+.skin--basant .quick__seat.quick__seat--taken {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/frame-friend.png");
+}
+
+.skin--basant .quick__seat .quick__ring {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    background-color: rgba(255, 247, 234, 0.6);
+    border-top-left-radius: 80px;
+    border-top-right-radius: 80px;
+    border-bottom-left-radius: 80px;
+    border-bottom-right-radius: 80px;
+}
+
+.skin--basant .pass__body > .pass__side {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.skin--basant .results .podium__col--loser .results__stamp {
+    left: -24px;
+    top: 74px;
+    width: 220px;
+    height: 100px;
+}
+
+.skin--basant .home .home__page .home__seat-panel .home__seats-label {
+    border-width: 0;
+    background-image: none;
+}
+
+.skin--basant.skinned .screen.settings .profile__tiles > .profile__game {
+    font-size: 40px;
+}
+
+/* ==================== UI audit, 1 Dec: room for larger and longer text ==================== */
+.skin--basant .lobby .lobby__edit-rules {
+    left: 886px;
+    top: 1352px;
+    width: 136px;
+    height: 136px;
+}
+
+.skin--basant .lobby .lobby__edit-rules .lobby__face {
+    left: 38px;
+    top: 38px;
+}
+
+.skin--basant .lobby .lobby__hint {
+    height: auto;
+    min-height: 56px;
+    white-space: normal;
+}
+
+/* The two find buttons one above the other, so their words fit on one line. */
+.skin--basant .find-card .find-card__buttons {
+    flex-direction: column;
+}
+
+.skin--basant .find-card .find-button,
+.skin--basant .find-card .find-button:hover,
+.skin--basant .find-card .find-button:active {
+    flex-basis: auto;
+    flex-grow: 0;
+    margin: 0 0 14px 0;
+}
+
+/* A favourite's tag goes under a long name rather than squeezing it. */
+.skin--basant .settings .friend-row .friend-row__name-row {
+    flex-wrap: wrap;
+}
+
+.skin--basant .settings .board__reset {
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.skin--basant .settings .ranked__top-list .leaderboard__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.skin--basant .pass__body .pass__cell {
+    height: 262px;
+}
+
+.skin--basant .pass__side .pass__side-label {
+    height: 262px;
+}
+
+.skin--basant .pass__body > .pass__track {
+    height: 636px;
+}
+
+.skin--basant .pass__body .pass__reward--amount,
+.skin--basant .pass__body .pass__cell--claim .pass__reward--amount {
+    min-height: 52px;
+}
+
+.skin--basant .pass__body .pass__claim,
+.skin--basant .pass__body .pass__claim:hover,
+.skin--basant .pass__body .pass__claim:active {
+    left: 0;
+    right: 0;
+}
+
+.skin--basant .pass__body > .pass__side {
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+.skin--basant .pass__side > .pass__side-label {
+    width: 140px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.skin--basant .pass__body .pass__cell {
+    height: 292px;
+    padding-bottom: 104px;
+}
+
+.skin--basant .pass__side .pass__side-label {
+    height: 292px;
+}
+
+.skin--basant .pass__body > .pass__track {
+    height: 700px;
+}
+
+.skin--basant .pass__body .pass__col > *,
+.skin--basant .pass__body .pass__cell > * {
+    flex-shrink: 0;
+}
+
+.skin--basant .pass__side > .pass__side-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+    -unity-text-auto-size: best-fit 18px 34px;
+}
+
+/* The claim button is a 132 px touch area with no art of its own; its plate sits inside the cell's foot. */
+.skin--basant .pass__body .pass__claim,
+.skin--basant .pass__body .pass__claim:hover,
+.skin--basant .pass__body .pass__claim:active {
+    left: 0;
+    right: 0;
+    bottom: -22px;
+    height: 132px;
+    min-height: 132px;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.skin--basant .pass__body .pass__claim .pass__claim-plate {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 34px;
+    height: 64px;
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-auto-size: best-fit 18px 32px;
+    color: rgb(74, 30, 14);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/btn-join-small-normal.png");
+    -unity-slice-left: 56;
+    -unity-slice-right: 56;
+    -unity-slice-scale: 0.45px;
+}
+
+.skin--basant .pass__body .pass__claim:active .pass__claim-plate {
+    translate: 0 3px;
+}
+
+/* A wider name column, so "Premium" fits in longer languages; four and a bit tiers still show. */
+.skin--basant .pass__body > .pass__side {
+    width: 190px;
+    min-width: 190px;
+    max-width: 190px;
+}
+
+.skin--basant .pass__side > .pass__side-label {
+    width: 190px;
+}
+
+.skin--basant .pass__body .pass__col {
+    width: 166px;
+}
+
+.skin--basant .pass__body .pass__cell {
+    width: 156px;
+}
+
 /* ==================== Audit, 1 Dec: the Rung table catches up with Thulla's ==================== */
 /* Every Rung seat wears its pair's colour, as on the scoreboard and in the lobby: the name plate is
    tinted and the face has a ring (my pair green, the other pair magenta). My own badge keeps its plate. */

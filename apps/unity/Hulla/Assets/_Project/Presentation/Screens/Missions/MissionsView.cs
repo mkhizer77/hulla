@@ -21,7 +21,7 @@ namespace Hulla.Presentation.Screens.Missions
             _model = model;
             _claim = claim;
             _reroll = reroll;
-            root.Q<Label>("title").text = UiText.Missions;
+            root.Q<Label>("title").text = UiText.Trophies;
             var backButton = root.Q<Button>("back");
             backButton.text = UiText.Back;
             backButton.clicked += back;

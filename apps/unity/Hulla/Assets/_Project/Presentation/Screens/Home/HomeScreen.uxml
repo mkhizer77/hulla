@@ -106,6 +106,14 @@
                     <ui:VisualElement name="rung-sets" class="home__sets" />
                     <ui:Label name="rung-set-line" class="home__set-line" picking-mode="Ignore" />
                     <ui:VisualElement class="home__page-pairs" picking-mode="Ignore" />
+                    <ui:VisualElement name="page-rules" class="home__page-rules" picking-mode="Ignore">
+                        <ui:VisualElement name="page-rules-head" class="home__page-rules-head" picking-mode="Ignore">
+                            <ui:Label name="page-rules-title" class="home__page-rules-title" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="page-rule-1" class="home__page-rule" picking-mode="Ignore" />
+                        <ui:Label name="page-rule-2" class="home__page-rule" picking-mode="Ignore" />
+                        <ui:Label name="page-rule-3" class="home__page-rule" picking-mode="Ignore" />
+                    </ui:VisualElement>
                     <ui:Button name="page-how" class="home__page-how" />
                     <ui:Button name="quick" class="home__play">
                         <ui:VisualElement class="home__face" picking-mode="Ignore">

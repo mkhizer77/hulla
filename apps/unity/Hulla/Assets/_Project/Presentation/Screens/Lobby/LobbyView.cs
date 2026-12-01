@@ -94,6 +94,8 @@ namespace Hulla.Presentation.Screens.Lobby
             rulebook.style.display = openRulebook == null && editRules == null ? DisplayStyle.None : DisplayStyle.Flex;
             _rules = root.Q<Label>("rules");
             _rulesChanged = root.Q<Label>("rules-changed");
+            // The note card shows only while it has something to say (audit 1 Dec: an empty card sat on the code).
+            _rulesChanged.style.display = DisplayStyle.None;
             _editRules = root.Q<Button>("edit-rules");
             _editRules.text = "";
             _editRules.tooltip = UiText.EditRules;
@@ -700,10 +702,10 @@ namespace Hulla.Presentation.Screens.Lobby
         {
             _stage = stage;
             _games.style.position = Position.Absolute;
-            _games.style.left = 60;
-            _games.style.top = 1452;
-            _games.style.width = 960;
-            _games.style.height = 76;
+            _games.style.left = 40;
+            _games.style.top = 1458;
+            _games.style.width = 1000;
+            _games.style.height = 96;
             _games.style.flexDirection = FlexDirection.Row;
             _games.style.justifyContent = Justify.Center;
             _games.style.alignItems = Align.Center;
@@ -711,17 +713,8 @@ namespace Hulla.Presentation.Screens.Lobby
             _swap.clicked += SwapPartners;
             foreach (var chip in new[] { _switchGame, _swap, _addBot })
             {
-                chip.AddToClassList("chip");
+                // Full-size secondary buttons (audit 1 Dec: the small chips were hard to hit and to read).
                 chip.AddToClassList("lobby__game-chip");
-                chip.style.height = 72;
-                chip.style.minHeight = 0;
-                chip.style.fontSize = 28;
-                chip.style.paddingLeft = 28;
-                chip.style.paddingRight = 28;
-                chip.style.paddingTop = 0;
-                chip.style.paddingBottom = 0;
-                chip.style.marginTop = 0;
-                chip.style.marginBottom = 0;
                 chip.style.flexShrink = 0;
                 chip.style.display = DisplayStyle.None;
                 _games.Add(chip);
@@ -783,9 +776,27 @@ namespace Hulla.Presentation.Screens.Lobby
                 _gamePick.name = "game-pick";
                 _gamePick.AddToClassList("lobby__game-pick");
                 (_stage ?? _root).Add(_gamePick);
+                // In the title's slot, it rises with the top row on a tall phone like the title does.
+                _gamePick.style.translate = title.style.translate;
+                if (!_pickFollowsTitle)
+                {
+                    _pickFollowsTitle = true;
+                    title.RegisterCallback<GeometryChangedEvent>(_ => FollowTitle(title));
+                    _root.Q<VisualElement>("stage-holder")?.RegisterCallback<GeometryChangedEvent>(_ => FollowTitle(title));
+                }
             }
 
             _gamePick.style.display = DisplayStyle.Flex;
+        }
+
+        private bool _pickFollowsTitle;
+
+        private void FollowTitle(Label title)
+        {
+            if (_gamePick != null)
+            {
+                _gamePick.style.translate = title.style.translate;
+            }
         }
 
         /// <summary>The host taps a game: after one question the room moves to it, unless it is already there.</summary>
@@ -959,6 +970,8 @@ namespace Hulla.Presentation.Screens.Lobby
             var need = model.IsRung ? 4 : 3;
             var canStart = seated >= need && unready == 0;
             _start.SetEnabled(canStart);
+            // Too few seated: a hint line says what is missing instead of a greyed-out button (audit 1 Dec).
+            var tooFew = seated < need;
             _startLabel.text = Upper(seated < need ? (model.IsRung ? UiText.NeedFour : Strings.Format(UiText.SeatedOfThree, seated)) : unready > 0 ? Strings.Format(UiText.WaitingReady, unready) : UiText.Start);
             RefreshGameRow(model, seated);
             _startLabel.EnableInClassList("lobby__play-label--small", !canStart);
@@ -983,7 +996,11 @@ namespace Hulla.Presentation.Screens.Lobby
                 _watchers.Add(row);
             }
 
-            _editRules.style.display = model.IsHost && model.IsPrivate && _openEditor != null && !model.Spectating ? DisplayStyle.Flex : DisplayStyle.None;
+            var edits = model.IsHost && model.IsPrivate && _openEditor != null && !model.Spectating;
+            _editRules.style.display = edits ? DisplayStyle.Flex : DisplayStyle.None;
+            // The pencil sits inside the rules card, for the host only; the words make room for it.
+            _rules.EnableInClassList("lobby__rules--host", edits);
+            _rules.style.display = _rules.text.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
             var changedBy = model.RulesChangedBy;
             string SeatName(long seat) => seat < model.Seats.Count ? model.Seats[(int)seat].DisplayName ?? "?" : "?";
             var switchedBy = model.GameChangedBy;
@@ -1012,7 +1029,9 @@ namespace Hulla.Presentation.Screens.Lobby
             _readyLabel.text = Upper(ready ? UiText.NotReady : UiText.Ready);
             // The host gets ready like everyone (design: Lobby), then the same button starts the round.
             _ready.style.display = matchmade || model.Spectating || (hostStarts && ready) ? DisplayStyle.None : DisplayStyle.Flex;
-            _start.style.display = hostStarts && ready ? DisplayStyle.Flex : DisplayStyle.None;
+            _start.style.display = hostStarts && ready && !tooFew ? DisplayStyle.Flex : DisplayStyle.None;
+            // With no yellow button the hint takes its place, so the bottom never looks empty.
+            _status.EnableInClassList("lobby__hint--alone", _ready.style.display == DisplayStyle.None && _start.style.display == DisplayStyle.None);
             _shareButton.style.display = matchmade || !_canShare ? DisplayStyle.None : DisplayStyle.Flex;
             _copyButton.style.display = matchmade ? DisplayStyle.None : DisplayStyle.Flex;
 
@@ -1020,7 +1039,7 @@ namespace Hulla.Presentation.Screens.Lobby
             _status.text = model.LastErrorCode != null ? UiText.Error(model.LastErrorCode)
                 : model.Spectating ? UiText.WatchingLobby
                 : matchmade ? (seated < (model.IsRung ? 4 : 3) ? UiText.Waiting : "")
-                : model.IsHost && model.IsRung ? ""
+                : model.IsHost && model.IsRung ? (tooFew ? UiText.NeedFourHint : "")
                 : model.IsHost ? (ready ? UiText.LobbyHintHost : UiText.LobbyHintHostReady)
                 : Strings.Format(model.IsRung ? UiText.LobbyHintRung : UiText.LobbyHint, host);
         }

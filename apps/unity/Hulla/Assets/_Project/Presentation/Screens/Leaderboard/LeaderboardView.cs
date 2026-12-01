@@ -26,7 +26,7 @@ namespace Hulla.Presentation.Screens.Leaderboard
             _model = model;
             _nowMs = nowMs;
             _myId = myId;
-            root.Q<Label>("title").text = UiText.Leaderboard;
+            root.Q<Label>("title").text = UiText.Trophies;
             var backButton = root.Q<Button>("back");
             backButton.text = UiText.Back;
             backButton.clicked += back;
@@ -44,7 +44,12 @@ namespace Hulla.Presentation.Screens.Leaderboard
             _list = root.Q<VisualElement>("list");
             _me = root.Q<VisualElement>("me");
             _status = root.Q<Label>("status");
-            _reset = root.Q<Label>("reset");
+            // The Ranked card speaks of ranked only; the weekly or monthly board's reset is its own line
+            // over the list (UI audit, 1 Dec: "Resets in 3d. Top 10 win gems" read as ranked's).
+            root.Q<Label>("reset").text = UiText.RankedCardLine;
+            _reset = new Label { name = "board-reset" };
+            _reset.AddToClassList("board__reset");
+            _me.parent.Insert(_me.parent.IndexOf(_me), _reset);
             Navigation.GamePick.Mount(root, () =>
             {
                 ShowRanked();
@@ -82,6 +87,7 @@ namespace Hulla.Presentation.Screens.Leaderboard
             var page = _model.Page;
             _status.text = "";
             _reset.text = page?.NextResetTs is long reset ? Strings.Format(UiText.ResetsIn, Duration(reset - _nowMs())) : "";
+            _reset.style.display = _reset.text.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
             _list.Clear();
             _me.Clear();
             if (_model.ErrorCode != null)
@@ -136,24 +142,22 @@ namespace Hulla.Presentation.Screens.Leaderboard
             {
                 var me = Row(page.Me, true);
                 me.AddToClassList("board__me-row");
-                // As in the concept: the face first, then the rank small over "You", then points and the climb.
+                // The same columns as every other row (UI audit, 1 Dec): rank, face, "You" with the climb
+                // under it, and the points.
                 var who = me.Q(className: "board__who");
-                var rank = me.Q<Label>(className: "leaderboard__rank");
-                if (who != null && rank != null)
+                var name = who?.Q<Label>(className: "leaderboard__name");
+                if (name != null)
                 {
-                    who.Insert(0, rank);
-                    var name = who.Q<Label>(className: "leaderboard__name");
-                    if (name != null)
-                    {
-                        name.text = UiText.You;
-                    }
+                    name.text = UiText.You;
                 }
 
-                var climb = new Label(above != null
-                    ? Strings.Format(UiText.PointsToClimb, page.Me.Points, Math.Max(1, above.Points - page.Me.Points + 1))
-                    : Strings.Format(UiText.PointsShort, page.Me.Points));
-                climb.AddToClassList("board__climb");
-                who?.Add(climb);
+                // The points sit in their column like everyone's; under "You", how far to the next row.
+                if (above != null)
+                {
+                    var climb = new Label(Strings.Format(UiText.ToClimb, Math.Max(1, above.Points - page.Me.Points + 1)));
+                    climb.AddToClassList("board__climb");
+                    who?.Add(climb);
+                }
 
                 _me.Add(me);
             }

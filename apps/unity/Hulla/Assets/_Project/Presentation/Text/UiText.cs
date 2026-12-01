@@ -15,6 +15,36 @@ namespace Hulla.Presentation.Text
 
         public static string DailyBackTomorrow => Strings.Text("ui.daily_back_tomorrow");
 
+        public static string RankedCardLine => Strings.Text("ui.ranked_card_line");
+
+        public static string ToClimb => Strings.Text("ui.to_climb");
+
+        /// <summary>The Shop tab's page title: "Shop" stays for the tab and its first segment (UI audit, 1 Dec).</summary>
+        public static string Bazaar => Strings.Text("ui.bazaar");
+
+        /// <summary>The seat picker's label on Thulla's page.</summary>
+        public static string Players => Strings.Text("ui.players");
+
+        /// <summary>The numbers in a line of text drawn larger ("Your Thulla · 142 rounds"), as rich text.</summary>
+        public static string BigNumbers(string text) =>
+            System.Text.RegularExpressions.Regex.Replace(text, @"\d[\d,.%]*", m => "<size=140%>" + m.Value + "</size>");
+
+        /// <summary>Before the suit chips under a seat: the suits that player has run out of.</summary>
+        public static string OutOfSuits => Strings.Text("ui.out_of_suits");
+
+        /// <summary>Under the pass track: how many tiers it has, so the row reads as one to scroll.</summary>
+        public static string PassTiers => Strings.Text("ui.pass_tiers");
+
+        public static string RungStatBazis => Strings.Text("rung.stat_bazis");
+
+        /// <summary>Beside a favourite friend's name.</summary>
+        public static string FavouriteTag => Strings.Text("ui.favourite_tag");
+
+        /// <summary>The search's title once it failed.</summary>
+        public static string CouldNotConnect => Strings.Text("ui.could_not_connect");
+
+        public static string DailyNextDay => Strings.Text("ui.daily_next_day");
+
         public static string PlusCoins => Strings.Text("ui.plus_coins");
 
         public static string CodeHint => Strings.Text("ui.code_hint");
@@ -564,6 +594,8 @@ namespace Hulla.Presentation.Text
         public static string AddBot => Strings.Text("rung.add_bot");
 
         public static string NeedFour => Strings.Text("rung.need_four");
+
+        public static string NeedFourHint => Strings.Text("rung.need_four_hint");
 
         public static string PlayRung => Strings.Text("rung.play_rung");
 

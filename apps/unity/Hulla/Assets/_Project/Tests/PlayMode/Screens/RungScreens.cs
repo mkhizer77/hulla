@@ -852,6 +852,7 @@ namespace Hulla.Screens.Tests
         [UnityTest, Explicit]
         public IEnumerator Render()
         {
+            SnapSize.UseFaces();
             var settings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/Settings/UI/PanelSettings.asset");
             var folder = System.Environment.GetEnvironmentVariable("HULLA_SNAPSHOT_OUT") ?? "Temp";
             var shots = new (string Name, System.Action<Fakes.Gateway> Deliver)[]
@@ -867,7 +868,7 @@ namespace Hulla.Screens.Tests
             foreach (var shot in shots)
             {
                 var (gateway, client) = NewClient();
-                var task = CardRenderer.RenderAsync(settings, 1080, 2400, root =>
+                var task = CardRenderer.RenderAsync(settings, 1080, SnapSize.Height(2400), root =>
                 {
                     // The one look the app ships (Basant), with its scene behind the screen.
                     ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
@@ -896,7 +897,7 @@ namespace Hulla.Screens.Tests
                 var step = call ? 0 : 3;
                 var gateway = new Hulla.Application.Tutorial.ScriptedRungGateway(new[] { RungTutorial.Steps()[step] }, () => 0);
                 var client = new TableClient(gateway, new TableTicket("tutorial", "", ""), "me", 1);
-                var task = CardRenderer.RenderAsync(settings, 1080, 2400, root =>
+                var task = CardRenderer.RenderAsync(settings, 1080, SnapSize.Height(2400), root =>
                 {
                     ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
                     var screen = Catalog.Table!.Instantiate();
@@ -916,9 +917,10 @@ namespace Hulla.Screens.Tests
                 File.WriteAllBytes(Path.Combine(folder, call ? "rung-tutorial-call.png" : "rung-tutorial-play.png"), awaiter.GetResult());
             }
 
+            foreach (var (file, empty) in new[] { ("rung-lobby.png", 1), ("rung-lobby-full.png", 0) })
             {
                 var (gateway, client) = NewClient();
-                var task = CardRenderer.RenderAsync(settings, 1080, 2400, root =>
+                var task = CardRenderer.RenderAsync(settings, 1080, SnapSize.Height(2400), root =>
                 {
                     ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
                     var screen = Catalog.Lobby!.Instantiate();
@@ -929,12 +931,12 @@ namespace Hulla.Screens.Tests
                         Hulla.Presentation.Theme.AmbientLayer.Decorate(face, Hulla.Application.Settings.TableSkin.Basant, false);
                     }
 
-                    _ = new LobbyView(screen, client, () => 0, () => { }, _ => true, null, () => RungText.Summary(Preset.Rung), () => { }) { RungOffered = true };
-                    gateway.Deliver(MessageTypes.TableState, 3, Table(GameId.Rung, null, 3, bots: 1, empty: 1));
+                    _ = new LobbyView(screen, client, () => 0, () => { }, _ => true, _ => Fakes.Done(Hulla.Domain.Result<bool>.Ok(true)), () => RungText.Summary(Preset.Rung), () => { }) { RungOffered = true };
+                    gateway.Deliver(MessageTypes.TableState, 3, Table(GameId.Rung, null, 3, bots: 1, empty: empty));
                 });
                 var awaiter = task.GetAwaiter();
                 while (!awaiter.IsCompleted) yield return null;
-                File.WriteAllBytes(Path.Combine(folder, "rung-lobby.png"), awaiter.GetResult());
+                File.WriteAllBytes(Path.Combine(folder, file), awaiter.GetResult());
             }
 
             Assert.Pass(folder);

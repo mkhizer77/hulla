@@ -91,7 +91,7 @@ namespace Hulla.Screens.Tests
             {
                 var gateway = new Fakes.Gateway();
                 var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
-                new LobbyView(r, client, () => 0, () => { }, _ => true, null, () => RulebookText.PresetStandard, () => { });
+                new LobbyView(r, client, () => 0, () => { }, _ => true, null, () => "Standard · 20 s turns · loser: Bhabhi", () => { });
                 var state = Fakes.InRound(3);
                 state.Status = TableStatus.Open;
                 state.Round = null;

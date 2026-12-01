@@ -1758,6 +1758,41 @@
    "smart": false
   },
   {
+   "key": "item.type.card_back",
+   "text": "[{0} çård båçk · ·]",
+   "smart": true
+  },
+  {
+   "key": "item.type.card_face",
+   "text": "[{0} çård fåçé · ·]",
+   "smart": true
+  },
+  {
+   "key": "item.type.celebration",
+   "text": "[{0} çélébråtîöñ · · ·]",
+   "smart": true
+  },
+  {
+   "key": "item.type.emote_pack",
+   "text": "[{0} émöté påçk · · ·]",
+   "smart": true
+  },
+  {
+   "key": "item.type.sound_set",
+   "text": "[{0} söûñd sét · ·]",
+   "smart": true
+  },
+  {
+   "key": "item.type.table",
+   "text": "[{0} tåblé · ·]",
+   "smart": true
+  },
+  {
+   "key": "item.type.voice_pack",
+   "text": "[{0} vöîçé påçk · · ·]",
+   "smart": true
+  },
+  {
    "key": "item.vo_punjabi_banter",
    "text": "[Pûñjåbî båñtér · · ·]",
    "smart": false
@@ -2549,7 +2584,7 @@
   },
   {
    "key": "ranked.leagues",
-   "text": "[Léågûés · ·]",
+   "text": "[Séåsöñ réwårds · · ·]",
    "smart": false
   },
   {
@@ -2599,12 +2634,12 @@
   },
   {
    "key": "ranked.season_ended",
-   "text": "[Séåsöñ {0} éñdéd: {1}. Ýöûr réwårds åré îñ. · · · · · · ·]",
+   "text": "[Låst séåsöñ (Séåsöñ {0}) ýöû fîñîshéd îñ {1}. Ýöûr réwårds åré îñ. · · · · · · · · · ·]",
    "smart": true
   },
   {
    "key": "ranked.season_ended_unplaced",
-   "text": "[Séåsöñ {0} éñdéd béföré ýöû fîñîshéd plåçéméñt. · · · · · · · ·]",
+   "text": "[Låst séåsöñ (Séåsöñ {0}) éñdéd béföré ýöû fîñîshéd plåçéméñt. · · · · · · · · · ·]",
    "smart": true
   },
   {
@@ -3303,6 +3338,11 @@
    "smart": false
   },
   {
+   "key": "rung.need_four_hint",
+   "text": "[Rûñg ñééds föûr plåýérs. Ådd å böt ör îñvîté å frîéñd. · · · · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "rung.new_bazi",
    "text": "[Ñéw båzî · ·]",
    "smart": false
@@ -3436,6 +3476,11 @@
    "key": "rung.share_tricks",
    "text": "[Trîçks {0} – {1} · · ·]",
    "smart": true
+  },
+  {
+   "key": "rung.stat_bazis",
+   "text": "[Båzîs ·]",
+   "smart": false
   },
   {
    "key": "rung.stat_bazis_won",
@@ -3779,12 +3824,12 @@
   },
   {
    "key": "suggestions.contacts_checked",
-   "text": "[Çöñtåçts çhéçkéd · · ·]",
+   "text": "[✓ Çöñtåçts séårçhéd · · ·]",
    "smart": false
   },
   {
    "key": "suggestions.facebook_checked",
-   "text": "[Fåçéböök çhéçkéd · · ·]",
+   "text": "[✓ Fåçéböök séårçhéd · · ·]",
    "smart": false
   },
   {
@@ -3799,12 +3844,12 @@
   },
   {
    "key": "suggestions.from_contacts",
-   "text": "[Fröm çöñtåçts · ·]",
+   "text": "[Fîñd fröm çöñtåçts · · ·]",
    "smart": false
   },
   {
    "key": "suggestions.from_facebook",
-   "text": "[Fröm Fåçéböök · ·]",
+   "text": "[Fîñd fröm Fåçéböök · · ·]",
    "smart": false
   },
   {
@@ -3939,17 +3984,17 @@
   },
   {
    "key": "tutorial.gate",
-   "text": "[Dö ýöû kñöw Bhåbhî? · · ·]",
+   "text": "[Dö ýöû kñöw Thûllå (Bhåbhî)? · · · · ·]",
    "smart": false
   },
   {
    "key": "tutorial.gate_no",
-   "text": "[Ñö, shöw mé · ·]",
+   "text": "[Shöw mé · ·]",
    "smart": false
   },
   {
    "key": "tutorial.gate_yes",
-   "text": "[Ýés, lét's plåý · · ·]",
+   "text": "[Î kñöw ît · ·]",
    "smart": false
   },
   {
@@ -4015,6 +4060,11 @@
   {
    "key": "tutorial.refresher_ask",
    "text": "[20-séçöñd réfréshér? · · ·]",
+   "smart": false
+  },
+  {
+   "key": "tutorial.show_me",
+   "text": "[Shöw mé · ·]",
    "smart": false
   },
   {
@@ -4288,6 +4338,11 @@
    "smart": true
   },
   {
+   "key": "ui.bazaar",
+   "text": "[Båzåår ·]",
+   "smart": false
+  },
+  {
    "key": "ui.bhabhi",
    "text": "[{0} îs thé Bhåbhî · · ·]",
    "smart": true
@@ -4548,6 +4603,11 @@
    "smart": false
   },
   {
+   "key": "ui.could_not_connect",
+   "text": "[Çöûldñ't çöññéçt · · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.create_room",
    "text": "[Çréåté å rööm · ·]",
    "smart": false
@@ -4575,6 +4635,11 @@
   {
    "key": "ui.daily_day",
    "text": "[Dåý {0} · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.daily_next_day",
+   "text": "[Dåý {0} · {1} · ·]",
    "smart": true
   },
   {
@@ -4789,7 +4854,7 @@
   },
   {
    "key": "ui.fair_deal_short",
-   "text": "[Fåîr déål · ·]",
+   "text": "[Höw wås thîs déålt? · · ·]",
    "smart": false
   },
   {
@@ -4820,6 +4885,11 @@
   {
    "key": "ui.favourite",
    "text": "[★ ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.favourite_tag",
+   "text": "[★ Fåvöûrîté · ·]",
    "smart": false
   },
   {
@@ -5528,6 +5598,11 @@
    "smart": true
   },
   {
+   "key": "ui.out_of_suits",
+   "text": "[Öût öf ·]",
+   "smart": false
+  },
+  {
    "key": "ui.out_watching",
    "text": "[Öût · wåtçhîñg · · ·]",
    "smart": false
@@ -5555,6 +5630,11 @@
   {
    "key": "ui.pass_progress",
    "text": "[Tîér {0} öf {1} · {2:N0}/{3:N0} XP · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.pass_tiers",
+   "text": "[{0} tîérs · swîpé för möré · · · ·]",
    "smart": true
   },
   {
@@ -5681,6 +5761,11 @@
    "key": "ui.player_stats",
    "text": "[{0} · {1} · ·]",
    "smart": true
+  },
+  {
+   "key": "ui.players",
+   "text": "[Plåýérs · ·]",
+   "smart": false
   },
   {
    "key": "ui.players_3_6",
@@ -5848,6 +5933,11 @@
    "smart": false
   },
   {
+   "key": "ui.ranked_card_line",
+   "text": "[Çlîmb fröm Bröñzé tö Ûståd. Réwårds éåçh séåsöñ. · · · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.ranked_line",
    "text": "[Råñkéd · {0} · ·]",
    "smart": true
@@ -5989,7 +6079,7 @@
   },
   {
    "key": "ui.resets_in",
-   "text": "[Réséts îñ {0}. Töp 10 wîñ géms. · · · · ·]",
+   "text": "[Thîs böård réséts îñ {0}. Töp 10 wîñ géms. · · · · · · ·]",
    "smart": true
   },
   {
@@ -6665,6 +6755,11 @@
   {
    "key": "ui.title_reward",
    "text": "[tîtlé \"{0}\" · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.to_climb",
+   "text": "[{0:N0} pts tö çlîmb · · ·]",
    "smart": true
   },
   {

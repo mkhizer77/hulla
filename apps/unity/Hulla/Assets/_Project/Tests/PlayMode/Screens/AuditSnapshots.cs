@@ -28,13 +28,14 @@ namespace Hulla.Screens.Tests
         [UnityTest, Explicit]
         public IEnumerator EveryScreen()
         {
+            SnapSize.UseFaces();
             Strings.Use(Strings.Fallback);
             var settings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/Settings/UI/PanelSettings.asset");
             var dir = System.Environment.GetEnvironmentVariable("HULLA_SNAPSHOT_DIR") ?? "Temp";
             Directory.CreateDirectory(dir);
             foreach (var screen in ScreenCases.All())
             {
-                var task = CardRenderer.RenderAsync(settings, CardRatio.Story, root =>
+                var task = CardRenderer.RenderAsync(settings, CardRenderer.Width, SnapSize.Height(1920), root =>
                 {
                     ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
                     var instance = screen.Screen!.Instantiate();
@@ -76,7 +77,7 @@ namespace Hulla.Screens.Tests
             {
                 foreach (var myTurn in new[] { true, false })
                 {
-                    var task = CardRenderer.RenderAsync(settings, CardRatio.Story, root =>
+                    var task = CardRenderer.RenderAsync(settings, CardRenderer.Width, SnapSize.Height(1920), root =>
                     {
                         ScreenCases.Skin(root, skin);
                         var instance = catalog.Table!.Instantiate();

@@ -26,6 +26,20 @@ namespace Hulla.Presentation.Text
             return name.Length == 0 ? id : UiText.Words(name);
         }
 
+        /// <summary>The item's name with what it is, for lists of contents: "Ajrak card back", "Marble table".</summary>
+        public static string WithType(string id)
+        {
+            var key = id.StartsWith("back_") ? "item.type.card_back"
+                : id.StartsWith("face_") ? "item.type.card_face"
+                : id.StartsWith("table_") ? "item.type.table"
+                : id.StartsWith("emotes_") ? "item.type.emote_pack"
+                : id.StartsWith("vo_") ? "item.type.voice_pack"
+                : id.StartsWith("celebration_") ? "item.type.celebration"
+                : id.StartsWith("sounds_") ? "item.type.sound_set"
+                : null;
+            return key == null ? Name(id) : Strings.Format(Strings.Text(key), Name(id));
+        }
+
         public static string Category(string category) =>
             Strings.Has("item.category." + category) ? Strings.Text("item.category." + category) : category;
 

@@ -24,10 +24,10 @@
             </ui:VisualElement>
             <ui:Label name="rules" class="caption ranked__rules" />
             <ui:Label name="season" class="caption ranked__season" />
-            <ui:Label name="ladder-heading" class="settings__heading profile__hidden" />
+            <ui:Label name="ladder-heading" class="settings__heading" />
             <ui:VisualElement name="ladder" class="ranked__ladder" />
             <ui:Label name="top-heading" class="settings__heading" />
-            <ui:VisualElement name="top" />
+            <ui:VisualElement name="top" class="ranked__top-list" />
         </ui:ScrollView>
         <ui:Button name="play" class="button button--primary ranked__play" />
     </ui:VisualElement>

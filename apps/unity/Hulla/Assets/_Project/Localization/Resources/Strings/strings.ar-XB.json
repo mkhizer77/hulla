@@ -1758,6 +1758,41 @@
    "smart": false
   },
   {
+   "key": "item.type.card_back",
+   "text": "{0} card back",
+   "smart": true
+  },
+  {
+   "key": "item.type.card_face",
+   "text": "{0} card face",
+   "smart": true
+  },
+  {
+   "key": "item.type.celebration",
+   "text": "{0} celebration",
+   "smart": true
+  },
+  {
+   "key": "item.type.emote_pack",
+   "text": "{0} emote pack",
+   "smart": true
+  },
+  {
+   "key": "item.type.sound_set",
+   "text": "{0} sound set",
+   "smart": true
+  },
+  {
+   "key": "item.type.table",
+   "text": "{0} table",
+   "smart": true
+  },
+  {
+   "key": "item.type.voice_pack",
+   "text": "{0} voice pack",
+   "smart": true
+  },
+  {
    "key": "item.vo_punjabi_banter",
    "text": "Punjabi banter",
    "smart": false
@@ -2549,7 +2584,7 @@
   },
   {
    "key": "ranked.leagues",
-   "text": "Leagues",
+   "text": "Season rewards",
    "smart": false
   },
   {
@@ -2599,12 +2634,12 @@
   },
   {
    "key": "ranked.season_ended",
-   "text": "Season {0} ended: {1}. Your rewards are in.",
+   "text": "Last season (Season {0}) you finished in {1}. Your rewards are in.",
    "smart": true
   },
   {
    "key": "ranked.season_ended_unplaced",
-   "text": "Season {0} ended before you finished placement.",
+   "text": "Last season (Season {0}) ended before you finished placement.",
    "smart": true
   },
   {
@@ -3303,6 +3338,11 @@
    "smart": false
   },
   {
+   "key": "rung.need_four_hint",
+   "text": "Rung needs four players. Add a bot or invite a friend.",
+   "smart": false
+  },
+  {
    "key": "rung.new_bazi",
    "text": "New bazi",
    "smart": false
@@ -3436,6 +3476,11 @@
    "key": "rung.share_tricks",
    "text": "Tricks {0} – {1}",
    "smart": true
+  },
+  {
+   "key": "rung.stat_bazis",
+   "text": "Bazis",
+   "smart": false
   },
   {
    "key": "rung.stat_bazis_won",
@@ -3779,12 +3824,12 @@
   },
   {
    "key": "suggestions.contacts_checked",
-   "text": "Contacts checked",
+   "text": "✓ Contacts searched",
    "smart": false
   },
   {
    "key": "suggestions.facebook_checked",
-   "text": "Facebook checked",
+   "text": "✓ Facebook searched",
    "smart": false
   },
   {
@@ -3799,12 +3844,12 @@
   },
   {
    "key": "suggestions.from_contacts",
-   "text": "From contacts",
+   "text": "Find from contacts",
    "smart": false
   },
   {
    "key": "suggestions.from_facebook",
-   "text": "From Facebook",
+   "text": "Find from Facebook",
    "smart": false
   },
   {
@@ -3939,17 +3984,17 @@
   },
   {
    "key": "tutorial.gate",
-   "text": "Do you know Bhabhi?",
+   "text": "Do you know Thulla (Bhabhi)?",
    "smart": false
   },
   {
    "key": "tutorial.gate_no",
-   "text": "No, show me",
+   "text": "Show me",
    "smart": false
   },
   {
    "key": "tutorial.gate_yes",
-   "text": "Yes, let's play",
+   "text": "I know it",
    "smart": false
   },
   {
@@ -4015,6 +4060,11 @@
   {
    "key": "tutorial.refresher_ask",
    "text": "20-second refresher?",
+   "smart": false
+  },
+  {
+   "key": "tutorial.show_me",
+   "text": "Show me",
    "smart": false
   },
   {
@@ -4288,6 +4338,11 @@
    "smart": true
   },
   {
+   "key": "ui.bazaar",
+   "text": "Bazaar",
+   "smart": false
+  },
+  {
    "key": "ui.bhabhi",
    "text": "{0} is the Bhabhi",
    "smart": true
@@ -4548,6 +4603,11 @@
    "smart": false
   },
   {
+   "key": "ui.could_not_connect",
+   "text": "Couldn't connect",
+   "smart": false
+  },
+  {
    "key": "ui.create_room",
    "text": "Create a room",
    "smart": false
@@ -4575,6 +4635,11 @@
   {
    "key": "ui.daily_day",
    "text": "Day {0}",
+   "smart": true
+  },
+  {
+   "key": "ui.daily_next_day",
+   "text": "Day {0} · {1}",
    "smart": true
   },
   {
@@ -4789,7 +4854,7 @@
   },
   {
    "key": "ui.fair_deal_short",
-   "text": "Fair deal",
+   "text": "How was this dealt?",
    "smart": false
   },
   {
@@ -4820,6 +4885,11 @@
   {
    "key": "ui.favourite",
    "text": "★",
+   "smart": false
+  },
+  {
+   "key": "ui.favourite_tag",
+   "text": "★ Favourite",
    "smart": false
   },
   {
@@ -5528,6 +5598,11 @@
    "smart": true
   },
   {
+   "key": "ui.out_of_suits",
+   "text": "Out of",
+   "smart": false
+  },
+  {
    "key": "ui.out_watching",
    "text": "Out · watching",
    "smart": false
@@ -5555,6 +5630,11 @@
   {
    "key": "ui.pass_progress",
    "text": "Tier {0} of {1} · {2:N0}/{3:N0} XP",
+   "smart": true
+  },
+  {
+   "key": "ui.pass_tiers",
+   "text": "{0} tiers · swipe for more",
    "smart": true
   },
   {
@@ -5681,6 +5761,11 @@
    "key": "ui.player_stats",
    "text": "{0} · {1}",
    "smart": true
+  },
+  {
+   "key": "ui.players",
+   "text": "Players",
+   "smart": false
   },
   {
    "key": "ui.players_3_6",
@@ -5848,6 +5933,11 @@
    "smart": false
   },
   {
+   "key": "ui.ranked_card_line",
+   "text": "Climb from Bronze to Ustad. Rewards each season.",
+   "smart": false
+  },
+  {
    "key": "ui.ranked_line",
    "text": "Ranked · {0}",
    "smart": true
@@ -5989,7 +6079,7 @@
   },
   {
    "key": "ui.resets_in",
-   "text": "Resets in {0}. Top 10 win gems.",
+   "text": "This board resets in {0}. Top 10 win gems.",
    "smart": true
   },
   {
@@ -6665,6 +6755,11 @@
   {
    "key": "ui.title_reward",
    "text": "title \"{0}\"",
+   "smart": true
+  },
+  {
+   "key": "ui.to_climb",
+   "text": "{0:N0} pts to climb",
    "smart": true
   },
   {

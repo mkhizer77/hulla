@@ -23,6 +23,7 @@ namespace Hulla.Presentation.Screens.QuickPlay
         private readonly Label _seatsLabel;
         private readonly VisualElement _seats;
         private readonly VisualElement _fill;
+        private readonly VisualElement _bar;
         private int _shownSeconds = -1;
         private int _shownSeats = -1;
         private readonly string? _myAvatar;
@@ -43,6 +44,7 @@ namespace Hulla.Presentation.Screens.QuickPlay
             _faces = root.Q<VisualElement>("faces");
             _seats = root.Q<VisualElement>("seats");
             _fill = root.Q<VisualElement>("bar-fill");
+            _bar = root.Q<VisualElement>("bar");
             _seatsLabel = root.Q<Label>("seats-label");
             _seatsLabel.text = UiText.SeatsShort;
             var cancelButton = root.Q<Button>("cancel");
@@ -118,6 +120,14 @@ namespace Hulla.Presentation.Screens.QuickPlay
                         seat.Add(face);
                     }
 
+                    else
+                    {
+                        // An empty seat waits as a dashed ring that a face fills, not a "+" to tap.
+                        var ring = new ChunkyIcon(ChunkyIconKind.DashedRing);
+                        ring.AddToClassList("quick__ring");
+                        seat.Add(ring);
+                    }
+
                     _faces.Add(seat);
                 }
 
@@ -127,11 +137,20 @@ namespace Hulla.Presentation.Screens.QuickPlay
                 }
             }
 
-            // Ranked and Rung always seat four: nothing to show or choose.
-            var fixedSeats = _model.Ranked || _model.Game == "rung";
+            // The title already says the table's size, and the medallions here can't be changed: they step
+            // out rather than read as a picker that might restart the search (UI audit, 1 Dec).
             var stopped = _model.Stopped;
-            _seats.style.display = fixedSeats || stopped ? DisplayStyle.None : DisplayStyle.Flex;
-            _seatsLabel.style.display = fixedSeats || stopped ? DisplayStyle.None : DisplayStyle.Flex;
+            _seats.style.display = DisplayStyle.None;
+            _seatsLabel.style.display = DisplayStyle.None;
+            // A failed search says so in its title, and the wait and its bar step aside.
+            var failed = _model.Current == QuickPlayViewModel.Stage.Failed;
+            if (failed)
+            {
+                _title.text = UiText.CouldNotConnect;
+            }
+
+            _elapsed.style.display = failed ? DisplayStyle.None : DisplayStyle.Flex;
+            _bar.style.display = failed ? DisplayStyle.None : DisplayStyle.Flex;
             _actions.style.display = stopped ? DisplayStyle.Flex : DisplayStyle.None;
             _actions.parent.EnableInClassList("quick__panel--stopped", stopped);
             _again.text = _model.Current == QuickPlayViewModel.Stage.TimedOut ? RankedText.KeepSearching : UiText.Retry;
