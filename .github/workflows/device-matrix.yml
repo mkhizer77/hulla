@@ -77,6 +77,6 @@ jobs:
       - uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.TESTLAB_SERVICE_ACCOUNT }}
-      - uses: google-github-actions/setup-gcloud@v2
+      - uses: google-github-actions/setup-gcloud@v3
       - name: Run the matrix
         run: tools/testlab/run.sh hulla-dev.apk "${{ vars.TESTLAB_RESULTS_BUCKET }}"
