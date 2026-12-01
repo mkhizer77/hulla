@@ -93,6 +93,7 @@ export interface AnalyticsEvents {
     readonly cards_picked?: number;
     readonly chats?: number;
     readonly voice?: boolean;
+    readonly rejoined?: boolean;
   };
   readonly quick_chat: {
     readonly pack?: string;
@@ -199,6 +200,7 @@ export interface AnalyticsEvents {
   };
   readonly achievement_unlock: {
     readonly id: string;
+    readonly game?: "thulla" | "rung";
   };
   readonly iap_start: {
     readonly product: string;

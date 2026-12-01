@@ -23,6 +23,7 @@ namespace Hulla.Composition
         private float _turnStartedAt;
         private bool _rematchVoted;
         private bool _inRound;
+        private bool _rejoined;
         private bool _voice;
         private int _rounds;
         private int _seats;
@@ -66,6 +67,13 @@ namespace Hulla.Composition
             var model = _client.Model;
             var now = Time.realtimeSinceStartup;
             _analytics.SetContext("game", model.IsRung ? "rung" : "thulla");
+            if (message.Payload is TableState or Snapshot && model.InRound && !_inRound)
+            {
+                // Joined a round already under way (a rejoin after a drop or a restart): count from
+                // here, without a round_start, so the round_end that follows is not empty.
+                Begin(model, model.IsRung ? RungModel.Seats : OccupiedSeats(model), now, rejoined: true);
+            }
+
             switch (message.Payload)
             {
                 case RoundStart start:
@@ -127,6 +135,13 @@ namespace Hulla.Composition
 
         private void Started(TableModel model, int seats, float now)
         {
+            Begin(model, seats, now, rejoined: false);
+            _analytics.Track(AnalyticsEvents.RoundStart(ModeName(model.Mode), seats, _humans, _bots, friends: _friends));
+        }
+
+        private void Begin(TableModel model, int seats, float now, bool rejoined)
+        {
+            _rejoined = rejoined;
             _roundStartedAt = now;
             _turnStartedAt = now;
             _rematchVoted = false;
@@ -161,8 +176,6 @@ namespace Hulla.Composition
                     _friends++;
                 }
             }
-
-            _analytics.Track(AnalyticsEvents.RoundStart(ModeName(model.Mode), seats, _humans, _bots, friends: _friends));
         }
 
         private void Moved(int legalCount, bool auto, float now)
@@ -195,7 +208,19 @@ namespace Hulla.Composition
                 thullasTaken: playing && !model.IsRung ? _thullasTaken : (long?)null,
                 cardsPicked: playing && !model.IsRung ? _cardsPicked : (long?)null,
                 chats: playing ? _chats : (long?)null,
-                voice: playing ? _voice || MicOn(model) : (bool?)null));
+                voice: playing ? _voice || MicOn(model) : (bool?)null,
+                rejoined: _rejoined ? true : (bool?)null));
+        }
+
+        private static int OccupiedSeats(TableModel model)
+        {
+            var count = 0;
+            foreach (var seat in model.Seats)
+            {
+                count += seat.Occupied ? 1 : 0;
+            }
+
+            return count;
         }
 
         private static bool MicOn(TableModel model)

@@ -184,7 +184,7 @@ namespace Hulla.Protocol
             return new AnalyticsEvent("escape", p);
         }
 
-        public static AnalyticsEvent RoundEnd(double duration, long? bhabhiCards = null, bool? rematchVote = null, long? seats = null, long? humans = null, long? bots = null, long? friends = null, long? rank = null, bool? lost = null, bool? court = null, long? moves = null, long? timeouts = null, long? thullasGiven = null, long? thullasTaken = null, long? cardsPicked = null, long? chats = null, bool? voice = null)
+        public static AnalyticsEvent RoundEnd(double duration, long? bhabhiCards = null, bool? rematchVote = null, long? seats = null, long? humans = null, long? bots = null, long? friends = null, long? rank = null, bool? lost = null, bool? court = null, long? moves = null, long? timeouts = null, long? thullasGiven = null, long? thullasTaken = null, long? cardsPicked = null, long? chats = null, bool? voice = null, bool? rejoined = null)
         {
             var p = new Dictionary<string, object>();
             p["duration"] = duration;
@@ -204,6 +204,7 @@ namespace Hulla.Protocol
             if (cardsPicked != null) p["cards_picked"] = cardsPicked;
             if (chats != null) p["chats"] = chats;
             if (voice != null) p["voice"] = voice;
+            if (rejoined != null) p["rejoined"] = rejoined;
             return new AnalyticsEvent("round_end", p);
         }
 
@@ -428,10 +429,12 @@ namespace Hulla.Protocol
             return new AnalyticsEvent("level_up", p);
         }
 
-        public static AnalyticsEvent AchievementUnlock(string id)
+        public static AnalyticsEvent AchievementUnlock(string id, string? game = null)
         {
             var p = new Dictionary<string, object>();
             p["id"] = id;
+            // game: thulla, rung
+            if (game != null) p["game"] = game;
             return new AnalyticsEvent("achievement_unlock", p);
         }
 

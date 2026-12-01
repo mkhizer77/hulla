@@ -27,6 +27,14 @@ namespace Hulla.Application.Tests
         }
 
         [Test]
+        public void AnUnlocksGameIsReadWhenTheNoticeHasOne()
+        {
+            Assert.AreEqual("thulla", Hulla.Infrastructure.Nakama.ServerNotices.UnlockedGame("{\"unlocked\":[\"first_thulla\"],\"game\":\"thulla\"}"));
+            Assert.IsNull(Hulla.Infrastructure.Nakama.ServerNotices.UnlockedGame("{\"unlocked\":[\"first_friend\"]}"));
+            Assert.IsNull(Hulla.Infrastructure.Nakama.ServerNotices.UnlockedGame("not json"));
+        }
+
+        [Test]
         public void ATableInviteIsRead()
         {
             var invite = Hulla.Infrastructure.Nakama.ServerNotices.Invite("{\"matchId\":\"m\",\"code\":\"K7Q2MX\",\"fromName\":\"Ayesha\",\"openSeats\":2}");

@@ -343,6 +343,10 @@
         },
         "voice": {
           "type": "boolean"
+        },
+        "rejoined": {
+          "type": "boolean",
+          "description": "The player joined the round after it started (a rejoin): duration and the counts cover only the part after that."
         }
       },
       "required": ["duration"]
@@ -725,6 +729,11 @@
       "properties": {
         "id": {
           "type": "string"
+        },
+        "game": {
+          "type": "string",
+          "enum": ["thulla", "rung"],
+          "description": "The game of the round that unlocked it, which may differ from the table the player is at when the notice arrives."
         }
       },
       "required": ["id"]

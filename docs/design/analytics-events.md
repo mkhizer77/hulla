@@ -73,7 +73,7 @@ C is the client, S the server log. A dash under Amplitude means the event is hig
 | Event | Parameters | From | Amplitude | Answers |
 |---|---|---|---|---|
 | `round_start` | mode, seats, humans, bots, friends, rematch, preset_hash, region | C, S | yes | Volume by game and mode |
-| `round_end` | duration, seats, humans, bots, friends, rank, lost, court, moves, timeouts, thullas_given, thullas_taken, cards_picked, chats, voice, bhabhi_cards | C, S | yes | The workhorse: friend rounds, round length, pace, voice use, who loses |
+| `round_end` | duration, seats, humans, bots, friends, rank, lost, court, moves, timeouts, thullas_given, thullas_taken, cards_picked, chats, voice, bhabhi_cards, rejoined | C, S | yes | The workhorse: friend rounds, round length, pace, voice use, who loses |
 | `move_played` | legal_count, decision_ms, timeout, auto | C, S | — | Pace and AFK, move by move |
 | `thulla`, `pickup`, `escape`, `hand_taken`, `empty_hand_draw`, `endgame_draw`, `confirmed` | counts and seats | C or S | — | Rule usage and game feel |
 | `quick_chat`, `emote`, `chat_text` | pack, phrase_id, context, target | S | — | Which phrases are used |
@@ -81,7 +81,7 @@ C is the client, S the server log. A dash under Amplitude means the event is hig
 | `voice_speak` | mode, duration | — | — | Not sent yet |
 | `share_result` | ratio, sheet | C | yes | Share cards made |
 
-`round_end` from the client is one player's view: `rank`, `lost`, `moves`, `timeouts`, `thullas_given`, `thullas_taken`, `cards_picked`, `chats` and `voice` are that player's own. A watcher sends the round without them. In Rung, `lost` is the pair's result and `court` marks a court.
+`round_end` from the client is one player's view: `rank`, `lost`, `moves`, `timeouts`, `thullas_given`, `thullas_taken`, `cards_picked`, `chats` and `voice` are that player's own. A watcher sends the round without them. In Rung, `lost` is the pair's result and `court` marks a court. A player who rejoins a round already under way (after a drop or a restart) sends no `round_start`, and their `round_end` has `rejoined` set: its duration and counts cover only the part after the rejoin, so leave those rounds out of length and pace charts.
 
 ### Friends and safety
 
@@ -97,7 +97,7 @@ C is the client, S the server log. A dash under Amplitude means the event is hig
 | `level_up` | level | C | yes | Progress pace |
 | `daily_reward_claim` | day, coins, gems | C | yes | Streak length |
 | `mission_complete` | id | C, S | yes | Which missions get done |
-| `achievement_unlock` | id | C | yes | Which achievements land |
+| `achievement_unlock` | id, game | C | yes | Which achievements land; `game` is the round that unlocked it, which can end after the player moved to another table |
 | `pass_tier` | id, premium | C, S | yes | Pass progress |
 | `shop_view` | item, placement | S | — | Catalog opens (the client's `screen_view` covers the screen) |
 | `purchase` | item, price, currency, placement | C, S | yes | Coin and gem spending by item |
