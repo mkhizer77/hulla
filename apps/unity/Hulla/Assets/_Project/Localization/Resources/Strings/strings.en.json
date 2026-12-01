@@ -673,8 +673,23 @@
    "smart": false
   },
   {
+   "key": "age.change",
+   "text": "Change it",
+   "smart": false
+  },
+  {
+   "key": "age.confirm",
+   "text": "You said {0}. Is that right?",
+   "smart": true
+  },
+  {
+   "key": "age.confirm_yes",
+   "text": "Yes",
+   "smart": false
+  },
+  {
    "key": "age.invalid",
-   "text": "Type the year with four digits, like 2004.",
+   "text": "Type your age in numbers, like 21.",
    "smart": false
   },
   {
@@ -684,12 +699,12 @@
   },
   {
    "key": "age.placeholder",
-   "text": "For example 2004",
+   "text": "Your age",
    "smart": false
   },
   {
    "key": "age.title",
-   "text": "What year were you born?",
+   "text": "How old are you?",
    "smart": false
   },
   {
@@ -1144,7 +1159,7 @@
   },
   {
    "key": "error.profile.age_locked",
-   "text": "Your birth year is already set. Write to support to change it.",
+   "text": "Your age is already set. Write to support to change it.",
    "smart": false
   },
   {
@@ -4263,6 +4278,16 @@
    "smart": false
   },
   {
+   "key": "ui.block_ask",
+   "text": "Block {0}?",
+   "smart": true
+  },
+  {
+   "key": "ui.block_ask_line",
+   "text": "You won't share tables or chat, and they can't add or invite you. You can unblock them in Settings.",
+   "smart": false
+  },
+  {
    "key": "ui.blocked",
    "text": "Blocked. You won't hear from or be matched with {0}.",
    "smart": true
@@ -4280,6 +4305,16 @@
   {
    "key": "ui.board_empty",
    "text": "No points yet. Win rounds to get on the board.",
+   "smart": false
+  },
+  {
+   "key": "ui.board_empty_all",
+   "text": "No points yet. Win Thulla rounds or Rung bazis to get on the board.",
+   "smart": false
+  },
+  {
+   "key": "ui.board_empty_rung",
+   "text": "No points yet. Win bazis to get on the board.",
    "smart": false
   },
   {
@@ -4928,6 +4963,16 @@
    "smart": false
   },
   {
+   "key": "ui.held_invite",
+   "text": "{0} invited you to their table ({1}). Tap to join.",
+   "smart": true
+  },
+  {
+   "key": "ui.held_invite_link",
+   "text": "Table {0} is waiting for you. Tap to join.",
+   "smart": true
+  },
+  {
    "key": "ui.help_how",
    "text": "Help and how to play",
    "smart": false
@@ -4958,6 +5003,11 @@
    "smart": true
   },
   {
+   "key": "ui.how_to_play_which",
+   "text": "Which game?",
+   "smart": false
+  },
+  {
    "key": "ui.in_a_round",
    "text": "In a round",
    "smart": false
@@ -4965,6 +5015,11 @@
   {
    "key": "ui.invite",
    "text": "Invite",
+   "smart": false
+  },
+  {
+   "key": "ui.invite_by_notification",
+   "text": "An invite reaches them as a notification.",
    "smart": false
   },
   {
@@ -4983,6 +5038,11 @@
    "smart": true
   },
   {
+   "key": "ui.invite_not_sent_notice",
+   "text": "Invite to {0}: {1}",
+   "smart": true
+  },
+  {
    "key": "ui.invite_received",
    "text": "{0} invites you to play Thulla ({1}).",
    "smart": true
@@ -4990,6 +5050,16 @@
   {
    "key": "ui.invite_received_rung",
    "text": "{0} invites you to play Rung ({1}).",
+   "smart": true
+  },
+  {
+   "key": "ui.invite_sent_notice",
+   "text": "Invite sent to {0}.",
+   "smart": true
+  },
+  {
+   "key": "ui.invite_sent_offline",
+   "text": "{0} is offline. We'll send a notification.",
    "smart": true
   },
   {
@@ -5103,6 +5173,11 @@
    "smart": false
   },
   {
+   "key": "ui.leave_mid_bazi_ask",
+   "text": "Leave in the middle of a bazi?",
+   "smart": false
+  },
+  {
    "key": "ui.leave_table",
    "text": "Leave table",
    "smart": false
@@ -5180,6 +5255,11 @@
   {
    "key": "ui.make_friends",
    "text": "Played well together?",
+   "smart": false
+  },
+  {
+   "key": "ui.mid_bazi_line",
+   "text": "This bazi isn't finished yet.",
    "smart": false
   },
   {
@@ -5749,7 +5829,7 @@
   },
   {
    "key": "ui.referral_ask",
-   "text": "Add the player who shared this link ({0}) as a friend?",
+   "text": "Add {0} as a friend? They shared this link with you.",
    "smart": true
   },
   {
@@ -5788,9 +5868,19 @@
    "smart": false
   },
   {
+   "key": "ui.remove_bot_ask",
+   "text": "Remove {0} from the table?",
+   "smart": true
+  },
+  {
    "key": "ui.remove_friend",
    "text": "Remove friend",
    "smart": false
+  },
+  {
+   "key": "ui.remove_friend_ask",
+   "text": "Remove {0} from your friends?",
+   "smart": true
   },
   {
    "key": "ui.remove_from_table",
@@ -5930,6 +6020,16 @@
   {
    "key": "ui.rung_quick_note",
    "text": "Play now uses Rung rules to five points. Create Room uses the rule set chosen here.",
+   "smart": false
+  },
+  {
+   "key": "ui.rung_show_rules",
+   "text": "No, show me the rules",
+   "smart": false
+  },
+  {
+   "key": "ui.rung_tutorial_offer",
+   "text": "Try Rung's short tutorial now?",
    "smart": false
   },
   {
@@ -6135,6 +6235,11 @@
   {
    "key": "ui.server",
    "text": "Server (development builds)",
+   "smart": false
+  },
+  {
+   "key": "ui.server_unreachable",
+   "text": "Can't reach the server. Try again.",
    "smart": false
   },
   {
@@ -6408,6 +6513,26 @@
    "smart": false
   },
   {
+   "key": "ui.switch_mid_bazi_ask",
+   "text": "Switch to Thulla in the middle of a bazi?",
+   "smart": false
+  },
+  {
+   "key": "ui.switch_room_ask",
+   "text": "Switch this room to {0}?",
+   "smart": true
+  },
+  {
+   "key": "ui.switch_room_line",
+   "text": "Everyone stays in the room and in voice.",
+   "smart": false
+  },
+  {
+   "key": "ui.switch_room_to",
+   "text": "Switch to {0}",
+   "smart": true
+  },
+  {
    "key": "ui.table_closed",
    "text": "The table has closed.",
    "smart": false
@@ -6558,8 +6683,18 @@
    "smart": true
   },
   {
+   "key": "ui.version_only",
+   "text": "Hulla {0}",
+   "smart": true
+  },
+  {
    "key": "ui.voice",
    "text": "Voice",
+   "smart": false
+  },
+  {
+   "key": "ui.voice.blocked",
+   "text": "Mic blocked · tap the mic to open Hulla's settings and allow it",
    "smart": false
   },
   {
@@ -6788,6 +6923,11 @@
    "smart": true
   },
   {
+   "key": "ui.your_rung_deals",
+   "text": "{0:plural:Your Rung · {} deal played|Your Rung · {} deals played}",
+   "smart": true
+  },
+  {
    "key": "ui.your_thulla",
    "text": "Your Thulla · {0} rounds",
    "smart": true
@@ -6804,8 +6944,8 @@
   },
   {
    "key": "welcome.invite",
-   "text": "Thulla is better with your group. Create a room and send your friends the code.",
-   "smart": false
+   "text": "{0} is better with your group. Create a room and send your friends the code.",
+   "smart": true
   },
   {
    "key": "welcome.keep_progress",

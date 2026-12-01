@@ -673,8 +673,23 @@
    "smart": false
   },
   {
+   "key": "age.change",
+   "text": "[Çhåñgé ît · ·]",
+   "smart": false
+  },
+  {
+   "key": "age.confirm",
+   "text": "[Ýöû såîd {0}. Îs thåt rîght? · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "age.confirm_yes",
+   "text": "[Ýés ·]",
+   "smart": false
+  },
+  {
    "key": "age.invalid",
-   "text": "[Týpé thé ýéår wîth föûr dîgîts, lîké 2004. · · · · · · ·]",
+   "text": "[Týpé ýöûr ågé îñ ñûmbérs, lîké 21. · · · · · ·]",
    "smart": false
   },
   {
@@ -684,12 +699,12 @@
   },
   {
    "key": "age.placeholder",
-   "text": "[För éxåmplé 2004 · · ·]",
+   "text": "[Ýöûr ågé · ·]",
    "smart": false
   },
   {
    "key": "age.title",
-   "text": "[Whåt ýéår wéré ýöû börñ? · · · ·]",
+   "text": "[Höw öld åré ýöû? · · ·]",
    "smart": false
   },
   {
@@ -1144,7 +1159,7 @@
   },
   {
    "key": "error.profile.age_locked",
-   "text": "[Ýöûr bîrth ýéår îs ålréådý sét. Wrîté tö sûppört tö çhåñgé ît. · · · · · · · · · ·]",
+   "text": "[Ýöûr ågé îs ålréådý sét. Wrîté tö sûppört tö çhåñgé ît. · · · · · · · · ·]",
    "smart": false
   },
   {
@@ -4263,6 +4278,16 @@
    "smart": false
   },
   {
+   "key": "ui.block_ask",
+   "text": "[Blöçk {0}? · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.block_ask_line",
+   "text": "[Ýöû wöñ't shåré tåblés ör çhåt, åñd théý çåñ't ådd ör îñvîté ýöû. Ýöû çåñ ûñblöçk thém îñ Séttîñgs. · · · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.blocked",
    "text": "[Blöçkéd. Ýöû wöñ't héår fröm ör bé måtçhéd wîth {0}. · · · · · · · ·]",
    "smart": true
@@ -4280,6 +4305,16 @@
   {
    "key": "ui.board_empty",
    "text": "[Ñö pöîñts ýét. Wîñ röûñds tö gét öñ thé böård. · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.board_empty_all",
+   "text": "[Ñö pöîñts ýét. Wîñ Thûllå röûñds ör Rûñg båzîs tö gét öñ thé böård. · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.board_empty_rung",
+   "text": "[Ñö pöîñts ýét. Wîñ båzîs tö gét öñ thé böård. · · · · · · ·]",
    "smart": false
   },
   {
@@ -4928,6 +4963,16 @@
    "smart": false
   },
   {
+   "key": "ui.held_invite",
+   "text": "[{0} îñvîtéd ýöû tö théîr tåblé ({1}). Tåp tö jöîñ. · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.held_invite_link",
+   "text": "[Tåblé {0} îs wåîtîñg för ýöû. Tåp tö jöîñ. · · · · · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.help_how",
    "text": "[Hélp åñd höw tö plåý · · ·]",
    "smart": false
@@ -4958,6 +5003,11 @@
    "smart": true
   },
   {
+   "key": "ui.how_to_play_which",
+   "text": "[Whîçh gåmé? · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.in_a_round",
    "text": "[Îñ å röûñd · ·]",
    "smart": false
@@ -4965,6 +5015,11 @@
   {
    "key": "ui.invite",
    "text": "[Îñvîté ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.invite_by_notification",
+   "text": "[Åñ îñvîté réåçhés thém ås å ñötîfîçåtîöñ. · · · · · · ·]",
    "smart": false
   },
   {
@@ -4983,6 +5038,11 @@
    "smart": true
   },
   {
+   "key": "ui.invite_not_sent_notice",
+   "text": "[Îñvîté tö {0}: {1} · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.invite_received",
    "text": "[{0} îñvîtés ýöû tö plåý Thûllå ({1}). · · · · · ·]",
    "smart": true
@@ -4990,6 +5050,16 @@
   {
    "key": "ui.invite_received_rung",
    "text": "[{0} îñvîtés ýöû tö plåý Rûñg ({1}). · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.invite_sent_notice",
+   "text": "[Îñvîté séñt tö {0}. · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.invite_sent_offline",
+   "text": "[{0} îs öfflîñé. Wé'll séñd å ñötîfîçåtîöñ. · · · · · · ·]",
    "smart": true
   },
   {
@@ -5103,6 +5173,11 @@
    "smart": false
   },
   {
+   "key": "ui.leave_mid_bazi_ask",
+   "text": "[Léåvé îñ thé mîddlé öf å båzî? · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.leave_table",
    "text": "[Léåvé tåblé · ·]",
    "smart": false
@@ -5180,6 +5255,11 @@
   {
    "key": "ui.make_friends",
    "text": "[Plåýéd wéll tögéthér? · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.mid_bazi_line",
+   "text": "[Thîs båzî îsñ't fîñîshéd ýét. · · · · ·]",
    "smart": false
   },
   {
@@ -5749,7 +5829,7 @@
   },
   {
    "key": "ui.referral_ask",
-   "text": "[Ådd thé plåýér whö shåréd thîs lîñk ({0}) ås å frîéñd? · · · · · · · · ·]",
+   "text": "[Ådd {0} ås å frîéñd? Théý shåréd thîs lîñk wîth ýöû. · · · · · · · ·]",
    "smart": true
   },
   {
@@ -5788,9 +5868,19 @@
    "smart": false
   },
   {
+   "key": "ui.remove_bot_ask",
+   "text": "[Rémövé {0} fröm thé tåblé? · · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.remove_friend",
    "text": "[Rémövé frîéñd · ·]",
    "smart": false
+  },
+  {
+   "key": "ui.remove_friend_ask",
+   "text": "[Rémövé {0} fröm ýöûr frîéñds? · · · · ·]",
+   "smart": true
   },
   {
    "key": "ui.remove_from_table",
@@ -5930,6 +6020,16 @@
   {
    "key": "ui.rung_quick_note",
    "text": "[Plåý ñöw ûsés Rûñg rûlés tö fîvé pöîñts. Çréåté Rööm ûsés thé rûlé sét çhöséñ héré. · · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.rung_show_rules",
+   "text": "[Ñö, shöw mé thé rûlés · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.rung_tutorial_offer",
+   "text": "[Trý Rûñg's shört tûtörîål ñöw? · · · · ·]",
    "smart": false
   },
   {
@@ -6135,6 +6235,11 @@
   {
    "key": "ui.server",
    "text": "[Sérvér (dévélöpméñt bûîlds) · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.server_unreachable",
+   "text": "[Çåñ't réåçh thé sérvér. Trý ågåîñ. · · · · · ·]",
    "smart": false
   },
   {
@@ -6408,6 +6513,26 @@
    "smart": false
   },
   {
+   "key": "ui.switch_mid_bazi_ask",
+   "text": "[Swîtçh tö Thûllå îñ thé mîddlé öf å båzî? · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.switch_room_ask",
+   "text": "[Swîtçh thîs rööm tö {0}? · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.switch_room_line",
+   "text": "[Évérýöñé ståýs îñ thé rööm åñd îñ vöîçé. · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.switch_room_to",
+   "text": "[Swîtçh tö {0} · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.table_closed",
    "text": "[Thé tåblé hås çlöséd. · · · ·]",
    "smart": false
@@ -6558,8 +6683,18 @@
    "smart": true
   },
   {
+   "key": "ui.version_only",
+   "text": "[Hûllå {0} · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.voice",
    "text": "[Vöîçé ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.voice.blocked",
+   "text": "[Mîç blöçkéd · tåp thé mîç tö öpéñ Hûllå's séttîñgs åñd ållöw ît · · · · · · · · · ·]",
    "smart": false
   },
   {
@@ -6788,6 +6923,11 @@
    "smart": true
   },
   {
+   "key": "ui.your_rung_deals",
+   "text": "[{0:plural:Ýöûr Rûñg · {} déål plåýéd|Ýöûr Rûñg · {} déåls plåýéd} · · · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.your_thulla",
    "text": "[Ýöûr Thûllå · {0} röûñds · · · ·]",
    "smart": true
@@ -6804,8 +6944,8 @@
   },
   {
    "key": "welcome.invite",
-   "text": "[Thûllå îs béttér wîth ýöûr gröûp. Çréåté å rööm åñd séñd ýöûr frîéñds thé çödé. · · · · · · · · · · · ·]",
-   "smart": false
+   "text": "[{0} îs béttér wîth ýöûr gröûp. Çréåté å rööm åñd séñd ýöûr frîéñds thé çödé. · · · · · · · · · · · ·]",
+   "smart": true
   },
   {
    "key": "welcome.keep_progress",

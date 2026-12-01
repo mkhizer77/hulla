@@ -30,6 +30,9 @@ namespace Hulla.Presentation.Screens.Settings
 
         private Page _page = Page.Main;
 
+        /// <summary>English only for now: the Language page stays hidden until there is a choice.</summary>
+        private const int LanguagesShipped = 1;
+
         /// <summary>Opens the tutorial and the rulebook from Help; null hides the rows.</summary>
         public Action? HowToPlay { get; set; }
 
@@ -60,7 +63,6 @@ namespace Hulla.Presentation.Screens.Settings
                 Page.Language => UiText.Language,
                 _ => UiText.Settings,
             };
-            _closeButton.style.display = page == Page.Main ? DisplayStyle.Flex : DisplayStyle.None;
             Rebuild();
         }
 
@@ -143,9 +145,10 @@ namespace Hulla.Presentation.Screens.Settings
             _settings = settings;
             _title = root.Q<Label>("title");
             _title.text = UiText.Settings;
+            // Every change saves as it is made, so Back is the only way out: no Done tick.
             _closeButton = root.Q<Button>("close");
             _closeButton.text = UiText.Done;
-            _closeButton.clicked += close;
+            _closeButton.style.display = DisplayStyle.None;
             var backLeft = root.Q<Button>("back-left");
             if (backLeft != null)
             {
@@ -271,9 +274,19 @@ namespace Hulla.Presentation.Screens.Settings
                 Row(UiText.HelpHow, "", () => ShowPage(Page.Help));
             }
 
-            var footer = new Button(() => ShowPage(Page.Language)) { text = Strings.Format(UiText.VersionFooter, UnityEngine.Application.version, LanguageName()) };
-            footer.AddToClassList("settings__footer");
-            _list.Add(footer);
+            // The language row opens once a second language ships (#100); until then the footer is the version.
+            if (LanguagesShipped > 1)
+            {
+                var footer = new Button(() => ShowPage(Page.Language)) { text = Strings.Format(UiText.VersionFooter, UnityEngine.Application.version, LanguageName()) };
+                footer.AddToClassList("settings__footer");
+                _list.Add(footer);
+            }
+            else
+            {
+                var version = new Label(Strings.Format(UiText.VersionOnly, UnityEngine.Application.version)) { name = "version" };
+                version.AddToClassList("settings__footer");
+                _list.Add(version);
+            }
             if (_server != null && _useServer != null)
             {
                 Heading(UiText.SettingsDevelopment);

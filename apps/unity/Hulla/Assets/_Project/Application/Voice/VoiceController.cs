@@ -111,6 +111,12 @@ namespace Hulla.Application.Voice
         /// <summary>The microphone was refused or failed: the mic is off and the pill says how to allow it.</summary>
         public bool MicRefused => _noPermission && !_micOn;
 
+        /// <summary>The phone won't ask for the mic again: a tap on the mic opens the app's settings page instead.</summary>
+        public bool MicBlocked => MicRefused && _voice.MicrophoneBlocked;
+
+        /// <summary>Opens the phone's settings page for this app, where the microphone can be allowed.</summary>
+        public void OpenMicSettings() => _voice.OpenMicrophoneSettings();
+
         /// <summary>Voices are heard at this table (the speaker toggle on the voice pill).</summary>
         public bool SpeakerOn => _speakerOn;
 

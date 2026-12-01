@@ -93,6 +93,11 @@ namespace Hulla.Presentation.Voice
                 return UiText.VoiceWhy;
             }
 
+            if (voice.MicBlocked && state != VoiceState.Suspended)
+            {
+                return UiText.VoiceBlocked;
+            }
+
             if (voice.MicRefused && state != VoiceState.Suspended)
             {
                 return UiText.VoiceNoPermission;
@@ -139,7 +144,7 @@ namespace Hulla.Presentation.Voice
 
         private void OnDown(PointerDownEvent _)
         {
-            if (!HoldMode || !_voice.CanSpeak || _voice.State == VoiceState.Failed)
+            if (!HoldMode || !_voice.CanSpeak || _voice.State == VoiceState.Failed || _voice.MicBlocked)
             {
                 return;
             }
@@ -174,6 +179,13 @@ namespace Hulla.Presentation.Voice
 
         private void OnClicked()
         {
+            // Android won't ask again: the tap opens the app's settings page, where the mic can be allowed.
+            if (_voice.MicBlocked)
+            {
+                _voice.OpenMicSettings();
+                return;
+            }
+
             // On push-to-talk tables the hold does the work; a tap only retries a failed channel.
             if (HoldMode && !(_voice.MicOn && _voice.State == VoiceState.Failed))
             {
