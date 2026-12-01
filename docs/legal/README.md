@@ -21,3 +21,9 @@ The submission checklist of GDD 25.8 (#87), with the evidence for each row. The 
 The pages live on the links site under `hulla.khizerkhalid.de` (a CNAME at IONOS to the Pages project; `playhulla.pages.dev` serves the same files). After editing `privacy.md` or `terms.md`, run `python3 tools/legal-pages/build.py` and Prettier on the two folders; `delete/` and `support/` are hand-written. A push to `main` deploys the site. Support address: hulla.games1@gmail.com. Then set `privacy_url` and `terms_url` in remote config (`config_set`), which shows the two rows in Settings > Privacy, and put the same URLs in both consoles. The ad SDK's consent flow already points at those two paths (`ProjectSettings/AppLovinInternalSettings.json`).
 
 Supporting documents: `data-inventory.md` (what is collected, where, for how long) and `store/README.md` (data safety form and privacy labels).
+
+## Other hulla games
+
+Each game has its own folder on the same site: a hand-written support page and a privacy policy built from `docs/legal/<game>-privacy.md` (`GAME_PAGES` in `tools/legal-pages/build.py`).
+
+- Unwrap: Ribbon Puzzle: https://hulla.khizerkhalid.de/unwrap/ (support) and `/unwrap/privacy/` (`unwrap-privacy.md`). Put both URLs in its App Store and Play listings.
