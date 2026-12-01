@@ -15,14 +15,14 @@ namespace Hulla.Presentation.TableKit
         {
             new Vector2[0],
             new[] { new Vector2(0.5f, 0.09f) },
-            new[] { new Vector2(0.22f, 0.1f), new Vector2(0.78f, 0.1f) },
-            new[] { new Vector2(0.1f, 0.5f), new Vector2(0.5f, 0.09f), new Vector2(0.9f, 0.5f) },
-            new[] { new Vector2(0.1f, 0.6f), new Vector2(0.24f, 0.1f), new Vector2(0.76f, 0.1f), new Vector2(0.9f, 0.6f) },
-            // Six seats: the side pairs sit out on the rail, clear of the rug's fringe (UI audit, 1 Dec).
-            new[] { new Vector2(0.075f, 0.7f), new Vector2(0.085f, 0.28f), new Vector2(0.5f, 0.09f), new Vector2(0.915f, 0.28f), new Vector2(0.925f, 0.7f) },
+            new[] { new Vector2(0.24f, 0.1f), new Vector2(0.76f, 0.1f) },
+            // The pods sit on the rug's border, never on the screen's edge (redesign, 1 Dec).
+            new[] { new Vector2(0.14f, 0.5f), new Vector2(0.5f, 0.09f), new Vector2(0.86f, 0.5f) },
+            new[] { new Vector2(0.14f, 0.6f), new Vector2(0.26f, 0.1f), new Vector2(0.74f, 0.1f), new Vector2(0.86f, 0.6f) },
+            new[] { new Vector2(0.14f, 0.72f), new Vector2(0.15f, 0.3f), new Vector2(0.5f, 0.09f), new Vector2(0.85f, 0.3f), new Vector2(0.86f, 0.72f) },
 
             // Six around a watcher at a six-seat table.
-            new[] { new Vector2(0.09f, 0.7f), new Vector2(0.1f, 0.38f), new Vector2(0.3f, 0.09f), new Vector2(0.7f, 0.09f), new Vector2(0.9f, 0.38f), new Vector2(0.91f, 0.7f) },
+            new[] { new Vector2(0.13f, 0.7f), new Vector2(0.14f, 0.36f), new Vector2(0.32f, 0.09f), new Vector2(0.68f, 0.09f), new Vector2(0.86f, 0.36f), new Vector2(0.87f, 0.7f) },
         };
 
         /// <summary>Where opponent <paramref name="index"/> (0 = the next seat after the player) sits at a table of <paramref name="seatCount"/>.</summary>

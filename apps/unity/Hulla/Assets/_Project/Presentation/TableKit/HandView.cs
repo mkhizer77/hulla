@@ -261,17 +261,22 @@ namespace Hulla.Presentation.TableKit
                 element.EnableInClassList("card--raised", card == _raised);
                 element.EnableInClassList("card--new", _new.Contains(card));
                 element.EnableInClassList("card--arriving", _arriving.Contains(card));
-                if (i % fan.PerRow != 0)
+                // Each card has its slot on the fan; the slots are absolute so a playable card can be drawn
+                // in front of its neighbours without moving (UI audit redesign, 1 Dec).
+                var inRow = Math.Min(fan.PerRow, _shown.Count - (i / fan.PerRow) * fan.PerRow);
+                if (i % fan.PerRow == 0)
                 {
-                    element.style.marginLeft = fan.Strip - CardWidth;
+                    row.style.width = CardWidth + ((inRow - 1) * fan.Strip);
+                    row.style.height = (CardWidth * CardAspect) + ArcDrop;
                 }
 
+                element.style.position = Position.Absolute;
+                element.style.left = (i % fan.PerRow) * fan.Strip;
                 // A gentle arc, as a hand is held: cards tilt away from the middle and sit lower.
-                var inRow = Math.Min(fan.PerRow, _shown.Count - (i / fan.PerRow) * fan.PerRow);
                 var offset = (i % fan.PerRow) - (inRow - 1) / 2f;
                 var spread = Math.Min(2.5f, 20f / Math.Max(inRow, 1));
                 element.style.rotate = new Rotate(offset * spread);
-                element.style.marginTop = Math.Min(offset * offset * spread * 0.9f, 40f);
+                element.style.top = Math.Min(offset * offset * spread * 0.9f, ArcDrop);
 
                 element.RegisterCallback<PointerDownEvent>(evt =>
                 {
@@ -287,6 +292,37 @@ namespace Hulla.Presentation.TableKit
                 element.RegisterCallback<PointerLeaveEvent>(_ => element.RemoveFromClassList("card--pressed"));
                 _cards.Add(element);
                 row!.Add(element);
+            }
+
+            Stack();
+        }
+
+        /// <summary>A card's height over its width, as the stylesheet draws it.</summary>
+        private const float CardAspect = 274f / 196f;
+
+        /// <summary>How far the ends of the fan sit below its middle.</summary>
+        private const float ArcDrop = 40f;
+
+        /// <summary>
+        /// Playable cards are drawn in front of the rest, the raised one in front of all, each keeping its
+        /// place on the fan; the screen reader still reads the row left to right (ScreenReaderTree).
+        /// </summary>
+        private void Stack()
+        {
+            foreach (var element in _cards)
+            {
+                if (element.ClassListContains("card--legal"))
+                {
+                    element.BringToFront();
+                }
+            }
+
+            foreach (var element in _cards)
+            {
+                if (element.ClassListContains("card--raised"))
+                {
+                    element.BringToFront();
+                }
             }
         }
 
@@ -318,6 +354,8 @@ namespace Hulla.Presentation.TableKit
             {
                 other.EnableInClassList("card--raised", other.Card == card);
             }
+
+            Stack();
 
             RaisedChanged?.Invoke();
         }

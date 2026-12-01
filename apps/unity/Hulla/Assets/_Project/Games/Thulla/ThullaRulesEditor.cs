@@ -90,6 +90,38 @@ namespace Hulla.Games.Thulla
                 : Strings.Format(UiText.RulesSummaryHand, line, HandTakingName(handTaking.Value));
         }
 
+        /// <summary>
+        /// The lobby's rules card (redesign, 1 Dec): "Room rules" with the turn timer, what a last-card win
+        /// does and the loser's title as chips, and hand-taking when the room turned it off.
+        /// </summary>
+        public static Presentation.Screens.Lobby.LobbyRules LobbyRules(TableModel model, IPresetCatalog presets)
+        {
+            var selection = model.Selection;
+            var preset = selection?.Preset ?? Preset.Standard;
+            var found = presets.Find(ThullaRulebook.PresetId(preset));
+            var fromPreset = found?.Settings;
+            var timer = selection?.Settings?.TurnTimerSeconds ?? fromPreset?.TurnTimerSeconds ?? 20;
+            var title = selection?.Settings?.LoserTitle ?? fromPreset?.LoserTitle ?? LoserTitle.Bhabhi;
+            var emptyHand = ThullaRuleOverrides.EmptyHandLeaderOf(selection?.Overrides) ?? PresetEmptyHand(found?.Rules);
+            var chips = new List<Presentation.Screens.Lobby.RuleChip>
+            {
+                new Presentation.Screens.Lobby.RuleChip(Presentation.Theme.ChunkyIconKind.Clock, timer > 0 ? Strings.Format(UiText.TurnSeconds, timer) : UiText.NoTimer),
+                new Presentation.Screens.Lobby.RuleChip(Presentation.Theme.ChunkyIconKind.Card, Strings.Format(UiText.LastCardChip, emptyHand switch
+                {
+                    EmptyHandLeader.DrawNextPlayer => UiText.LastCardNext,
+                    EmptyHandLeader.InstantExit => UiText.LastCardOut,
+                    _ => UiText.LastCardDraw,
+                })),
+                new Presentation.Screens.Lobby.RuleChip(Presentation.Theme.ChunkyIconKind.Face, Strings.Format(UiText.LoserChip, TitleName(title))),
+            };
+            if ((ThullaRuleOverrides.HandTakingOf(selection?.Overrides) ?? PresetHandTaking(found?.Rules)) == HandTaking.Off)
+            {
+                chips.Add(new Presentation.Screens.Lobby.RuleChip(Presentation.Theme.ChunkyIconKind.Card, UiText.NoHandTakingChip));
+            }
+
+            return new Presentation.Screens.Lobby.LobbyRules(preset == Preset.Standard ? UiText.RoomRules : Strings.Format(UiText.RoomRulesPreset, PresetName(preset)), null, chips);
+        }
+
         internal RulesSelection Build()
         {
             var found = _presets.Find(ThullaRulebook.PresetId(_preset));

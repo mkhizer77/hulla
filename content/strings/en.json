@@ -1425,7 +1425,16 @@
     "ui.pass_tiers": "{0} tiers · swipe for more",
     "rung.stat_bazis": "Bazis",
     "ui.favourite_tag": "★ Favourite",
-    "ui.could_not_connect": "Couldn't connect"
+    "ui.could_not_connect": "Couldn't connect",
+    "ui.room_rules": "Room rules",
+    "ui.room_rules_preset": "Room rules · {0}",
+    "ui.last_card_chip": "Last card: {0}",
+    "ui.last_card_draw": "draw",
+    "ui.last_card_next": "from next",
+    "ui.last_card_out": "out",
+    "ui.loser_chip": "Loser: {0}",
+    "ui.no_hand_taking_chip": "No hand-taking",
+    "rung.choose_hint": "Pick trumps from your first five cards"
   },
   "notes": {
     "welcome.invite": "{0} the game's name (Thulla or Rung).",

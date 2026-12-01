@@ -155,7 +155,8 @@ namespace Hulla.Games.Rung
             var rail = root.Q<VisualElement>("rail") ?? felt;
             BuildBar(rail);
             rail.RegisterCallback<GeometryChangedEvent>(_ => PlaceBar(rail));
-            BuildAsk(felt);
+            BuildAsk(root);
+            BuildPile(felt);
             BuildResult(root, leave);
             // Single Sar and Hokm only: in Double Sar the won tricks lie face down by rule (design 9.2).
             _lastTrickButton = AddLastTrickButton(_note.parent ?? felt, OpenLastTrick);
@@ -218,6 +219,12 @@ namespace Hulla.Games.Rung
             var teams = model.Rung.Teams;
             var panel = Hulla.Presentation.Navigation.Sheet.Open(_root, RungText.ScoreTitle);
             long Of(System.Collections.Generic.IReadOnlyList<long>? values, int side) => values != null && values.Count >= 2 ? values[side] : 0;
+            // The bazi's points on the pairs' own colours, as on the scoreboard (redesign, 1 Dec).
+            var row = new VisualElement { name = "score-pairs" };
+            row.AddToClassList("rung-score__pairs");
+            row.Add(TeamPlate("rung-bar__team--us", new Label(RungText.Us), new Label(Strings.Format("{0}", Of(teams?.Points, team)))));
+            row.Add(TeamPlate("rung-bar__team--them", new Label(RungText.Them), new Label(Strings.Format("{0}", Of(teams?.Points, 1 - team)))));
+            panel.Add(row);
             panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(RungText.Bazi, Of(teams?.Points, team), Of(teams?.Points, 1 - team))));
             panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(RungText.ScoreLine, Of(teams?.DealsWon, team), Of(teams?.DealsWon, 1 - team))));
             panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(RungText.CourtsLine, Of(teams?.Courts, team), Of(teams?.Courts, 1 - team))));
@@ -410,8 +417,8 @@ namespace Hulla.Games.Rung
             _trump.AddToClassList("rung-bar__trump");
             _trumpPlate.Add(_trump);
             _tricks.AddToClassList("rung-bar__tricks");
-            board.Add(TeamPlate("rung-bar__team--us", _usName, _usCount));
-            board.Add(TeamPlate("rung-bar__team--them", _themName, _themCount));
+            board.Add(TeamPlate("rung-bar__team--us", _usName, _usCount, _usWon));
+            board.Add(TeamPlate("rung-bar__team--them", _themName, _themCount, _themWon));
             board.Add(_trumpPlate);
             board.Add(_tricks);
             var under = new VisualElement { name = "rung-under" };
@@ -420,8 +427,23 @@ namespace Hulla.Games.Rung
             _pileCount.AddToClassList("rung-bar__pile");
             _pileStack.Add(_pileCount);
             _bazi.AddToClassList("rung-bar__bazi");
+
             under.Add(_pileStack);
-            under.Add(_bazi);
+            // The bazi on a ribbon of its own, a blue and an orange dot either side: my pair's score first.
+            _baziRibbon.AddToClassList("rung-bar__ribbon");
+            foreach (var side in new[] { "us", "them" })
+            {
+                var dot = new VisualElement { pickingMode = PickingMode.Ignore };
+                dot.AddToClassList("rung-bar__bazi-dot");
+                dot.AddToClassList("rung-bar__bazi-dot--" + side);
+                _baziRibbon.Add(dot);
+                if (side == "us")
+                {
+                    _baziRibbon.Add(_bazi);
+                }
+            }
+
+            under.Add(_baziRibbon);
             _bar.Add(board);
             _bar.Add(under);
             // "One more takes the pile" under the pile and the score, not printed over the trick.
@@ -433,6 +455,9 @@ namespace Hulla.Games.Rung
 
         /// <summary>How far above the table's bottom edge the board starts, in canvas pixels.</summary>
         public const float BoardLift = 96f;
+
+        /// <summary>What the board, the won tricks and the bazi ribbon need under the rug's edge.</summary>
+        private const float BelowBoard = 190f;
 
         /// <summary>
         /// The board straddles the bottom edge of the table, on my side: the partner's seat covers the top
@@ -448,31 +473,104 @@ namespace Hulla.Games.Rung
             }
 
             var side = Math.Min(width, height);
-            _bar.style.top = (height / 2f) + (side / 2f) - BoardLift;
+            // On a short screen the board rises onto the rug so the bazi ribbon under it stays clear of the
+            // player's tray (redesign, 1 Dec); there is room for it below the rug on a tall one.
+            var zone = rail.parent;
+            var below = zone != null && !float.IsNaN(zone.layout.height) ? zone.layout.height - (rail.layout.y + (height / 2f) + (side / 2f)) : BelowBoard;
+            var lift = BoardLift + Math.Max(0f, BelowBoard - below);
+            _bar.style.top = (height / 2f) + (side / 2f) - lift;
         }
 
-        private static VisualElement TeamPlate(string side, Label name, Label count)
+        private static VisualElement TeamPlate(string side, Label name, Label count, VisualElement? won = null)
         {
             var plate = new VisualElement();
             plate.AddToClassList("rung-bar__team");
             plate.AddToClassList(side);
             name.AddToClassList("rung-bar__team-name");
             count.AddToClassList("rung-bar__team-count");
+            if (won != null)
+            {
+                // The tricks the pair has won: a small face-down stack tucked under its half, in its colour.
+                won.AddToClassList("rung-bar__won");
+                for (var k = 1; k <= 3; k++)
+                {
+                    var back = new VisualElement { pickingMode = PickingMode.Ignore };
+                    back.AddToClassList("rung-bar__won-card");
+                    back.AddToClassList("rung-bar__won-card--" + k);
+                    won.Add(back);
+                }
+
+                plate.Add(won);
+            }
+
             plate.Add(name);
             plate.Add(count);
             return plate;
         }
 
-        private void BuildAsk(VisualElement felt)
+        private readonly VisualElement _baziRibbon = new VisualElement { name = "rung-bazi-ribbon", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _usWon = new VisualElement { name = "rung-won-us", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _themWon = new VisualElement { name = "rung-won-them", pickingMode = PickingMode.Ignore };
+
+        /// <summary>
+        /// The call and the court choice as the app's plain popup over the table (redesign, 1 Dec): a cream
+        /// card with a thin outline in the middle of the screen. The table dims under it but the hand does
+        /// not: the five cards are what the rung is chosen from.
+        /// </summary>
+        private void BuildAsk(VisualElement root)
         {
             _ask.AddToClassList("rung-ask");
-            _ask.AddToClassList("panel");
+            _ask.AddToClassList("rung-ask--popup");
             _askTitle.AddToClassList("rung-ask__title");
+            _askHint.AddToClassList("rung-ask__hint");
+            _askHint.style.display = DisplayStyle.None;
             _askButtons.AddToClassList("rung-ask__buttons");
             _ask.Add(_askTitle);
+            _ask.Add(_askHint);
             _ask.Add(_askButtons);
             _ask.style.display = DisplayStyle.None;
-            felt.Add(_ask);
+            _ask.style.position = Position.Absolute;
+            _askDim.style.position = Position.Absolute;
+            _askDim.AddToClassList("rung-ask__dim");
+            _askDim.style.display = DisplayStyle.None;
+            var hand = root.Q<VisualElement>("hand");
+            if (hand?.parent is { } host)
+            {
+                host.Insert(host.IndexOf(hand), _askDim);
+                host.Insert(host.IndexOf(hand), _ask);
+            }
+            else
+            {
+                root.Add(_askDim);
+                root.Add(_ask);
+            }
+        }
+
+        private readonly Label _askHint = new Label { name = "rung-ask-hint" };
+        private readonly VisualElement _askDim = new VisualElement { name = "rung-ask-dim" };
+
+        /// <summary>
+        /// The pile in the felt's centre (redesign, 1 Dec): a fanned face-down stack with a round gold count,
+        /// to the left of the trick, and "One more takes the pile" as a message pill above it.
+        /// </summary>
+        private void BuildPile(VisualElement felt)
+        {
+            var spot = new VisualElement { name = "rung-pile-spot", pickingMode = PickingMode.Ignore };
+            spot.AddToClassList("rung-pile");
+            _pileStack.RemoveFromHierarchy();
+            _pileStack.RemoveFromClassList("rung-bar__pile-cards");
+            _pileStack.AddToClassList("rung-pile__cards");
+            _pileCount.RemoveFromClassList("rung-bar__pile");
+            _pileCount.AddToClassList("rung-pile__count");
+            spot.Add(_pileStack);
+            _oneMore.RemoveFromHierarchy();
+            _oneMore.RemoveFromClassList("rung-bar__note");
+            _oneMore.AddToClassList("rung-pile__note");
+            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("rung-pile__note-icon");
+            _oneMore.Add(icon);
+            spot.Add(_oneMore);
+            felt.Add(spot);
         }
 
         private void AskMidBazi(string question, string act, Action go)
@@ -667,6 +765,8 @@ namespace Hulla.Games.Rung
             _themName.text = RungText.Them;
             _usCount.text = Strings.Format("{0}", rung.Counts[team]);
             _themCount.text = Strings.Format("{0}", rung.Counts[1 - team]);
+            _usWon.style.display = rung.Counts[team] > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _themWon.style.display = rung.Counts[1 - team] > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _pileCount.text = rung.Pile > 0 ? Strings.Format("{0}", rung.Pile) : "";
             _pileCount.style.display = rung.Pile > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _pileStack.style.display = rung.Pile > 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -674,6 +774,7 @@ namespace Hulla.Games.Rung
             var has = points != null && points.Count >= 2;
             _bazi.text = has ? Strings.Format(RungText.Bazi, points![team], points[1 - team]) : "";
             _bazi.style.display = has ? DisplayStyle.Flex : DisplayStyle.None;
+            _baziRibbon.style.display = _bazi.style.display;
         }
 
         private void RefreshTrick(RungModel rung)
@@ -822,6 +923,11 @@ namespace Hulla.Games.Rung
 
             _askShown = key;
             _askButtons.Clear();
+            // Only a choice of mine dims the table; someone else choosing is a small note.
+            _askDim.style.display = key.StartsWith("call:", StringComparison.Ordinal) || key == "court" ? DisplayStyle.Flex : DisplayStyle.None;
+            _ask.EnableInClassList("rung-ask--note", key.StartsWith("calling:", StringComparison.Ordinal));
+            _askHint.style.display = key.StartsWith("call:", StringComparison.Ordinal) ? DisplayStyle.Flex : DisplayStyle.None;
+            _askHint.text = RungText.ChooseHint;
             // The panel covers the middle of the felt, so the bar steps aside while it is open.
             _bar.style.display = key.Length == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             if (key.Length == 0)
