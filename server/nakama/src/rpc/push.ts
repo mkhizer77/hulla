@@ -203,6 +203,8 @@ export function rpcTableInvite(
       type: "table_invite",
       args: [fromName, label.code],
       data: { matchId: pointer.matchId, code: label.code, fromUserId: userId },
+      // The push names the game: a Rung table has its own wording, Thulla keeps the plain one.
+      ...(label.gameId === "rung" ? { variant: "rung" } : {}),
     };
     pushTo(ports.store, ports.sender, target, message, now, { bypassQuiet: friend });
     remaining -= 1;

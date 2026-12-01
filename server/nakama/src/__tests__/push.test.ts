@@ -295,6 +295,22 @@ describe("push records, settings and quiet hours (GDD 10.10)", () => {
         },
       },
     });
+    // A Rung table's invite has its own wording; the title is the type's.
+    const rung = fcmMessage("tok", {
+      type: "table_invite",
+      args: ["Ali", "7KQ2M"],
+      data: { code: "7KQ2M" },
+      variant: "rung",
+    });
+    expect(rung).toMatchObject({
+      android: {
+        notification: {
+          title_loc_key: "push_table_invite_title",
+          body_loc_key: "push_table_invite_rung_body",
+        },
+      },
+      apns: { payload: { aps: { alert: { "loc-key": "push_table_invite_rung_body" } } } },
+    });
   });
 
   it("delivers under the settings: type off, quiet per device with the friend bypass, dead tokens pruned", () => {
