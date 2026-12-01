@@ -939,7 +939,7 @@ namespace Hulla.Games.Thulla
             var escaped = model.IsEscaped((int)mine);
             // Out of cards: the seat stays for watching, chat and voice (R25). The status pill beside the
             // face says so; the badge itself stays quiet, or the words show twice.
-            _me.Show(info.DisplayName ?? UiText.You, info.Avatar, true, model.InRound && model.TurnSeat == mine, model.InRound && model.LeaderSeat == mine && !escaped, "");
+            _me.Show(info.DisplayName ?? UiText.You, info.Avatar, true, model.InRound && model.TurnSeat == mine, model.InRound && model.LeaderSeat == mine && !escaped, "", info.PhotoRef);
             RefreshStatus();
         }
 
@@ -1096,7 +1096,7 @@ namespace Hulla.Games.Thulla
                         : "";
                 var leader = model.InRound && model.LeaderSeat == seat && !model.IsEscaped((int)seat);
                 var voids = model.InRound && model.CardMemoryAssist ? model.KnownVoids((int)seat) : null;
-                _ring.Badges[i].Show(NameOf(seat), model.HandCount((int)seat), model.TurnSeat == seat && model.InRound, state, leader, voids, info.Avatar);
+                _ring.Badges[i].Show(NameOf(seat), model.HandCount((int)seat), model.TurnSeat == seat && model.InRound, state, leader, voids, info.Avatar, false, info.PhotoRef);
                 _ring.Badges[i].ShowBack(info.CardBack);
             }
         }

@@ -3,8 +3,9 @@ namespace Hulla.Application.Table
     /// <summary>One seat as the lobby and the table show it.</summary>
     public readonly struct SeatInfo
     {
-        public SeatInfo(long seat, string? playerId, string? displayName, bool ready, bool connected, bool autoPlay, string? tableSurface = null, string? cardBack = null, string? avatar = null, bool mic = false, string? cardFace = null, string? celebration = null, bool bot = false, string? soundSet = null)
+        public SeatInfo(long seat, string? playerId, string? displayName, bool ready, bool connected, bool autoPlay, string? tableSurface = null, string? cardBack = null, string? avatar = null, bool mic = false, string? cardFace = null, string? celebration = null, bool bot = false, string? soundSet = null, string? photo = null)
         {
+            Photo = photo;
             SoundSet = soundSet;
             Seat = seat;
             PlayerId = playerId;
@@ -44,6 +45,12 @@ namespace Hulla.Application.Table
 
         /// <summary>The avatar the server assigned when the player sat (GDD 15.6), unique at the table; null until known.</summary>
         public string? Avatar { get; }
+
+        /// <summary>The player's photo version, sent only at a private room (OQ-074); null shows the avatar.</summary>
+        public string? Photo { get; }
+
+        /// <summary>The seat's photo for <c>AvatarArt</c>, or null where the preset face shows.</summary>
+        public Hulla.Application.Social.PhotoRef? PhotoRef => Hulla.Application.Social.PhotoRef.From(PlayerId, Bot ? null : Photo);
 
         public long Seat { get; }
 

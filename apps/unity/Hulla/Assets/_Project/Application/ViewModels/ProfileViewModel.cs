@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using Hulla.Application.Services;
 using Hulla.Application.Social;
 using Hulla.Protocol;
 using UnityEngine;
@@ -10,10 +11,16 @@ namespace Hulla.Application.ViewModels
     public sealed class ProfileViewModel
     {
         private readonly ISocialService _social;
+        private readonly IAvatarPhotos? _photos;
+        private readonly AvatarPhotoCache? _cache;
 
-        public ProfileViewModel(ISocialService social)
+        /// <param name="photos">Photo avatars (OQ-074); null leaves only the preset faces.</param>
+        /// <param name="cache">Where the player's own new photo goes, so it shows at once.</param>
+        public ProfileViewModel(ISocialService social, IAvatarPhotos? photos = null, AvatarPhotoCache? cache = null)
         {
             _social = social;
+            _photos = photos;
+            _cache = cache;
         }
 
         public event Action? Changed;
@@ -66,9 +73,81 @@ namespace Hulla.Application.ViewModels
         /// <summary>The player's chosen face, or null before the profile loads.</summary>
         public string? Avatar => Profile?.Avatar;
 
-        /// <summary>The player picks one of the preset faces (GDD 15.6); the seats show it from the next table state.</summary>
+        /// <summary>Whether this build can take photos at all.</summary>
+        public bool PhotosOn => _photos != null;
+
+        /// <summary>The player's photo, which shows instead of the face where the server allows it (OQ-074); null for none.</summary>
+        public PhotoRef? Photo => PhotoRef.From(Profile?.UserId, Profile?.Photo);
+
+        /// <summary>A report hid the photo: others see the face until the player picks another photo.</summary>
+        public bool PhotoHidden => Profile?.PhotoHidden == true && Profile.Photo != null;
+
+        /// <summary>A photo is on its way to the server.</summary>
+        public bool SavingPhoto { get; private set; }
+
+        /// <summary>
+        /// Crops the picture to the centre square, shrinks it to 256 px and stores it (OQ-074). Friends and the
+        /// people in a private room see it; everyone else keeps seeing the preset face.
+        /// </summary>
+        public async Awaitable SavePhotoAsync(Texture2D picture, PhotoSource source, CancellationToken cancellation)
+        {
+            if (_photos == null || SavingPhoto)
+            {
+                return;
+            }
+
+            SavingPhoto = true;
+            Saved = false;
+            Changed?.Invoke();
+            try
+            {
+                var jpeg = PhotoCrop.Jpeg(picture);
+                var result = await _photos.SetAsync(jpeg, source, cancellation);
+                Saved = result.IsOk;
+                ErrorCode = result.IsOk ? null : result.Error.Code;
+                if (result.IsOk && Profile != null)
+                {
+                    Profile.Photo = result.Value;
+                    Profile.PhotoHidden = null;
+                    _cache?.Put(Profile.UserId, result.Value, jpeg);
+                }
+            }
+            finally
+            {
+                SavingPhoto = false;
+                Changed?.Invoke();
+            }
+        }
+
+        /// <summary>Back to the preset face everywhere.</summary>
+        public async Awaitable ClearPhotoAsync(CancellationToken cancellation)
+        {
+            if (_photos == null || Profile?.Photo == null)
+            {
+                return;
+            }
+
+            var result = await _photos.ClearAsync(cancellation);
+            Saved = result.IsOk;
+            ErrorCode = result.IsOk ? null : result.Error.Code;
+            if (result.IsOk && Profile != null)
+            {
+                Profile.Photo = null;
+                Profile.PhotoHidden = null;
+                _cache?.Forget(Profile.UserId);
+            }
+
+            Changed?.Invoke();
+        }
+
+        /// <summary>The player picks one of the preset faces (GDD 15.6); the seats show it from the next table state. A photo makes way for it.</summary>
         public async Awaitable SaveAvatarAsync(string avatar, CancellationToken cancellation)
         {
+            if (Profile?.Photo != null)
+            {
+                await ClearPhotoAsync(cancellation);
+            }
+
             if (Profile != null && Profile.Avatar == avatar)
             {
                 return;

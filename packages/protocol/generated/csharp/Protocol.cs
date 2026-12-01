@@ -326,7 +326,7 @@ namespace Hulla.Protocol
         public string Jpeg { get; set; }
 
         [JsonProperty("source", Required = Required.Always)]
-        public AvatarPhotoSetSource Source { get; set; }
+        public AvatarPhotoSource Source { get; set; }
     }
 
     /// <summary>
@@ -875,7 +875,7 @@ namespace Hulla.Protocol
         public long Seat { get; set; }
 
         [JsonProperty("source", Required = Required.Always)]
-        public PrivateDrawPayloadSource Source { get; set; }
+        public Source Source { get; set; }
     }
 
     /// <summary>
@@ -2431,7 +2431,7 @@ namespace Hulla.Protocol
 
     public enum Tier { Learner, Regular, Ustad };
 
-    public enum AvatarPhotoSetSource { Facebook, Google, Upload };
+    public enum AvatarPhotoSource { Facebook, Google, Upload };
 
     public enum Suit { C, D, H, S };
 
@@ -2461,7 +2461,7 @@ namespace Hulla.Protocol
     /// </summary>
     public enum Status { AutoPlay, Disconnected, Joined, Kicked, Left, Reconnected, Removed, Spectating };
 
-    public enum PrivateDrawPayloadSource { Discard, NextPlayer, Opponent };
+    public enum Source { Discard, NextPlayer, Opponent };
 
     public enum Visibility { Everyone, Friends };
 
@@ -2532,7 +2532,7 @@ namespace Hulla.Protocol
             Converters =
             {
                 TierConverter.Singleton,
-                AvatarPhotoSetSourceConverter.Singleton,
+                AvatarPhotoSourceConverter.Singleton,
                 SuitConverter.Singleton,
                 GameIdConverter.Singleton,
                 PresetConverter.Singleton,
@@ -2545,7 +2545,7 @@ namespace Hulla.Protocol
                 TypeEnumConverter.Singleton,
                 OtpChannelConverter.Singleton,
                 StatusConverter.Singleton,
-                PrivateDrawPayloadSourceConverter.Singleton,
+                SourceConverter.Singleton,
                 VisibilityConverter.Singleton,
                 PushRouteConverter.Singleton,
                 PushTypeConverter.Singleton,
@@ -2643,9 +2643,9 @@ namespace Hulla.Protocol
         public static readonly PurpleMinMaxLengthCheckConverter Singleton = new PurpleMinMaxLengthCheckConverter();
     }
 
-    internal class AvatarPhotoSetSourceConverter : JsonConverter
+    internal class AvatarPhotoSourceConverter : JsonConverter
     {
-        public override bool CanConvert(Type t) => t == typeof(AvatarPhotoSetSource) || t == typeof(AvatarPhotoSetSource?);
+        public override bool CanConvert(Type t) => t == typeof(AvatarPhotoSource) || t == typeof(AvatarPhotoSource?);
 
         public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
         {
@@ -2654,13 +2654,13 @@ namespace Hulla.Protocol
             switch (value)
             {
                 case "facebook":
-                    return AvatarPhotoSetSource.Facebook;
+                    return AvatarPhotoSource.Facebook;
                 case "google":
-                    return AvatarPhotoSetSource.Google;
+                    return AvatarPhotoSource.Google;
                 case "upload":
-                    return AvatarPhotoSetSource.Upload;
+                    return AvatarPhotoSource.Upload;
             }
-            throw new Exception("Cannot unmarshal type AvatarPhotoSetSource");
+            throw new Exception("Cannot unmarshal type AvatarPhotoSource");
         }
 
         public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
@@ -2670,23 +2670,23 @@ namespace Hulla.Protocol
                 serializer.Serialize(writer, null);
                 return;
             }
-            var value = (AvatarPhotoSetSource)untypedValue;
+            var value = (AvatarPhotoSource)untypedValue;
             switch (value)
             {
-                case AvatarPhotoSetSource.Facebook:
+                case AvatarPhotoSource.Facebook:
                     serializer.Serialize(writer, "facebook");
                     return;
-                case AvatarPhotoSetSource.Google:
+                case AvatarPhotoSource.Google:
                     serializer.Serialize(writer, "google");
                     return;
-                case AvatarPhotoSetSource.Upload:
+                case AvatarPhotoSource.Upload:
                     serializer.Serialize(writer, "upload");
                     return;
             }
-            throw new Exception("Cannot marshal type AvatarPhotoSetSource");
+            throw new Exception("Cannot marshal type AvatarPhotoSource");
         }
 
-        public static readonly AvatarPhotoSetSourceConverter Singleton = new AvatarPhotoSetSourceConverter();
+        public static readonly AvatarPhotoSourceConverter Singleton = new AvatarPhotoSourceConverter();
     }
 
     internal class SuitConverter : JsonConverter
@@ -3450,9 +3450,9 @@ namespace Hulla.Protocol
         public static readonly StatusConverter Singleton = new StatusConverter();
     }
 
-    internal class PrivateDrawPayloadSourceConverter : JsonConverter
+    internal class SourceConverter : JsonConverter
     {
-        public override bool CanConvert(Type t) => t == typeof(PrivateDrawPayloadSource) || t == typeof(PrivateDrawPayloadSource?);
+        public override bool CanConvert(Type t) => t == typeof(Source) || t == typeof(Source?);
 
         public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
         {
@@ -3461,13 +3461,13 @@ namespace Hulla.Protocol
             switch (value)
             {
                 case "discard":
-                    return PrivateDrawPayloadSource.Discard;
+                    return Source.Discard;
                 case "nextPlayer":
-                    return PrivateDrawPayloadSource.NextPlayer;
+                    return Source.NextPlayer;
                 case "opponent":
-                    return PrivateDrawPayloadSource.Opponent;
+                    return Source.Opponent;
             }
-            throw new Exception("Cannot unmarshal type PrivateDrawPayloadSource");
+            throw new Exception("Cannot unmarshal type Source");
         }
 
         public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
@@ -3477,23 +3477,23 @@ namespace Hulla.Protocol
                 serializer.Serialize(writer, null);
                 return;
             }
-            var value = (PrivateDrawPayloadSource)untypedValue;
+            var value = (Source)untypedValue;
             switch (value)
             {
-                case PrivateDrawPayloadSource.Discard:
+                case Source.Discard:
                     serializer.Serialize(writer, "discard");
                     return;
-                case PrivateDrawPayloadSource.NextPlayer:
+                case Source.NextPlayer:
                     serializer.Serialize(writer, "nextPlayer");
                     return;
-                case PrivateDrawPayloadSource.Opponent:
+                case Source.Opponent:
                     serializer.Serialize(writer, "opponent");
                     return;
             }
-            throw new Exception("Cannot marshal type PrivateDrawPayloadSource");
+            throw new Exception("Cannot marshal type Source");
         }
 
-        public static readonly PrivateDrawPayloadSourceConverter Singleton = new PrivateDrawPayloadSourceConverter();
+        public static readonly SourceConverter Singleton = new SourceConverter();
     }
 
     internal class AmbitiousMinMaxLengthCheckConverter : JsonConverter

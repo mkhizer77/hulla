@@ -1043,6 +1043,14 @@ namespace Hulla.Composition
             var profile = _app.Profile;
             var profileView = new ProfileView(_shell.Show(_shell.Catalog.Profile), profile, ShowHome, (display, handle, bio) => SaveProfile(display, handle, bio), () => OpenAchievements(name, server, () => OnProfile(name, server)));
             profileView.PickAvatar = avatar => _ = profile.SaveAvatarAsync(avatar, _app.Lifetime);
+            if (profile.PhotosOn)
+            {
+                profileView.ChoosePhoto = _app.PhotoPicker.Available ? ChoosePhoto : null;
+                profileView.UseSocialPicture = UseSocialPicture;
+                profileView.SocialPictureProviders = SocialPictureProviders;
+                profileView.RemovePhoto = () => _ = profile.ClearPhotoAsync(_app.Lifetime);
+            }
+
             _view = profileView;
             profileView.ShareCode = () => InviteFriend(name, server);
             profileView.Retry = () => _ = profile.RefreshAsync(_app.Lifetime);
@@ -2475,6 +2483,58 @@ namespace Hulla.Composition
             }
 
             (_view as ProfileView)?.Redraw();
+        }
+
+        /// <summary>Facebook and Google, when linked and this build can reach them: their picture can be the photo (OQ-074).</summary>
+        private IReadOnlyList<SocialProvider> SocialPictureProviders()
+        {
+            var providers = new List<SocialProvider>();
+            foreach (var provider in new[] { SocialProvider.Facebook, SocialProvider.Google })
+            {
+                if (_socialLinked.Contains(provider) && _app.SocialPictures.Supports(provider))
+                {
+                    providers.Add(provider);
+                }
+            }
+
+            return providers;
+        }
+
+        /// <summary>A photo from the gallery, cropped and saved as the player's picture (OQ-074).</summary>
+        private async void ChoosePhoto()
+        {
+            var picked = await _app.PhotoPicker.PickAsync(_app.Lifetime);
+            await SavePictureAsync(picked, PhotoSource.Upload);
+        }
+
+        /// <summary>The linked account's picture as the player's photo (OQ-074).</summary>
+        private async void UseSocialPicture(SocialProvider provider)
+        {
+            var picture = await _app.SocialPictures.PictureAsync(provider, _app.Lifetime);
+            await SavePictureAsync(picture, provider == SocialProvider.Facebook ? PhotoSource.Facebook : PhotoSource.Google);
+        }
+
+        private async Awaitable SavePictureAsync(Hulla.Domain.Result<UnityEngine.Texture2D> picture, PhotoSource source)
+        {
+            if (!picture.IsOk)
+            {
+                // Backing out of the picker or the sign-in says nothing; anything else says why.
+                if (picture.Error.Code != "photo.cancelled" && picture.Error.Code != "auth.cancelled")
+                {
+                    Notice(UiText.Error(picture.Error.Code));
+                }
+
+                return;
+            }
+
+            try
+            {
+                await _app.Profile.SavePhotoAsync(picture.Value, source, _app.Lifetime);
+            }
+            finally
+            {
+                UnityEngine.Object.Destroy(picture.Value);
+            }
         }
 
         /// <summary>The sign-in methods for the Profile card and the Your account sheet.</summary>

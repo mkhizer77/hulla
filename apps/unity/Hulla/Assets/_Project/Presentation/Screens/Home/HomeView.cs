@@ -710,7 +710,7 @@ namespace Hulla.Presentation.Screens.Home
             var initial = new Label { pickingMode = PickingMode.Ignore };
             initial.AddToClassList("seat__initial");
             face.Add(initial);
-            AvatarArt.Apply(face, initial, AvatarArt.ForAccount(friend.UserId), friend.Name);
+            AvatarArt.Apply(face, initial, AvatarArt.ForAccount(friend.UserId), friend.Name, PhotoRef.From(friend.UserId, friend.Photo));
             var dot = new VisualElement { pickingMode = PickingMode.Ignore };
             dot.AddToClassList("player-card__dot");
             face.Add(dot);
@@ -881,7 +881,7 @@ namespace Hulla.Presentation.Screens.Home
                 initial.AddToClassList("seat__initial");
                 initial.AddToClassList("party__initial");
                 avatar.Add(initial);
-                AvatarArt.Apply(avatar, initial, AvatarArt.ForAccount(friend.UserId), friend.Name);
+                AvatarArt.Apply(avatar, initial, AvatarArt.ForAccount(friend.UserId), friend.Name, PhotoRef.From(friend.UserId, friend.Photo));
                 face.Add(avatar);
                 var frame = new VisualElement { pickingMode = PickingMode.Ignore };
                 frame.AddToClassList("party__frame");

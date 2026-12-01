@@ -158,6 +158,108 @@ namespace Hulla.Infrastructure.Social
             return Result<IReadOnlyList<string>>.Ok(FriendIdsFrom(raw.Value));
         }
 
+        /// <summary>
+        /// Where the player's Facebook or Google picture is (OQ-074). Google's comes in the ID token of a fresh
+        /// sign-in; Facebook's from Limited Login's profile on iOS, or the Graph API with a classic token.
+        /// </summary>
+        public async Awaitable<Result<string>> PictureUrlAsync(SocialProvider provider, CancellationToken cancellation)
+        {
+            if (provider == SocialProvider.Apple || !Supports(provider))
+            {
+                return Result<string>.Fail("auth.provider_unavailable");
+            }
+
+            if (provider == SocialProvider.Google)
+            {
+                var token = await TokenAsync(SocialProvider.Google, cancellation);
+                if (!token.IsOk)
+                {
+                    return token;
+                }
+
+                return GooglePictureUrl(token.Value) is string google ? Result<string>.Ok(google) : Result<string>.Fail("photo.none");
+            }
+
+            if (!Facebook.Unity.FB.IsInitialized || !Facebook.Unity.FB.IsLoggedIn)
+            {
+                var signedIn = await FacebookAsync(cancellation);
+                if (!signedIn.IsOk)
+                {
+                    return signedIn;
+                }
+            }
+
+            var profile = Facebook.Unity.FB.Mobile.CurrentProfile();
+            if (!string.IsNullOrEmpty(profile?.ImageURL))
+            {
+                return Result<string>.Ok(profile!.ImageURL);
+            }
+
+            if (Facebook.Unity.AccessToken.CurrentAccessToken == null)
+            {
+                return Result<string>.Fail("photo.none");
+            }
+
+            Begin();
+            Facebook.Unity.FB.API("/me/picture?type=large&width=512&height=512&redirect=false", Facebook.Unity.HttpMethod.GET, result => Finish(string.IsNullOrEmpty(result.Error) ? result.RawResult : null, null));
+            var raw = await WaitAsync(cancellation);
+            if (!raw.IsOk)
+            {
+                return raw;
+            }
+
+            return FacebookPictureUrl(raw.Value) is string url ? Result<string>.Ok(url) : Result<string>.Fail("photo.none");
+        }
+
+        /// <summary>The <c>picture</c> claim of a Google ID token, asked for at 512 px; null when there is none.</summary>
+        public static string? GooglePictureUrl(string idToken)
+        {
+            var parts = idToken.Split('.');
+            if (parts.Length < 2)
+            {
+                return null;
+            }
+
+            try
+            {
+                var payload = parts[1].Replace('-', '+').Replace('_', '/');
+                payload = payload.PadRight(payload.Length + (4 - payload.Length % 4) % 4, '=');
+                var json = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(payload));
+                var picture = (string?)JObject.Parse(json)["picture"];
+                if (string.IsNullOrEmpty(picture) || !picture!.StartsWith("https://", StringComparison.Ordinal))
+                {
+                    return null;
+                }
+
+                // Google's picture links end in a size such as =s96-c; ask for a sharper one.
+                return System.Text.RegularExpressions.Regex.Replace(picture, "=s\\d+(-c)?$", "=s512-c");
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>The picture in a Graph <c>/me/picture?redirect=false</c> answer; null for Facebook's grey silhouette.</summary>
+        public static string? FacebookPictureUrl(string json)
+        {
+            try
+            {
+                var data = JObject.Parse(json)["data"];
+                if (data == null || (bool?)data["is_silhouette"] == true)
+                {
+                    return null;
+                }
+
+                var url = (string?)data["url"];
+                return url != null && url.StartsWith("https://", StringComparison.Ordinal) ? url : null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
         /// <summary>The ids in a Graph <c>/me/friends</c> answer.</summary>
         public static IReadOnlyList<string> FriendIdsFrom(string json)
         {

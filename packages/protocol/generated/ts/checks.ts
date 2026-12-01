@@ -5016,7 +5016,7 @@ return errors === 0;
 }
 
 const check_avatar_photo_set = validate36;
-const schema70 = {"type":"object","additionalProperties":false,"required":["jpeg","source"],"description":"Sets the caller's photo: a square JPEG of at most 512 px a side and 48 KB, base64 encoded (OQ-074)","properties":{"jpeg":{"type":"string","minLength":16,"maxLength":65536,"pattern":"^[A-Za-z0-9+/]+={0,2}$"},"source":{"type":"string","enum":["upload","facebook","google"]}}};
+const schema70 = {"type":"object","additionalProperties":false,"required":["jpeg","source"],"description":"Sets the caller's photo: a square JPEG of at most 512 px a side and 48 KB, base64 encoded (OQ-074)","properties":{"jpeg":{"type":"string","minLength":16,"maxLength":65536,"pattern":"^[A-Za-z0-9+/]+={0,2}$"},"source":{"title":"AvatarPhotoSource","type":"string","enum":["upload","facebook","google"]}}};
 const pattern17 = new RegExp("^[A-Za-z0-9+/]+={0,2}$", "");
 
 function validate36(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){

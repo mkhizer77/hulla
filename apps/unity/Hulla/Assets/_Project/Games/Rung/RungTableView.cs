@@ -587,7 +587,7 @@ namespace Hulla.Games.Rung
                 var partner = !model.Spectating && seat == RungModel.PartnerOf(mySeat);
                 var state = info.Bot ? UiText.BotTag : info.Occupied && !info.Connected ? UiText.SeatAwayAutoPlay : info.AutoPlay ? UiText.SeatAutoPlay : partner ? RungText.Partner : "";
                 // The crown marks the seat whose run is alive: one more trick takes the pile (RG17).
-                _ring.Badges[i].Show(NameOf(seat), rung.HandCount((int)seat), model.InRound && model.TurnSeat == seat, state, model.InRound && rung.RunSeat == seat, null, info.Avatar);
+                _ring.Badges[i].Show(NameOf(seat), rung.HandCount((int)seat), model.InRound && model.TurnSeat == seat, state, model.InRound && rung.RunSeat == seat, null, info.Avatar, false, info.PhotoRef);
                 _ring.Badges[i].EnableInClassList("seat--partner", partner);
                 _ring.Badges[i].ShowBack(info.CardBack);
             }
@@ -595,7 +595,7 @@ namespace Hulla.Games.Rung
             if (model.MySeat != null)
             {
                 var me = model.Seats.Count > mySeat ? model.Seats[(int)mySeat] : default;
-                _me.Show(NameOf(mySeat), me.Avatar, true, model.MyTurn, model.InRound && rung.RunSeat == mySeat);
+                _me.Show(NameOf(mySeat), me.Avatar, true, model.MyTurn, model.InRound && rung.RunSeat == mySeat, "", me.PhotoRef);
                 if (!model.MyTurn)
                 {
                     _me.HideTimer();

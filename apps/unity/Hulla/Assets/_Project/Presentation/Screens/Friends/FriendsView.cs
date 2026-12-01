@@ -367,7 +367,7 @@ namespace Hulla.Presentation.Screens.Friends
             var initial = new Label { pickingMode = PickingMode.Ignore };
             initial.AddToClassList("seat__initial");
             face.Add(initial);
-            AvatarArt.Apply(face, initial, AvatarArt.ForAccount(entry.UserId), entry.Name);
+            AvatarArt.Apply(face, initial, AvatarArt.ForAccount(entry.UserId), entry.Name, PhotoRef.Ask(entry.UserId));
             if (entry.Online)
             {
                 var dot = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -425,7 +425,7 @@ namespace Hulla.Presentation.Screens.Friends
             var initial = new Label { pickingMode = PickingMode.Ignore };
             initial.AddToClassList("seat__initial");
             face.Add(initial);
-            AvatarArt.Apply(face, initial, AvatarArt.ForAccount(entry.UserId), entry.Name);
+            AvatarArt.Apply(face, initial, AvatarArt.ForAccount(entry.UserId), entry.Name, PhotoRef.Ask(entry.UserId));
             if (entry.Online)
             {
                 var dot = new VisualElement { pickingMode = PickingMode.Ignore };

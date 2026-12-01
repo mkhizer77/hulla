@@ -16,6 +16,7 @@ export type RungOutcomeKind = "win" | "court" | "court52";
  * Per seat, in seat order
  */
 export type Points = number[];
+export type AvatarPhotoSource = "upload" | "facebook" | "google";
 
 export interface Protocol {
   envelope?: MessageEnvelope;
@@ -457,7 +458,7 @@ export interface ProfileGet {
  */
 export interface AvatarPhotoSet {
   jpeg: string;
-  source: "upload" | "facebook" | "google";
+  source: AvatarPhotoSource;
 }
 /**
  * Asks for players' photos; the answer holds only those the caller may see (the owner, friends, the same private room)

@@ -1143,6 +1143,21 @@
    "smart": false
   },
   {
+   "key": "error.photo.download_failed",
+   "text": "The picture didn't download. Try again.",
+   "smart": false
+  },
+  {
+   "key": "error.photo.none",
+   "text": "That account has no picture to use.",
+   "smart": false
+  },
+  {
+   "key": "error.photo.unavailable",
+   "text": "Photos can't be picked on this device.",
+   "smart": false
+  },
+  {
    "key": "error.profile.age_locked",
    "text": "Your birth year is already set. Write to support to change it.",
    "smart": false
@@ -5380,6 +5395,41 @@
   {
    "key": "ui.phone_placeholder",
    "text": "+92 300 1234567",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_choose",
+   "text": "Choose a photo",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_facebook",
+   "text": "Use my Facebook picture",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_google",
+   "text": "Use my Google picture",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_hidden",
+   "text": "Someone reported your photo, so others see your face for now. Choose another photo to show one again.",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_remove",
+   "text": "Remove photo",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_saving",
+   "text": "Saving your photo…",
+   "smart": false
+  },
+  {
+   "key": "ui.photo_who",
+   "text": "Only friends and people in your private rooms see your photo. Everyone else sees the face you picked.",
    "smart": false
   },
   {

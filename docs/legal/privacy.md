@@ -35,7 +35,7 @@ Hulla is a card game app for playing with friends. This policy says what we coll
 | **IP address** | Seen by our servers for every connection; stored only as a short-lived counter to stop phone-code abuse | Legitimate interest |
 | **Look feedback**, if you answer: a rating and an optional comment about a table theme | To decide which look to keep | Consent |
 
-We don't collect your precise location, your photos or your exact date of birth.
+We don't collect your precise location or your exact date of birth. We see your photos only if you choose one as your profile picture: then we keep that one picture, made small, until you remove it.
 
 ## Who we share it with
 
@@ -52,7 +52,7 @@ We share data only with the services that run parts of Hulla for us, under contr
 | Google, Facebook, Apple | Sign-in, if you use it | What you agree to on their screen |
 | Google Play and the App Store | Payments | Payment details stay with them; we get a transaction id |
 
-Players see your display name, handle, picture, bio, level, title and stats, and your online status unless you hide it. Players at your table hear your voice and see your messages.
+Players see your display name, handle, picture, bio, level, title and stats, and your online status unless you hide it. If your picture is a photo, only your friends and the players in the same private room see it; everyone else sees the face you picked. Players at your table hear your voice and see your messages.
 
 We may disclose data if the law requires it, or to protect someone from serious harm. We never sell personal data.
 
