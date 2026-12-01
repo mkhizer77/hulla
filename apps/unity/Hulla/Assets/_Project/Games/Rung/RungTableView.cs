@@ -80,7 +80,6 @@ namespace Hulla.Games.Rung
         private readonly Button _switch = new Button { name = "rung-switch" };
         private readonly Button _resultLeave = new Button { name = "rung-leave" };
         private readonly VisualElement _resultFriends = new VisualElement { name = "rung-result-friends" };
-        private readonly VisualElement _resultExtras = new VisualElement { name = "rung-result-extras" };
         private readonly Button _changeRules = new Button { name = "rung-change-rules" };
         private readonly Button _fair = new Button { name = "rung-fair" };
         private readonly Button _share = new Button { name = "rung-share" };
@@ -542,34 +541,30 @@ namespace Hulla.Games.Rung
             _resultFriends.AddToClassList("rung-result__friends");
             panel.Add(_resultFriends);
             panel.Add(_again);
+            // The quiet buttons in an even grid, two to a row at one width: Switch and Change rules for
+            // the host, Fair deal and Share (as on Thulla's results), then Leave.
             _resultQuiet.AddToClassList("rung-result__quiet");
-            _resultQuiet.Add(_switch);
-            _resultQuiet.Add(_resultLeave);
-            panel.Add(_resultQuiet);
-            // Change rules for the host, the fair deal and Share, as on Thulla's results.
-            _resultExtras.AddToClassList("rung-result__quiet");
-            _resultExtras.AddToClassList("rung-result__extras");
+            _resultQuiet.AddToClassList("rung-result__grid");
             foreach (var button in new[] { _changeRules, _fair, _share })
             {
                 button.AddToClassList("button");
                 button.AddToClassList("button--quiet");
                 button.AddToClassList("button--small");
                 button.style.display = DisplayStyle.None;
-                _resultExtras.Add(button);
+            }
+
+            foreach (var button in new[] { _switch, _changeRules, _fair, _share, _resultLeave })
+            {
+                _resultQuiet.Add(button);
             }
 
             _changeRules.text = UiText.ChangeRules;
             _changeRules.clicked += () => _onChangeRules?.Invoke();
             _fair.text = UiText.FairDealShort;
             _fair.clicked += () => ExplainFinishedDeal();
-            _share.text = "";
-            _share.tooltip = UiText.ShareResult;
-            _share.AddToClassList("rung-result__share");
-            var shareIcon = new VisualElement { pickingMode = PickingMode.Ignore };
-            shareIcon.AddToClassList("results__share-icon");
-            _share.Add(shareIcon);
+            _share.text = UiText.ShareResult;
             _share.clicked += () => _onShare?.Invoke();
-            panel.Add(_resultExtras);
+            panel.Add(_resultQuiet);
             _result.Add(panel);
             _result.style.display = DisplayStyle.None;
             root.Add(_result);
@@ -593,7 +588,6 @@ namespace Hulla.Games.Rung
 
             Hulla.Presentation.Theme.Entrance.Play(_again, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1000, _reduceMotion);
             Hulla.Presentation.Theme.Entrance.Play(_resultQuiet, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1100, _reduceMotion);
-            Hulla.Presentation.Theme.Entrance.Play(_resultExtras, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1160, _reduceMotion);
         }
 
         private void Refresh()
@@ -946,7 +940,6 @@ namespace Hulla.Games.Rung
             _changeRules.style.display = rules ? DisplayStyle.Flex : DisplayStyle.None;
             _fair.style.display = fair ? DisplayStyle.Flex : DisplayStyle.None;
             _share.style.display = share ? DisplayStyle.Flex : DisplayStyle.None;
-            _resultExtras.style.display = rules || fair || share ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>Shows Share on the deal result (the share card, GDD 10.9); null hides it.</summary>

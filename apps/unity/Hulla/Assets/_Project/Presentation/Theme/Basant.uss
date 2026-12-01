@@ -12375,28 +12375,22 @@
     scale: 0.96 0.96;
 }
 
-/* The deal result's second row: Change rules, Fair deal and the round Share button with its icon. */
-.skin--basant .rung-result__extras {
-    margin-top: 6px;
+/* The deal result's quiet buttons in an even grid: two to a row, one width, one height. */
+.skin--basant .rung-result__quiet.rung-result__grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: stretch;
+    margin: 10px 20px 0 20px;
 }
 
-.skin--basant .rung-result__quiet > .rung-result__share,
-.skin--basant .rung-result__quiet > .rung-result__share:hover,
-.skin--basant .rung-result__quiet > .rung-result__share:active {
-    width: 80px;
-    min-width: 80px;
+.skin--basant .rung-result__grid > .button,
+.skin--basant .rung-result__grid > .button:hover,
+.skin--basant .rung-result__grid > .button:active {
+    width: 47%;
+    min-width: 0;
     height: 80px;
     min-height: 0;
-    padding: 0;
-    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-teal-normal.png");
-    -unity-slice-left: 100;
-    -unity-slice-right: 100;
-    -unity-slice-scale: 0.4px;
-}
-
-.skin--basant .rung-result__share > .results__share-icon {
-    left: 18px;
-    top: 16px;
-    width: 44px;
-    height: 44px;
+    margin: 6px 1.5%;
+    padding: 0 16px;
+    -unity-text-auto-size: best-fit 22px 32px;
 }
