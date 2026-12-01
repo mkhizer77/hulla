@@ -56,6 +56,19 @@ namespace Hulla.Games.Rung
         public static string Called => Strings.Text("rung.called");
         public static string ScoreTitle => Strings.Text("rung.score_title");
         public static string ScoreLine => Strings.Text("rung.score_line");
+        public static string CourtsLine => Strings.Text("rung.courts_line");
+        public static string TurnCall => Strings.Text("rung.turn_call");
+        public static string TurnCourt => Strings.Text("rung.turn_court");
+        public static string RedealWhy => Strings.Text("rung.redeal_why");
+        public static string ShareTitle => Strings.Text("rung.share_title");
+        public static string ShareFooter => Strings.Text("rung.share_footer");
+        public static string ShareTricks => Strings.Text("rung.share_tricks");
+        public static string ShareStampDeal => Strings.Text("rung.share_stamp_deal");
+        public static string ShareStampBazi => Strings.Text("rung.share_stamp_bazi");
+        public static string SharePair => Strings.Text("rung.share_pair");
+        public static string ShareResultText => Strings.Text("rung.share_result_text");
+        public static string ShareResultReferral => Strings.Text("rung.share_result_referral");
+        public static string ShareResultWithCode => Strings.Text("rung.share_result_with_code");
 
         public static string SuitName(char suit) => suit switch
         {

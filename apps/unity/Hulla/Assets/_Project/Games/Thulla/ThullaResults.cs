@@ -74,6 +74,20 @@ namespace Hulla.Games.Thulla
             _changeRules.text = UiText.ChangeRules;
             _changeRules.clicked += () => _onChangeRules?.Invoke();
             _changeRules.style.display = DisplayStyle.None;
+            // The host's way to the other game (playtest audit, 1 Dec), the mirror of Rung's "Switch to Thulla".
+            _switchGame = new Button { name = "result-switch" };
+            _switchGame.AddToClassList("button");
+            _switchGame.AddToClassList("button--quiet");
+            _switchGame.AddToClassList("button--small");
+            _switchGame.clicked += () => _onSwitchGame?.Invoke();
+            // On a row of its own under Change rules, Fair deal and Share, so no label is cut.
+            var switchRow = new VisualElement { name = "result-switch-row" };
+            switchRow.AddToClassList("results__quiet");
+            switchRow.AddToClassList("results__switch");
+            switchRow.Add(_switchGame);
+            switchRow.style.display = DisplayStyle.None;
+            var quiet = _changeRules.parent;
+            quiet?.parent?.Insert(quiet.parent.IndexOf(quiet) + 1, switchRow);
             _leaveButton = root.Q<Button>("result-leave");
             // Underlined, a quiet link rather than a button (concept: Results): the words sit on a line of their own.
             _leaveButton.text = "";
@@ -84,6 +98,15 @@ namespace Hulla.Games.Thulla
         }
 
         private readonly Button _leaveButton;
+        private readonly Button _switchGame;
+        private Action? _onSwitchGame;
+
+        /// <summary>Shows the host's switch to another game, with its label; a null action hides it.</summary>
+        public void UseSwitchGame(string label, Action? switchGame)
+        {
+            _switchGame.text = label;
+            _onSwitchGame = switchGame;
+        }
 
         /// <summary>Leave the table, a plain plank at the bottom so nobody leaves by accident (design: Results).</summary>
         public Action? Leave { get; set; }
@@ -163,6 +186,7 @@ namespace Hulla.Games.Thulla
             _fairness = result.Fairness;
             _fair.style.display = ShowFairness != null && _fairness != null ? DisplayStyle.Flex : DisplayStyle.None;
             _changeRules.style.display = _onChangeRules != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
+            _switchGame.parent.style.display = _onSwitchGame != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
             _title.text = Strings.Format(UiText.LoserIs, _nameOf(result.BhabhiSeat), LoserTitle(model));
             _stamp.text = LoserTitle(model).ToUpperInvariant();
             // Drawn once a round, so a vote or a countdown does not rebuild it mid-entrance.

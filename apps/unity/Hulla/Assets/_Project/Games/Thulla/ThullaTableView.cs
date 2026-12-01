@@ -145,10 +145,7 @@ namespace Hulla.Games.Thulla
             _discard = new DiscardView(root.Q<VisualElement>("discard"), UiText.DiscardPile);
             _pileNote = root.Q<Label>("pile-note");
             // "Last trick" on the felt's corner, across from the discard; hidden until a trick has ended.
-            _lastTrickButton = new Button(OpenLastTrick) { text = UiText.LastTrick, name = "last-trick" };
-            _lastTrickButton.AddToClassList("table__last-trick");
-            _lastTrickButton.style.display = DisplayStyle.None;
-            _pileNote.parent?.Add(_lastTrickButton);
+            _lastTrickButton = AddLastTrickButton(_pileNote.parent ?? _felt, OpenLastTrick);
             _handArea = root.Q<VisualElement>("hand");
             _hand = new HandView(_handArea) { OneTap = oneTap };
             _hand.Played += card =>
@@ -1158,43 +1155,16 @@ namespace Hulla.Games.Thulla
                 return;
             }
 
-            var panel = Hulla.Presentation.Navigation.Sheet.Open(_root, UiText.LastTrick);
-            var row = new VisualElement();
-            row.AddToClassList("last-trick");
-            string? thullaCard = null;
-            foreach (var (card, seat, name) in _previous)
+            var lines = new List<string>();
+            if (_previousThullaBy is long by && _previous.Exists(play => play.Seat == by))
             {
-                var cell = new VisualElement();
-                cell.AddToClassList("last-trick__cell");
-                var thulla = _previousThullaBy == seat;
-                if (thulla)
-                {
-                    thullaCard = card;
-                    var tag = new Label(UiText.ThullaFlag);
-                    tag.AddToClassList("last-trick__tag");
-                    cell.Add(tag);
-                }
-
-                var face = new CardElement().Show(card);
-                face.AddToClassList("last-trick__card");
-                face.EnableInClassList("last-trick__card--thulla", thulla);
-                cell.Add(face);
-                var who = new Label(seat == _client.Model.MySeat ? UiText.You : name);
-                who.AddToClassList("last-trick__name");
-                cell.Add(who);
-                row.Add(cell);
+                lines.Add(Strings.Format(UiText.LastTrickThulla, by == _client.Model.MySeat ? UiText.You : NameOf(by)));
             }
 
-            panel.Add(row);
-            if (thullaCard != null && _previousThullaBy is long by)
-            {
-                panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(UiText.LastTrickThulla, by == _client.Model.MySeat ? UiText.You : NameOf(by)), "last-trick__line"));
-            }
-
-            panel.Add(Hulla.Presentation.Navigation.Sheet.Line(_previousPicker is long picker
+            lines.Add(_previousPicker is long picker
                 ? Strings.Format(UiText.LastTrickPicked, picker == _client.Model.MySeat ? UiText.You : NameOf(picker), _previous.Count)
-                : UiText.LastTrickDiscard, "last-trick__line"));
-            Hulla.Presentation.Navigation.Sheet.Answers(panel).Add(Hulla.Presentation.Navigation.Sheet.Button(UiText.Close, () => Hulla.Presentation.Navigation.Sheet.Close(panel), "yes"));
+                : UiText.LastTrickDiscard);
+            ShowTrickSheet(_previous, _previousThullaBy, UiText.ThullaFlag, lines);
         }
 
         /// <summary>Where a card played by <paramref name="seat"/> starts its flight: the badge, or the hand for the player.</summary>
@@ -1342,6 +1312,9 @@ namespace Hulla.Games.Thulla
 
         /// <summary>Lets the host change the rules from the results (design §8).</summary>
         public void UseChangeRules(Action open) => _results.ChangeRules = open;
+
+        /// <summary>The host of a private room moves it to the other game from the results; null hides it.</summary>
+        public void UseSwitchGame(string label, Action? switchGame) => _results.UseSwitchGame(label, switchGame);
 
         public void SetFriendActions(Func<string, bool> canAdd, Action<string> addFriend)
         {

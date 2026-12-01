@@ -57,6 +57,8 @@ namespace Hulla.Games.Rung
         private readonly Label _tricks = new Label { name = "rung-tricks" };
         private readonly Label _pileCount = new Label { name = "rung-pile" };
         private readonly Label _bazi = new Label { name = "rung-bazi" };
+        private readonly Label _oneMore = new Label { name = "rung-one-more" };
+        private readonly Button _lastTrickButton;
         private readonly VisualElement _ask = new VisualElement { name = "rung-ask" };
         private readonly Label _askTitle = new Label { name = "rung-ask-title" };
         private readonly VisualElement _askButtons = new VisualElement { name = "rung-ask-buttons" };
@@ -78,6 +80,12 @@ namespace Hulla.Games.Rung
         private readonly Button _switch = new Button { name = "rung-switch" };
         private readonly Button _resultLeave = new Button { name = "rung-leave" };
         private readonly VisualElement _resultFriends = new VisualElement { name = "rung-result-friends" };
+        private readonly Button _changeRules = new Button { name = "rung-change-rules" };
+        private readonly Button _fair = new Button { name = "rung-fair" };
+        private readonly Button _share = new Button { name = "rung-share" };
+        private Action? _onShare;
+        private Action? _onChangeRules;
+        private Action<string, string>? _explainFairness;
         private RoundRewards _rewards = null!;
         private Func<string, bool>? _canAdd;
         private Action<string>? _addFriendChip;
@@ -149,6 +157,8 @@ namespace Hulla.Games.Rung
             rail.RegisterCallback<GeometryChangedEvent>(_ => PlaceBar(rail));
             BuildAsk(felt);
             BuildResult(root, leave);
+            // Single Sar and Hokm only: in Double Sar the won tricks lie face down by rule (design 9.2).
+            _lastTrickButton = AddLastTrickButton(_note.parent ?? felt, OpenLastTrick);
             _client.Model.Changed += Refresh;
             Refresh();
         }
@@ -210,6 +220,7 @@ namespace Hulla.Games.Rung
             long Of(System.Collections.Generic.IReadOnlyList<long>? values, int side) => values != null && values.Count >= 2 ? values[side] : 0;
             panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(RungText.Bazi, Of(teams?.Points, team), Of(teams?.Points, 1 - team))));
             panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(RungText.ScoreLine, Of(teams?.DealsWon, team), Of(teams?.DealsWon, 1 - team))));
+            panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Format(RungText.CourtsLine, Of(teams?.Courts, team), Of(teams?.Courts, 1 - team))));
             Hulla.Presentation.Navigation.Sheet.Answers(panel).Add(Hulla.Presentation.Navigation.Sheet.Button(UiText.Close, () => Hulla.Presentation.Navigation.Sheet.Close(panel), "yes"));
         }
 
@@ -413,6 +424,10 @@ namespace Hulla.Games.Rung
             under.Add(_bazi);
             _bar.Add(board);
             _bar.Add(under);
+            // "One more takes the pile" under the pile and the score, not printed over the trick.
+            _oneMore.AddToClassList("rung-bar__note");
+            _oneMore.style.display = DisplayStyle.None;
+            _bar.Add(_oneMore);
             felt.Add(_bar);
         }
 
@@ -526,9 +541,29 @@ namespace Hulla.Games.Rung
             _resultFriends.AddToClassList("rung-result__friends");
             panel.Add(_resultFriends);
             panel.Add(_again);
+            // The quiet buttons in an even grid, two to a row at one width: Switch and Change rules for
+            // the host, Fair deal and Share (as on Thulla's results), then Leave.
             _resultQuiet.AddToClassList("rung-result__quiet");
-            _resultQuiet.Add(_switch);
-            _resultQuiet.Add(_resultLeave);
+            _resultQuiet.AddToClassList("rung-result__grid");
+            foreach (var button in new[] { _changeRules, _fair, _share })
+            {
+                button.AddToClassList("button");
+                button.AddToClassList("button--quiet");
+                button.AddToClassList("button--small");
+                button.style.display = DisplayStyle.None;
+            }
+
+            foreach (var button in new[] { _switch, _changeRules, _fair, _share, _resultLeave })
+            {
+                _resultQuiet.Add(button);
+            }
+
+            _changeRules.text = UiText.ChangeRules;
+            _changeRules.clicked += () => _onChangeRules?.Invoke();
+            _fair.text = UiText.FairDealShort;
+            _fair.clicked += () => ExplainFinishedDeal();
+            _share.text = UiText.ShareResult;
+            _share.clicked += () => _onShare?.Invoke();
             panel.Add(_resultQuiet);
             _result.Add(panel);
             _result.style.display = DisplayStyle.None;
@@ -589,9 +624,14 @@ namespace Hulla.Games.Rung
                 // The crown marks the seat whose run is alive: one more trick takes the pile (RG17).
                 _ring.Badges[i].Show(NameOf(seat), rung.HandCount((int)seat), model.InRound && model.TurnSeat == seat, state, model.InRound && rung.RunSeat == seat, null, info.Avatar, false, info.PhotoRef);
                 _ring.Badges[i].EnableInClassList("seat--partner", partner);
+                // Every seat wears its pair's colour, as on the scoreboard and in the lobby (design 9.2).
+                var ours = RungModel.TeamOf(seat) == RungModel.TeamOf(mySeat);
+                _ring.Badges[i].EnableInClassList("seat--team-us", ours);
+                _ring.Badges[i].EnableInClassList("seat--team-them", !ours);
                 _ring.Badges[i].ShowBack(info.CardBack);
             }
 
+            _me.EnableInClassList("seat--team-us", model.MySeat != null);
             if (model.MySeat != null)
             {
                 var me = model.Seats.Count > mySeat ? model.Seats[(int)mySeat] : default;
@@ -680,7 +720,7 @@ namespace Hulla.Games.Rung
             }
             else if (model.MyTurn)
             {
-                _statusText.text = RungText.YourTurn;
+                _statusText.text = MyTurnLine(rung);
             }
             else if (model.TurnSeat != null)
             {
@@ -689,7 +729,61 @@ namespace Hulla.Games.Rung
 
             _statusText.parent?.EnableInClassList("table__status--mine", model.InRound && model.MyTurn);
             var note = rung.Chasing != null ? RungText.Chasing : rung.RunSeat != null && rung.Pile > 0 && model.InRound ? RungText.OneMore : "";
-            _note.text = note;
+            _oneMore.text = note;
+            _oneMore.style.display = note.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _note.text = "";
+            _lastTrickButton.style.display = model.InRound && !rung.DoubleSar && rung.Phase == RungPhase.Play && rung.LastTrick.Count > 0 && _tutorialHeader == null ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>What my turn asks for (like Thulla's line): call the rung, choose at seven, follow the led suit, or lead.</summary>
+        private static string MyTurnLine(RungModel rung)
+        {
+            switch (rung.Phase)
+            {
+                case RungPhase.Call:
+                    return RungText.TurnCall;
+                case RungPhase.CourtChoice:
+                    return RungText.TurnCourt;
+            }
+
+            if (rung.LedSuit is char led)
+            {
+                foreach (var card in rung.Hand)
+                {
+                    if (card.Length > 1 && card[1] == led)
+                    {
+                        return Strings.Format(UiText.TurnFollow, CardElement.SuitGlyph(led));
+                    }
+                }
+
+                return UiText.TurnAny;
+            }
+
+            return UiText.TurnLead;
+        }
+
+        /// <summary>The trick before this one (Single Sar and Hokm), each card with its player and the winner marked.</summary>
+        public void OpenLastTrick()
+        {
+            var rung = _client.Model.Rung;
+            if (rung.LastTrick.Count == 0)
+            {
+                return;
+            }
+
+            var plays = new List<(string, long, string)>();
+            foreach (var play in rung.LastTrick)
+            {
+                plays.Add((play.Card, play.Seat, NameOf(play.Seat)));
+            }
+
+            var lines = new List<string>();
+            if (rung.LastWinner is long winner)
+            {
+                lines.Add(Strings.Format(RungText.WonTrick, winner == _client.Model.MySeat ? UiText.You : NameOf(winner)));
+            }
+
+            ShowTrickSheet(plays, rung.LastWinner, null, lines);
         }
 
         /// <summary>A line under the trick for a moment (a pile taken, a redeal).</summary>
@@ -748,9 +842,18 @@ namespace Hulla.Games.Rung
                 button.EnableInClassList("rung-ask__suit--red", suit == 'H' || suit == 'D');
             }
 
-            if (rung.CanRedeal)
+            // New cards (RG7): a full button under the suits, greyed with its reason when this hand can't ask.
+            if (rung.Rules?.Redeal != Hulla.Protocol.Redeal.Off)
             {
-                AddAskButton(RungText.Redeal, "call-redeal", false, () => _client.Redeal()).AddToClassList("button--quiet");
+                var redeal = AddAskButton(RungText.Redeal, "call-redeal", false, () => _client.Redeal());
+                redeal.AddToClassList("rung-ask__redeal");
+                redeal.SetEnabled(rung.CanRedeal);
+                if (!rung.CanRedeal)
+                {
+                    var why = new Label(RungText.RedealWhy) { name = "call-redeal-why" };
+                    why.AddToClassList("rung-ask__why");
+                    _askButtons.Add(why);
+                }
             }
         }
 
@@ -831,6 +934,46 @@ namespace Hulla.Games.Rung
                 : finished ? RungText.NewBazi : RungText.NextDeal;
             _again.SetEnabled(!_voted && !model.Spectating);
             _switch.style.display = model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
+            var rules = _onChangeRules != null && model.IsHost && model.IsPrivate;
+            var fair = _explainFairness != null && result.Fairness != null && result.Fairness.Seed.Length > 0;
+            var share = _onShare != null && !model.Spectating;
+            _changeRules.style.display = rules ? DisplayStyle.Flex : DisplayStyle.None;
+            _fair.style.display = fair ? DisplayStyle.Flex : DisplayStyle.None;
+            _share.style.display = share ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>Shows Share on the deal result (the share card, GDD 10.9); null hides it.</summary>
+        public void UseShare(Action? share)
+        {
+            _onShare = share;
+            Refresh();
+        }
+
+        /// <summary>Shows the fair-deal chip on the deal result (ADR-0009): the commitment and the seed.</summary>
+        public void UseFairness(Action<string, string>? explain)
+        {
+            _explainFairness = explain;
+            Refresh();
+        }
+
+        /// <summary>Lets the host change the rules from the deal result (design §8); null hides it.</summary>
+        public void UseChangeRules(Action? open)
+        {
+            _onChangeRules = open;
+            Refresh();
+        }
+
+        /// <summary>After the deal the seed is out, so the whole proof is shown (ADR-0009).</summary>
+        protected override bool ExplainFinishedDeal()
+        {
+            var fairness = _client.Model.Rung.LastResult?.Fairness;
+            if (fairness == null || fairness.Seed.Length == 0 || _explainFairness == null || _client.Model.InRound)
+            {
+                return false;
+            }
+
+            _explainFairness(fairness.Commitment, fairness.Seed);
+            return true;
         }
 
         /// <summary>The deal's XP and coins (docs/design/two-games.md), once the server has paid it.</summary>

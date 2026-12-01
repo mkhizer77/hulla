@@ -252,6 +252,11 @@ export interface PushMessage {
   /** Arguments for the localised body (a display name, a room code, hours left). */
   readonly args: readonly string[];
   readonly data: Readonly<Record<string, string>>;
+  /**
+   * A second wording of the same push, for example `rung` for an invite to a Rung table: the body
+   * key becomes push_<type>_<variant>_body. The title stays the type's own.
+   */
+  readonly variant?: string;
 }
 
 /**
@@ -261,7 +266,10 @@ export interface PushMessage {
  */
 export function fcmMessage(token: string, message: PushMessage): Record<string, unknown> {
   const titleKey = `push_${message.type}_title`;
-  const bodyKey = `push_${message.type}_body`;
+  const bodyKey =
+    message.variant === undefined
+      ? `push_${message.type}_body`
+      : `push_${message.type}_${message.variant}_body`;
   const args = [...message.args];
   return {
     token,
