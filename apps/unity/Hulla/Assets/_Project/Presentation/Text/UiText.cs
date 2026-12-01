@@ -492,6 +492,8 @@ namespace Hulla.Presentation.Text
 
         /// <summary>The speaker toggle while voices are heard.</summary>
         public static string VoicesOn => Strings.Text("ui.voice.speaker_on");
+        public static string MuteVoices => Strings.Text("ui.voice.mute_all");
+        public static string HearVoices => Strings.Text("ui.voice.unmute_all");
 
         /// <summary>The speaker toggle while voices are off.</summary>
         public static string VoicesOff => Strings.Text("ui.voice.speaker_off");
@@ -702,6 +704,7 @@ namespace Hulla.Presentation.Text
         public static string NotPlayableNow => Strings.Text("ui.not_playable_now");
         public static string SeatsLabel => Strings.Text("ui.seats_label");
         public static string Cancel => Strings.Text("ui.cancel");
+        public static string ChoosePicture => Strings.Text("ui.choose_picture");
         public static string Searching => Strings.Text("ui.searching");
         public static string SearchingWider => Strings.Text("ui.searching_wider");
         public static string SearchingStart => Strings.Text("ui.searching_start");
@@ -883,6 +886,9 @@ namespace Hulla.Presentation.Text
         public static string TurnSeconds => Strings.Text("ui.turn_seconds");
         public static string NoTimer => Strings.Text("ui.no_timer");
         public static string RulesChangedBy => Strings.Text("ui.rules_changed_by");
+        public static string GameSwitchedBy => Strings.Text("ui.game_switched_by");
+        public static string MoveToWatchers => Strings.Text("ui.move_to_watchers");
+        public static string MoveToWatchersLine => Strings.Text("ui.move_to_watchers_line");
         public static string JoinFriendTable => Strings.Text("ui.join_friend_table");
         public static string WatchFriendTable => Strings.Text("ui.watch_friend_table");
         public static string FriendTableBanner => Strings.Text("ui.friend_table_banner");

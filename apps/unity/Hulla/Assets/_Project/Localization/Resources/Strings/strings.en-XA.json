@@ -4273,6 +4273,11 @@
    "smart": false
   },
   {
+   "key": "ui.choose_picture",
+   "text": "[Ýöûr pîçtûré · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.claim",
    "text": "[Çlåîm ·]",
    "smart": false
@@ -4733,6 +4738,11 @@
    "smart": false
   },
   {
+   "key": "ui.game_switched_by",
+   "text": "[{0} swîtçhéd thé rööm tö {1} · · · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.game_thulla",
    "text": "[Thûllå ·]",
    "smart": false
@@ -5110,6 +5120,16 @@
   {
    "key": "ui.most_thullas",
    "text": "[Möst thûllås · {0}, {1} · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.move_to_watchers",
+   "text": "[Mövé tö wåtçhérs · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.move_to_watchers_line",
+   "text": "[{0} kééps wåtçhîñg, tålkîñg åñd çhåttîñg, åñd ýöû çåñ séåt thém ågåîñ. · · · · · · · · · · ·]",
    "smart": true
   },
   {
@@ -6458,6 +6478,11 @@
    "smart": false
   },
   {
+   "key": "ui.voice.mute_all",
+   "text": "[Mûté åll vöîçés · · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.voice.no_permission",
    "text": "[Mîç ñöt ållöwéd · tûrñ öñ Hûllå's mîçröphöñé îñ Séttîñgs tö tålk · · · · · · · · · ·]",
    "smart": false
@@ -6485,6 +6510,11 @@
   {
    "key": "ui.voice.talking",
    "text": "[Tålkîñg · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.voice.unmute_all",
+   "text": "[Héår vöîçés ågåîñ · · ·]",
    "smart": false
   },
   {

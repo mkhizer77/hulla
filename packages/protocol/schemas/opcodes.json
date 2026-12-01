@@ -121,6 +121,13 @@
       "schema": "shell/table.json#/definitions/swap_seats"
     },
     {
+      "type": "stand_up",
+      "opcode": 18,
+      "direction": "c2s",
+      "visibility": "public",
+      "schema": "shell/table.json#/definitions/stand_up"
+    },
+    {
       "type": "chat_text",
       "opcode": 20,
       "direction": "c2s",

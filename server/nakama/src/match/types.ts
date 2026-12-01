@@ -36,6 +36,8 @@ export interface PresenceRecord {
    * arrive and whenever someone new sits; the Watching sheet names the lowest seat still held.
    */
   friendOf?: string[];
+  /** A watcher in a private room may talk (playtest, 1 Dec): their mic is on. */
+  mic?: boolean;
 }
 
 export interface SeatSlot {

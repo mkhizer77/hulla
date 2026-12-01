@@ -62,6 +62,7 @@ export interface Protocol {
   removeSpectatorPayload?: RemoveSpectator;
   changeGamePayload?: ChangeGame;
   swapSeatsPayload?: SwapSeats;
+  standUpPayload?: StandUp;
   chatTextPayload?: ChatText;
   quickChatPayload?: QuickChat;
   emotePayload?: Emote;
@@ -649,6 +650,15 @@ export interface SwapSeats {
   a: number;
   b: number;
 }
+/**
+ * Host only, between rounds in a private room: a seated player moves to the watchers and keeps the room's voice and chat
+ */
+export interface StandUp {
+  /**
+   * Server-issued; no length constraint because nullable constrained strings crash quicktype's generated converter
+   */
+  userId: string;
+}
 export interface ChatText {
   text: string;
 }
@@ -827,6 +837,10 @@ export interface Spectator {
    * The lowest seat whose player the watcher is a friend of (GDD 7.7); null when none is seated now
    */
   friendOfSeat?: number | null;
+  /**
+   * A watcher in a private room may talk: their mic is on
+   */
+  mic?: boolean;
 }
 /**
  * The stock and other hands never appear (RG5)

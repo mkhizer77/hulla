@@ -264,6 +264,43 @@ namespace Hulla.Presentation.Screens.Profile
             _tiles.Add(tile);
         }
 
+        /// <summary>The preset faces in a row (playtest, 1 Dec: players wanted to change their picture); the current one ringed.</summary>
+        private VisualElement AvatarPicker()
+        {
+            var row = new VisualElement { name = "avatar-picker" };
+            row.AddToClassList("avatar-picker");
+            var current = _model.Avatar ?? FallbackAvatar;
+            foreach (var id in AvatarArt.Ids)
+            {
+                var avatar = id;
+                var tile = new Button { name = "avatar-" + id, text = "" };
+                tile.AddToClassList("avatar-picker__tile");
+                tile.EnableInClassList("avatar-picker__tile--on", id == current);
+                var face = new VisualElement { pickingMode = PickingMode.Ignore };
+                face.AddToClassList("seat__avatar");
+                face.AddToClassList("avatar-picker__face");
+                var initial = new Label { pickingMode = PickingMode.Ignore };
+                face.Add(initial);
+                AvatarArt.Apply(face, initial, id, "");
+                tile.Add(face);
+                tile.clicked += () =>
+                {
+                    foreach (var other in row.Children())
+                    {
+                        other.EnableInClassList("avatar-picker__tile--on", other == tile);
+                    }
+
+                    PickAvatar?.Invoke(avatar);
+                };
+                row.Add(tile);
+            }
+
+            return row;
+        }
+
+        /// <summary>Saves the picked face; set by the flow, which owns the save.</summary>
+        public System.Action<string>? PickAvatar { get; set; }
+
         /// <summary>The edit sheet (design: Edit profile): the fields move into the sheet and back when it closes.</summary>
         private void OpenEdit()
         {
@@ -276,6 +313,8 @@ namespace Hulla.Presentation.Screens.Profile
                 _fields.Add(_status);
             });
             panel.AddToClassList("edit-profile");
+            panel.Add(Sheet.Line(UiText.ChoosePicture, "edit-profile__rule"));
+            panel.Add(AvatarPicker());
             panel.Add(_name);
             panel.Add(_handle);
             panel.Add(Sheet.Line(UiText.HandleRule, "edit-profile__rule"));

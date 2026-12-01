@@ -333,6 +333,8 @@ namespace Hulla.Screens.Tests
                 view.UseFairness(_ => { });
                 view.UseChangeRules(() => { });
                 view.SetFriendActions(_ => true, _ => { });
+                // The still frame: the entrance would catch the podium mid-flight.
+                view.ApplySettings(false, true, false, false, null);
                 gateway.Deliver(MessageTypes.TableState, 5, Fakes.InRound(5));
                 var stats = new List<SeatStats>();
                 for (var i = 0; i < 4; i++)
@@ -343,6 +345,19 @@ namespace Hulla.Screens.Tests
                 gateway.Deliver(MessageTypes.RoundEnd, 6, new RoundEnd { RoundId = "r", BhabhiSeat = 2, EscapeOrder = new List<long> { 3, 0, 1 }, Points = new List<long>(), Stats = stats, Fairness = new Fairness { Seed = "s", Commitment = "c", DeckOrder = new List<string>() } });
                 view.ShowReward("+120 XP · +40 coins");
                 view.OfferBigThulla("r");
+            });
+        }
+
+        [UnityTest, Explicit]
+        public IEnumerator RungResult([ValueSource(nameof(Skins))] TableSkin skin)
+        {
+            var (gateway, client) = RungScreens.NewClient();
+            yield return Snap("rung-result", skin, Catalog.Table, r =>
+            {
+                var view = new Hulla.Games.Rung.RungTableView(r, client, new Fakes.Chat(), () => 1000, () => { }, null, true);
+                RungScreens.DeliverResult(gateway);
+                view.ShowReward("+80 XP · +30 coins");
+                view.ShowLevel(4, 0.6f);
             });
         }
 

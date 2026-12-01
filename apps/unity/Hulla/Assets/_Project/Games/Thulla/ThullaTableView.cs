@@ -171,7 +171,7 @@ namespace Hulla.Games.Thulla
             _burst.AddToClassList("stamp-burst");
             _burst.style.display = DisplayStyle.None;
             _toast.parent.Insert(_toast.parent.IndexOf(_toast), _burst);
-            _results = new ThullaResults(root.Q<VisualElement>("results"), NameOf, AvatarOf, VoteAgain);
+            _results = new ThullaResults(root.Q<VisualElement>("results"), NameOf, AvatarOf, VoteAgain) { ReduceMotion = reduceMotion };
             _results.WhoLeft = () => new List<string>(_leftThisRound.Values);
             _results.Leave = leave;
             _statusText = root.Q<Label>("status-text");
@@ -688,6 +688,7 @@ namespace Hulla.Games.Thulla
             _pile.ReduceMotion = reduceMotion;
             _haptics = haptics;
             TurnPointer.Still = reduceMotion;
+            _results.ReduceMotion = reduceMotion;
             _hideRecapForGood = hideRecapForGood;
         }
 
