@@ -568,7 +568,9 @@ namespace Hulla.Screens.Tests
                 Assert.IsNotNull(hand, "the table has a hand");
                 foreach (var row in hand.Query<VisualElement>(className: "hand__row").ToList())
                 {
+                    // Playable cards are drawn in front (out of hierarchy order); read the fan by position.
                     var cards = row.Query<VisualElement>(className: "card").ToList();
+                    cards.Sort((a, b) => a.layout.x.CompareTo(b.layout.x));
                     for (var i = 0; i < cards.Count; i++)
                     {
                         var box = cards[i].layout;
@@ -684,7 +686,7 @@ namespace Hulla.Screens.Tests
             var note = screen.Q<Label>("rung-one-more");
             Assert.AreEqual(RungText.OneMore, note.text);
             Assert.AreEqual(DisplayStyle.Flex, note.style.display.value);
-            Assert.IsTrue(note.parent == screen.Q("rung-bar"), "under the board, below the pile and the score");
+            Assert.IsTrue(note.parent == screen.Q("rung-pile-spot"), "a message pill over the pile in the felt, not on the trick");
             Assert.AreEqual("", screen.Q<Label>("pile-note").text, "nothing printed over the trick");
             view.Dispose();
         }
@@ -931,7 +933,7 @@ namespace Hulla.Screens.Tests
                         Hulla.Presentation.Theme.AmbientLayer.Decorate(face, Hulla.Application.Settings.TableSkin.Basant, false);
                     }
 
-                    _ = new LobbyView(screen, client, () => 0, () => { }, _ => true, _ => Fakes.Done(Hulla.Domain.Result<bool>.Ok(true)), () => RungText.Summary(Preset.Rung), () => { }) { RungOffered = true };
+                    _ = new LobbyView(screen, client, () => 0, () => { }, _ => true, _ => Fakes.Done(Hulla.Domain.Result<bool>.Ok(true)), () => RungText.Summary(Preset.Rung), () => { }) { RungOffered = true, Rules = () => RungRulesEditor.LobbyRules(client.Model) };
                     gateway.Deliver(MessageTypes.TableState, 3, Table(GameId.Rung, null, 3, bots: 1, empty: empty));
                 });
                 var awaiter = task.GetAwaiter();

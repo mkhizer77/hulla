@@ -3273,6 +3273,11 @@
    "smart": false
   },
   {
+   "key": "rung.choose_hint",
+   "text": "[Pîçk trûmps fröm ýöûr fîrst fîvé çårds · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "rung.choosing",
    "text": "[{0} îs çhöösîñg thé rûñg · · · ·]",
    "smart": true
@@ -5223,6 +5228,26 @@
    "smart": false
   },
   {
+   "key": "ui.last_card_chip",
+   "text": "[Låst çård: {0} · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.last_card_draw",
+   "text": "[dråw ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.last_card_next",
+   "text": "[fröm ñéxt · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.last_card_out",
+   "text": "[öût ·]",
+   "smart": false
+  },
+  {
    "key": "ui.last_trick",
    "text": "[Låst trîçk · ·]",
    "smart": false
@@ -5336,6 +5361,11 @@
    "key": "ui.locked",
    "text": "[Löçkéd ·]",
    "smart": false
+  },
+  {
+   "key": "ui.loser_chip",
+   "text": "[Lösér: {0} · ·]",
+   "smart": true
   },
   {
    "key": "ui.loser_is",
@@ -5475,6 +5505,11 @@
   {
    "key": "ui.no_friends_yet",
    "text": "[Ñö frîéñds ýét. Shåré ýöûr çödé ör ådd théîrs. · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.no_hand_taking_chip",
+   "text": "[Ñö håñd-tåkîñg · · ·]",
    "smart": false
   },
   {
@@ -6116,6 +6151,16 @@
    "key": "ui.room_code",
    "text": "[Rööm çödé · ·]",
    "smart": false
+  },
+  {
+   "key": "ui.room_rules",
+   "text": "[Rööm rûlés · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.room_rules_preset",
+   "text": "[Rööm rûlés · {0} · · ·]",
+   "smart": true
   },
   {
    "key": "ui.room_rung",

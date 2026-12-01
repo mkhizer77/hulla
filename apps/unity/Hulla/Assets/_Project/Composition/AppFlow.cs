@@ -2328,6 +2328,7 @@ namespace Hulla.Composition
             {
                 _lobbyView = new LobbyView(_shell.Show(_shell.Catalog.Lobby), client, () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Leave, code => ShareCode(code, client.Model.IsRung), text => _app.TableChat.SendAsync(text, _app.Lifetime), () => client.Model.IsRung ? Hulla.Games.Rung.RungRulesEditor.Summary(client.Model) : ThullaRulesEditor.Summary(client.Model, _app.Presets), () => OpenRulesEditor(client), () => OpenRules(null));
                 _lobbyView.RungOffered = _app.RemoteConfig.Rung || client.Model.IsRung;
+                _lobbyView.Rules = () => client.Model.IsRung ? Hulla.Games.Rung.RungRulesEditor.LobbyRules(client.Model) : ThullaRulesEditor.LobbyRules(client.Model, _app.Presets);
                 _lobbyView.IsMuted = _app.Mutes.IsMuted;
                 _lobbyView.OwnsEmotePack = OwnsEmotePack;
                 LoadEmotePacks();

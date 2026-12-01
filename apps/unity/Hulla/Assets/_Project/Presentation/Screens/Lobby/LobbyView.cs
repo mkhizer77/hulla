@@ -100,6 +100,7 @@ namespace Hulla.Presentation.Screens.Lobby
             _editRules.text = "";
             _editRules.tooltip = UiText.EditRules;
             _editRules.clicked += () => _openEditor?.Invoke();
+            BuildLower(root.Q<VisualElement>("stage"));
 
             _chatSheet = root.Q<VisualElement>("chat-sheet");
             _chatSheet.style.display = DisplayStyle.None;
@@ -701,11 +702,9 @@ namespace Hulla.Presentation.Screens.Lobby
         private void BuildGameRow(VisualElement? stage)
         {
             _stage = stage;
-            _games.style.position = Position.Absolute;
-            _games.style.left = 40;
-            _games.style.top = 1458;
-            _games.style.width = 1000;
-            _games.style.height = 96;
+            _games.style.position = Position.Relative;
+            // The host's tools sit in the lower block, under the rules card (redesign, 1 Dec).
+            _games.AddToClassList("lobby__tools");
             _games.style.flexDirection = FlexDirection.Row;
             _games.style.justifyContent = Justify.Center;
             _games.style.alignItems = Align.Center;
@@ -723,7 +722,86 @@ namespace Hulla.Presentation.Screens.Lobby
             _switchGame.clicked += () => _client.SwitchGame();
             _addBot.text = UiText.AddBot;
             _addBot.clicked += () => _client.AddBot();
-            stage?.Add(_games);
+            ToolIcon(_addBot, Theme.ChunkyIconKind.Robot);
+            ToolIcon(_swap, Theme.ChunkyIconKind.Swap);
+        }
+
+        private static void ToolIcon(Button button, Theme.ChunkyIconKind kind)
+        {
+            var icon = new Theme.ChunkyIcon(kind);
+            icon.AddToClassList("lobby__tool-icon");
+            button.Add(icon);
+        }
+
+        private readonly VisualElement _rulesCard = new VisualElement { name = "rules-card" };
+        private readonly Label _rulesTitle = new Label { name = "rules-title" };
+        private readonly VisualElement _rulesChips = new VisualElement { name = "rules-chips" };
+        private string _chipsShown = "";
+
+        /// <summary>The rules card's contents from the room's settings; null shows the summary line.</summary>
+        public Func<LobbyRules?>? Rules { get; set; }
+
+        /// <summary>
+        /// The block under the rug (redesign, 1 Dec): one cream card with the room's rules as chips and the
+        /// host's pencil inside it, then the host's tools.
+        /// </summary>
+        private void BuildLower(VisualElement? stage)
+        {
+            var lower = new VisualElement { name = "lobby-lower", pickingMode = PickingMode.Ignore };
+            lower.AddToClassList("lobby__lower");
+            _rulesCard.AddToClassList("lobby__rules-card");
+            _rulesTitle.AddToClassList("lobby__rules-title");
+            _rulesCard.Add(_rulesTitle);
+            _rules.RemoveFromClassList("lobby__rules");
+            _rules.AddToClassList("lobby__rules-line");
+            _rulesCard.Add(_rules);
+            _rulesChips.AddToClassList("lobby__rules-chips");
+            _rulesCard.Add(_rulesChips);
+            _editRules.RemoveFromClassList("lobby__round");
+            _editRules.AddToClassList("lobby__rules-edit");
+            _rulesCard.Add(_editRules);
+            lower.Add(_rulesCard);
+            lower.Add(_games);
+            stage?.Add(lower);
+        }
+
+        private void RefreshRulesCard()
+        {
+            var rules = Rules?.Invoke();
+            _rulesTitle.text = rules?.Title ?? UiText.RoomRules;
+            _rules.text = rules == null ? _rulesSummary?.Invoke() ?? "" : rules.Line ?? "";
+            _rules.style.display = _rules.text.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            var key = "";
+            if (rules != null)
+            {
+                foreach (var chip in rules.Chips)
+                {
+                    key += chip.Icon + ":" + chip.Text + "|";
+                }
+            }
+
+            if (key != _chipsShown)
+            {
+                _chipsShown = key;
+                _rulesChips.Clear();
+                foreach (var chip in rules?.Chips ?? Array.Empty<RuleChip>())
+                {
+                    var pill = new VisualElement { pickingMode = PickingMode.Ignore };
+                    pill.AddToClassList("lobby__rule-chip");
+                    var icon = new Theme.ChunkyIcon(chip.Icon);
+                    icon.AddToClassList("lobby__rule-icon");
+                    pill.Add(icon);
+                    var words = new Label(chip.Text) { pickingMode = PickingMode.Ignore };
+                    words.AddToClassList("lobby__rule-text");
+                    pill.Add(words);
+                    _rulesChips.Add(pill);
+                }
+            }
+
+            _rulesChips.style.display = _rulesChips.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            // A rule set with its one line (Rung) is centred, the way a title card reads.
+            _rulesCard.EnableInClassList("lobby__rules-card--set", rules?.Line != null);
+            _rulesCard.style.display = _rules.text.Length == 0 && _rulesChips.childCount == 0 && rules == null ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         private void RefreshGameRow(TableModel model, int seated)
@@ -902,6 +980,12 @@ namespace Hulla.Presentation.Screens.Lobby
                 }
 
                 var (x, y) = LobbySeat.Centre(i, count);
+                // My own seat is tucked against the rug's bottom edge, its plate on the border.
+                if (i == 0)
+                {
+                    y += OwnSeatDrop;
+                }
+
                 slot.style.left = x - SeatSize / 2f;
                 slot.style.top = y - SeatSize / 2f;
                 var seat = SeatAt(i, model);
@@ -927,6 +1011,9 @@ namespace Hulla.Presentation.Screens.Lobby
             _firstRefresh = false;
             ShowSpeaking();
         }
+
+        /// <summary>How much lower than the ring my own seat sits, on the rug's bottom edge.</summary>
+        private const float OwnSeatDrop = 20f;
 
         /// <summary>Slot 0 is the player's own seat (or seat 0 while watching); the rest follow in table order.</summary>
         private static long SeatAt(int slot, TableModel model)
@@ -975,7 +1062,7 @@ namespace Hulla.Presentation.Screens.Lobby
             _startLabel.text = Upper(seated < need ? (model.IsRung ? UiText.NeedFour : Strings.Format(UiText.SeatedOfThree, seated)) : unready > 0 ? Strings.Format(UiText.WaitingReady, unready) : UiText.Start);
             RefreshGameRow(model, seated);
             _startLabel.EnableInClassList("lobby__play-label--small", !canStart);
-            _rules.text = _rulesSummary?.Invoke() ?? "";
+            RefreshRulesCard();
             _watchers.Clear();
             foreach (var watcher in model.Spectators)
             {
@@ -998,9 +1085,8 @@ namespace Hulla.Presentation.Screens.Lobby
 
             var edits = model.IsHost && model.IsPrivate && _openEditor != null && !model.Spectating;
             _editRules.style.display = edits ? DisplayStyle.Flex : DisplayStyle.None;
-            // The pencil sits inside the rules card, for the host only; the words make room for it.
-            _rules.EnableInClassList("lobby__rules--host", edits);
-            _rules.style.display = _rules.text.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            // The pencil sits inside the rules card's corner, for the host only.
+            _rulesCard.EnableInClassList("lobby__rules-card--host", edits);
             var changedBy = model.RulesChangedBy;
             string SeatName(long seat) => seat < model.Seats.Count ? model.Seats[(int)seat].DisplayName ?? "?" : "?";
             var switchedBy = model.GameChangedBy;

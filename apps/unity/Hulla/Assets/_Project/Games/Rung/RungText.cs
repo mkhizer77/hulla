@@ -6,6 +6,8 @@ namespace Hulla.Games.Rung
     public static class RungText
     {
         public static string Choose => Strings.Text("rung.choose");
+
+        public static string ChooseHint => Strings.Text("rung.choose_hint");
         public static string Choosing => Strings.Text("rung.choosing");
         public static string Redeal => Strings.Text("rung.redeal");
         public static string Redealt => Strings.Text("rung.redealt");

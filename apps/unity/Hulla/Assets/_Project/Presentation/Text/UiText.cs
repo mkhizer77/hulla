@@ -43,6 +43,22 @@ namespace Hulla.Presentation.Text
         /// <summary>The search's title once it failed.</summary>
         public static string CouldNotConnect => Strings.Text("ui.could_not_connect");
 
+        public static string RoomRules => Strings.Text("ui.room_rules");
+
+        public static string RoomRulesPreset => Strings.Text("ui.room_rules_preset");
+
+        public static string LastCardChip => Strings.Text("ui.last_card_chip");
+
+        public static string LastCardDraw => Strings.Text("ui.last_card_draw");
+
+        public static string LastCardNext => Strings.Text("ui.last_card_next");
+
+        public static string LastCardOut => Strings.Text("ui.last_card_out");
+
+        public static string LoserChip => Strings.Text("ui.loser_chip");
+
+        public static string NoHandTakingChip => Strings.Text("ui.no_hand_taking_chip");
+
         public static string DailyNextDay => Strings.Text("ui.daily_next_day");
 
         public static string PlusCoins => Strings.Text("ui.plus_coins");

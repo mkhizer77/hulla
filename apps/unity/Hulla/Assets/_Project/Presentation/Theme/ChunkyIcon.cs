@@ -9,6 +9,11 @@ namespace Hulla.Presentation.Theme
         Pencil,
         Book,
         DashedRing,
+        Clock,
+        Card,
+        Face,
+        Robot,
+        Swap,
     }
 
     /// <summary>
@@ -59,6 +64,22 @@ namespace Hulla.Presentation.Theme
                 case ChunkyIconKind.DashedRing:
                     DrawDashes(painter, rect.center, (Mathf.Min(rect.width, rect.height) / 2f) - (1.2f * unit), unit);
                     break;
+                case ChunkyIconKind.Clock:
+                    DrawClock(painter, P, unit);
+                    break;
+                case ChunkyIconKind.Card:
+                    Shape(painter, Paper, unit, P(5, 7), P(14, 4.5f), P(18, 18), P(9, 20.5f));
+                    Shape(painter, Paper, unit, P(8, 5), P(17, 3.5f), P(19.5f, 17.5f), P(10.5f, 19));
+                    break;
+                case ChunkyIconKind.Face:
+                    DrawFace(painter, P, unit);
+                    break;
+                case ChunkyIconKind.Robot:
+                    DrawRobot(painter, P, unit);
+                    break;
+                case ChunkyIconKind.Swap:
+                    DrawSwap(painter, P, unit);
+                    break;
                 default:
                     DrawBook(painter, P, unit);
                     break;
@@ -101,6 +122,106 @@ namespace Hulla.Presentation.Theme
             painter.MoveTo(A(0));
             painter.LineTo(A(2.2f) + side * 0.4f);
             painter.LineTo(A(2.2f) - side * 0.4f);
+            painter.ClosePath();
+            painter.Fill();
+        }
+
+        /// <summary>A round clock face at ten past, for turn timers.</summary>
+        private static void DrawClock(Painter2D painter, System.Func<float, float, Vector2> p, float unit)
+        {
+            painter.fillColor = Paper;
+            painter.BeginPath();
+            painter.Arc(p(12, 12), 9f * unit, 0f, 360f);
+            painter.Fill();
+            painter.strokeColor = Ink;
+            painter.lineWidth = 2.4f * unit;
+            painter.Stroke();
+            painter.BeginPath();
+            painter.MoveTo(p(12, 6.5f));
+            painter.LineTo(p(12, 12));
+            painter.LineTo(p(16, 14));
+            painter.Stroke();
+        }
+
+        /// <summary>A plain face for "who loses": round, two dots and a small frown.</summary>
+        private static void DrawFace(Painter2D painter, System.Func<float, float, Vector2> p, float unit)
+        {
+            painter.fillColor = Paper;
+            painter.BeginPath();
+            painter.Arc(p(12, 12), 9f * unit, 0f, 360f);
+            painter.Fill();
+            painter.strokeColor = Ink;
+            painter.lineWidth = 2.2f * unit;
+            painter.Stroke();
+            painter.fillColor = Ink;
+            foreach (var x in new[] { 8.8f, 15.2f })
+            {
+                painter.BeginPath();
+                painter.Arc(p(x, 10), 1.4f * unit, 0f, 360f);
+                painter.Fill();
+            }
+
+            painter.BeginPath();
+            painter.Arc(p(12, 19), 4.2f * unit, 235f, 305f);
+            painter.Stroke();
+        }
+
+        /// <summary>A small robot head for bots: a rounded box, two eyes and an aerial.</summary>
+        private static void DrawRobot(Painter2D painter, System.Func<float, float, Vector2> p, float unit)
+        {
+            painter.strokeColor = Ink;
+            painter.lineWidth = 2f * unit;
+            painter.BeginPath();
+            painter.MoveTo(p(12, 7));
+            painter.LineTo(p(12, 3.5f));
+            painter.Stroke();
+            painter.fillColor = Ink;
+            painter.BeginPath();
+            painter.Arc(p(12, 3), 1.6f * unit, 0f, 360f);
+            painter.Fill();
+            Shape(painter, Paper, unit, p(4, 7), p(20, 7), p(20, 19), p(4, 19));
+            Shape(painter, Paper, unit, p(1.5f, 11), p(4, 11), p(4, 15), p(1.5f, 15));
+            Shape(painter, Paper, unit, p(20, 11), p(22.5f, 11), p(22.5f, 15), p(20, 15));
+            painter.fillColor = new Color32(46, 150, 160, 255);
+            foreach (var x in new[] { 9f, 15f })
+            {
+                painter.BeginPath();
+                painter.Arc(p(x, 12), 2f * unit, 0f, 360f);
+                painter.Fill();
+            }
+
+            painter.strokeColor = Ink;
+            painter.lineWidth = 1.8f * unit;
+            painter.BeginPath();
+            painter.MoveTo(p(9, 16));
+            painter.LineTo(p(15, 16));
+            painter.Stroke();
+        }
+
+        /// <summary>Two arrows passing each other, for swapping partners.</summary>
+        private static void DrawSwap(Painter2D painter, System.Func<float, float, Vector2> p, float unit)
+        {
+            painter.strokeColor = Ink;
+            painter.lineWidth = 2.6f * unit;
+            painter.BeginPath();
+            painter.MoveTo(p(4, 8));
+            painter.LineTo(p(18, 8));
+            painter.Stroke();
+            painter.BeginPath();
+            painter.MoveTo(p(20, 16));
+            painter.LineTo(p(6, 16));
+            painter.Stroke();
+            painter.fillColor = Ink;
+            painter.BeginPath();
+            painter.MoveTo(p(21.5f, 8));
+            painter.LineTo(p(16, 3.5f));
+            painter.LineTo(p(16, 12.5f));
+            painter.ClosePath();
+            painter.Fill();
+            painter.BeginPath();
+            painter.MoveTo(p(2.5f, 16));
+            painter.LineTo(p(8, 11.5f));
+            painter.LineTo(p(8, 20.5f));
             painter.ClosePath();
             painter.Fill();
         }

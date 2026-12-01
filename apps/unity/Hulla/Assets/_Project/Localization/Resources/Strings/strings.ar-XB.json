@@ -3273,6 +3273,11 @@
    "smart": false
   },
   {
+   "key": "rung.choose_hint",
+   "text": "Pick trumps from your first five cards",
+   "smart": false
+  },
+  {
    "key": "rung.choosing",
    "text": "{0} is choosing the rung",
    "smart": true
@@ -5223,6 +5228,26 @@
    "smart": false
   },
   {
+   "key": "ui.last_card_chip",
+   "text": "Last card: {0}",
+   "smart": true
+  },
+  {
+   "key": "ui.last_card_draw",
+   "text": "draw",
+   "smart": false
+  },
+  {
+   "key": "ui.last_card_next",
+   "text": "from next",
+   "smart": false
+  },
+  {
+   "key": "ui.last_card_out",
+   "text": "out",
+   "smart": false
+  },
+  {
    "key": "ui.last_trick",
    "text": "Last trick",
    "smart": false
@@ -5336,6 +5361,11 @@
    "key": "ui.locked",
    "text": "Locked",
    "smart": false
+  },
+  {
+   "key": "ui.loser_chip",
+   "text": "Loser: {0}",
+   "smart": true
   },
   {
    "key": "ui.loser_is",
@@ -5475,6 +5505,11 @@
   {
    "key": "ui.no_friends_yet",
    "text": "No friends yet. Share your code or add theirs.",
+   "smart": false
+  },
+  {
+   "key": "ui.no_hand_taking_chip",
+   "text": "No hand-taking",
    "smart": false
   },
   {
@@ -6116,6 +6151,16 @@
    "key": "ui.room_code",
    "text": "Room code",
    "smart": false
+  },
+  {
+   "key": "ui.room_rules",
+   "text": "Room rules",
+   "smart": false
+  },
+  {
+   "key": "ui.room_rules_preset",
+   "text": "Room rules · {0}",
+   "smart": true
   },
   {
    "key": "ui.room_rung",

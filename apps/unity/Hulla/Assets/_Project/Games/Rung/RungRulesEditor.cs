@@ -66,6 +66,13 @@ namespace Hulla.Games.Rung
                 + " · " + Strings.Format(RungText.PointsN, TargetOf(selection));
         }
 
+        /// <summary>The lobby's rules card for Rung: the rule set's name and its one line (redesign, 1 Dec).</summary>
+        public static Presentation.Screens.Lobby.LobbyRules LobbyRules(TableModel model)
+        {
+            var preset = PresetOf(model.Selection);
+            return new Presentation.Screens.Lobby.LobbyRules(PresetName(preset), Strings.Text("preset." + PresetId(preset) + ".description"), Array.Empty<Presentation.Screens.Lobby.RuleChip>());
+        }
+
         internal RulesSelection Build() => new RulesSelection
         {
             GameId = GameId.Rung,

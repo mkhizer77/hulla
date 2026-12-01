@@ -282,6 +282,31 @@ namespace Hulla.Screens.Tests
             });
         }
 
+        /// <summary>The Thulla table at 3 to 6 seats, on my turn and waiting: the seat pods at every count.</summary>
+        [UnityTest, Explicit]
+        public IEnumerator TableAtEachCount()
+        {
+            foreach (var count in new[] { 3, 4, 5, 6 })
+            {
+                foreach (var mine in new[] { true, false })
+                {
+                    var gateway = new Fakes.Gateway();
+                    var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
+                    yield return Snap("table-" + count + (mine ? "-mine" : "-wait"), TableSkin.Basant, Catalog.Table, r =>
+                    {
+                        new ThullaTableView(r, client, new Fakes.Chat(), () => 5000, () => { });
+                        var state = Fakes.InRound(5, count);
+                        state.Round!.Seats[0].Hand = new List<string> { "AS", "KS", "9S", "QH", "8H", "2H", "JD", "9D", "5C", "3C", "TC" };
+                        state.Round.Seats[0].HandCount = 11;
+                        state.Round.Trick.Plays = new List<Play> { new Play { Seat = 1, Card = "6H" } };
+                        state.Round.TurnSeat = mine ? 0 : 2;
+                        gateway.Deliver(MessageTypes.TableState, 5, state);
+                        gateway.Deliver(MessageTypes.TurnStart, 5, new TurnStart { RoundId = "r", Seat = mine ? 0 : 2, Legal = mine ? new List<string> { "QH", "8H", "2H" } : new List<string>(), DeadlineTs = 15000 });
+                    });
+                }
+            }
+        }
+
         [UnityTest, Explicit]
         public IEnumerator TableOfSix([ValueSource(nameof(Skins))] TableSkin skin)
         {

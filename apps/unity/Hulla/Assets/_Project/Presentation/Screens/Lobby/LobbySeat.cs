@@ -114,14 +114,17 @@ namespace Hulla.Presentation.Screens.Lobby
             EnableInClassList("lobby__seat--me", me);
             AvatarArt.Apply(_avatar, _initial, avatar, name, photo);
             _name.text = me ? UiText.You : name;
-            // The Host tag says who hosts; a crown over the rug read as part of the table (UI audit, 1 Dec).
-            _crown.style.display = DisplayStyle.None;
+            // The host wears a small gold crown on the name plate's left corner; there is no Host tag,
+            // and my own seat carries only "You" (redesign, 1 Dec).
+            _crown.style.display = host ? DisplayStyle.Flex : DisplayStyle.None;
+            _crown.tooltip = host ? UiText.Host : "";
+            _crown.BringToFront();
             _tick.style.display = ready ? DisplayStyle.Flex : DisplayStyle.None;
-            _tag.style.display = DisplayStyle.Flex;
-            _tag.text = bot ? UiText.BotTag : host ? UiText.Host : partner ? UiText.Partner : ready ? UiText.Ready : UiText.NotReady;
-            _tag.EnableInClassList("lobby__tag--host", host);
-            _tag.EnableInClassList("lobby__tag--ready", !host && ready);
-            _tag.EnableInClassList("lobby__tag--waiting", !host && !ready);
+            _tag.style.display = me ? DisplayStyle.None : DisplayStyle.Flex;
+            _tag.text = bot ? UiText.BotTag : partner ? UiText.Partner : ready ? UiText.Ready : UiText.NotReady;
+            _tag.EnableInClassList("lobby__tag--host", false);
+            _tag.EnableInClassList("lobby__tag--ready", ready);
+            _tag.EnableInClassList("lobby__tag--waiting", !ready);
         }
 
         /// <summary>
@@ -130,7 +133,7 @@ namespace Hulla.Presentation.Screens.Lobby
         /// </summary>
         public static (float X, float Y) Centre(int index, int count)
         {
-            const float cx = 540f, cy = 876f, rx = 300f, ry = 272f;
+            const float cx = 540f, cy = 846f, rx = 300f, ry = 272f;
             var angle = (90f + 360f * index / Math.Max(1, count)) * Math.PI / 180.0;
             var cos = Math.Cos(angle);
             var sin = Math.Sin(angle);
