@@ -1934,11 +1934,7 @@
 }
 
 .text--125.skin--basant .lobby .lobby__note {
-    font-size: 35px;
-}
-
-.text--125.skin--basant .lobby .lobby__game-pick .segment__item {
-    font-size: 40px;
+    font-size: 45px;
 }
 
 .text--125.skin--basant .table .recap .turn {
@@ -3920,11 +3916,7 @@
 }
 
 .text--150.skin--basant .lobby .lobby__note {
-    font-size: 42px;
-}
-
-.text--150.skin--basant .lobby .lobby__game-pick .segment__item {
-    font-size: 40px;
+    font-size: 54px;
 }
 
 .text--150.skin--basant .table .recap .turn {
@@ -5906,11 +5898,7 @@
 }
 
 .text--200.skin--basant .lobby .lobby__note {
-    font-size: 56px;
-}
-
-.text--200.skin--basant .lobby .lobby__game-pick .segment__item {
-    font-size: 40px;
+    font-size: 60px;
 }
 
 .text--200.skin--basant .table .recap .turn {
