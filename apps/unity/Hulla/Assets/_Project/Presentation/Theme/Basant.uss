@@ -13707,6 +13707,8 @@
 
 .skin--basant .pass__body .pass__cell {
     width: 156px;
+}
+
 /* ==================== Audit, 1 Dec: the Rung table catches up with Thulla's ==================== */
 /* Every Rung seat wears its pair's colour, as on the scoreboard and in the lobby: the name plate is
    tinted and the face has a ring (my pair green, the other pair magenta). My own badge keeps its plate. */
