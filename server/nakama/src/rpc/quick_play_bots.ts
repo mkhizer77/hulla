@@ -9,6 +9,7 @@ import {
   Xoshiro128StarStar,
 } from "@hulla/shared-ts";
 
+import { rungQuickPreset } from "../content/presets";
 import { log } from "../infra/log";
 import { runtimeFrom, type ServerRuntime } from "../infra/nk";
 import { botsFor } from "../match/bots";
@@ -26,18 +27,21 @@ export interface QuickPlayBotsDeps {
 
 /**
  * Quick Play found nobody in time (owner decision, 29 Oct; Rung after 15 s, Rung design 6.5): a
- * public table with the game's default rules for the caller and up to three bots, which deals itself as soon as the player sits. The table is
+ * public table with the game's default rules (Rung: the rule set asked for) for the caller and up to three bots, which deals itself as soon as the player sits. The table is
  * not in the code registry, so nobody else can join it by code; the ticket carries its own code.
  */
 export function quickPlayBots(deps: QuickPlayBotsDeps, payload: string): TableCreateResponse {
   if (deps.userId === null) return { ok: false, error: ruleError(ErrorCodes.table.notAuthorised) };
   let seats = 4;
   let gameId: CreateTableParams["gameId"] = "thulla";
+  let preset: string | undefined;
   try {
     const parsed: unknown = payload === "" ? {} : JSON.parse(payload);
     const asked = (parsed as Record<string, unknown> | null)?.["seats"];
     if (typeof asked === "number" && Number.isInteger(asked)) seats = asked;
     if ((parsed as Record<string, unknown> | null)?.["gameId"] === "rung") gameId = "rung";
+    const named = (parsed as Record<string, unknown> | null)?.["preset"];
+    if (typeof named === "string") preset = named;
   } catch {
     return { ok: false, error: ruleError(ErrorCodes.table.invalidPayload, { reason: "json" }) };
   }
@@ -52,7 +56,8 @@ export function quickPlayBots(deps: QuickPlayBotsDeps, payload: string): TableCr
     code,
     gameId,
     mode: "public",
-    rules: { gameId, preset: gameId === "rung" ? "rung" : "standard" },
+    // Rung plays the rule set picked on its page (Rung design 4); Thulla the standard rules.
+    rules: { gameId, preset: gameId === "rung" ? rungQuickPreset([preset]) : "standard" },
     autoStart: { expected: bots + 1 },
     parties: [],
     bots,

@@ -788,13 +788,31 @@ namespace Hulla.Presentation.Screens.Lobby
             _gamePick.style.display = DisplayStyle.Flex;
         }
 
-        /// <summary>The host taps a game: the room moves to it unless it is already there.</summary>
+        /// <summary>The host taps a game: after one question the room moves to it, unless it is already there.</summary>
         private void Pick(bool rung)
         {
-            if (_client.Model.IsRung != rung)
+            if (_client.Model.IsRung == rung)
             {
-                _client.SwitchGame();
+                return;
             }
+
+            var game = rung ? UiText.GameRung : UiText.GameThulla;
+            var moved = false;
+            var panel = Navigation.Sheet.Confirm(_root, Strings.Format(UiText.SwitchRoomAsk, game), UiText.SwitchRoomLine, UiText.Cancel, Strings.Format(UiText.SwitchRoomTo, game), () =>
+            {
+                moved = true;
+                _client.SwitchGame();
+            }, "yes");
+            // A cancelled switch puts the segments back on the room's game.
+            panel.RegisterCallback<DetachFromPanelEvent>(_ => _root.schedule.Execute(() =>
+            {
+                if (!moved && _gamePick != null)
+                {
+                    _gamePick.RemoveFromHierarchy();
+                    _gamePick = null;
+                    ShowGamePick(true, _client.Model.IsRung);
+                }
+            }));
         }
 
         /// <summary>Bots a room may hold (server `match/bots.ts`).</summary>
@@ -810,10 +828,10 @@ namespace Hulla.Presentation.Screens.Lobby
             if (seat < model.Seats.Count && model.Seats[(int)seat].Occupied)
             {
                 var info = model.Seats[(int)seat];
-                // The host sends a bot home by tapping its seat.
+                // The host sends a bot home by tapping its seat, after one question.
                 if (info.Bot && model.IsHost && model.IsPrivate)
                 {
-                    _client.RemoveBot(seat);
+                    Navigation.Sheet.Confirm(_root, Strings.Format(UiText.RemoveBotAsk, info.DisplayName ?? ""), null, UiText.Cancel, UiText.RemoveBot, () => _client.RemoveBot(seat));
                 }
                 else if (model.IsHost && model.IsPrivate && seat != model.MySeat && info.PlayerId is string player)
                 {
@@ -1001,7 +1019,7 @@ namespace Hulla.Presentation.Screens.Lobby
             var host = model.HostSeat is long h && h < model.Seats.Count ? model.Seats[(int)h].DisplayName ?? "" : "";
             _status.text = model.LastErrorCode != null ? UiText.Error(model.LastErrorCode)
                 : model.Spectating ? UiText.WatchingLobby
-                : matchmade ? (seated < 3 ? UiText.Waiting : "")
+                : matchmade ? (seated < (model.IsRung ? 4 : 3) ? UiText.Waiting : "")
                 : model.IsHost && model.IsRung ? ""
                 : model.IsHost ? (ready ? UiText.LobbyHintHost : UiText.LobbyHintHostReady)
                 : Strings.Format(model.IsRung ? UiText.LobbyHintRung : UiText.LobbyHint, host);

@@ -4955,7 +4955,7 @@ return errors === 0;
 }
 
 const check_profile_get = validate35;
-const schema68 = {"type":"object","additionalProperties":false,"description":"Nothing for the caller's own profile; a userId or a handle for someone else's","properties":{"userId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},"handle":{"type":"string","pattern":"^[A-Za-z0-9_]{3,16}$"}}};
+const schema68 = {"type":"object","additionalProperties":false,"description":"Nothing for the caller's own profile; a userId, a handle or a friend code (from a referral link) for someone else's","properties":{"userId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},"handle":{"type":"string","pattern":"^[A-Za-z0-9_]{3,16}$"},"friendCode":{"type":"string","minLength":1,"maxLength":16}}};
 
 function validate35(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -4964,7 +4964,7 @@ if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "userId") || (key0 === "handle"))){
+if(!(((key0 === "userId") || (key0 === "handle")) || (key0 === "friendCode"))){
 validate35.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -5002,6 +5002,34 @@ var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
+}
+if(valid0){
+if(data.friendCode !== undefined){
+let data2 = data.friendCode;
+const _errs7 = errors;
+if(errors === _errs7){
+if(typeof data2 === "string"){
+if(data2.length > 16){
+validate35.errors = [{instancePath:instancePath+"/friendCode",schemaPath:"#/properties/friendCode/maxLength",keyword:"maxLength",params:{limit: 16}}];
+return false;
+}
+else {
+if(data2.length < 1){
+validate35.errors = [{instancePath:instancePath+"/friendCode",schemaPath:"#/properties/friendCode/minLength",keyword:"minLength",params:{limit: 1}}];
+return false;
+}
+}
+}
+else {
+validate35.errors = [{instancePath:instancePath+"/friendCode",schemaPath:"#/properties/friendCode/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs7 === errors;
+}
+else {
+var valid0 = true;
+}
 }
 }
 }

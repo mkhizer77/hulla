@@ -475,6 +475,17 @@ namespace Hulla.Games.Rung
             felt.Add(_ask);
         }
 
+        private void AskMidBazi(string question, string act, Action go)
+        {
+            if (_client.Model.Rung.BaziFinished || _client.Model.Spectating)
+            {
+                go();
+                return;
+            }
+
+            Hulla.Presentation.Navigation.Sheet.Confirm(_root, question, UiText.MidBaziLine, UiText.Stay, act, go);
+        }
+
         private void BuildResult(VisualElement root, Action leave)
         {
             // The deal result (playtest, 1 Dec redesign): the table dims, the title, then the two pairs'
@@ -503,9 +514,10 @@ namespace Hulla.Games.Rung
             _resultLeave.AddToClassList("button--small");
             _again.clicked += VoteNext;
             _switch.text = Strings.Format(RungText.SwitchTo, UiText.GameThulla);
-            _switch.clicked += () => _client.ChangeGame(GameId.Thulla);
+            // In the middle of a bazi both end it for the table: one question first.
+            _switch.clicked += () => AskMidBazi(UiText.SwitchMidBaziAsk, _switch.text, () => _client.ChangeGame(GameId.Thulla));
             _resultLeave.text = UiText.Leave;
-            _resultLeave.clicked += leave;
+            _resultLeave.clicked += () => AskMidBazi(UiText.LeaveMidBaziAsk, UiText.Leave, leave);
             _resultStamp.AddToClassList("rung-result__stamp");
             _resultStamp.pickingMode = PickingMode.Ignore;
 

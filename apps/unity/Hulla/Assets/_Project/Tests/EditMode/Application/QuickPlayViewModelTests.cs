@@ -54,6 +54,22 @@ namespace Hulla.Application.Tests
                 return done.Awaitable;
             }
 
+            public readonly List<string> RungPresets = new List<string>();
+
+            public readonly List<string?> BotPresets = new List<string?>();
+
+            public Awaitable<Result<bool>> SearchRungAsync(string preset, CancellationToken cancellation)
+            {
+                RungPresets.Add(preset);
+                return SearchRungAsync(cancellation);
+            }
+
+            public Awaitable<Result<TableTicket>> BotTableAsync(int seats, string gameId, string? preset, CancellationToken cancellation)
+            {
+                BotPresets.Add(preset);
+                return BotTableAsync(seats, gameId, cancellation);
+            }
+
             public Awaitable<Result<TableTicket>> BotTableAsync(int seats, string gameId, CancellationToken cancellation)
             {
                 BotGames.Add(gameId);
@@ -144,6 +160,17 @@ namespace Hulla.Application.Tests
             CollectionAssert.AreEqual(new[] { "rung" }, _matchmaker.BotGames);
             Assert.IsTrue(_model.WithBots);
             Assert.IsNotNull(found);
+        }
+
+        [Test]
+        public void ARungSearchAndItsBotsPlayTheRuleSetPickedOnRungsPage()
+        {
+            _ = _model.StartRungAsync("hokm", default);
+            CollectionAssert.AreEqual(new[] { "hokm" }, _matchmaker.RungPresets);
+            _model.Tick(QuickPlayViewModel.RungBotsAtSeconds);
+            CollectionAssert.AreEqual(new string?[] { "hokm" }, _matchmaker.BotPresets);
+            _ = _model.RetryAsync(default);
+            CollectionAssert.AreEqual(new[] { "hokm", "hokm" }, _matchmaker.RungPresets, "a retry keeps the rule set");
         }
 
         [Test]

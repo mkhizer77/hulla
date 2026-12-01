@@ -17,7 +17,13 @@ namespace Hulla.Infrastructure.Nakama
             _connection = connection;
         }
 
-        public async Awaitable<Result<AgeLimits>> SetAsync(int birthYear, CancellationToken cancellation)
+        public Awaitable<Result<AgeLimits>> SetAsync(int birthYear, CancellationToken cancellation) =>
+            SendAsync(new JObject { ["birthYear"] = birthYear }, cancellation);
+
+        public Awaitable<Result<AgeLimits>> SetAgeAsync(int age, CancellationToken cancellation) =>
+            SendAsync(new JObject { ["age"] = age }, cancellation);
+
+        private async Awaitable<Result<AgeLimits>> SendAsync(JObject input, CancellationToken cancellation)
         {
             var session = _connection.Session;
             if (session == null)
@@ -27,7 +33,6 @@ namespace Hulla.Infrastructure.Nakama
 
             try
             {
-                var input = new JObject { ["birthYear"] = birthYear };
                 var response = await _connection.Client.RpcAsync(session, "age_set", input.ToString(Newtonsoft.Json.Formatting.None), null, cancellation);
                 var body = JObject.Parse(response.Payload);
                 return (bool?)body["ok"] == true

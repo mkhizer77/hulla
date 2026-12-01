@@ -204,6 +204,22 @@ describe("profiles (GDD 10.1)", () => {
       profile: { userId: "u2", level: 12 },
     });
     expect(profileGet(d, JSON.stringify({ handle: "sara_k" }))).not.toHaveProperty("profile.level");
+    // A referral link names its sharer by friend code: the card is the one a stranger sees.
+    const sara = store.read("u2")!.friendCode;
+    const byCode = {
+      ...d,
+      userIdForFriendCode: (code: string) => (code === sara ? "u2" : null),
+    };
+    expect(profileGet(byCode, JSON.stringify({ friendCode: sara.toLowerCase() }))).toMatchObject({
+      ok: true,
+      profile: { userId: "u2", displayName: expect.any(String) as string },
+    });
+    expect(profileGet(byCode, JSON.stringify({ friendCode: "ZZZZZZZZ" }))).toMatchObject({
+      error: { code: "profile.not_found" },
+    });
+    expect(profileGet(byCode, JSON.stringify({ friendCode: "short" }))).toMatchObject({
+      error: { code: "profile.not_found" },
+    });
     expect(profileGet(deps(store, null), "")).toMatchObject({
       error: { code: "table.not_authorised" },
     });

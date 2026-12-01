@@ -783,6 +783,56 @@ namespace Hulla.Screens.Tests
         }
 
         [UnityTest]
+        public IEnumerator RemovingAFriendAsksFirst()
+        {
+            VisualElement root = null!;
+            var model = new FriendsViewModel(new Fakes.Social());
+            var removed = new List<string>();
+            FriendsView view = null!;
+            yield return Open(Catalog.Friends, r =>
+            {
+                root = r;
+                view = new FriendsView(r, model, () => { }, new FriendsView.Actions(_ => { }, _ => { }, removed.Add, _ => { }, _ => { }));
+                _ = model.RefreshAsync(default);
+            });
+            Assert.IsTrue(view.OpenPlayer("1"));
+            yield return null;
+            var tree = root.panel.visualTree;
+            var link = UQueryExtensions.Query<Button>(tree, className: "player-card__link").Where(b => b.text == UiText.RemoveFriend).First();
+            using (var submit = NavigationSubmitEvent.GetPooled())
+            {
+                submit.target = link;
+                link.SendEvent(submit);
+            }
+
+            yield return null;
+            Assert.IsEmpty(removed, "nothing removed before the answer");
+            Assert.IsNotNull(UQueryExtensions.Q(tree, className: "confirm-sheet"), "a question first");
+            var yes = UQueryExtensions.Query<Button>(tree, className: "sheet__answer--danger").First();
+            using (var submit = NavigationSubmitEvent.GetPooled())
+            {
+                submit.target = yes;
+                yes.SendEvent(submit);
+            }
+
+            CollectionAssert.AreEqual(new[] { "1" }, removed);
+        }
+
+        [UnityTest]
+        public IEnumerator SettingsSaveAsTheyChangeSoOnlyBackRemains()
+        {
+            VisualElement root = null!;
+            yield return Open(Catalog.Settings, r =>
+            {
+                root = r;
+                new SettingsView(r, new SettingsModel(new MemoryStore()), () => { });
+            });
+            Assert.AreEqual(DisplayStyle.None, root.Q<Button>("close").resolvedStyle.display, "no Done tick");
+            Assert.AreEqual(DisplayStyle.Flex, root.Q<Button>("back-left").resolvedStyle.display);
+            Assert.IsNull(root.Query<Button>(className: "settings__footer").ToList().FirstOrDefault(), "no Language row until a second language ships");
+        }
+
+        [UnityTest]
         public IEnumerator LeaderboardShowsRowsTheResetAndMyRank()
         {
             VisualElement root = null!;

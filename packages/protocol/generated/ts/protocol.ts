@@ -444,7 +444,7 @@ export interface ProfilePrivacy1 {
   visibility: "everyone" | "friends";
 }
 /**
- * Nothing for the caller's own profile; a userId or a handle for someone else's
+ * Nothing for the caller's own profile; a userId, a handle or a friend code (from a referral link) for someone else's
  */
 export interface ProfileGet {
   /**
@@ -452,6 +452,7 @@ export interface ProfileGet {
    */
   userId?: string;
   handle?: string;
+  friendCode?: string;
 }
 /**
  * Sets the caller's photo: a square JPEG of at most 512 px a side and 48 KB, base64 encoded (OQ-074)
