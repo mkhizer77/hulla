@@ -18,7 +18,7 @@ Hulla is a card game app for playing with friends. This policy says what we coll
 | What | Why | Legal basis (UK and EU) |
 |---|---|---|
 | **Account:** a random id made on your phone, your display name, handle, bio, picture, frame and title, your friend code, and your game stats | To give you an account and show you to other players | Contract |
-| **Birth year**, which you give once when you start | To keep under-13s out, and to apply the limits for younger players (no voice or free text with strangers under 16, no personalised ads under 18) | Legal obligation |
+| **Your age**, which you give once when you start, with the day you gave it and an approximate birth year | To keep under-13s out, and to apply the limits for younger players (no voice or free text with strangers under 16, no personalised ads under 18) | Legal obligation |
 | **Friends:** your friends, favourites, recent players, mutes and blocks | Social features you ask for | Contract |
 | **Online status:** whether you're online, at a table or away, and when you were last seen (you can hide it) | To show your friends when you can play | Contract |
 | **Sign-in links**, if you choose them: the id that Google, Facebook or Apple gives us for you | So you can sign in on another phone | Contract |
@@ -76,7 +76,7 @@ Our servers are in Germany, in the European Union. Some services above process d
 
 ## Children
 
-Hulla is for players 13 and over. When you start, we ask your birth year. If you're under 13 you can't play. If you're under 18, you get no personalised ads; under 16, you can't use voice or free text with players who aren't your friends. If you believe a child under 13 is using Hulla, tell us at hulla.games1@gmail.com and we'll delete the account.
+Hulla is for players 13 and over. When you start, we ask your age and keep it with the day you gave it. If you're under 13 you can't play. If you're under 18, you get no personalised ads; under 16, you can't use voice or free text with players who aren't your friends. If you believe a child under 13 is using Hulla, tell us at hulla.games1@gmail.com and we'll delete the account.
 
 ## Your rights
 

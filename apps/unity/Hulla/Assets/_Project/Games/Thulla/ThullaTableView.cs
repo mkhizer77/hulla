@@ -53,9 +53,6 @@ namespace Hulla.Games.Thulla
         private readonly Label _statusSecs;
         private readonly VisualElement _status;
         private Action<Fairness>? _explainFairness;
-        private readonly Dictionary<string, int> _bhabhiTally = new Dictionary<string, int>();
-        private readonly HashSet<string> _talliedRounds = new HashSet<string>();
-        private int _roundsPlayed;
         private readonly PileView _pile;
         private readonly DiscardView _discard;
         private readonly Label _pileNote;
@@ -728,7 +725,8 @@ namespace Hulla.Games.Thulla
         private void OpenScore()
         {
             var model = _client.Model;
-            var rounds = _roundsPlayed;
+            // The tally lives on the table's model, so it lasts through the lobby and a rejoin.
+            var rounds = model.ThullaRoundsPlayed;
             var panel = Hulla.Presentation.Navigation.Sheet.Open(_root, Strings.Format(UiText.ScoreTitle, Math.Max(1, rounds + (model.InRound ? 1 : 0))));
             panel.AddToClassList("score-sheet");
             // A header band, then one plate per player with the face, the name and Bhabhi · cards (concept: Score).
@@ -746,7 +744,7 @@ namespace Hulla.Games.Thulla
                     continue;
                 }
 
-                _bhabhiTally.TryGetValue(seat.PlayerId, out var count);
+                var count = model.BhabhiCount(seat.PlayerId);
                 rows.Add((seat.Seat == model.MySeat ? UiText.You : seat.DisplayName ?? "?", count, model.HandCount((int)seat.Seat), seat.Avatar, seat.Seat == model.MySeat));
             }
 
@@ -773,23 +771,6 @@ namespace Hulla.Games.Thulla
             if (rounds > 0)
             {
                 panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Get("ui.score_rounds", rounds), "score__foot"));
-            }
-        }
-
-        private void TallyRound()
-        {
-            var result = _client.Model.LastResult;
-            if (result == null || !_talliedRounds.Add(result.RoundId))
-            {
-                return;
-            }
-
-            _roundsPlayed++;
-            var seat = result.BhabhiSeat;
-            if (seat is long bhabhi && bhabhi < _client.Model.Seats.Count && _client.Model.Seats[(int)bhabhi].PlayerId is string id)
-            {
-                _bhabhiTally.TryGetValue(id, out var count);
-                _bhabhiTally[id] = count + 1;
             }
         }
 
@@ -1062,7 +1043,6 @@ namespace Hulla.Games.Thulla
             _watchIcon.style.display = showEye ? DisplayStyle.Flex : DisplayStyle.None;
             _watchCount.style.display = showEye ? DisplayStyle.Flex : DisplayStyle.None;
             _watchCount.text = Strings.Format("{0}", watchers);
-            TallyRound();
         }
 
         private void RefreshOpponents()

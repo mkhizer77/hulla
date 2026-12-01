@@ -30,6 +30,17 @@ namespace Hulla.Application.Voice
         /// <summary>Asks for the microphone just in time (GDD 11.4); true when it may be used.</summary>
         Awaitable<bool> AskMicrophoneAsync();
 
+        /// <summary>
+        /// The phone will not ask for the microphone again (Android's "Don't ask again"): only the app's
+        /// own settings page can allow it now (docs/design/voice-ux.md, 10).
+        /// </summary>
+        bool MicrophoneBlocked => false;
+
+        /// <summary>Opens the phone's settings page for this app, where the microphone can be allowed.</summary>
+        void OpenMicrophoneSettings()
+        {
+        }
+
         /// <param name="publish">A seat may speak; a spectator only listens.</param>
         Awaitable<Result<bool>> JoinAsync(VoiceTicket ticket, bool publish, CancellationToken cancellation);
 

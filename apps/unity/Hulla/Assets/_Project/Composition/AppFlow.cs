@@ -259,6 +259,12 @@ namespace Hulla.Composition
             var text = Strings.Format(rungInvite ? UiText.InviteReceivedRung : UiText.InviteReceived, from, code);
             if (_screen == Screen.Table || _screen == Screen.Lobby)
             {
+                // Kept, and offered again once the player is back on Home (not an invite to this very room).
+                if (code != _app.Session?.Table?.Client.Model.Code)
+                {
+                    _heldInvite = (from, code);
+                }
+
                 _shell.SetBanner(text);
                 await Awaitable.WaitForSecondsAsync(5f);
                 if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
@@ -270,6 +276,31 @@ namespace Hulla.Composition
             }
 
             _shell.ShowDialog(text, UiText.JoinTable, UiText.NotNow, () => AcceptInvite(code), () => { });
+        }
+
+        /// <summary>The last invite that arrived while the player was seated: who sent it (null for a link) and the room.</summary>
+        private (string? From, string Code)? _heldInvite;
+
+        /// <summary>Back on Home after a table: the invite kept meanwhile, in the pill at the top; a tap joins.</summary>
+        private async void OfferHeldInvite()
+        {
+            if (_heldInvite is not { } held || _screen != Screen.Home)
+            {
+                return;
+            }
+
+            _heldInvite = null;
+            var text = held.From != null ? Strings.Format(UiText.HeldInvite, held.From, held.Code) : Strings.Format(UiText.HeldInviteLink, held.Code);
+            _shell.SetBanner(text, BannerTone.Normal, () =>
+            {
+                _shell.SetBanner(null);
+                AcceptInvite(held.Code);
+            });
+            await Awaitable.WaitForSecondsAsync(10f);
+            if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
+            {
+                _shell.SetBanner(null);
+            }
         }
 
         /// <summary>Joins the friend's table; a search still running is cancelled first, so it can't pull the player out again.</summary>
@@ -293,6 +324,11 @@ namespace Hulla.Composition
             if (_screen == Screen.Table || _screen == Screen.Lobby)
             {
                 var text = Strings.Format(UiText.InviteLinkWhileSeated, code);
+                if (code != _app.Session?.Table?.Client.Model.Code)
+                {
+                    _heldInvite = (null, code);
+                }
+
                 _shell.SetBanner(text);
                 await Awaitable.WaitForSecondsAsync(5f);
                 if (UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text == text)
@@ -329,7 +365,46 @@ namespace Hulla.Composition
                 return;
             }
 
-            _shell.ShowDialog(Strings.Format(UiText.ReferralAsk, friendCode), UiText.AddFriend, UiText.NotNow, () => AddReferrer(friendCode), () => { });
+            AskReferral(friendCode);
+        }
+
+        /// <summary>"Add Sara as a friend?": the sharer's name when the server can say it, else their code.</summary>
+        private async void AskReferral(string friendCode)
+        {
+            var who = await ReferrerNameAsync(friendCode) ?? friendCode;
+            if (_screen == Screen.Table || _screen == Screen.Lobby)
+            {
+                return;
+            }
+
+            _shell.ShowDialog(Strings.Format(UiText.ReferralAsk, who), UiText.AddFriend, UiText.NotNow,
+                () =>
+                {
+                    AddReferrer(friendCode);
+                    FirstStepsOnHome();
+                },
+                () => FirstStepsOnHome());
+        }
+
+        /// <summary>The sharer's name for the referral question (signing in for it); null when it can't be read.</summary>
+        private async Awaitable<string?> ReferrerNameAsync(string friendCode)
+        {
+            try
+            {
+                var signedIn = await _app.Home.SignInAsync(_app.Home.LastName, _app.Lifetime);
+                if (!signedIn.IsOk)
+                {
+                    _app.Home.ClearError();
+                    return null;
+                }
+
+                var profile = await _app.Social.ProfileByFriendCodeAsync(friendCode, _app.Lifetime);
+                return profile.IsOk && !string.IsNullOrWhiteSpace(profile.Value.DisplayName) ? profile.Value.DisplayName : null;
+            }
+            catch (OperationCanceledException)
+            {
+                return null;
+            }
         }
 
         private async void AddReferrer(string friendCode)
@@ -367,7 +442,8 @@ namespace Hulla.Composition
         private void ShowErrorHere(string code)
         {
             _app.Analytics.Track(AnalyticsEvents.ErrorShown(code, _lastScreen));
-            if (_view is HomeView)
+            // Home's status line sits under a game's page: there the pill says it.
+            if (_view is HomeView { Page: null })
             {
                 _app.Home.ShowError(code);
                 return;
@@ -430,7 +506,7 @@ namespace Hulla.Composition
                 _app.Settings.BirthYear = given;
             }
 
-            if (_app.Settings.BirthYear == null && !await AskAgeAsync())
+            if (_app.Settings.BirthYear == null && _app.Settings.AgeGiven == null && !await AskAgeAsync())
             {
                 ShowAgeBlocked();
                 return;
@@ -479,24 +555,42 @@ namespace Hulla.Composition
             }
 
             ShowHome();
-            // A player who came in on a link goes to the table or the friend request first; the tutorial
-            // and the consent question wait for the next launch.
-            if (!invited && PlayerPrefs.GetInt(Hulla.Infrastructure.Settings.DeviceProfile.Key(TutorialSeenPrefKey), 0) == 0 && !returning)
+            // A new player picks a name first, even one who came in on a link (the join waits for it).
+            // Then the consent question and "Do you know Bhabhi?", each until answered; a player who came
+            // in on a link gets them on their first return to Home instead (FirstLaunch has the order).
+            if (!returning)
             {
-                // Sign in behind the welcome questions, so the server's switches (Rung among them) are
-                // in before the player reaches Home; until then Rung read "Coming soon" (playtest, 30 Nov).
                 AskName(() =>
                 {
-                    SignInQuietly();
-                    AskBhabhi();
+                    if (invited)
+                    {
+                        _firstStepsOnHome = true;
+                    }
+                    else
+                    {
+                        // Sign in behind the welcome questions, so the server's switches (Rung among them)
+                        // are in before the player reaches Home (playtest, 30 Nov).
+                        SignInQuietly();
+                        FirstSteps();
+                    }
+
+                    _app.Links.Ready();
                 });
             }
-            else if (!invited && _app.Settings.AnalyticsConsent == null)
+            else
             {
-                AskConsent();
+                if (invited)
+                {
+                    _firstStepsOnHome = true;
+                }
+                else
+                {
+                    FirstSteps();
+                }
+
+                _app.Links.Ready();
             }
 
-            _app.Links.Ready();
             _app.PushDevice.Opened += OpenFromPush;
             OpenFromPush();
         }
@@ -541,6 +635,7 @@ namespace Hulla.Composition
             home.RungLive = _app.RemoteConfig.Rung;
             Hulla.Presentation.Navigation.GamePick.Enabled = _app.RemoteConfig.Rung;
             home.PlayRung = OnQuickPlayRung;
+            home.RetryRung = RetryRemoteConfig;
             home.CreateRung = OnCreateRung;
             home.OpenRulebook = game => OpenRules(null, game);
             home.MyNumbers = GameNumbers;
@@ -549,7 +644,7 @@ namespace Hulla.Composition
             {
                 if (game == HomeView.Rung)
                 {
-                    StartRungTutorial();
+                    StartRungTutorial(false);
                 }
                 else
                 {
@@ -558,6 +653,7 @@ namespace Hulla.Composition
             };
             home.PageChanged += open =>
             {
+                _returnPage = open ? home.Page : null;
                 if (open)
                 {
                     _shell.HideNav();
@@ -588,7 +684,22 @@ namespace Hulla.Composition
 
             home.SetAvatar(_app.Profile.Card?.Avatar ?? (_app.Sessions.Current != null ? Hulla.Presentation.TableKit.AvatarArt.ForAccount(_app.Sessions.Current.UserId) : null));
             RefreshHomeAvatar(home);
+            // Back from a table, a search or a tutorial started on a game's page: that page again.
+            if (_returnPage != null && (_returnPage != HomeView.Rung || _app.RemoteConfig.Rung))
+            {
+                home.OpenPage(_returnPage);
+            }
+
+            if (!FirstStepsOnHome())
+            {
+                RungTutorialOnHome();
+            }
+
+            OfferHeldInvite();
         }
+
+        /// <summary>The game page Home last left from (Play now, Create Room, How to play); null from Home itself.</summary>
+        private string? _returnPage;
 
         /// <summary>The player's own avatar: the profile's choice, else the account's starting one.</summary>
         private string? MyAvatar() =>
@@ -604,6 +715,11 @@ namespace Hulla.Composition
 
             _profileStale = false;
             await _app.Profile.RefreshAsync(_app.Lifetime);
+            if (_view == home)
+            {
+                home.RefreshNumbers();
+            }
+
             if (_view == home && _app.Profile.Card?.Avatar is string avatar)
             {
                 home.SetAvatar(avatar);
@@ -626,32 +742,91 @@ namespace Hulla.Composition
             }
         }
 
-        /// <summary>Invite to mine (design: Friends, player sheet): open a room, then invite the friend into it.</summary>
+        /// <summary>
+        /// Invite to mine (design: Friends, player sheet): open a room for the game the player is on, then
+        /// invite the friend into it; an offline friend gets the invite as a notification. The pill at the
+        /// top says whether it went.
+        /// </summary>
         private async void InviteToRoom(string name, string? server, string userId)
         {
             ApplyServer(server);
-            var ticket = await _app.Home.CreateAsync(name, _app.Lifetime);
+            var game = CurrentGame();
+            var ticket = game == HomeView.Rung ? await _app.Home.CreateAsync(name, HomeView.Rung, _app.Lifetime) : await _app.Home.CreateAsync(name, _app.Lifetime);
             _joinVia = "create";
             await EnterAsync(ticket);
-            if (ticket.IsOk)
+            if (!ticket.IsOk)
             {
-                _app.Analytics.Track(AnalyticsEvents.TableCreate("private"));
-                await InviteAsync(userId);
+                return;
             }
+
+            _app.Analytics.Track(AnalyticsEvents.TableCreate("private"));
+            var friend = FriendNamed(userId);
+            var problem = await InviteAsync(userId);
+            var who = friend?.Name ?? "";
+            ShowBriefly(
+                problem != null ? Strings.Format(UiText.InviteNotSentNotice, who, UiText.InviteProblem(problem))
+                    : friend?.Online == false ? Strings.Format(UiText.InviteSentOffline, who)
+                    : Strings.Format(UiText.InviteSentNotice, who),
+                tone: problem == null ? BannerTone.Good : BannerTone.Error);
         }
 
-        /// <summary>The player's own numbers for a game's page; null before their first game of it.</summary>
+        private Hulla.Application.Social.FriendEntry? FriendNamed(string userId)
+        {
+            foreach (var friend in _app.Friends.Friends)
+            {
+                if (friend.UserId == userId)
+                {
+                    return friend;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>The last game the player played a round of, kept on the device.</summary>
+        private const string LastGameKey = "hulla.last_game";
+
+        /// <summary>
+        /// The game a room or a search from outside a game's page is for: the page open on Home, else the
+        /// Trophies filter on its screens, else the game last played; Thulla while Rung is off.
+        /// </summary>
+        private string CurrentGame()
+        {
+            string? game = (_view as HomeView)?.Page;
+            if (game == null && (_view is MissionsView || _view is LeaderboardView || _view is Hulla.Presentation.Screens.Achievements.AchievementsView)
+                && Hulla.Presentation.Navigation.GamePick.Enabled && Hulla.Presentation.Navigation.GamePick.Chosen != Hulla.Application.Progress.GameFilter.All)
+            {
+                game = Hulla.Presentation.Navigation.GamePick.Chosen == Hulla.Application.Progress.GameFilter.Rung ? HomeView.Rung : HomeView.Thulla;
+            }
+
+            game ??= PlayerPrefs.GetString(Hulla.Infrastructure.Settings.DeviceProfile.Key(LastGameKey), HomeView.Thulla);
+            return game == HomeView.Rung && _app.RemoteConfig.Rung ? HomeView.Rung : HomeView.Thulla;
+        }
+
+        private static void RememberGame(bool rung)
+        {
+            PlayerPrefs.SetString(Hulla.Infrastructure.Settings.DeviceProfile.Key(LastGameKey), rung ? HomeView.Rung : HomeView.Thulla);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>
+        /// The player's own numbers for a game's page; null before their first game of it, and empty while
+        /// the profile is still loading (so a regular never reads "Your first game is one tap away").
+        /// </summary>
         private string? GameNumbers(string game)
         {
             var card = _app.Profile.Card;
             if (card == null)
             {
-                return null;
+                return "";
             }
 
             if (game == HomeView.Rung)
             {
-                return card.Rung == null || card.Rung.Deals == 0 ? null : Strings.Format(UiText.YourRung, card.Rung.Bazis, card.Rung.BaziWinPercent);
+                // Bazis and the share won only once a bazi is finished; before that, the deals played.
+                return card.Rung == null || card.Rung.Deals == 0 ? null
+                    : card.Rung.Bazis == 0 ? Strings.Get("ui.your_rung_deals", card.Rung.Deals)
+                    : Strings.Format(UiText.YourRung, card.Rung.Bazis, card.Rung.BaziWinPercent);
             }
 
             return card.Rounds == 0 ? null : Strings.Format(UiText.YourThulla, card.Rounds);
@@ -675,13 +850,14 @@ namespace Hulla.Composition
         /// <summary>The rule set to give a Rung room once its host is seated; null keeps the room's own.</summary>
         private Preset? _rungSetOnEnter;
 
-        /// <summary>Rung Quick Play: four seats, bots after 15 s (Rung design 4).</summary>
-        private async void OnQuickPlayRung(string name, string? server)
+        /// <summary>Rung Quick Play with the rule set picked on Rung's page: four seats, bots after 15 s (Rung design 4).</summary>
+        private async void OnQuickPlayRung(string name, string ruleSet, string? server)
         {
             ApplyServer(server);
             var signedIn = await _app.Home.SignInAsync(name, _app.Lifetime);
             if (!signedIn.IsOk)
             {
+                ShowErrorHere(signedIn.Error.Code);
                 return;
             }
 
@@ -690,7 +866,7 @@ namespace Hulla.Composition
             _screen = Screen.QuickPlay;
             _shell.HideNav();
             _view = new QuickPlayView(_shell.Show(_shell.Catalog.QuickPlay), _app.QuickPlay, CancelQuickPlay, MyAvatar(), _app.Home.LastName, SearchAgain);
-            await _app.QuickPlay.StartRungAsync(_app.Lifetime);
+            await _app.QuickPlay.StartRungAsync(ruleSet, _app.Lifetime);
         }
 
         private async void OnCreate(string name, string? server)
@@ -727,6 +903,8 @@ namespace Hulla.Composition
             var signedIn = await _app.Home.SignInAsync(name, _app.Lifetime);
             if (!signedIn.IsOk)
             {
+                // Play now from a game's page or an empty list: the refusal shows where the player is.
+                ShowErrorHere(signedIn.Error.Code);
                 return;
             }
 
@@ -1333,9 +1511,56 @@ namespace Hulla.Composition
             }
         }
 
+        /// <summary>
+        /// A tap on Rung's "Coming soon" card: the switches are asked for again (signing in first if
+        /// needed), and a server that still can't be reached says so in the pill.
+        /// </summary>
+        private async void RetryRemoteConfig()
+        {
+            if (_configLoading)
+            {
+                return;
+            }
+
+            _configLoading = true;
+            bool reached;
+            try
+            {
+                var signedIn = await _app.Home.SignInAsync(_app.Home.LastName, _app.Lifetime);
+                _app.Home.ClearError();
+                reached = signedIn.IsOk && await _app.RemoteConfig.RefreshAsync(UnityEngine.Application.version, "*", _app.Lifetime);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            finally
+            {
+                _configLoading = false;
+            }
+
+            if (reached)
+            {
+                ApplyRemoteConfig();
+                return;
+            }
+
+            ShowBriefly(UiText.ServerUnreachable, tone: BannerTone.Error);
+        }
+
         /// <summary>An empty list's one action (GDD 14.13): four-seat Quick Play, unless the server has rested it.</summary>
         private Action? PlayNowFrom(string name, string? server) =>
-            _app.RemoteConfig.QuickPlay ? () => OnQuickPlay(name, 4, server) : null;
+            _app.RemoteConfig.QuickPlay ? () =>
+            {
+                if (CurrentGame() == HomeView.Rung)
+                {
+                    OnQuickPlayRung(name, "rung", server);
+                }
+                else
+                {
+                    OnQuickPlay(name, 4, server);
+                }
+            } : null;
 
         private string? QuickPlayNote()
         {
@@ -1593,6 +1818,8 @@ namespace Hulla.Composition
                     }
                 }
 
+                // A first launch that came in on a link which failed: the first questions now.
+                FirstStepsOnHome();
                 return;
             }
 
@@ -1702,10 +1929,17 @@ namespace Hulla.Composition
                 _leaving = false;
             }
 
+            var firstSteps = _firstStepsOnHome || _rungTutorialOnHome;
             ShowHome();
             if (notice != null)
             {
                 ShowBriefly(notice);
+            }
+
+            // The first questions of a player who came in on a link are enough for one return.
+            if (firstSteps)
+            {
+                return;
             }
 
             if (betweenRounds && InterstitialAfterLeaving())
@@ -1739,7 +1973,21 @@ namespace Hulla.Composition
                     _shell.ShowDialog(Strings.Text("welcome.keep_progress"), Strings.Text("welcome.add_phone"), UiText.NotNow, OpenPhone, () => { });
                     break;
                 case WelcomePrompts.Prompt.Invite:
-                    _shell.ShowDialog(Strings.Text("welcome.invite"), UiText.CreateRoom, UiText.NotNow, () => OnCreate(name, null), () => { });
+                    // The room is for the game the player just played (or the page they are on), and says so.
+                    var rung = CurrentGame() == HomeView.Rung;
+                    _shell.ShowDialog(Strings.Format(Strings.Text("welcome.invite"), rung ? UiText.GameRung : UiText.GameThulla), UiText.CreateRoom, UiText.NotNow,
+                        () =>
+                        {
+                            if (rung)
+                            {
+                                OnCreateRung(name, (_view as HomeView)?.RungSet ?? "rung", null);
+                            }
+                            else
+                            {
+                                OnCreate(name, null);
+                            }
+                        },
+                        () => { });
                     break;
             }
         }
@@ -2025,6 +2273,7 @@ namespace Hulla.Composition
             if (endedRound != null && endedRound != _friendsForRound)
             {
                 _friendsForRound = endedRound;
+                RememberGame(model.IsRung);
                 ShowReward(endedRound);
                 _app.PushPrompt.RoundFinished();
                 OfferFriends();
@@ -2043,6 +2292,13 @@ namespace Hulla.Composition
                 // The room was opened from Rung's page with another rule set: the host sets it once.
                 _rungSetOnEnter = null;
                 client.SetRules(new RulesSelection { GameId = GameId.Rung, Preset = chosen });
+            }
+
+            if (model.IsRung && model.InRound && FirstLaunch.AskRungAtDeal(RungTutorialSeen, !model.Spectating && model.MySeat != null))
+            {
+                // Asked once; shown after this call has put the Rung table up, which clears the screen.
+                MarkRungTutorialSeen();
+                _shell.Root.schedule.Execute(AskRungAtTable);
             }
 
             var wanted = model.ShowsTable ? Screen.Table : Screen.Lobby;
@@ -2494,7 +2750,7 @@ namespace Hulla.Composition
             _settingsView.HowToPlay = _app.Session?.Table != null ? null : () =>
             {
                 CloseSettings();
-                StartTutorial(false);
+                AskWhichTutorial();
             };
             _settingsView.Rulebook = () => OpenRules(null);
             // The legal pages appear once the owner publishes them and sets their URLs in remote config (#87).
@@ -2810,10 +3066,54 @@ namespace Hulla.Composition
             _rungView?.Tick(deltaSeconds);
         }
 
-        /// <summary>"Yes" to the gate skips to Home with a short refresher offer (GDD 17.2).</summary>
         /// <summary>Analytics only after the player says yes (GDD 23.6); asked once, then a setting.</summary>
-        private void AskConsent() =>
-            _shell.ShowDialog(UiText.AnalyticsAsk, UiText.AnalyticsYes, UiText.AnalyticsNo, () => _app.Settings.AnalyticsConsent = true, () => _app.Settings.AnalyticsConsent = false);
+        private void AskConsent(Action then) =>
+            _shell.ShowDialog(UiText.AnalyticsAsk, UiText.AnalyticsYes, UiText.AnalyticsNo,
+                () =>
+                {
+                    _app.Settings.AnalyticsConsent = true;
+                    then();
+                },
+                () =>
+                {
+                    _app.Settings.AnalyticsConsent = false;
+                    then();
+                });
+
+        /// <summary>The first session's questions still due (FirstLaunch): consent, then "Do you know Bhabhi?".</summary>
+        private void FirstSteps()
+        {
+            _firstStepsOnHome = false;
+            switch (FirstLaunch.Next(_app.Settings.AnalyticsConsent, TutorialSeen))
+            {
+                case FirstLaunch.Step.Consent:
+                    AskConsent(FirstSteps);
+                    break;
+                case FirstLaunch.Step.KnowThulla:
+                    AskBhabhi();
+                    break;
+            }
+        }
+
+        /// <summary>A player who came in on a link answers the first questions on their first return to Home.</summary>
+        private bool _firstStepsOnHome;
+
+        /// <returns>True when the first questions were due and are now showing, so nothing else asks over them.</returns>
+        private bool FirstStepsOnHome()
+        {
+            if (!_firstStepsOnHome || _screen != Screen.Home || _app.Session?.Table != null)
+            {
+                return false;
+            }
+
+            FirstSteps();
+            return true;
+        }
+
+        private static bool TutorialSeen =>
+            PlayerPrefs.GetInt(Hulla.Infrastructure.Settings.DeviceProfile.Key(TutorialSeenPrefKey), 0) != 0;
+
+        /// <summary>"Yes" to the gate skips to Home with a short refresher offer (GDD 17.2).</summary>
 
         private void OfferRefresher()
         {
@@ -2873,18 +3173,86 @@ namespace Hulla.Composition
                 return;
             }
 
-            // Asked once whatever the answer: "How to play" on the page starts it again.
+            // Asked once whatever the answer: "How to play" on the page starts it again. Yes offers the
+            // short refresher, as Thulla's question does.
             MarkRungTutorialSeen();
-            AskKnowGame(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, Hulla.Games.Rung.RungTutorialText.GateNo, new[] { "AS", "KH", "AD" }, () => { }, StartRungTutorial);
+            AskKnowGame(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, Hulla.Games.Rung.RungTutorialText.GateNo, new[] { "AS", "KH", "AD" },
+                () => _shell.ShowDialog(TutorialText.RefresherAsk, TutorialText.Next, TutorialText.Skip, () => StartRungTutorial(true), () => { }),
+                () => StartRungTutorial(false));
         }
 
-        /// <summary>Rung's six scripted moments through the normal Rung table; its end pays the tutorial bonus once.</summary>
-        private void StartRungTutorial()
+        private static bool RungTutorialSeen =>
+            PlayerPrefs.GetInt(Hulla.Infrastructure.Settings.DeviceProfile.Key(RungTutorialSeenPrefKey), 0) != 0;
+
+        /// <summary>A Rung tutorial owed to a player who met Rung at a table: offered when they are back on Home.</summary>
+        private bool _rungTutorialOnHome;
+
+        /// <summary>
+        /// A first Rung deal for a player who never met Rung's page (invited, or the host switched the room):
+        /// the same question as a sheet over the table, since the tutorial can't take the seat's screen.
+        /// "No" opens Rung's rules now and offers the tutorial back on Home.
+        /// </summary>
+        private void AskRungAtTable()
+        {
+            if (_rungView == null)
+            {
+                return;
+            }
+
+            _shell.ShowDialog(Hulla.Games.Rung.RungTutorialText.Gate, UiText.RungShowRules, Hulla.Games.Rung.RungTutorialText.GateYes,
+                () =>
+                {
+                    _rungTutorialOnHome = true;
+                    OpenRules(null, HomeView.Rung);
+                },
+                () => { });
+        }
+
+        /// <summary>Back on Home after a table where Rung's rules were asked for: its tutorial, once.</summary>
+        private bool RungTutorialOnHome()
+        {
+            if (!_rungTutorialOnHome || _screen != Screen.Home || _app.Session?.Table != null)
+            {
+                return false;
+            }
+
+            _rungTutorialOnHome = false;
+            _shell.ShowDialog(UiText.RungTutorialOffer, TutorialText.Next, TutorialText.Skip, () => StartRungTutorial(false), () => { });
+            return true;
+        }
+
+        /// <summary>Settings, How to play: with both games live, which game's tutorial first.</summary>
+        private void AskWhichTutorial()
+        {
+            if (!_app.RemoteConfig.Rung)
+            {
+                StartTutorial(false);
+                return;
+            }
+
+            var panel = Hulla.Presentation.Navigation.Sheet.Open(_shell.Root, UiText.HowToPlayWhich);
+            var answers = Hulla.Presentation.Navigation.Sheet.Answers(panel);
+            answers.Add(Hulla.Presentation.Navigation.Sheet.Button(UiText.GameThulla, () =>
+            {
+                Hulla.Presentation.Navigation.Sheet.Close(panel);
+                StartTutorial(false);
+            }));
+            answers.Add(Hulla.Presentation.Navigation.Sheet.Button(UiText.GameRung, () =>
+            {
+                Hulla.Presentation.Navigation.Sheet.Close(panel);
+                StartRungTutorial(false);
+            }));
+        }
+
+        /// <summary>Rung's six scripted moments through the normal Rung table; its end pays the tutorial bonus once. The refresher is the pile and the court.</summary>
+        private void StartRungTutorial(bool refresher)
         {
             CloseView();
             _screen = Screen.Table;
             _shell.HideNav();
-            var gateway = new ScriptedRungGateway(Hulla.Games.Rung.RungTutorial.Steps(), () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Hulla.Games.Rung.RungTutorialText.HowToPlay);
+            var steps = Hulla.Games.Rung.RungTutorial.Steps();
+            IReadOnlyList<RungTutorialStep> chosen = refresher ? new[] { steps[steps.Count - 2], steps[steps.Count - 1] } : steps;
+            var gateway = new ScriptedRungGateway(chosen, () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Hulla.Games.Rung.RungTutorialText.HowToPlay);
             gateway.MyAvatar = MyAvatar();
             var client = new TableClient(gateway, new TableTicket("tutorial", "", ""), "me", 1);
             var settings = _app.Settings;

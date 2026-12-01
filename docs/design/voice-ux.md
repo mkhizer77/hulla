@@ -50,7 +50,7 @@ The mic only does hold-to-talk: "Hold to talk" shows over it for the first few s
 | 7 | After two quiet minutes voice pauses and needs a tap ("Voice paused after a quiet spell"). Card tables often go quiet for that long. | Drop the silence leave for seated players and leave only when the app goes to the background. Self-hosted voice makes this cheap (OQ-044). | Done |
 | 8 | The voices chip only shows while voice is live, so you can't silence voices before they start | Keep a speaker chip whenever voice exists | Done (beside the voice line) |
 | 9 | When someone turns their mic on, nothing invites the others to join in | Show a one-time pill: "Ali turned their mic on · tap the mic to talk" | Proposed |
-| 10 | After "don't ask again" on Android, tapping the mic does nothing | When the permission is blocked, tapping the mic opens the app's settings page | Proposed |
+| 10 | After "don't ask again" on Android, tapping the mic does nothing | When the permission is blocked, tapping the mic opens the app's settings page | Done (the pill says "Mic blocked · tap the mic to open Hulla's settings") |
 | 11 | No way to check the mic before a round | A short mic test in Settings → Voice that plays back two seconds of your voice | Proposed |
 | 12 | The lobby has a mic button but no voice pill, no speaking rings and no first-tap explanation, so it isn't clear whether voice is on before the round starts. The lobby is when friends talk most. | Give the lobby the table's voice row: the pill, rings on the seat ring, and the speaker chip | Done |
 

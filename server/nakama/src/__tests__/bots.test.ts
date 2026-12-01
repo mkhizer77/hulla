@@ -102,4 +102,18 @@ describe("Quick Play with bots for a lone player (owner decision, 29 Oct)", () =
       ok: false,
     });
   });
+
+  it("a Rung table with bots plays the rule set picked on Rung's page, else the Rung rules", () => {
+    const created: CreateTableParams[] = [];
+    const deps = {
+      runtime: { uuidv4: () => "00000000-0000-4000-8000-000000000001", nowMs: () => 0 } as never,
+      userId: "u1",
+      matchCreate: (_module: string, params: CreateTableParams) => (created.push(params), "m"),
+    };
+    quickPlayBots(deps, JSON.stringify({ seats: 4, gameId: "rung", preset: "hokm" }));
+    quickPlayBots(deps, JSON.stringify({ seats: 4, gameId: "rung", preset: "standard" }));
+    quickPlayBots(deps, JSON.stringify({ seats: 4, gameId: "rung" }));
+    quickPlayBots(deps, JSON.stringify({ seats: 4, preset: "hokm" }));
+    expect(created.map((p) => p.rules?.preset)).toEqual(["hokm", "rung", "rung", "standard"]);
+  });
 });

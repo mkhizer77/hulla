@@ -66,7 +66,20 @@ namespace Hulla.Infrastructure.Nakama
 
         public const int RungSeats = 4;
 
-        public async Awaitable<Result<bool>> SearchRungAsync(CancellationToken cancellation)
+        public Awaitable<Result<bool>> SearchRungAsync(CancellationToken cancellation) => SearchRungAsync(DefaultRungPreset, cancellation);
+
+        /// <summary>The Rung rule set; a search for it also meets players on older builds, which name none.</summary>
+        public const string DefaultRungPreset = "rung";
+
+        /// <summary>
+        /// The Rung ticket's query: the Rung rule set matches any Rung ticket without another one (older
+        /// builds name none); Single Sar and Hokm look only for players who picked the same.
+        /// </summary>
+        public static string RungQuery(string preset) =>
+            "+properties.game:rung +properties.mode:quick +properties.lane:" + Lane +
+            (preset == DefaultRungPreset ? "" : " +properties.preset:" + preset);
+
+        public async Awaitable<Result<bool>> SearchRungAsync(string preset, CancellationToken cancellation)
         {
             var socket = _connection.Socket;
             if (socket == null)
@@ -80,10 +93,10 @@ namespace Hulla.Infrastructure.Nakama
                 await RemoveTicketAsync();
                 cancellation.ThrowIfCancellationRequested();
                 _ticket = await socket.AddMatchmakerAsync(
-                    "+properties.game:rung +properties.mode:quick +properties.lane:" + Lane,
+                    RungQuery(preset),
                     RungSeats,
                     RungSeats,
-                    new Dictionary<string, string> { ["game"] = "rung", ["mode"] = "quick", ["lane"] = Lane },
+                    new Dictionary<string, string> { ["game"] = "rung", ["mode"] = "quick", ["lane"] = Lane, ["preset"] = preset },
                     new Dictionary<string, double> { ["seats"] = RungSeats });
                 return Result<bool>.Ok(true);
             }
@@ -135,7 +148,9 @@ namespace Hulla.Infrastructure.Nakama
 
         public Awaitable<Result<TableTicket>> BotTableAsync(int seats, CancellationToken cancellation) => BotTableAsync(seats, "thulla", cancellation);
 
-        public async Awaitable<Result<TableTicket>> BotTableAsync(int seats, string gameId, CancellationToken cancellation)
+        public Awaitable<Result<TableTicket>> BotTableAsync(int seats, string gameId, CancellationToken cancellation) => BotTableAsync(seats, gameId, null, cancellation);
+
+        public async Awaitable<Result<TableTicket>> BotTableAsync(int seats, string gameId, string? preset, CancellationToken cancellation)
         {
             var session = _connection.Session;
             if (session == null)
@@ -146,6 +161,11 @@ namespace Hulla.Infrastructure.Nakama
             try
             {
                 var input = new Newtonsoft.Json.Linq.JObject { ["seats"] = seats, ["gameId"] = gameId == "rung" ? "rung" : "thulla" };
+                if (preset != null)
+                {
+                    input["preset"] = preset;
+                }
+
                 var response = await _connection.Client.RpcAsync(session, "quick_play_bots", input.ToString(Newtonsoft.Json.Formatting.None), null, cancellation);
                 var body = Newtonsoft.Json.Linq.JObject.Parse(response.Payload);
                 if ((bool?)body["ok"] != true)

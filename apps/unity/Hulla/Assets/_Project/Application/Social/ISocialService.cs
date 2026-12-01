@@ -19,6 +19,14 @@ namespace Hulla.Application.Social
         /// <summary>Another player's public profile (profile_get with their id), as their privacy allows.</summary>
         Awaitable<Result<Profile>> ProfileAsync(string userId, CancellationToken cancellation);
 
+        /// <summary>The public profile of a friend code's holder (a referral link names its sharer by it).</summary>
+        Awaitable<Result<Profile>> ProfileByFriendCodeAsync(string friendCode, CancellationToken cancellation)
+        {
+            var done = new AwaitableCompletionSource<Result<Profile>>();
+            done.SetResult(Result<Profile>.Fail("profile.not_found"));
+            return done.Awaitable;
+        }
+
         /// <summary>Friends, requests both ways and blocks, with favourites marked.</summary>
         Awaitable<Result<IReadOnlyList<FriendEntry>>> FriendsAsync(CancellationToken cancellation);
 

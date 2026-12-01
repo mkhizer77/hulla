@@ -14,6 +14,7 @@ import {
 } from "../services/profiles";
 import { nkProgressStore } from "../services/progression";
 import { nkEntitlementStore } from "../services/purchases";
+import { nkSocialStore, normaliseFriendCode } from "../services/social";
 
 import type { Profile as ProfileView, ProfileUpdate } from "@hulla/protocol/generated";
 
@@ -24,6 +25,8 @@ export interface ProfileDeps {
   relation(viewerId: string, userId: string): Relation;
   isOnline(userId: string): boolean;
   userIdForHandle(handle: string): string | null;
+  /** The holder of a friend code (a referral link names its sharer by it); null when nobody holds it. */
+  userIdForFriendCode?(code: string): string | null;
   /** Mirrors the handle and display name onto the Nakama account; false when the handle is taken. */
   setAccountNames(userId: string, handle: string | null, displayName: string | null): boolean;
   /** Frames the player owns (rewards and purchases); absent, only the open frames can be chosen. */
@@ -60,7 +63,14 @@ export function profileGet(deps: ProfileDeps, payload: string): ProfileResponse 
   if (typeof handle === "string" && byHandle === null) {
     return { ok: false, error: ruleError(ErrorCodes.profile.notFound) };
   }
-  const target = byHandle ?? (typeof input["userId"] === "string" ? input["userId"] : deps.userId);
+  const friendCode = input["friendCode"];
+  const code = typeof friendCode === "string" ? normaliseFriendCode(friendCode) : undefined;
+  const byCode = code === undefined ? null : (deps.userIdForFriendCode?.(code) ?? null);
+  if (typeof friendCode === "string" && byCode === null) {
+    return { ok: false, error: ruleError(ErrorCodes.profile.notFound) };
+  }
+  const target =
+    byHandle ?? byCode ?? (typeof input["userId"] === "string" ? input["userId"] : deps.userId);
   const profile = deps.store.read(target);
   if (profile === null) return { ok: false, error: ruleError(ErrorCodes.profile.notFound) };
   const relation = target === deps.userId ? "self" : deps.relation(deps.userId, target);
@@ -122,6 +132,7 @@ function nkDeps(
     relation: (viewerId, userId) => (nkAreFriends(nk, viewerId, userId) ? "friend" : "other"),
     isOnline: (userId) => isUserOnline(nk, userId),
     level: (userId) => nkProgressStore(nk).read(userId).level,
+    userIdForFriendCode: (code) => nkSocialStore(nk).userIdForFriendCode(code),
     userIdForHandle(handle) {
       try {
         return nk.usersGetUsername([handle])[0]?.userId ?? null;

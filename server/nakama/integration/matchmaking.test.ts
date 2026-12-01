@@ -140,5 +140,31 @@ describe.skipIf(NAKAMA_HOST === undefined)(
         [leader.session.user_id, friend.session.user_id].sort(),
       );
     }, 90_000);
+
+    it("four Rung searchers asking for Hokm get a Hokm table (Rung design 4)", async () => {
+      const suffix = `${String(Date.now())}d`;
+      const four = await Promise.all(
+        [0, 1, 2, 3].map((i) => scriptedClient(`h${String(i)}`, suffix)),
+      );
+      clients.push(...four);
+      const lane = `hokm-${suffix}`;
+      const matches = await Promise.all(
+        four.map(async (c) => {
+          const matched = matchedOn(c, c.name);
+          await c.socket.addMatchmaker(
+            `+properties.game:rung +properties.mode:quick +properties.lane:${lane} +properties.preset:hokm`,
+            4,
+            4,
+            { game: "rung", mode: "quick", lane, preset: "hokm" },
+            { seats: 4 },
+          );
+          return matched;
+        }),
+      );
+      expect(new Set(matches.map((m) => m.match_id)).size).toBe(1);
+      const joined = await Promise.all(four.map((c, i) => seated(c, at(matches, i))));
+      expect(at(joined, 0).gameId).toBe("rung");
+      expect(at(joined, 0).rules).toMatchObject({ gameId: "rung", preset: "hokm" });
+    }, 90_000);
   },
 );

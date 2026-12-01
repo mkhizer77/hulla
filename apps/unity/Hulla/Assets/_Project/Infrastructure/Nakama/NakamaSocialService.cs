@@ -32,6 +32,12 @@ namespace Hulla.Infrastructure.Nakama
             return ProfileFrom(body);
         }
 
+        public async Awaitable<Result<Profile>> ProfileByFriendCodeAsync(string friendCode, CancellationToken cancellation)
+        {
+            var body = await RpcAsync("profile_get", new JObject { ["friendCode"] = friendCode }, cancellation);
+            return ProfileFrom(body);
+        }
+
         public async Awaitable<Result<Profile>> UpdateProfileAsync(ProfileUpdate update, CancellationToken cancellation)
         {
             var body = await RpcAsync("profile_update", JObject.FromObject(update, ProtocolJson.CreateSerializer()), cancellation);

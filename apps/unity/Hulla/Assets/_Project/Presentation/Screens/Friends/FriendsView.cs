@@ -281,7 +281,8 @@ namespace Hulla.Presentation.Screens.Friends
             Section(UiText.Recent, Filter(_model.Recent, filter), friend => Primary(UiText.Add, () => _actions.Add(friend.UserId)), friend => Strings.Get("ui.rounds_together", friend.Rounds));
             Section(UiText.Online, online, friend => Teal(UiText.Invite, () => InviteToMine?.Invoke(friend.UserId)), _ => UiText.OnHome);
             Section(UiText.SentRequests, Filter(_model.Sent, filter), friend => Quiet(UiText.CancelRequest, () => _actions.Remove(friend.UserId)), friend => friend.Handle != null ? "@" + friend.Handle : "");
-            Section(Strings.Format(UiText.EveryoneElse, rest.Count), rest, null, friend => LastSeen(PresenceOf?.Invoke(friend.UserId)?.LastSeenTs));
+            // Offline friends can be invited too: the invite reaches them as a notification.
+            Section(Strings.Format(UiText.EveryoneElse, rest.Count), rest, InviteToMine == null ? null : friend => Quiet(UiText.Invite, () => InviteToMine?.Invoke(friend.UserId)), friend => LastSeen(PresenceOf?.Invoke(friend.UserId)?.LastSeenTs));
         }
 
         /// <summary>"Seen 3 h ago" for an offline friend (design: Friends), or Offline when they hide it.</summary>
@@ -503,12 +504,16 @@ namespace Hulla.Presentation.Screens.Friends
             if (friend)
             {
                 var row = Sheet.Answers(panel);
-                if (InviteToMine != null && entry.Online)
+                if (InviteToMine != null)
                 {
                     row.Add(Sheet.Button(UiText.InviteToMine, () => { Sheet.Close(panel); InviteToMine(entry.UserId); }));
                 }
 
                 row.Add(Sheet.Button(entry.Favourite ? UiText.UnfavouriteWord : UiText.FavouriteWord, () => { Sheet.Close(panel); _actions.Favourite(entry); }));
+                if (InviteToMine != null && !entry.Online)
+                {
+                    panel.Add(Sheet.Line(UiText.InviteByNotification, "player-card__note"));
+                }
             }
 
             // Quiet links at the bottom for everyone: Remove friend for a friend, then Block.
@@ -516,11 +521,12 @@ namespace Hulla.Presentation.Screens.Friends
             links.AddToClassList("player-card__links");
             if (friend)
             {
-                links.Add(Link(UiText.RemoveFriend, () => { Sheet.Close(panel); _actions.Remove(entry.UserId); }));
+                // Removing and blocking can't be undone from here: each asks first.
+                links.Add(Link(UiText.RemoveFriend, () => Sheet.Confirm(panel, Strings.Format(UiText.RemoveFriendAsk, entry.Name), null, UiText.Cancel, UiText.RemoveFriend, () => _actions.Remove(entry.UserId))));
                 links.Add(Dot());
             }
 
-            links.Add(Link(UiText.Block, () => { Sheet.Close(panel); _actions.Block(entry.UserId); }));
+            links.Add(Link(UiText.Block, () => Sheet.Confirm(panel, Strings.Format(UiText.BlockAsk, entry.Name), UiText.BlockAskLine, UiText.Cancel, UiText.Block, () => _actions.Block(entry.UserId))));
             panel.Add(links);
         }
 
