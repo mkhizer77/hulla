@@ -28,7 +28,13 @@ import type {
 import type { Result, RuleError, SeatIndex } from "@hulla/shared-ts";
 
 /** The thulla moment never delays the next turn by more than this (GDD 14.6). */
-export const THULLA_MOMENT_MS = 1_200;
+export const THULLA_MOMENT_MS = 2_200;
+
+/**
+ * A finished trick stays on the table this long before the next turn's clock starts, so everyone sees
+ * who played what (playtest, 30 Nov: tricks went by too fast to follow).
+ */
+export const THULLA_TRICK_MS = 1_400;
 
 export { withPresetSettings };
 
@@ -251,7 +257,12 @@ export const thullaHost: ThullaHost = {
     };
     return simultaneous ? { ...base, simultaneous: true } : base;
   },
-  presentationDelayMs: (events) => (events.some(isThulla) ? THULLA_MOMENT_MS : 0),
+  presentationDelayMs: (events) =>
+    events.some(isThulla)
+      ? THULLA_MOMENT_MS
+      : events.some((event) => event.type === "trick_resolved")
+        ? THULLA_TRICK_MS
+        : 0,
   askHand(state, seat) {
     const error = takeHandError(state, seat);
     if (error !== null) return err(error);

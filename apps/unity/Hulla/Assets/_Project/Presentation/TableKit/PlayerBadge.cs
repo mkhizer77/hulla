@@ -90,5 +90,13 @@ namespace Hulla.Presentation.TableKit
         }
 
         public void HideTimer() => _timer.style.display = DisplayStyle.None;
+
+        /// <summary>The ring while it is this seat's turn and the table has no timer.</summary>
+        public void ShowUntimed(float pulse)
+        {
+            _timer.style.display = DisplayStyle.Flex;
+            _timer.ShowUntimed(pulse);
+        }
+
     }
 }

@@ -411,6 +411,10 @@ namespace Hulla.Presentation.Text
         public static string NeedThreeFindTable => Strings.Text("ui.need_three_find_table");
         public static string Thulla => Strings.Text("ui.thulla");
         public static string PickedUp => Strings.Text("ui.picked_up");
+        public static string LastTrick => Strings.Text("ui.last_trick");
+        public static string LastTrickPicked => Strings.Text("ui.last_trick_picked");
+        public static string LastTrickDiscard => Strings.Text("ui.last_trick_discard");
+        public static string LastTrickThulla => Strings.Text("ui.last_trick_thulla");
         public static string Bhabhi => Strings.Text("ui.bhabhi");
         public static string LoserIs => Strings.Text("ui.loser_is");
         public static string AfterRounds => Strings.Text("ui.after_rounds");
@@ -617,6 +621,7 @@ namespace Hulla.Presentation.Text
         public static string SortBySuit => Strings.Text("ui.sort_by_suit");
         public static string SortByRank => Strings.Text("ui.sort_by_rank");
         public static string HapticsLabel => Strings.Text("ui.haptics_label");
+        public static string TurnBuzzLabel => Strings.Text("ui.turn_buzz_label");
         public static string PlayNow => Strings.Text("ui.play_now");
         public static string CreateRoom => Strings.Text("ui.create_room");
         public static string JoinByCode => Strings.Text("ui.join_by_code");

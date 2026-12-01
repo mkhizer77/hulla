@@ -37,16 +37,20 @@ namespace Hulla.Presentation.TableKit
                 _cards.Add(card);
             }
 
-            _root.Add(_stack);
+            // The stack and its count sit on a small mat; the word hangs under it on a ribbon (playtest, 1 Dec).
+            var mat = new VisualElement { pickingMode = PickingMode.Ignore };
+            mat.AddToClassList("discard__mat");
+            _root.Add(mat);
+            mat.Add(_stack);
             var text = new VisualElement();
             text.AddToClassList("discard__text");
-            _root.Add(text);
+            mat.Add(text);
             _count = new Label();
             _count.AddToClassList("discard__count");
             text.Add(_count);
             var caption = new Label(label);
             caption.AddToClassList("discard__label");
-            text.Add(caption);
+            _root.Add(caption);
             Apply();
         }
 

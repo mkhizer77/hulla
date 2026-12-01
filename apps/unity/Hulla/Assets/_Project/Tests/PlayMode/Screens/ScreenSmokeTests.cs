@@ -203,7 +203,8 @@ namespace Hulla.Screens.Tests
             Assert.AreEqual(2, cards.Count(c => c.ClassListContains("card--arriving")), "but stay out of sight until they fly in");
 
             view.Present(new ServerMessage(MessageTypes.TrickResolved, 6, resolved));
-            view.Tick(0.5f);
+            // Past the pause that lets the table see the trick (PickupStartSeconds), the pile takes off.
+            view.Tick(1.05f);
             var started = Time.realtimeSinceStartup;
             while (root.Q<VisualElement>("hand").Query<VisualElement>(className: "card--arriving").ToList().Count > 0 && Time.realtimeSinceStartup - started < 2f)
             {
@@ -559,7 +560,7 @@ namespace Hulla.Screens.Tests
                 root = r;
                 view = new SettingsView(r, new SettingsModel(new MemoryStore()), () => { }, new SettingsView.AccountActions(_ => { }, _ => { }, _ => { }, () => null));
             });
-            Assert.AreEqual(9, root.Query<Toggle>().ToList().Count, "nine switches on the main page, voice chat among them");
+            Assert.AreEqual(10, root.Query<Toggle>().ToList().Count, "ten switches on the main page, voice chat and the turn buzz among them");
             Assert.IsTrue(root.Query<Label>(className: "settings__link-label").ToList().Any(l => l.text == "Account and data"), "the account page is a row");
             view.ShowPage(SettingsView.Page.Account);
             yield return null;

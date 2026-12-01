@@ -187,6 +187,12 @@ namespace Hulla.Application.Table
 
         public long DeadlineTs { get; private set; }
 
+        /// <summary>Counts this player's turns as they start, so a view can tell a new turn from the same one with or without a timer.</summary>
+        public int MyTurnCount { get; private set; }
+
+        /// <summary>The turn has a deadline; zero when the host turned the timer off.</summary>
+        public bool Timed => DeadlineTs > 0;
+
         public bool CanTakeHand { get; private set; }
 
         public IReadOnlyList<long> EscapeOrder => _escapeOrder;
@@ -228,6 +234,7 @@ namespace Hulla.Application.Table
                 case TurnStart turn when IsRung:
                     if (turn.Seat == MySeat)
                     {
+                        MyTurnCount++;
                         Rung.ApplyTurnStart(turn);
                         MirrorRung();
                     }
@@ -487,6 +494,7 @@ namespace Hulla.Application.Table
                 return;
             }
 
+            MyTurnCount++;
             RoundId = turn.RoundId;
             TurnSeat = turn.Seat;
             DeadlineTs = turn.DeadlineTs;

@@ -417,6 +417,20 @@ namespace Hulla.Games.Shared
             }
         }
 
+        /// <summary>The Buzz on my turn setting; it needs Haptics on as well.</summary>
+        public bool TurnBuzz { get; set; } = true;
+
+        /// <summary>My turn started: two taps (unless turned off) and the screen reader says so.</summary>
+        protected void TurnCue()
+        {
+            if (TurnBuzz)
+            {
+                Buzz(Haptic.TurnStart);
+            }
+
+            Hulla.Presentation.Accessibility.ScreenReader.Say(Hulla.Presentation.Accessibility.Speech.YourTurn);
+        }
+
         protected void Buzz(Haptic kind)
         {
             if (_haptics)

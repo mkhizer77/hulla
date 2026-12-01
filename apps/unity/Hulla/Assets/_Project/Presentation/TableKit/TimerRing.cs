@@ -13,13 +13,17 @@ namespace Hulla.Presentation.TableKit
     {
         public const float WarnSeconds = TimerPhase.WarnSeconds;
         public const float LineWidth = 10f;
-        private static readonly Color Track = new Color32(0xFF, 0xE6, 0xA6, 0xE6);
-        private static readonly Color Halo = new Color32(0xFF, 0xC8, 0x50, 0xFF);
+        // A dark track and a vivid green that no theme uses, so the turn stands out from the saffron and
+        // pink of the table (playtest, 30 Nov: the old saffron ring melted into the UI); yellow, then red,
+        // as time runs out. painter2D cannot read USS variables.
+        private static readonly Color Track = new Color32(0x2A, 0x12, 0x08, 0xB0);
+        private static readonly Color Outline = new Color32(0x1E, 0x10, 0x06, 0xFF);
 
-        // The palette's saffron, mustard and thulla red (GDD 15.2); painter2D cannot read USS variables.
-        private static readonly Color Calm = new Color32(0xF4, 0xA3, 0x00, 0xFF);
-        private static readonly Color Warn = new Color32(0xE0, 0xB0, 0x00, 0xFF);
-        private static readonly Color Critical = new Color32(0xE5, 0x39, 0x35, 0xFF);
+        /// <summary>The turn colour, shared with the arrow and the "Your turn" pill.</summary>
+        public static readonly Color Turn = new Color32(0x3B, 0xF0, 0x5C, 0xFF);
+        private static readonly Color Calm = Turn;
+        private static readonly Color Warn = new Color32(0xFF, 0xD0, 0x1A, 0xFF);
+        private static readonly Color Critical = new Color32(0xFF, 0x33, 0x2E, 0xFF);
         private float _fraction;
         private TimerPhase.Phase _phase;
         private float _pulse = 1f;
@@ -29,6 +33,9 @@ namespace Hulla.Presentation.TableKit
             AddToClassList("timer-ring");
             generateVisualContent += Draw;
         }
+
+        /// <summary>A turn with no timer (the host turned it off): the full ring, breathing gently.</summary>
+        public void ShowUntimed(float pulse) => Show(1f, float.MaxValue, pulse);
 
         /// <param name="fraction">Time left as a share of the turn, 1 at the start.</param>
         /// <param name="pulse">From <see cref="TimerPhase.Pulse"/>: 1 is still, more brightens the glow.</param>
@@ -59,22 +66,23 @@ namespace Hulla.Presentation.TableKit
             var centre = rect.center;
             var painter = context.painter2D;
 
-            // A warm halo all round (the concept's glow), kept outside the face's dark outline, then the pale
-            // track the time drains into.
+            var colour = _phase == TimerPhase.Phase.Critical ? Critical : _phase == TimerPhase.Phase.Warn ? Warn : Calm;
+
+            // A halo in the turn's colour all round, outside the face's dark outline, then a dark track
+            // with a dark edge, so the ring reads on sky, rug and felt alike.
             painter.lineCap = LineCap.Butt;
-            Stroke(painter, centre, radius + 6f, 0f, 360f, 16f, new Color(Halo.r, Halo.g, Halo.b, 0.2f));
-            Stroke(painter, centre, radius + 4f, 0f, 360f, 10f, new Color(Halo.r, Halo.g, Halo.b, 0.35f));
+            Stroke(painter, centre, radius + 8f, 0f, 360f, 18f, new Color(colour.r, colour.g, colour.b, 0.28f));
+            Stroke(painter, centre, radius, 0f, 360f, LineWidth + 6f, Outline);
             Stroke(painter, centre, radius, 0f, 360f, LineWidth, Track);
             if (_fraction <= 0f)
             {
                 return;
             }
 
-            var colour = _phase == TimerPhase.Phase.Critical ? Critical : _phase == TimerPhase.Phase.Warn ? Warn : Calm;
             var end = -90f + 360f * _fraction;
 
             // The time left, with its own glow that brightens at each warning pulse.
-            var glow = Mathf.Clamp01(0.22f + (_pulse - 1f) * 4f);
+            var glow = Mathf.Clamp01(0.3f + (_pulse - 1f) * 4f);
             painter.lineCap = LineCap.Round;
             Stroke(painter, centre, radius, -90f, end, LineWidth + 8f, new Color(colour.r, colour.g, colour.b, glow));
             Stroke(painter, centre, radius, -90f, end, LineWidth, colour);

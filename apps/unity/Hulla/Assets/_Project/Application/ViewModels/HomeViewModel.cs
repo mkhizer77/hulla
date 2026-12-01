@@ -59,8 +59,17 @@ namespace Hulla.Application.ViewModels
             RunAsync(name, code, cancellation);
 
         /// <summary>Signs in (again only when the name changed) without creating or joining a table.</summary>
+        private bool _signingIn;
+
         public async Awaitable<Result<PlayerSession>> SignInAsync(string name, CancellationToken cancellation)
         {
+            // A first launch signs in quietly behind the welcome questions; a Play tapped meanwhile waits
+            // for that sign-in instead of starting a second one.
+            while (_signingIn)
+            {
+                await Awaitable.NextFrameAsync(cancellation);
+            }
+
             if (_session.Current != null && name == LastName)
             {
                 // A socket dropped in the background is reopened before matchmaking needs it.
@@ -78,7 +87,17 @@ namespace Hulla.Application.ViewModels
                 return Result<PlayerSession>.Ok(_session.Current);
             }
 
-            var signedIn = await _session.SignInAsync(name, cancellation);
+            Result<PlayerSession> signedIn;
+            _signingIn = true;
+            try
+            {
+                signedIn = await _session.SignInAsync(name, cancellation);
+            }
+            finally
+            {
+                _signingIn = false;
+            }
+
             if (signedIn.IsOk)
             {
                 LastName = name;

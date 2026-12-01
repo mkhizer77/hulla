@@ -243,6 +243,7 @@ namespace Hulla.Presentation.Screens.Settings
             Heading(UiText.SettingsSound);
             Level(UiText.SfxLabel, () => _settings.SfxVolume, v => _settings.SfxVolume = v);
             Toggle(UiText.HapticsLabel, () => _settings.Haptics, v => _settings.Haptics = v);
+            Toggle(UiText.TurnBuzzLabel, () => _settings.TurnBuzz, v => _settings.TurnBuzz = v);
             Toggle(UiText.VoiceChatLabel, () => _settings.VoiceChat, v => _settings.VoiceChat = v);
             Level(UiText.VoiceVolumeLabel, () => _settings.VoiceVolume, v => _settings.VoiceVolume = v);
             Heading(UiText.SettingsSeeing);

@@ -11709,3 +11709,251 @@
 .skin--basant .lobby-seat.mission {
     flex-direction: column;
 }
+
+/* ==================== Playtest feedback, 1 Dec: emotes in the lobby ==================== */
+/* An emote or a phrase rises over the sender's seat, as at the table; the strip shows the sticker, not its name. */
+.skin--basant .lobby .lobby__bubble {
+    position: absolute;
+    left: 50%;
+    top: -150px;
+    translate: -50% 0;
+    max-width: 320px;
+    padding: 10px 22px;
+    font-size: 32px;
+    border-radius: 24px;
+}
+
+.skin--basant .lobby .lobby__bubble.bubble--emote {
+    top: -140px;
+    width: 140px;
+    height: 140px;
+    min-width: 140px;
+    min-height: 140px;
+}
+
+.skin--basant .lobby .lobby__strip-sticker {
+    position: absolute;
+    top: 13px;
+    width: 80px;
+    height: 80px;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* "Yes, let's play" ran past the round button's face: the words keep inside the circle. */
+.skin--basant .gate__round,
+.skin--basant .gate__round:hover,
+.skin--basant .gate__round:active {
+    padding: 64px 52px;
+    font-size: 48px;
+    -unity-text-auto-size: best-fit 34px 48px;
+}
+
+/* ==================== Playtest feedback, 1 Dec: whose turn it is ==================== */
+/* My turn: the status pill turns the turn's green (TimerRing.Turn) with dark words, the one green thing on the table. */
+.skin--basant .table__status.table__status--mine,
+.skin--basant .table__strip .table__status.table__status--mine {
+    background-image: none;
+    background-color: rgb(59, 240, 92);
+    border-width: 5px;
+    border-color: rgb(30, 58, 18);
+    border-radius: 58px;
+}
+
+.skin--basant .table__status.table__status--mine .table__status-text {
+    color: rgb(18, 40, 10);
+    -unity-font-style: bold;
+}
+
+/* An opponent's turn: a green arrow bobs over their face, and their name plate takes a green tint. */
+.skin--basant .seat__pointer {
+    position: absolute;
+    left: 50%;
+    top: -64px;
+    width: 56px;
+    height: 46px;
+    margin-left: -28px;
+}
+
+.skin--basant .seat--turn .seat__name {
+    -unity-background-image-tint-color: rgb(170, 255, 170);
+}
+
+/* ==================== Playtest feedback, 1 Dec: the hand ==================== */
+/* No yellow rim or glow on playable cards: they rise clear of the rest, which take a light warm shade
+   instead of the grey wash. The card tapped once rises higher with the turn's green edge. */
+.skin--basant .hand .card.card--legal {
+    border-width: 2px;
+    border-bottom-width: 6px;
+    border-color: rgb(216, 208, 192);
+    border-bottom-color: rgb(169, 159, 139);
+    translate: 0 -30px;
+}
+
+.skin--basant .hand .card--legal > .card__glow,
+.skin--basant .hand .card--raised > .card__glow {
+    display: none;
+}
+
+.skin--basant .hand .card.card--raised {
+    border-width: 5px;
+    border-bottom-width: 8px;
+    border-color: rgb(46, 200, 80);
+    border-bottom-color: rgb(30, 140, 54);
+    translate: 0 -74px;
+}
+
+.skin--basant .hand .card--dim > .card__shade {
+    background-color: rgba(70, 36, 22, 0.28);
+}
+
+/* A picked-up card stays lit for a second: a soft green edge rather than gold. */
+.skin--basant .hand .card.card--new {
+    border-color: rgb(46, 200, 80);
+}
+
+/* ==================== Playtest feedback, 1 Dec: close button, discard pile, card counts ==================== */
+/* The close button is one drawn round button with its cross; it was a round plate squeezed into a pill. */
+.skin--basant .table__top .table__close,
+.skin--basant .table__top .table__close:hover,
+.skin--basant .table__top .table__close:active {
+    width: 132px;
+    min-width: 132px;
+    height: 132px;
+    min-height: 132px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-close.png");
+    background-size: 124px 124px;
+    -unity-slice-left: 0;
+    -unity-slice-right: 0;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+}
+
+.skin--basant .table__top .table__close:active {
+    scale: 0.94 0.94;
+}
+
+.skin--basant .table__close .table__icon {
+    display: none;
+}
+
+/* Cards in hand on a seat: a little fan of card backs with the number on the front card. */
+.skin--basant .seat__chip,
+.skin--basant .table .seat .seat__chip {
+    right: -42px;
+    bottom: -14px;
+    width: 88px;
+    height: 92px;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Table/count-badge.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.skin--basant .seat__count,
+.skin--basant .table .seat .seat__count {
+    position: absolute;
+    left: 34px;
+    top: 26px;
+    width: 48px;
+    height: 46px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 0;
+    color: rgb(110, 22, 36);
+    -unity-text-auto-size: none;
+}
+
+/* The discard pile: the face-down stack and its count on a maroon mat, "Discard" on a ribbon under it. */
+.skin--basant .table .discard {
+    flex-direction: column;
+    align-items: center;
+}
+
+.skin--basant .table .discard .discard__mat {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    height: 150px;
+    padding: 0 16px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Table/discard-mat.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.skin--basant .table .discard .discard__text {
+    margin-left: 18px;
+}
+
+.skin--basant .table .discard .discard__count {
+    margin-top: 0;
+    font-size: 46px;
+    -unity-font-style: bold;
+    color: rgb(255, 222, 140);
+    text-shadow: 0 2px 3px rgba(30, 6, 10, 0.8);
+}
+
+.skin--basant .table .discard .discard__label {
+    margin-top: -18px;
+    width: 200px;
+    height: 77px;
+    padding-bottom: 12px;
+    font-size: 30px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(74, 30, 14);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Table/ribbon-label.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* ==================== Playtest feedback, 1 Dec: one look for notices ==================== */
+/* Messages were small dark ovals. Now every notice is the same card: cream face, the kit's thick dark
+   outline with a deeper bottom edge, a coloured bar down the left that says what kind it is (saffron for
+   news, green for good news, red for a refusal), and words large enough to read at arm's length. */
+.skin--basant .hint,
+.skin--basant .banner {
+    max-width: 920px;
+    padding: 22px 36px 22px 42px;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    border-width: 5px;
+    border-bottom-width: 10px;
+    border-left-width: 18px;
+    border-color: rgb(74, 30, 14);
+    border-left-color: rgb(244, 163, 0);
+    background-color: rgb(255, 246, 228);
+    color: rgb(74, 30, 14);
+    font-size: 36px;
+    -unity-font-style: bold;
+    white-space: normal;
+    -unity-text-align: middle-left;
+}
+
+.skin--basant .banner {
+    font-size: 40px;
+}
+
+.skin--basant .banner.banner--good {
+    border-left-color: rgb(46, 200, 80);
+    background-color: rgb(255, 246, 228);
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .banner.banner--error,
+.skin--basant .hint.hint--refused {
+    border-left-color: rgb(214, 48, 40);
+    background-color: rgb(255, 240, 232);
+    color: rgb(110, 22, 18);
+}

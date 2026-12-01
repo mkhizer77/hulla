@@ -23,7 +23,17 @@ namespace Hulla.Games.Rung
     public sealed class RungTableView : CardTableView, IEventPresenter, IRoundResults, IDisposable
     {
         /// <summary>How long a won trick stays face up before the next card may show (seconds).</summary>
-        public const float TrickHoldSeconds = 0.8f;
+        public const float TrickHoldSeconds = 1.5f;
+
+        /// <summary>
+        /// After the deal's last trick the table stays in view this long before the result covers it
+        /// (playtest, 30 Nov: the result came up before the last trick had even been seen).
+        /// </summary>
+        public const float ResultWaitSeconds = 2.4f;
+
+        private bool _playedLive;
+        private string? _endPresented;
+        private float _resultWait;
 
         private readonly PileView _pile;
         private readonly HandView _hand;
@@ -67,6 +77,7 @@ namespace Hulla.Games.Rung
         private string _askShown = "";
         private long _turnStartMs;
         private long _turnDeadlineMs;
+        private bool _timedTable = true;
         private long _turnLengthMs;
         private long? _timedSeat;
         private long _timedSeatStartMs;
@@ -98,6 +109,7 @@ namespace Hulla.Games.Rung
         {
             _reduceMotion = reduceMotion;
             _pile = new PileView(root.Q<VisualElement>("pile")) { ReduceMotion = reduceMotion };
+            _pile.SeatBadge = seat => seat == _client.Model.MySeat ? (UnityEngine.Rect?)null : _ring.BadgeFor(seat)?.worldBound;
             _hand = new HandView(root.Q<VisualElement>("hand")) { OneTap = oneTap };
             _hand.Played += card => _client.PlayCard(card);
             _hand.Refused += card => CardRefused?.Invoke(card);
@@ -194,6 +206,7 @@ namespace Hulla.Games.Rung
         public void ApplySettings(bool oneTap, bool reduceMotion, bool largeCards, bool haptics = true)
         {
             _haptics = haptics;
+            TurnPointer.Still = reduceMotion;
             _hand.OneTap = oneTap;
             _hand.SetLargeCards(largeCards);
             _reduceMotion = reduceMotion;
@@ -206,6 +219,7 @@ namespace Hulla.Games.Rung
             switch (message.Payload)
             {
                 case RungCardPlayed played:
+                    _playedLive = true;
                     if (played.Cut)
                     {
                         _sounds?.Play(Sound.RungKaat);
@@ -254,6 +268,8 @@ namespace Hulla.Games.Rung
 
                     return _reduceMotion ? 0.3f : TrickHoldSeconds;
                 case RungRoundEnd end:
+                    _endPresented = end.RoundId;
+                    _resultWait = _reduceMotion ? 0.6f : ResultWaitSeconds;
                     SetContext(RungChatContext.OnDealEnd(_client.Model.MySeat, end.Kind != RungOutcomeKind.Win, end.WinnerTeam, end.Series?.Finished == true));
                     if (end.Kind != RungOutcomeKind.Win)
                     {
@@ -269,8 +285,7 @@ namespace Hulla.Games.Rung
 
                     return 0f;
                 case TurnStart turn when turn.Seat == _client.Model.MySeat:
-                    Buzz(Haptic.TurnStart);
-                    ScreenReader.Say(Speech.YourTurn);
+                    TurnCue();
                     return 0f;
                 case RungPileTaken taken:
                     _sounds?.Play(Sound.RungPile);
@@ -286,6 +301,8 @@ namespace Hulla.Games.Rung
                     Say(Strings.Format(RungText.Redealt, NameOf(redealt.Seat)));
                     return 0.6f;
                 case RungRoundStart _:
+                    _playedLive = false;
+                    _endPresented = null;
                     _cutInTrick = false;
                     SetContext(RungChatContext.Any);
                     _sounds?.Play(Sound.Deal);
@@ -307,8 +324,24 @@ namespace Hulla.Games.Rung
                 }
             }
 
+            if (_resultWait > 0f)
+            {
+                _resultWait -= deltaSeconds;
+                if (_resultWait <= 0f)
+                {
+                    Refresh();
+                }
+            }
+
             _pulse += deltaSeconds;
             var model = _client.Model;
+            if (model.MyTurn && !model.Timed)
+            {
+                _me.ShowUntimed(TimerPhase.Breath(_pulse, _reduceMotion));
+                _statusSecs.style.display = DisplayStyle.None;
+                return;
+            }
+
             if (model.MyTurn)
             {
                 var left = Math.Max(0, _turnDeadlineMs - _nowMs());
@@ -322,8 +355,14 @@ namespace Hulla.Games.Rung
             }
 
             _statusSecs.style.display = DisplayStyle.None;
-            if (!model.InRound || model.TurnSeat == null || _turnLengthMs <= 0)
+            if (!model.InRound || model.TurnSeat == null)
             {
+                return;
+            }
+
+            if (_turnLengthMs <= 0 || !_timedTable)
+            {
+                _ring.BadgeFor(model.TurnSeat.Value)?.ShowUntimed(TimerPhase.Breath(_pulse, _reduceMotion));
                 return;
             }
 
@@ -567,6 +606,7 @@ namespace Hulla.Games.Rung
 
             if (model.MyTurn && model.DeadlineTs != _turnDeadlineMs)
             {
+                _timedTable = model.Timed;
                 _turnDeadlineMs = model.DeadlineTs;
                 _turnStartMs = _nowMs();
                 _turnLengthMs = Math.Max(1000, _turnDeadlineMs - _turnStartMs);
@@ -585,6 +625,7 @@ namespace Hulla.Games.Rung
                 _statusText.text = Strings.Format(RungText.TurnOf, NameOf(model.TurnSeat.Value));
             }
 
+            _statusText.parent?.EnableInClassList("table__status--mine", model.InRound && model.MyTurn);
             var note = rung.Chasing != null ? RungText.Chasing : rung.RunSeat != null && rung.Pile > 0 && model.InRound ? RungText.OneMore : "";
             _note.text = note;
         }
@@ -673,7 +714,10 @@ namespace Hulla.Games.Rung
         private void RefreshResult(TableModel model, RungModel rung)
         {
             var result = rung.LastResult;
-            if (result == null || model.InRound)
+            // A deal played here waits for its last trick and the pause after it; one that ended before
+            // this player arrived (a rejoin) shows its result at once.
+            var waiting = result != null && _playedLive && (_endPresented != result.RoundId || _resultWait > 0f);
+            if (result == null || model.InRound || waiting)
             {
                 _result.style.display = DisplayStyle.None;
                 return;
