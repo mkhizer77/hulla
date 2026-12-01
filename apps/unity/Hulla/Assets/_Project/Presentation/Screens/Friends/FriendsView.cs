@@ -103,12 +103,12 @@ namespace Hulla.Presentation.Screens.Friends
             buttons.AddToClassList("find-card__buttons");
             if (model.ContactsSupported)
             {
-                buttons.Add(FindButton(model.ContactsOn ? UiText.ContactsChecked : UiText.FromContacts, "contacts", () => _findContacts?.Invoke()));
+                buttons.Add(FindButton(model.ContactsOn ? UiText.ContactsChecked : UiText.FromContacts, "contacts", () => _findContacts?.Invoke(), model.ContactsOn));
             }
 
             if (model.FacebookSupported)
             {
-                buttons.Add(FindButton(model.FacebookOn ? UiText.FacebookChecked : UiText.FromFacebook, "facebook", () => _findFacebook?.Invoke()));
+                buttons.Add(FindButton(model.FacebookOn ? UiText.FacebookChecked : UiText.FromFacebook, "facebook", () => _findFacebook?.Invoke(), model.FacebookOn));
             }
 
             card.Add(buttons);
@@ -168,10 +168,12 @@ namespace Hulla.Presentation.Screens.Friends
             }
         }
 
-        private static Button FindButton(string text, string key, Action tap)
+        /// <param name="done">Already searched: the button reads as done, a tick and quiet colours (UI audit, 1 Dec).</param>
+        private static Button FindButton(string text, string key, Action tap, bool done)
         {
             var button = new Button(tap) { text = "" };
             button.AddToClassList("find-button");
+            button.EnableInClassList("find-button--done", done);
             button.AddToClassList("find-button--" + key);
             var mark = new VisualElement { pickingMode = PickingMode.Ignore };
             mark.AddToClassList("find-button__mark");
@@ -378,7 +380,18 @@ namespace Hulla.Presentation.Screens.Friends
             row.Add(face);
             var text = new VisualElement { pickingMode = PickingMode.Ignore };
             text.AddToClassList("lobby-seat__name");
-            text.Add(new Label(entry.Name + (entry.Favourite ? " ★" : "")));
+            // A favourite says so in words beside the star, not a bare ★ (UI audit, 1 Dec).
+            var nameRow = new VisualElement { pickingMode = PickingMode.Ignore };
+            nameRow.AddToClassList("friend-row__name-row");
+            nameRow.Add(new Label(entry.Name));
+            if (entry.Favourite)
+            {
+                var fav = new Label(UiText.FavouriteTag) { pickingMode = PickingMode.Ignore };
+                fav.AddToClassList("friend-row__fav");
+                nameRow.Add(fav);
+            }
+
+            text.Add(nameRow);
             var sub = new Label(detail);
             sub.AddToClassList("caption");
             text.Add(sub);

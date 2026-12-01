@@ -278,10 +278,10 @@ namespace Hulla.Screens.Tests
                 Empty ? Done(Result<Hulla.Application.Progress.LeaderboardPage>.Ok(new Hulla.Application.Progress.LeaderboardPage(new List<Hulla.Application.Progress.LeaderboardRow>(), null, 1_000_000_000_000 + 3L * 86_400_000))) : Done(Result<Hulla.Application.Progress.LeaderboardPage>.Ok(new Hulla.Application.Progress.LeaderboardPage(
                     new List<Hulla.Application.Progress.LeaderboardRow>
                     {
-                        new Hulla.Application.Progress.LeaderboardRow(1, "u1", "ayesha", 120, 9),
-                        new Hulla.Application.Progress.LeaderboardRow(2, "u2", "bilal", 90, 7),
+                        new Hulla.Application.Progress.LeaderboardRow(1, "u1", "Ayesha", 120, 9),
+                        new Hulla.Application.Progress.LeaderboardRow(2, "u2", "Bilal", 90, 7),
                     },
-                    new Hulla.Application.Progress.LeaderboardRow(57, "me", "khizer", 12, 2),
+                    new Hulla.Application.Progress.LeaderboardRow(57, "me", "Khizer", 12, 2),
                     1_000_000_000_000 + 3L * 86_400_000)));
         }
 
@@ -317,8 +317,8 @@ namespace Hulla.Screens.Tests
             public Awaitable<Result<IReadOnlyList<Hulla.Application.Progress.RankedRow>>> BoardAsync(CancellationToken c) =>
                 Down ? Done(Result<IReadOnlyList<Hulla.Application.Progress.RankedRow>>.Fail("table.unavailable")) : Done(Result<IReadOnlyList<Hulla.Application.Progress.RankedRow>>.Ok(new List<Hulla.Application.Progress.RankedRow>
                 {
-                    new Hulla.Application.Progress.RankedRow(1, "u1", "ayesha", 1702, "ustad"),
-                    new Hulla.Application.Progress.RankedRow(14, "me", "khizer", 1287, "gold"),
+                    new Hulla.Application.Progress.RankedRow(1, "u1", "Ayesha", 1702, "ustad"),
+                    new Hulla.Application.Progress.RankedRow(14, "me", "Khizer", 1287, "gold"),
                 }));
         }
 

@@ -975,8 +975,9 @@ namespace Hulla.Games.Thulla
                     ? (model.HoldsSuit(suit) ? Strings.Format(UiText.TurnFollow, CardElement.SuitGlyph(suit)) : UiText.TurnAny)
                     : model.Trick.Count == 0 && model.DiscardCount == 0 && System.Linq.Enumerable.Contains(model.Hand, "AS") ? UiText.LeadAceOfSpades : UiText.TurnLead;
             }
-            else if (model.TurnSeat is long turn)
+            else if (model.TurnSeat is long turn && turn != mine)
             {
+                // Never "Waiting for <me>": a turn that is mine but not yet playable says nothing.
                 text = Strings.Format(UiText.WaitingForSeat, NameOf(turn));
             }
             else

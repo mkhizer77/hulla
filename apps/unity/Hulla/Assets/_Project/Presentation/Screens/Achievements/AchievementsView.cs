@@ -16,7 +16,7 @@ namespace Hulla.Presentation.Screens.Achievements
         public AchievementsView(VisualElement root, AchievementsViewModel model, Action back)
         {
             _model = model;
-            root.Q<Label>("title").text = UiText.Achievements;
+            root.Q<Label>("title").text = UiText.Trophies;
             var backButton = root.Q<Button>("back");
             backButton.text = UiText.Back;
             backButton.clicked += back;
@@ -80,26 +80,17 @@ namespace Hulla.Presentation.Screens.Achievements
             _list.Add(total);
 
             all.Sort((a, b) => a.Unlocked != b.Unlocked ? (a.Unlocked ? -1 : 1) : (b.Progress * a.Target).CompareTo(a.Progress * b.Target));
-            // Unlocked medals large, three a row; locked ones as wide tiles, two a row (concept: Achievements).
-            var unlocked = new VisualElement();
-            unlocked.AddToClassList("medals__grid");
-            var locked = new VisualElement();
-            locked.AddToClassList("medals__grid");
-            locked.AddToClassList("medals__grid--locked");
+            // One grid of identical tiles, two a row, won ones first (UI audit, 1 Dec): the medal, the
+            // name, a one-line goal and the progress.
+            var grid = new VisualElement();
+            grid.AddToClassList("medals__grid");
+            grid.AddToClassList("medals__grid--all");
             foreach (var a in all)
             {
-                (a.Unlocked ? unlocked : locked).Add(Tile(a));
+                grid.Add(Tile(a));
             }
 
-            if (unlocked.childCount > 0)
-            {
-                _list.Add(unlocked);
-            }
-
-            if (locked.childCount > 0)
-            {
-                _list.Add(locked);
-            }
+            _list.Add(grid);
         }
 
         /// <summary>Each achievement has its own medal (Basant.uss: .medal--id), gold when won, silver before.</summary>
@@ -115,21 +106,26 @@ namespace Hulla.Presentation.Screens.Achievements
             medal.AddToClassList("medal-tile__medal");
             MedalArt(medal, a.Id);
             tile.Add(medal);
+            tile.AddToClassList("medal-tile--card");
             var name = new Label(AchievementText.Name(a.Id, a.Metric, a.Target)) { pickingMode = PickingMode.Ignore };
             name.AddToClassList("medal-tile__name");
-            if (a.Unlocked)
+            tile.Add(name);
+            var goal = new Label(AchievementText.Goal(a.Metric, a.Target)) { pickingMode = PickingMode.Ignore };
+            goal.AddToClassList("medal-tile__goal");
+            tile.Add(goal);
+            var foot = new VisualElement { pickingMode = PickingMode.Ignore };
+            foot.AddToClassList("medal-tile__foot");
+            if (!a.Unlocked)
             {
-                tile.Add(name);
-                return tile;
+                var bar = new Meter(a.Progress, a.Target);
+                bar.AddToClassList("medal-tile__bar");
+                foot.Add(bar);
             }
 
-            var side = new VisualElement { pickingMode = PickingMode.Ignore };
-            side.AddToClassList("medal-tile__side");
-            side.Add(name);
-            var bar = new Meter(a.Progress, a.Target);
-            bar.AddToClassList("medal-tile__bar");
-            side.Add(bar);
-            tile.Add(side);
+            var count = new Label(a.Unlocked ? UiText.Claimed : Strings.Format(UiText.OfCount, Math.Min(a.Progress, a.Target), a.Target)) { pickingMode = PickingMode.Ignore };
+            count.AddToClassList("medal-tile__count");
+            foot.Add(count);
+            tile.Add(foot);
             return tile;
         }
 

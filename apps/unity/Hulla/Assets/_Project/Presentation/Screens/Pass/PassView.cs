@@ -30,7 +30,7 @@ namespace Hulla.Presentation.Screens.Pass
             _purchases = purchases;
             _nowMs = nowMs;
             _claim = claim;
-            root.Q<Label>("title").text = UiText.SeasonPass;
+            root.Q<Label>("title").text = UiText.Bazaar;
             var backButton = root.Q<Button>("back");
             backButton.text = UiText.Back;
             backButton.clicked += back;
@@ -132,17 +132,30 @@ namespace Hulla.Presentation.Screens.Pass
                 track.Add(column);
             }
 
-            card.Add(track);
-            var labels = new VisualElement();
-            labels.AddToClassList("pass__plate-row");
+            // Free and Premium name their rows on the left; the track scrolls beside them, the next tier
+            // peeking at the edge, and the count under it says how far it goes (UI audit, 1 Dec).
+            var body = new VisualElement();
+            body.AddToClassList("pass__body");
+            var side = new VisualElement();
+            side.AddToClassList("pass__side");
+            var gap = new VisualElement();
+            gap.AddToClassList("pass__side-gap");
+            side.Add(gap);
             var free = new Label(UiText.FreeTrack);
             free.AddToClassList("pass__track-label");
-            labels.Add(free);
+            free.AddToClassList("pass__side-label");
+            side.Add(free);
             var premium = new Label(UiText.PremiumTrack);
             premium.AddToClassList("pass__track-label");
             premium.AddToClassList("pass__track-label--premium");
-            labels.Add(premium);
-            card.Add(labels);
+            premium.AddToClassList("pass__side-label");
+            side.Add(premium);
+            body.Add(side);
+            body.Add(track);
+            card.Add(body);
+            var count = new Label(Strings.Format(UiText.PassTiers, info.Tiers.Count));
+            count.AddToClassList("pass__count");
+            card.Add(count);
             _list.Add(card);
             if (!info.Premium)
             {
@@ -214,8 +227,12 @@ namespace Hulla.Presentation.Screens.Pass
             }
             else if (tier.Reached && unlocked)
             {
-                var claim = new Button(() => _claim(tier.Tier, premiumTrack)) { text = UiText.Claim };
+                // A full-size touch area; the yellow plate drawn inside sits under the reward (UI audit, 1 Dec).
+                var claim = new Button(() => _claim(tier.Tier, premiumTrack)) { text = "" };
                 claim.AddToClassList("pass__claim");
+                var plate = new Label(UiText.Claim) { pickingMode = PickingMode.Ignore };
+                plate.AddToClassList("pass__claim-plate");
+                claim.Add(plate);
                 cell.AddToClassList("pass__cell--claim");
                 claim.SetEnabled(!_model.Busy);
                 cell.Add(claim);

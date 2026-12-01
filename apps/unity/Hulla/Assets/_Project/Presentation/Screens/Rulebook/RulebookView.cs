@@ -16,12 +16,18 @@ namespace Hulla.Presentation.Screens.Rulebook
         {
             root.Q<Label>("title").text = title;
             var closeButton = root.Q<Button>("close");
-            closeButton.text = UiText.Done;
+            closeButton.text = "";
+            closeButton.tooltip = UiText.Back;
             closeButton.clicked += close;
             _scroll = root.Q<ScrollView>("scroll");
             var list = root.Q<VisualElement>("list");
             // The contents as a chip row (design: Rulebook): a tap scrolls to the section.
             var contents = root.Q<VisualElement>("contents");
+            if (root.Q<ScrollView>("contents-scroll") is { } row)
+            {
+                Theme.EdgeFade.On(row);
+            }
+
             if (contents != null && otherGame is { } other)
             {
                 var swap = new Button(other.Open) { name = "other-game", text = other.Label };

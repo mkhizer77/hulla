@@ -13,6 +13,7 @@ namespace Hulla.Games.Thulla
         public static string RefresherAsk => Strings.Text("tutorial.refresher_ask");
         public static string HowToPlay => Strings.Text("tutorial.how_to_play");
         public static string Next => Strings.Text("tutorial.next");
+        public static string ShowMe => Strings.Text("tutorial.show_me");
         public static string Finish => Strings.Text("tutorial.finish");
         public static string Skip => Strings.Text("tutorial.skip");
 

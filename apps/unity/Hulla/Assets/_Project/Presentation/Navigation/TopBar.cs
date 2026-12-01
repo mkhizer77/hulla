@@ -59,7 +59,12 @@ namespace Hulla.Presentation.Navigation
                     amount.text = "";
                 }
             }
+
+            // Same-size greyed pills while the balances load (UI audit, 1 Dec), never empty ones.
+            root.Q<VisualElement>("coin-pill")?.AddToClassList(LoadingClass);
         }
+
+        public const string LoadingClass = "top__wallet--loading";
 
         public static void Wallet(VisualElement root, long coins, long gems)
         {
@@ -77,6 +82,7 @@ namespace Hulla.Presentation.Navigation
             }
 
             var pill = root.Q<VisualElement>("coin-pill");
+            pill?.RemoveFromClassList(LoadingClass);
             if (pill != null)
             {
                 pill.tooltip = Text.Strings.Format(Text.UiText.Balances, coins, gems);

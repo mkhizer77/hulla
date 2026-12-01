@@ -57,7 +57,8 @@ namespace Hulla.Games.Thulla
             // The reward line, the rewarded 2x coins under it (GDD 13.6) and the level bar, shared with Rung.
             _rewards = new Hulla.Games.Shared.RoundRewards(root.Q<Label>("result-reward"), root.Q<VisualElement>("result-level"), root.Q<VisualElement>("result-level-fill"), root.Q<Label>("result-level-text"));
             _share = root.Q<Button>("result-share");
-            _share.text = "";
+            // Labelled, so it reads as Share and not as a stray icon (UI audit, 1 Dec).
+            _share.text = UiText.Share;
             _share.tooltip = UiText.ShareResult;
             _share.clicked += () => _onShare?.Invoke();
             _share.style.display = DisplayStyle.None;
@@ -145,7 +146,8 @@ namespace Hulla.Games.Thulla
             var result = model.LastResult;
             var show = result != null && !model.InRound;
             _root.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-            Hulla.Presentation.Theme.Backdrop.Set(_root, show ? Hulla.Presentation.Theme.BackdropKind.Felt : Hulla.Presentation.Theme.BackdropKind.Calm);
+            // Over the dimmed table and its calm sky, like every other screen (UI audit, 1 Dec), not a felt of its own.
+            Hulla.Presentation.Theme.Backdrop.Set(_root, Hulla.Presentation.Theme.BackdropKind.Calm);
             // The results own the screen: the table underneath (seats, hand, strip) steps out of view.
             _root.parent?.EnableInClassList("table--results", show);
             if (result == null || !show)

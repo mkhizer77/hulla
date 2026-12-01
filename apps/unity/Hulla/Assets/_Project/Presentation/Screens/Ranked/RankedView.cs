@@ -42,6 +42,23 @@ namespace Hulla.Presentation.Screens.Ranked
             backButton.clicked += back;
             _status = root.Q<Label>("status");
             _banner = root.Q<Label>("banner");
+            // Last season's result is a notice the player can put away (UI audit, 1 Dec).
+            var close = new Button(() =>
+            {
+                if (_model.Card?.LastSeason is { } last)
+                {
+                    Dismissed.Add(last.SeasonId);
+                }
+
+                Refresh();
+            }) { name = "banner-close", tooltip = UiText.Close };
+            close.AddToClassList("ranked__banner-close");
+            // The close button sits beside the words, not inside the label, so the label keeps its own height.
+            var notice = new VisualElement { name = "season-notice" };
+            notice.AddToClassList("ranked__notice");
+            _banner.parent.Insert(_banner.parent.IndexOf(_banner), notice);
+            notice.Add(_banner);
+            notice.Add(close);
             _card = root.Q<VisualElement>("card");
             _league = root.Q<Label>("league");
             _rating = root.Q<Label>("rating");
@@ -69,6 +86,16 @@ namespace Hulla.Presentation.Screens.Ranked
             Refresh();
         }
 
+        /// <summary>Shows or hides last season's notice with its close button.</summary>
+        private void ShowNotice(bool on)
+        {
+            _banner.EnableInClassList("ranked__banner--on", on);
+            _banner.parent.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>Seasons whose end notice was put away this session.</summary>
+        private static readonly System.Collections.Generic.HashSet<string> Dismissed = new System.Collections.Generic.HashSet<string>();
+
         /// <summary>Loads the card again after an error; null hides Retry.</summary>
         public Action? Retry { get; set; }
 
@@ -82,19 +109,19 @@ namespace Hulla.Presentation.Screens.Ranked
             _top.Clear();
             var shown = card != null;
             _card.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
-            _ladderHeading.style.display = DisplayStyle.None;
+            _ladderHeading.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             _topHeading.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             _play.SetEnabled(shown && !_model.Loading);
             if (_model.ErrorCode != null)
             {
-                _banner.EnableInClassList("ranked__banner--on", false);
+                ShowNotice(false);
                 ListState.Error(_ladder, _model.ErrorCode, Retry);
                 return;
             }
 
             if (card == null)
             {
-                _banner.EnableInClassList("ranked__banner--on", false);
+                ShowNotice(false);
                 if (_model.Loading)
                 {
                     ListState.Loading(_ladder);
@@ -152,8 +179,8 @@ namespace Hulla.Presentation.Screens.Ranked
         private void ShowBanner(RankedCard card)
         {
             var last = card.LastSeason;
-            var on = card.SeasonSettled && last != null;
-            _banner.EnableInClassList("ranked__banner--on", on);
+            var on = card.SeasonSettled && last != null && !Dismissed.Contains(last.SeasonId);
+            ShowNotice(on);
             if (!on || last == null)
             {
                 return;
@@ -194,7 +221,14 @@ namespace Hulla.Presentation.Screens.Ranked
             var rank = new Label(row.Rank.ToString());
             rank.AddToClassList("leaderboard__rank");
             line.Add(rank);
-            var name = new Label(mine ? Strings.Format(UiText.YouAre, row.Name) : row.Name);
+            var face = new VisualElement { pickingMode = PickingMode.Ignore };
+            face.AddToClassList("board__face");
+            var initial = new Label();
+            initial.AddToClassList("seat__initial");
+            face.Add(initial);
+            TableKit.AvatarArt.Apply(face, initial, TableKit.AvatarArt.ForAccount(row.UserId), row.Name);
+            line.Add(face);
+            var name = new Label(mine ? UiText.You : row.Name);
             name.AddToClassList("leaderboard__name");
             line.Add(name);
             var rating = new Label(RankedText.League(row.League) + " · " + row.Rating);

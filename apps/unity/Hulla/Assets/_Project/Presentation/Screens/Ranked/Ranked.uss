@@ -1,88 +1,187 @@
-/* The Ranked screen (GDD 7.5, 12.9); colours come from the theme tokens in Hulla.uss. */
+/* The Ranked screen (GDD 7.5, 12.9) in the Basant look, built from the Leaderboard's parts: a pale
+   card for the league, the season line, the season rewards per league and the top list with faces.
+   This sheet is the screen's own, so it wins over the theme's rules; it only uses Basant colours. */
+
 .ranked__card {
     align-items: center;
-    margin-bottom: var(--space-2);
+    margin: 66px 26px 12px 26px;
+    padding: 96px 30px 30px 30px;
+    background-color: rgb(255, 238, 222);
+    border-width: 6px;
+    border-color: rgb(110, 44, 30);
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+    overflow: visible;
+}
+
+.ranked__medal {
+    position: absolute;
+    top: -70px;
+    width: 160px;
+    height: 160px;
 }
 
 .ranked__league {
-    font-size: 72px;
-    color: #601A1A;
+    font-size: 96px;
+    color: rgb(166, 30, 74);
     -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/LilitaOne.ttf");
     -unity-font-style: normal;
     -unity-text-align: middle-center;
 }
 
 .ranked__rating {
-    font-size: 48px;
+    font-size: 46px;
     -unity-font-style: bold;
-    color: var(--ink-ivory);
-    margin-bottom: var(--space-1);
+    color: rgb(40, 22, 18);
+    margin-bottom: 4px;
 }
 
 .ranked__bar {
     width: 84%;
     height: 48px;
-    border-radius: 24px;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
     border-width: 5px;
     border-color: rgb(92, 40, 22);
     background-color: rgb(222, 196, 170);
-    margin-top: var(--space-1);
-    margin-bottom: var(--space-1);
+    margin-top: 8px;
+    margin-bottom: 8px;
     overflow: hidden;
 }
 
 .ranked__fill {
     height: 100%;
     min-width: 30px;
-    background-color: rgb(52, 130, 220);
-    border-radius: 19px;
+    background-color: rgb(46, 170, 90);
+    border-top-left-radius: 19px;
+    border-top-right-radius: 19px;
+    border-bottom-left-radius: 19px;
+    border-bottom-right-radius: 19px;
 }
 
 .ranked__rules {
     -unity-text-align: middle-center;
     white-space: normal;
-    margin-top: var(--space-1);
+    margin: 8px 40px 0 40px;
+    font-size: 32px;
+    color: rgb(74, 30, 14);
+}
+
+.ranked__season {
+    align-self: center;
+    margin: 14px 0 0 0;
+    padding: 6px 28px 8px 28px;
+    font-size: 38px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    background-color: rgba(255, 247, 234, 0.94);
+    border-width: 3px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
 }
 
 .ranked__play {
-    margin-top: var(--space-2);
+    margin-top: 16px;
     min-width: 60%;
 }
 
+/* Last season's result: a notice card with a close button, clearly about the season that ended. */
 .ranked__banner {
     display: none;
-    background-color: var(--surface-raised);
-    color: var(--ink-ivory);
-    border-radius: var(--radius);
-    padding: var(--space-2);
-    margin-bottom: var(--space-2);
+    height: auto;
+    min-height: 120px;
+    flex-shrink: 0;
+    background-image: none;
+    margin: 10px 26px 16px 26px;
+    padding: 22px 110px 22px 34px;
+    font-size: 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
     white-space: normal;
+    color: rgb(74, 30, 14);
+    background-color: rgb(255, 246, 228);
+    border-width: 5px;
+    border-bottom-width: 9px;
+    border-left-width: 18px;
+    border-color: rgb(74, 30, 14);
+    border-left-color: rgb(244, 163, 0);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
 }
 
 .ranked__banner--on {
     display: flex;
 }
 
+.ranked__notice {
+    flex-shrink: 0;
+}
+
+.ranked__banner-close,
+.ranked__banner-close:hover,
+.ranked__banner-close:active {
+    position: absolute;
+    right: 20px;
+    top: 4px;
+    width: 132px;
+    height: 132px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-close.png");
+    background-size: 44px 44px;
+}
+
+/* The season rewards: one card, a row per league, yours in yellow. */
+.ranked__ladder {
+    margin: 0 26px 10px 26px;
+    background-color: rgb(255, 238, 222);
+    border-width: 6px;
+    border-color: rgb(110, 44, 30);
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+    overflow: hidden;
+}
+
 .ranked__step {
     flex-direction: row;
     align-items: center;
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius);
+    min-height: 104px;
+    padding: 0 34px;
+    border-bottom-width: 3px;
+    border-color: rgb(226, 196, 170);
 }
 
 .ranked__step--me {
-    background-color: var(--surface-raised);
+    background-color: rgb(255, 232, 150);
 }
 
 .ranked__step-name {
     flex-shrink: 0;
-    color: var(--ink-ivory);
+    font-size: 48px;
     -unity-font-style: bold;
+    color: rgb(40, 22, 18);
 }
 
 .ranked__step-detail {
     flex-grow: 1;
     flex-shrink: 1;
-    color: var(--ink-muted);
+    margin-left: 20px;
+    font-size: 38px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-right;
     white-space: normal;
+    color: rgb(74, 30, 14);
 }

@@ -114,7 +114,8 @@ namespace Hulla.Presentation.Screens.Lobby
             EnableInClassList("lobby__seat--me", me);
             AvatarArt.Apply(_avatar, _initial, avatar, name);
             _name.text = me ? UiText.You : name;
-            _crown.style.display = host ? DisplayStyle.Flex : DisplayStyle.None;
+            // The Host tag says who hosts; a crown over the rug read as part of the table (UI audit, 1 Dec).
+            _crown.style.display = DisplayStyle.None;
             _tick.style.display = ready ? DisplayStyle.Flex : DisplayStyle.None;
             _tag.style.display = DisplayStyle.Flex;
             _tag.text = bot ? UiText.BotTag : host ? UiText.Host : partner ? UiText.Partner : ready ? UiText.Ready : UiText.NotReady;

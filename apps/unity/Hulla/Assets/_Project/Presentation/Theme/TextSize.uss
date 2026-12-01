@@ -1977,6 +1977,199 @@
     font-size: 40px;
 }
 
+.text--125.skin--basant .lobby .lobby__code {
+    font-size: 87px;
+}
+
+.text--125.skin--basant .lobby .lobby__game-pick > .segment__item,
+.text--125.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.text--125.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .lobby .lobby__rules {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .lobby .lobby__game-chip,
+.text--125.skin--basant .lobby .lobby__game-chip:hover,
+.text--125.skin--basant .lobby .lobby__game-chip:active {
+    font-size: 48px;
+}
+
+.text--125.skin--basant .lobby .lobby__hint {
+    font-size: 45px;
+}
+
+.text--125.skin--basant .lobby .lobby__hint--alone {
+    font-size: 50px;
+}
+
+.text--125.skin--basant.skinned .settings .settings__heading,
+.text--125.skin--basant.skinned .settings .settings__heading.missions__heading,
+.text--125.skin--basant.skinned .settings .profile__medals-title {
+    font-size: 45px;
+}
+
+.text--125.skin--basant .gate .gate__row .gate__small,
+.text--125.skin--basant .gate .gate__row .gate__small:hover,
+.text--125.skin--basant .gate .gate__row .gate__small:focus,
+.text--125.skin--basant .gate .gate__row .gate__small:active {
+    font-size: 53px;
+}
+
+.text--125.skin--basant .home .party__initial {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .home .party .party__face > .party__name {
+    font-size: 26px;
+}
+
+.text--125.skin--basant .home .party .party__invite,
+.text--125.skin--basant .home .party .party__invite:hover,
+.text--125.skin--basant .home .party .party__invite:active {
+    font-size: 42px;
+}
+
+.text--125.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
+.text--125.skin--basant .settings .board__me .board__me-row .leaderboard__rank {
+    font-size: 61px;
+}
+
+.text--125.skin--basant .settings .board__me .board__me-row .leaderboard__name {
+    font-size: 64px;
+}
+
+.text--125.skin--basant .settings .board__me .board__me-row .board__climb {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .settings .board__reset {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__name {
+    font-size: 44px;
+}
+
+.text--125.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__goal {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__count {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .lobby .lobby__hint.lobby__hint--alone {
+    font-size: 48px;
+}
+
+.text--125.skin--basant .gate .gate__row .gate__small,
+.text--125.skin--basant .gate .gate__row .gate__small:hover,
+.text--125.skin--basant .gate .gate__row .gate__small:focus,
+.text--125.skin--basant .gate .gate__row .gate__small:active {
+    font-size: 48px;
+}
+
+.text--125.skin--basant.skinned .screen.settings .settings__heading,
+.text--125.skin--basant.skinned .screen.settings .settings__heading.missions__heading,
+.text--125.skin--basant.skinned .screen.settings .profile__medals-title {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .home .home__page .home__seat-panel .home__seats-label {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .home .home__page-rules-title {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .home .home__page-rule {
+    font-size: 28px;
+}
+
+.text--125.skin--basant .home .home__page-how,
+.text--125.skin--basant .home .home__page-how:hover {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .home .home__page-stats {
+    font-size: 36px;
+}
+
+.text--125.skin--basant .table .quick-strip__chip,
+.text--125.skin--basant .table .quick-strip__more,
+.text--125.skin--basant .table .quick-strip__chip:hover,
+.text--125.skin--basant .table .quick-strip__chip:active {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .table .seat .seat__flag {
+    font-size: 30px;
+}
+
+.text--125.skin--basant .table .seat .seat__void-lead {
+    font-size: 30px;
+}
+
+.text--125.skin--basant .table .seat .seat__void {
+    font-size: 33px;
+}
+
+.text--125.skin--basant .results .results__quiet .button,
+.text--125.skin--basant .results .results__quiet .button:hover,
+.text--125.skin--basant .results .results__quiet .button:active {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .pass__side .pass__side-label {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .pass__body .pass__num {
+    font-size: 60px;
+}
+
+.text--125.skin--basant .pass__body .pass__reward--amount,
+.text--125.skin--basant .pass__body .pass__cell--claim .pass__reward--amount {
+    font-size: 32px;
+}
+
+.text--125.skin--basant .pass__body .pass__claim,
+.text--125.skin--basant .pass__body .pass__claim:hover,
+.text--125.skin--basant .pass__body .pass__claim:active {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .pass__count {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .settings .profile__tiles > .profile__game {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .settings .friend-row .friend-row__name-row > Label {
+    font-size: 69px;
+}
+
+.text--125.skin--basant .settings .friend-row .friend-row__name-row > .friend-row__fav {
+    font-size: 35px;
+}
+
+.text--125.skin--basant.skinned .screen.settings .profile__tiles > .profile__game {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .pass__body .pass__claim .pass__claim-plate {
+    font-size: 40px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -3959,6 +4152,199 @@
     font-size: 48px;
 }
 
+.text--150.skin--basant .lobby .lobby__code {
+    font-size: 93px;
+}
+
+.text--150.skin--basant .lobby .lobby__game-pick > .segment__item,
+.text--150.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.text--150.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    font-size: 40px;
+}
+
+.text--150.skin--basant .lobby .lobby__rules {
+    font-size: 45px;
+}
+
+.text--150.skin--basant .lobby .lobby__game-chip,
+.text--150.skin--basant .lobby .lobby__game-chip:hover,
+.text--150.skin--basant .lobby .lobby__game-chip:active {
+    font-size: 57px;
+}
+
+.text--150.skin--basant .lobby .lobby__hint {
+    font-size: 54px;
+}
+
+.text--150.skin--basant .lobby .lobby__hint--alone {
+    font-size: 60px;
+}
+
+.text--150.skin--basant.skinned .settings .settings__heading,
+.text--150.skin--basant.skinned .settings .settings__heading.missions__heading,
+.text--150.skin--basant.skinned .settings .profile__medals-title {
+    font-size: 54px;
+}
+
+.text--150.skin--basant .gate .gate__row .gate__small,
+.text--150.skin--basant .gate .gate__row .gate__small:hover,
+.text--150.skin--basant .gate .gate__row .gate__small:focus,
+.text--150.skin--basant .gate .gate__row .gate__small:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .home .party__initial {
+    font-size: 40px;
+}
+
+.text--150.skin--basant .home .party .party__face > .party__name {
+    font-size: 26px;
+}
+
+.text--150.skin--basant .home .party .party__invite,
+.text--150.skin--basant .home .party .party__invite:hover,
+.text--150.skin--basant .home .party .party__invite:active {
+    font-size: 42px;
+}
+
+.text--150.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
+.text--150.skin--basant .settings .board__me .board__me-row .leaderboard__rank {
+    font-size: 65px;
+}
+
+.text--150.skin--basant .settings .board__me .board__me-row .leaderboard__name {
+    font-size: 64px;
+}
+
+.text--150.skin--basant .settings .board__me .board__me-row .board__climb {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .settings .board__reset {
+    font-size: 48px;
+}
+
+.text--150.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__name {
+    font-size: 44px;
+}
+
+.text--150.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__goal {
+    font-size: 48px;
+}
+
+.text--150.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__count {
+    font-size: 45px;
+}
+
+.text--150.skin--basant .lobby .lobby__hint.lobby__hint--alone {
+    font-size: 57px;
+}
+
+.text--150.skin--basant .gate .gate__row .gate__small,
+.text--150.skin--basant .gate .gate__row .gate__small:hover,
+.text--150.skin--basant .gate .gate__row .gate__small:focus,
+.text--150.skin--basant .gate .gate__row .gate__small:active {
+    font-size: 57px;
+}
+
+.text--150.skin--basant.skinned .screen.settings .settings__heading,
+.text--150.skin--basant.skinned .screen.settings .settings__heading.missions__heading,
+.text--150.skin--basant.skinned .screen.settings .profile__medals-title {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .home .home__page .home__seat-panel .home__seats-label {
+    font-size: 40px;
+}
+
+.text--150.skin--basant .home .home__page-rules-title {
+    font-size: 40px;
+}
+
+.text--150.skin--basant .home .home__page-rule {
+    font-size: 28px;
+}
+
+.text--150.skin--basant .home .home__page-how,
+.text--150.skin--basant .home .home__page-how:hover {
+    font-size: 38px;
+}
+
+.text--150.skin--basant .home .home__page-stats {
+    font-size: 36px;
+}
+
+.text--150.skin--basant .table .quick-strip__chip,
+.text--150.skin--basant .table .quick-strip__more,
+.text--150.skin--basant .table .quick-strip__chip:hover,
+.text--150.skin--basant .table .quick-strip__chip:active {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .table .seat .seat__flag {
+    font-size: 36px;
+}
+
+.text--150.skin--basant .table .seat .seat__void-lead {
+    font-size: 36px;
+}
+
+.text--150.skin--basant .table .seat .seat__void {
+    font-size: 39px;
+}
+
+.text--150.skin--basant .results .results__quiet .button,
+.text--150.skin--basant .results .results__quiet .button:hover,
+.text--150.skin--basant .results .results__quiet .button:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .pass__side .pass__side-label {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .pass__body .pass__num {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .pass__body .pass__reward--amount,
+.text--150.skin--basant .pass__body .pass__cell--claim .pass__reward--amount {
+    font-size: 32px;
+}
+
+.text--150.skin--basant .pass__body .pass__claim,
+.text--150.skin--basant .pass__body .pass__claim:hover,
+.text--150.skin--basant .pass__body .pass__claim:active {
+    font-size: 45px;
+}
+
+.text--150.skin--basant .pass__count {
+    font-size: 45px;
+}
+
+.text--150.skin--basant .settings .profile__tiles > .profile__game {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .settings .friend-row .friend-row__name-row > Label {
+    font-size: 75px;
+}
+
+.text--150.skin--basant .settings .friend-row .friend-row__name-row > .friend-row__fav {
+    font-size: 42px;
+}
+
+.text--150.skin--basant.skinned .screen.settings .profile__tiles > .profile__game {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .pass__body .pass__claim .pass__claim-plate {
+    font-size: 48px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -5938,6 +6324,199 @@
 .text--200.skin--basant .rung-result__quiet > .button,
 .text--200.skin--basant .rung-result__quiet > .button:hover,
 .text--200.skin--basant .rung-result__quiet > .button:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__code {
+    font-size: 107px;
+}
+
+.text--200.skin--basant .lobby .lobby__game-pick > .segment__item,
+.text--200.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.text--200.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    font-size: 40px;
+}
+
+.text--200.skin--basant .lobby .lobby__rules {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__game-chip,
+.text--200.skin--basant .lobby .lobby__game-chip:hover,
+.text--200.skin--basant .lobby .lobby__game-chip:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__hint {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__hint--alone {
+    font-size: 60px;
+}
+
+.text--200.skin--basant.skinned .settings .settings__heading,
+.text--200.skin--basant.skinned .settings .settings__heading.missions__heading,
+.text--200.skin--basant.skinned .settings .profile__medals-title {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .gate .gate__row .gate__small,
+.text--200.skin--basant .gate .gate__row .gate__small:hover,
+.text--200.skin--basant .gate .gate__row .gate__small:focus,
+.text--200.skin--basant .gate .gate__row .gate__small:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .home .party__initial {
+    font-size: 40px;
+}
+
+.text--200.skin--basant .home .party .party__face > .party__name {
+    font-size: 26px;
+}
+
+.text--200.skin--basant .home .party .party__invite,
+.text--200.skin--basant .home .party .party__invite:hover,
+.text--200.skin--basant .home .party .party__invite:active {
+    font-size: 42px;
+}
+
+.text--200.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
+.text--200.skin--basant .settings .board__me .board__me-row .leaderboard__rank {
+    font-size: 75px;
+}
+
+.text--200.skin--basant .settings .board__me .board__me-row .leaderboard__name {
+    font-size: 64px;
+}
+
+.text--200.skin--basant .settings .board__me .board__me-row .board__climb {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .settings .board__reset {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__name {
+    font-size: 44px;
+}
+
+.text--200.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__goal {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .settings .medals__grid--all .medal-tile--card .medal-tile__count {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__hint.lobby__hint--alone {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .gate .gate__row .gate__small,
+.text--200.skin--basant .gate .gate__row .gate__small:hover,
+.text--200.skin--basant .gate .gate__row .gate__small:focus,
+.text--200.skin--basant .gate .gate__row .gate__small:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant.skinned .screen.settings .settings__heading,
+.text--200.skin--basant.skinned .screen.settings .settings__heading.missions__heading,
+.text--200.skin--basant.skinned .screen.settings .profile__medals-title {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .home .home__page .home__seat-panel .home__seats-label {
+    font-size: 40px;
+}
+
+.text--200.skin--basant .home .home__page-rules-title {
+    font-size: 40px;
+}
+
+.text--200.skin--basant .home .home__page-rule {
+    font-size: 28px;
+}
+
+.text--200.skin--basant .home .home__page-how,
+.text--200.skin--basant .home .home__page-how:hover {
+    font-size: 38px;
+}
+
+.text--200.skin--basant .home .home__page-stats {
+    font-size: 36px;
+}
+
+.text--200.skin--basant .table .quick-strip__chip,
+.text--200.skin--basant .table .quick-strip__more,
+.text--200.skin--basant .table .quick-strip__chip:hover,
+.text--200.skin--basant .table .quick-strip__chip:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .table .seat .seat__flag {
+    font-size: 48px;
+}
+
+.text--200.skin--basant .table .seat .seat__void-lead {
+    font-size: 48px;
+}
+
+.text--200.skin--basant .table .seat .seat__void {
+    font-size: 52px;
+}
+
+.text--200.skin--basant .results .results__quiet .button,
+.text--200.skin--basant .results .results__quiet .button:hover,
+.text--200.skin--basant .results .results__quiet .button:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .pass__side .pass__side-label {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .pass__body .pass__num {
+    font-size: 64px;
+}
+
+.text--200.skin--basant .pass__body .pass__reward--amount,
+.text--200.skin--basant .pass__body .pass__cell--claim .pass__reward--amount {
+    font-size: 32px;
+}
+
+.text--200.skin--basant .pass__body .pass__claim,
+.text--200.skin--basant .pass__body .pass__claim:hover,
+.text--200.skin--basant .pass__body .pass__claim:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .pass__count {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .settings .profile__tiles > .profile__game {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .settings .friend-row .friend-row__name-row > Label {
+    font-size: 85px;
+}
+
+.text--200.skin--basant .settings .friend-row .friend-row__name-row > .friend-row__fav {
+    font-size: 56px;
+}
+
+.text--200.skin--basant.skinned .screen.settings .profile__tiles > .profile__game {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .pass__body .pass__claim .pass__claim-plate {
     font-size: 60px;
 }
 

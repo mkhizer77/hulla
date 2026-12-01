@@ -66,7 +66,7 @@ namespace Hulla.Presentation.Screens.Shop
 
             foreach (var item in product.Items)
             {
-                lines.Add(ItemText.Name(item));
+                lines.Add(ItemText.WithType(item));
             }
 
             if (product.RemoveAds)

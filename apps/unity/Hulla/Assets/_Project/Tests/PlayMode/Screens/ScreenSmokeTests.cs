@@ -745,7 +745,8 @@ namespace Hulla.Screens.Tests
                 _ = model.RefreshAsync(default);
             });
             Assert.AreEqual(2, root.Q<VisualElement>("list").childCount);
-            Assert.AreEqual("Resets in 3d 0h. Top 10 win gems.", root.Q<Label>("reset").text);
+            Assert.AreEqual("This board resets in 3d 0h. Top 10 win gems.", root.Q<Label>("board-reset").text, "the board's reset over the list, not on the Ranked card");
+            Assert.AreEqual("Climb from Bronze to Ustad. Rewards each season.", root.Q<Label>("reset").text);
             Shown(root.Q<VisualElement>("me"), "my rank off the page");
             Assert.AreEqual("You", root.Q<VisualElement>("me").Q<Label>(className: "leaderboard__name").text, "the pinned row reads You, as in the concept");
         }

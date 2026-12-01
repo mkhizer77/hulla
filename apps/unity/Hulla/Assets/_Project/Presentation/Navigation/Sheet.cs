@@ -40,6 +40,19 @@ namespace Hulla.Presentation.Navigation
             scrim.EnableInClassList(LockedClass, !closeOnDim);
             if (closeOnDim)
             {
+                // A close button as well as the handle and the dim (UI audit, 1 Dec): not everyone
+                // knows a sheet goes away with a tap above it.
+                var close = new Button(() =>
+                {
+                    scrim.RemoveFromHierarchy();
+                    closed?.Invoke();
+                }) { name = "sheet-close", text = "", tooltip = Text.UiText.Close };
+                close.AddToClassList("sheet__close");
+                var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+                icon.AddToClassList("sheet__close-icon");
+                close.Add(icon);
+                panel.Add(close);
+
                 scrim.RegisterCallback<PointerDownEvent>(evt =>
                 {
                     if (evt.target == scrim)

@@ -18,7 +18,8 @@ namespace Hulla.Presentation.TableKit
             new[] { new Vector2(0.22f, 0.1f), new Vector2(0.78f, 0.1f) },
             new[] { new Vector2(0.1f, 0.5f), new Vector2(0.5f, 0.09f), new Vector2(0.9f, 0.5f) },
             new[] { new Vector2(0.1f, 0.6f), new Vector2(0.24f, 0.1f), new Vector2(0.76f, 0.1f), new Vector2(0.9f, 0.6f) },
-            new[] { new Vector2(0.1f, 0.66f), new Vector2(0.11f, 0.3f), new Vector2(0.5f, 0.09f), new Vector2(0.89f, 0.3f), new Vector2(0.9f, 0.66f) },
+            // Six seats: the side pairs sit out on the rail, clear of the rug's fringe (UI audit, 1 Dec).
+            new[] { new Vector2(0.075f, 0.7f), new Vector2(0.085f, 0.28f), new Vector2(0.5f, 0.09f), new Vector2(0.915f, 0.28f), new Vector2(0.925f, 0.7f) },
 
             // Six around a watcher at a six-seat table.
             new[] { new Vector2(0.09f, 0.7f), new Vector2(0.1f, 0.38f), new Vector2(0.3f, 0.09f), new Vector2(0.7f, 0.09f), new Vector2(0.9f, 0.38f), new Vector2(0.91f, 0.7f) },
