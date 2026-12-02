@@ -106,6 +106,9 @@ namespace Hulla.Composition
             Hulla.Presentation.Audio.SoundPlayer.EnsureListener();
             Hulla.Infrastructure.Platform.AudioMeter.Attach();
             _shell.Ticked += Tick;
+            // Every short note in the app is the notice at the top (owner, 2 Dec).
+            Hulla.Presentation.Navigation.Toasts.Sink = (text, tone, seconds) => ShowBriefly(text, seconds, tone);
+            Hulla.Presentation.Navigation.Toasts.HoldSink = HoldNotice;
             _shell.NavChosen += OnNav;
             _shell.BackPressed += OnBack;
             _app.Settings.Changed += ApplySettings;
@@ -433,6 +436,27 @@ namespace Hulla.Composition
             {
                 _shell.SetBanner(_reconnecting && _app.Session?.Table != null ? UiText.Reconnecting : null);
             }
+        }
+
+        private string? _heldNotice;
+
+        /// <summary>A note that stays at the top while it lasts, then gives the card back.</summary>
+        private void HoldNotice(string? text)
+        {
+            if (text != null)
+            {
+                _heldNotice = text;
+                _shell.SetBanner(text);
+                return;
+            }
+
+            var shown = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(_shell.Root, "shell-banner")?.text;
+            if (_heldNotice != null && shown == _heldNotice)
+            {
+                _shell.SetBanner(_reconnecting && _app.Session?.Table != null ? UiText.Reconnecting : null);
+            }
+
+            _heldNotice = null;
         }
 
         /// <summary>

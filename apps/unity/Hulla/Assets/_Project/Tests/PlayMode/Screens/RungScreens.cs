@@ -221,7 +221,9 @@ namespace Hulla.Screens.Tests
             var (gateway, client) = NewClient();
             var view = NewTable(client, out var screen);
             DeliverCall(gateway, mine: false, canRedeal: false);
-            StringAssert.Contains("Ali", view.AskTitle);
+            // The top notice says it for as long as Ali chooses; nothing sits on the felt (owner, 2 Dec).
+            StringAssert.Contains("Ali", Hulla.Presentation.Navigation.Toasts.Held);
+            Assert.AreEqual("", view.AskTitle);
             Assert.AreEqual(0, screen.Query<Button>(className: "rung-ask__suit").ToList().Count);
             view.Dispose();
         }
@@ -594,6 +596,67 @@ namespace Hulla.Screens.Tests
             }
 
             Strings.Use(Strings.Fallback);
+        }
+
+        [UnityTest]
+        public IEnumerator TheTutorialsNextButtonCanBeTappedAfterTheCall()
+        {
+            // Phone check, 2 Dec: the Rung tutorial stopped on "Spades are the rung" because Next took no taps.
+            // 1080 x 2348 is an iPhone 17 Pro's panel at the 1080 x 1920 reference with Expand.
+            var host = new GameObject("rung-tutorial-next");
+            var texture = new RenderTexture(1080, 2348, 24, RenderTextureFormat.ARGB32);
+            var settings = Object.Instantiate(AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/Settings/UI/PanelSettings.asset"));
+            settings.targetTexture = texture;
+            settings.scaleMode = PanelScaleMode.ConstantPixelSize;
+            settings.scale = 1;
+            var document = host.AddComponent<UIDocument>();
+            document.panelSettings = settings;
+            yield return null;
+            var root = document.rootVisualElement;
+            root.style.width = 1080;
+            root.style.height = 2348;
+            ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
+            var gateway = new Hulla.Application.Tutorial.ScriptedRungGateway(RungTutorial.Steps(), () => 0, "How to play");
+            var client = new TableClient(gateway, new TableTicket("tutorial", "", ""), "me", 1);
+            var screen = Catalog.Table!.Instantiate();
+            screen.style.flexGrow = 1;
+            root.Add(screen);
+            var view = new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { });
+            view.UseTutorial(() => "How to play · 1 of 6");
+            gateway.CoachSaid += text => view.ShowCoach(text);
+            var nexts = 0;
+            gateway.StepFinished += (_, _, _) => view.ShowCoach(gateway.DoneText, "Next", () => nexts++);
+            gateway.BeginNextStep();
+            for (var i = 0; i < 20 && !gateway.StepDone; i++)
+            {
+                gateway.Tick(1f);
+                gateway.WrongTap();
+                gateway.WrongTap();
+                yield return null;
+            }
+
+            Assert.IsTrue(gateway.StepDone, "the call ends the first step");
+            for (var frame = 0; frame < 6; frame++)
+            {
+                yield return null;
+            }
+
+            var next = screen.Q<Button>("coach-next");
+            Assert.AreEqual(DisplayStyle.Flex, next.resolvedStyle.display);
+            var picked = root.panel.Pick(next.worldBound.center);
+            var path = "";
+            for (var e = picked; e != null; e = e.parent)
+            {
+                path = (e.name ?? e.GetType().Name) + "." + string.Join(".", e.GetClasses()) + " < " + path;
+            }
+
+            Assert.IsTrue(picked == next || next.Contains(picked), "Next is on top where it is tapped; found " + path);
+            view.Dispose();
+            client.Dispose();
+            Object.Destroy(host);
+            Object.Destroy(settings);
+            texture.Release();
+            Object.Destroy(texture);
         }
 
         /// <summary>Puts a screen on a live panel, so taps reach its buttons; destroy the host after.</summary>

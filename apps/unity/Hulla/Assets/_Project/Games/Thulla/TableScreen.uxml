@@ -49,18 +49,18 @@
                 <ui:VisualElement class="table__icon table__icon--chat" picking-mode="Ignore" />
             </ui:Button>
         </ui:VisualElement>
+        <ui:VisualElement class="table__bar" picking-mode="Ignore">
+            <ui:VisualElement name="quick-strip" class="quick-strip" picking-mode="Ignore" />
+            <ui:VisualElement class="table__bar-actions" picking-mode="Ignore">
+                <ui:Button name="take-hand" class="button button--primary button--small" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hand" class="hand" />
         <ui:VisualElement name="coach" class="coach">
             <ui:Label name="coach-text" class="coach__text" />
             <ui:Button name="coach-next" class="button button--primary button--small" />
             <ui:VisualElement name="coach-tail" class="coach__tail" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement class="table__bar">
-            <ui:VisualElement name="quick-strip" class="quick-strip" />
-            <ui:VisualElement class="table__bar-actions">
-                <ui:Button name="take-hand" class="button button--primary button--small" />
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="hand" class="hand" />
         <ui:VisualElement name="recap" class="recap">
             <ui:VisualElement class="panel">
                 <ui:Label name="recap-title" class="turn" />

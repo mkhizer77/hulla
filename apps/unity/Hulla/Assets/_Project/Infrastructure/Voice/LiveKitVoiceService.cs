@@ -50,6 +50,10 @@ namespace Hulla.Infrastructure.Voice
         private bool _recording;
         private bool _transmitting;
 
+        /// <summary>True while the mic is off the room because the app left the foreground.</summary>
+        private bool _parked;
+        private bool _watchingFocus;
+
         public bool Supported => true;
 
         public event Action<string, bool>? Speaking;
@@ -136,9 +140,17 @@ namespace Hulla.Infrastructure.Voice
             room.ActiveSpeakersChanged += OnSpeakers;
             room.ParticipantDisconnected += OnParticipantLeft;
             room.DisconnectedWithReason += OnDisconnected;
+            room.Reconnecting += OnReconnecting;
+            room.Reconnected += OnReconnected;
             _room = room;
             _account = ticket.Account;
             _transmitting = false;
+            _parked = false;
+            if (!_watchingFocus)
+            {
+                _watchingFocus = true;
+                UnityEngine.Application.focusChanged += OnFocusChanged;
+            }
 
             Trace($"joining, mic {withMic}");
             var options = new RoomOptions { AutoSubscribe = false, Dynacast = false, AdaptiveStream = false };
@@ -294,6 +306,12 @@ namespace Hulla.Infrastructure.Voice
 
         public void Dispose()
         {
+            if (_watchingFocus)
+            {
+                _watchingFocus = false;
+                UnityEngine.Application.focusChanged -= OnFocusChanged;
+            }
+
             if (_room != null)
             {
                 Drop(_room);
@@ -357,7 +375,10 @@ namespace Hulla.Infrastructure.Voice
         private async Awaitable Unpublish(Room room)
         {
             var track = _track;
-            if (track == null || room.ConnectionState != ConnectionState.ConnConnected || string.IsNullOrEmpty(track.Sid))
+            // Also while reconnecting: the connection is still open then, and a session that ends with the
+            // mic still on aborts the app (OQ-073). Only a session already gone is left alone.
+            var open = room.ConnectionState == ConnectionState.ConnConnected || room.ConnectionState == ConnectionState.ConnReconnecting;
+            if (track == null || !open || string.IsNullOrEmpty(track.Sid))
             {
                 return;
             }
@@ -380,6 +401,102 @@ namespace Hulla.Infrastructure.Voice
             if (_track == track)
             {
                 _track = null;
+            }
+        }
+
+        /// <summary>
+        /// The app leaving the foreground takes the mic off the room while the connection is still up, and
+        /// coming back puts it on again. In the background iOS suspends the app and the server soon ends
+        /// the session; if a mic were still published then, LiveKit's native layer would abort the app on
+        /// return (OQ-073, livekit/client-sdk-unity#391, still open in SDK 2.1.1; crash on 2 Dec).
+        /// </summary>
+        private void OnFocusChanged(bool focused)
+        {
+            var room = _room;
+            if (room == null)
+            {
+                return;
+            }
+
+            if (!focused)
+            {
+                if (_track != null && !_parked)
+                {
+                    _parked = true;
+                    Trace("in the background: mic off the room");
+                    // The request leaves at once on LiveKit's own threads, before Unity pauses.
+                    _ = Unpublish(room);
+                }
+
+                return;
+            }
+
+            if (_parked)
+            {
+                _parked = false;
+                _ = Republish(room);
+            }
+        }
+
+        /// <summary>
+        /// The signal to the voice server dropped (a weak network, a lift, a tunnel). The mic comes off the room
+        /// at once, while the connection is still open: if the reconnect fails, LiveKit ends the session, and a
+        /// session that ends with the mic on aborts the app (OQ-073, the crash of 2 Dec).
+        /// </summary>
+        private void OnReconnecting(Room room)
+        {
+            if (room != _room || _track == null || _parked)
+            {
+                return;
+            }
+
+            _parked = true;
+            Trace("signal lost: mic off the room");
+            _ = Unpublish(room);
+        }
+
+        /// <summary>Back on the server: the mic goes on again unless the app is in the background.</summary>
+        private void OnReconnected(Room room)
+        {
+            if (room != _room || !_parked || !UnityEngine.Application.isFocused)
+            {
+                return;
+            }
+
+            _parked = false;
+            Trace("signal back: mic on the room again");
+            _ = Republish(room);
+        }
+
+        /// <summary>Puts the mic back on the room after the app returns, if the session survived.</summary>
+        private async Awaitable Republish(Room room)
+        {
+            // Let the unpublish finish before publishing a new track.
+            var deadline = Time.realtimeSinceStartup + UnpublishTimeoutSeconds;
+            while (_track != null && _room == room && Time.realtimeSinceStartup < deadline)
+            {
+                await Awaitable.NextFrameAsync();
+            }
+
+            if (_room != room || _track != null || _mic == null || room.ConnectionState != ConnectionState.ConnConnected)
+            {
+                // A dropped session reports itself, and the next join publishes the mic again.
+                return;
+            }
+
+            Trace("back in front: mic on the room again");
+            _track = LocalAudioTrack.CreateAudioTrack("mic", _mic, room);
+            ((ILocalTrack)_track).SetMute(true);
+            var options = new TrackPublishOptions { Source = TrackSource.SourceMicrophone, Dtx = true, Red = true };
+            var publish = room.LocalParticipant.PublishTrack(_track, options);
+            while (!publish.IsDone && _room == room)
+            {
+                await Awaitable.NextFrameAsync();
+            }
+
+            if (_room == room)
+            {
+                SetTransmit(_transmitting);
             }
         }
 
@@ -453,6 +570,8 @@ namespace Hulla.Infrastructure.Voice
             room.ActiveSpeakersChanged -= OnSpeakers;
             room.ParticipantDisconnected -= OnParticipantLeft;
             room.DisconnectedWithReason -= OnDisconnected;
+            room.Reconnecting -= OnReconnecting;
+            room.Reconnected -= OnReconnected;
             room.Disconnect();
             if (_room != room)
             {

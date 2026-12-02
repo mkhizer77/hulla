@@ -106,7 +106,14 @@ namespace Hulla.Application.Table
         public long? GameChangedBy => LastGameChange?.ChangedBy;
 
         /// <summary>Whether the table screen has something to show: a round, or the result of the last one.</summary>
-        public bool ShowsTable => InRound || LastResult != null || Rung.LastResult != null;
+        public bool ShowsTable => InRound || LastResult != null || Rung.LastResult != null || BetweenRungDeals;
+
+        /// <summary>
+        /// A Rung bazi waits for its next deal and this client has no result to show: it came back after the
+        /// deal ended (phone check, 2 Dec: a relaunch two seconds after the deal ended landed in the lobby).
+        /// The table shows the bazi score and the next-deal vote instead.
+        /// </summary>
+        public bool BetweenRungDeals => IsRung && !InRound && Rung.LastResult == null && RematchDeadlineTs != null && Rung.DealsPlayed > 0 && !Rung.BaziFinished;
 
         public bool IsPrivate => Mode == TableMode.Private;
 

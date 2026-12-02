@@ -361,6 +361,8 @@ namespace Hulla.Games.Thulla
 
                     return 0.4f;
                 case RoundEnd end:
+                    // The game-over screen waits for the last trick to settle (owner, 2 Dec), as Rung's does.
+                    _resultWait = _reduceMotion ? 0.6f : ResultWaitSeconds;
                     ScreenReader.Say(Speech.Bhabhi(NameOf(end.BhabhiSeat)));
                     if (end.BhabhiSeat == model.MySeat)
                     {
@@ -552,6 +554,15 @@ namespace Hulla.Games.Thulla
         /// <summary>Per frame: bubbles, the recap, the stamp, the pick-up flight, the strip and the turn timers.</summary>
         public void Tick(float deltaSeconds)
         {
+            if (_resultWait > 0f)
+            {
+                _resultWait -= deltaSeconds;
+                if (_resultWait <= 0f)
+                {
+                    RefreshResults();
+                }
+            }
+
             foreach (var badge in _ring.Badges)
             {
                 badge.Tick(deltaSeconds);
@@ -1257,11 +1268,16 @@ namespace Hulla.Games.Thulla
 
         private bool _resultsShown;
 
+        /// <summary>How long the table stays after the last card before the game-over screen comes in.</summary>
+        public const float ResultWaitSeconds = 2.4f;
+
+        private float _resultWait;
+
         /// <summary>The results take the screen; a chat or player sheet left open at the last card closes with the round.</summary>
         private void RefreshResults()
         {
             var model = _client.Model;
-            var showing = model.LastResult != null && !model.InRound;
+            var showing = model.LastResult != null && !model.InRound && _resultWait <= 0f;
             if (showing && !_resultsShown)
             {
                 CloseSheets();
@@ -1269,7 +1285,7 @@ namespace Hulla.Games.Thulla
             }
 
             _resultsShown = showing;
-            _results.Show(model, _voted);
+            _results.Show(model, _voted, _resultWait <= 0f);
         }
 
         public void ShowReward(string? text) => _results.ShowReward(text);

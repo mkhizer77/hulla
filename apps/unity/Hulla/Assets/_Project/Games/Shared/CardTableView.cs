@@ -385,7 +385,9 @@ namespace Hulla.Games.Shared
         }
 
         /// <summary>The voice pill's text; empty when it is hidden. Read by tests.</summary>
-        public string VoiceNote => _voicePill.style.display == DisplayStyle.Flex ? _voicePill.text : "";
+        public string VoiceNote => _voiceNote;
+
+        private string _voiceNote = "";
 
         public bool ShowsMic => _mic.style.display == DisplayStyle.Flex;
 
@@ -413,8 +415,13 @@ namespace Hulla.Games.Shared
             _mic.EnableInClassList("table__mic--retry", retry);
             _mic.EnableInClassList("table__mic--held", voice.Talking);
             var note = MicControl.Line(voice, _micControl.Render());
-            _voicePill.text = note;
-            _voicePill.style.display = note.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            // Said once in the top notice, like every short note (owner, 2 Dec), not in a pill of its own.
+            _voicePill.style.display = DisplayStyle.None;
+            if (note != _voiceNote)
+            {
+                _voiceNote = note;
+                Hulla.Presentation.Navigation.Toasts.Show(note);
+            }
             // No floating speaker button (playtest, 1 Dec): the mic turns voice on, a green ring round it
             // says the voice room is live, and muting everyone lives in the ⋯ menu.
             _speaker.style.display = DisplayStyle.None;
@@ -599,6 +606,11 @@ namespace Hulla.Games.Shared
         protected void SetChatOpen(bool open, string tab)
         {
             _chatPanel.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!open)
+            {
+                _chatInput?.Blur();
+            }
+
             _dim.style.display = open || _sheet.style.display == DisplayStyle.Flex ? DisplayStyle.Flex : DisplayStyle.None;
             if (open)
             {
@@ -626,6 +638,12 @@ namespace Hulla.Games.Shared
             }
 
             var chat = tab == "chat";
+            // The keyboard is for typing only (owner, 2 Dec): Phrases and Emotes put it away.
+            if (!chat)
+            {
+                _chatInput?.Blur();
+            }
+
             _root.Q<VisualElement>("chat-log-scroll").style.display = chat ? DisplayStyle.Flex : DisplayStyle.None;
             _root.Q<VisualElement>(className: "chat-panel__compose").style.display = chat && _sendText != null ? DisplayStyle.Flex : DisplayStyle.None;
             _chatStatus.style.display = chat ? DisplayStyle.Flex : DisplayStyle.None;

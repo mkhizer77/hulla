@@ -81,6 +81,14 @@ namespace Hulla.Application.Table
 
         public RungRoundEnd? LastResult { get; private set; }
 
+        /// <summary>
+        /// The deals of this bazi seen from this client, oldest first, for the game-over screen's tally
+        /// (owner, 2 Dec). A client that joined midway holds only what it saw.
+        /// </summary>
+        public IReadOnlyList<RungRoundEnd> Deals => _deals;
+
+        private readonly List<RungRoundEnd> _deals = new List<RungRoundEnd>();
+
         /// <summary>The bazi score by team, from the series; null before the first deal ends.</summary>
         public RungTeams? Teams { get; private set; }
 
@@ -169,6 +177,7 @@ namespace Hulla.Application.Table
             _hand.Clear();
             _lastTrick.Clear();
             LastResult = null;
+            _deals.Clear();
             Teams = null;
             DealsPlayed = 0;
             BaziFinished = false;
@@ -275,6 +284,17 @@ namespace Hulla.Application.Table
                     ClearTurn();
                     return true;
                 case RungRoundEnd end:
+                    if (BaziFinished)
+                    {
+                        // The first deal of a new bazi: the old tally is done with.
+                        _deals.Clear();
+                    }
+
+                    if (_deals.Count == 0 || _deals[_deals.Count - 1].RoundId != end.RoundId)
+                    {
+                        _deals.Add(end);
+                    }
+
                     LastResult = end;
                     Counts = Pair(end.Counts);
                     Phase = RungPhase.Ended;

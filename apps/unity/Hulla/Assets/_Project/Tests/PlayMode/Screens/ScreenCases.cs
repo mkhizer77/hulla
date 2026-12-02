@@ -112,7 +112,11 @@ namespace Hulla.Screens.Tests
             {
                 var gateway = new Fakes.Gateway();
                 var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
-                new ThullaTableView(r, client, new Fakes.Chat(), () => 0, () => { });
+                // Reduce motion: the screen as it settles, not its first frame of the entrance.
+                var view = new ThullaTableView(r, client, new Fakes.Chat(), () => 0, () => { }, reduceMotion: true);
+                view.UseShare(() => { });
+                view.UseFairness(_ => { });
+                view.UseChangeRules(() => { });
                 gateway.Deliver(MessageTypes.TableState, 5, Fakes.InRound(5));
                 gateway.Deliver(MessageTypes.RoundEnd, 6, new RoundEnd { RoundId = "r", BhabhiSeat = 2, EscapeOrder = new List<long> { 0, 1, 3 }, Points = new List<long>(), Stats = new List<SeatStats>(), Fairness = new Fairness { Seed = "s", Commitment = "c", DeckOrder = new List<string>() } });
             });
@@ -184,12 +188,15 @@ namespace Hulla.Screens.Tests
             yield return new Case("rung-result-reward", catalog.Table, r =>
             {
                 var (gateway, client) = RungScreens.NewClient();
-                var view = new Hulla.Games.Rung.RungTableView(r, client, new Fakes.Chat(), () => 0, () => { });
+                var view = new Hulla.Games.Rung.RungTableView(r, client, new Fakes.Chat(), () => 0, () => { }, reduceMotion: true);
                 RungScreens.DeliverResultAtSeven(gateway);
                 view.ShowReward(Strings.Format(UiText.RewardLine, 12, 18) + "\n" + Strings.Format(UiText.LevelUp, 3, 4));
                 view.ShowLevel(4, 0.35f);
                 view.OfferDouble(UiText.DoubleForAd, () => { });
                 view.SetFriendActions(_ => true, _ => { });
+                view.UseShare(() => { });
+                view.UseFairness((_, _) => { });
+                view.UseChangeRules(() => { });
             });
             yield return new Case("profile", catalog.Profile, r =>
             {

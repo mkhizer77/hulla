@@ -96,6 +96,16 @@ namespace Hulla.Games.Thulla
             leaveText.AddToClassList("results__leave-text");
             _leaveButton.Add(leaveText);
             _leaveButton.clicked += () => Leave?.Invoke();
+
+            // The game-over screen (owner, 2 Dec, concept set B): "Round over" on the ribbon at the top, and
+            // the same block of actions as Rung's under the podium and the numbers.
+            root.AddToClassList("go__screen");
+            root.Insert(0, Hulla.Games.Shared.GameOverLayout.Ribbon(new Label(UiText.RoundOver) { name = "result-heading" }));
+            var oldAgain = _playAgain.parent;
+            var actions = Hulla.Games.Shared.GameOverLayout.Actions(_playAgain, _share, _changeRules, _fair, switchRow, _leaveButton);
+            root.Insert(root.IndexOf(_status), actions);
+            oldAgain?.RemoveFromHierarchy();
+            quiet?.RemoveFromHierarchy();
         }
 
         private readonly Button _leaveButton;
@@ -164,10 +174,10 @@ namespace Hulla.Games.Thulla
         /// <summary>Shares the room code so someone can take a free seat; shown at private tables only.</summary>
         public Action? Invite { get; set; }
 
-        public void Show(TableModel model, bool voted)
+        public void Show(TableModel model, bool voted, bool ready = true)
         {
             var result = model.LastResult;
-            var show = result != null && !model.InRound;
+            var show = result != null && !model.InRound && ready;
             _root.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
             // Over the dimmed table and its calm sky, like every other screen (UI audit, 1 Dec), not a felt of its own.
             Hulla.Presentation.Theme.Backdrop.Set(_root, Hulla.Presentation.Theme.BackdropKind.Calm);

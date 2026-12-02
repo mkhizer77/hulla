@@ -2713,6 +2713,16 @@
    "smart": false
   },
   {
+   "key": "results.fair_deal",
+   "text": "[Fåîr déål · ·]",
+   "smart": false
+  },
+  {
+   "key": "results.round_over",
+   "text": "[Röûñd övér · ·]",
+   "smart": false
+  },
+  {
    "key": "rulebook.auto_follow",
    "text": "[Föllöwîñg sûît: ýöûr löwést çård öf thé léd sûît. · · · · · · · ·]",
    "smart": false
@@ -3258,6 +3268,11 @@
    "smart": false
   },
   {
+   "key": "rung.between_deals",
+   "text": "[Thîs déål îs övér · · ·]",
+   "smart": false
+  },
+  {
    "key": "rung.called",
    "text": "[{0} çålls {1} · ·]",
    "smart": true
@@ -3321,6 +3336,11 @@
    "key": "rung.deal_lost",
    "text": "[Théý wöñ thé déål · · ·]",
    "smart": false
+  },
+  {
+   "key": "rung.deal_number",
+   "text": "[Déål {0} · ·]",
+   "smart": true
   },
   {
    "key": "rung.deal_seen",

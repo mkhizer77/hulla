@@ -75,6 +75,7 @@ namespace Hulla.Games.Rung
         private readonly VisualElement _scoreMedal = new VisualElement();
         private readonly Label _scoreTrump = new Label();
         private readonly VisualElement _resultQuiet = new VisualElement();
+        private readonly VisualElement _tally = new VisualElement { name = "rung-tally", pickingMode = PickingMode.Ignore };
         private string? _animatedRound;
         private readonly Button _again = new Button { name = "rung-again" };
         private readonly Button _switch = new Button { name = "rung-switch" };
@@ -402,6 +403,7 @@ namespace Hulla.Games.Rung
         public void Dispose()
         {
             _client.Model.Changed -= Refresh;
+            Hulla.Presentation.Navigation.Toasts.Hold(null);
             DisposeShared();
         }
 
@@ -614,7 +616,7 @@ namespace Hulla.Games.Rung
             _switch.text = Strings.Format(RungText.SwitchTo, UiText.GameThulla);
             // In the middle of a bazi both end it for the table: one question first.
             _switch.clicked += () => AskMidBazi(UiText.SwitchMidBaziAsk, _switch.text, () => _client.ChangeGame(GameId.Thulla));
-            _resultLeave.text = UiText.Leave;
+            _resultLeave.text = UiText.LeaveTable;
             _resultLeave.clicked += () => AskMidBazi(UiText.LeaveMidBaziAsk, UiText.Leave, leave);
             _resultStamp.AddToClassList("rung-result__stamp");
             _resultStamp.pickingMode = PickingMode.Ignore;
@@ -642,15 +644,16 @@ namespace Hulla.Games.Rung
             _scoreRow.Add(_scoreThem);
 
             panel.Add(_resultStamp);
-            panel.Add(_resultTitle);
             panel.Add(_scoreRow);
             panel.Add(_resultLine);
             panel.Add(_resultBazi);
+            // Deal by deal, as the game-over concept has it (owner, 2 Dec).
+            _tally.AddToClassList("rung-tally");
+            panel.Add(_tally);
             // What the deal paid, the 2x offer, the level bar and Add chips: the same rows as Thulla's result.
             _rewards = RoundRewards.AddTo(panel, "rung-");
             _resultFriends.AddToClassList("rung-result__friends");
             panel.Add(_resultFriends);
-            panel.Add(_again);
             // The quiet buttons in an even grid, two to a row at one width: Switch and Change rules for
             // the host, Fair deal and Share (as on Thulla's results), then Leave.
             _resultQuiet.AddToClassList("rung-result__quiet");
@@ -663,10 +666,6 @@ namespace Hulla.Games.Rung
                 button.style.display = DisplayStyle.None;
             }
 
-            foreach (var button in new[] { _switch, _changeRules, _fair, _share, _resultLeave })
-            {
-                _resultQuiet.Add(button);
-            }
 
             _changeRules.text = UiText.ChangeRules;
             _changeRules.clicked += () => _onChangeRules?.Invoke();
@@ -674,8 +673,15 @@ namespace Hulla.Games.Rung
             _fair.clicked += () => ExplainFinishedDeal();
             _share.text = UiText.ShareResult;
             _share.clicked += () => _onShare?.Invoke();
-            panel.Add(_resultQuiet);
+            // The game-over screen (owner, 2 Dec, concept set B): the title on the ribbon, the boards and the
+            // tally, and the same actions as Thulla's: the main button with Share beside it, Change rules and
+            // Fair deal, the host's switch, then Leave table.
+            _result.AddToClassList("go__screen");
+            _result.Add(Hulla.Games.Shared.GameOverLayout.Ribbon(_resultTitle));
             _result.Add(panel);
+            var switchRow = new VisualElement { name = "rung-switch-row" };
+            switchRow.Add(_switch);
+            _result.Add(Hulla.Games.Shared.GameOverLayout.Actions(_again, _share, _changeRules, _fair, switchRow, _resultLeave));
             _result.style.display = DisplayStyle.None;
             root.Add(_result);
         }
@@ -697,7 +703,7 @@ namespace Hulla.Games.Rung
             }
 
             Hulla.Presentation.Theme.Entrance.Play(_again, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1000, _reduceMotion);
-            Hulla.Presentation.Theme.Entrance.Play(_resultQuiet, Hulla.Presentation.Theme.Entrance.Kind.Rise, 1100, _reduceMotion);
+            Hulla.Presentation.Theme.Entrance.Play(_tally, Hulla.Presentation.Theme.Entrance.Kind.Rise, 900, _reduceMotion);
         }
 
         private void Refresh()
@@ -902,7 +908,9 @@ namespace Hulla.Games.Rung
         /// <summary>A line under the trick for a moment (a pile taken, a redeal).</summary>
         private void Say(string text)
         {
-            _note.text = text;
+            // The top notice, like every short note in the app (owner, 2 Dec).
+            _note.text = "";
+            Hulla.Presentation.Navigation.Toasts.Show(text);
             ScreenReader.Say(text);
         }
 
@@ -922,6 +930,11 @@ namespace Hulla.Games.Rung
             }
 
             _askShown = key;
+            if (!key.StartsWith("calling:", StringComparison.Ordinal))
+            {
+                Hulla.Presentation.Navigation.Toasts.Hold(null);
+            }
+
             _askButtons.Clear();
             // Only a choice of mine dims the table; someone else choosing is a small note.
             _askDim.style.display = key.StartsWith("call:", StringComparison.Ordinal) || key == "court" ? DisplayStyle.Flex : DisplayStyle.None;
@@ -936,12 +949,17 @@ namespace Hulla.Games.Rung
                 return;
             }
 
-            _ask.style.display = DisplayStyle.Flex;
             if (key.StartsWith("calling:", StringComparison.Ordinal))
             {
+                // Someone else choosing is the top notice for as long as they choose (owner, 2 Dec).
+                _ask.style.display = DisplayStyle.None;
+                _bar.style.display = DisplayStyle.Flex;
                 _askTitle.text = Strings.Format(RungText.Choosing, NameOf(rung.CallerSeat));
+                Hulla.Presentation.Navigation.Toasts.Hold(_askTitle.text);
                 return;
             }
+
+            _ask.style.display = DisplayStyle.Flex;
 
             if (key == "court")
             {
@@ -997,12 +1015,18 @@ namespace Hulla.Games.Rung
         private void RefreshResult(TableModel model, RungModel rung)
         {
             var result = rung.LastResult;
+            if (result == null && model.BetweenRungDeals)
+            {
+                ShowBetweenDeals(model, rung);
+                return;
+            }
+
             // A deal played here waits for its last trick and the pause after it; one that ended before
             // this player arrived (a rejoin) shows its result at once.
             var waiting = result != null && _playedLive && (_endPresented != result.RoundId || _resultWait > 0f);
             if (result == null || model.InRound || waiting)
             {
-                _result.style.display = DisplayStyle.None;
+                ShowScreen(false);
                 return;
             }
 
@@ -1015,8 +1039,8 @@ namespace Hulla.Games.Rung
 
             ShowFriendChips(model, result.RoundId);
 
-            _result.style.display = DisplayStyle.Flex;
-            _result.BringToFront();
+            ShowScreen(true);
+            FillTally(model, rung);
             var team = RungModel.TeamOf(model.MySeat ?? 0);
             var won = result.WinnerTeam == team;
             var finished = rung.BaziFinished;
@@ -1058,6 +1082,116 @@ namespace Hulla.Games.Rung
             _changeRules.style.display = rules ? DisplayStyle.Flex : DisplayStyle.None;
             _fair.style.display = fair ? DisplayStyle.Flex : DisplayStyle.None;
             _share.style.display = share ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>
+        /// Back at the table between two deals with no result of its own (a relaunch after the deal ended):
+        /// the bazi score and the next-deal vote, without the last deal's tricks, stamp or proof.
+        /// </summary>
+        private void ShowBetweenDeals(TableModel model, RungModel rung)
+        {
+            ShowScreen(true);
+            FillTally(model, rung);
+            var team = RungModel.TeamOf(model.MySeat ?? 0);
+            _resultTitle.text = RungText.BetweenDeals;
+            _resultStamp.style.display = DisplayStyle.None;
+            _resultLine.text = "";
+            _scoreTrump.text = "";
+            var points = rung.Teams?.Points;
+            _resultBazi.text = points != null && points.Count >= 2 ? Strings.Format(RungText.Bazi, points[team], points[1 - team]) : "";
+            var votes = model.RematchVotes.Count;
+            var mine = _voted || (model.MySeat is long seat && Contains(model.RematchVotes, seat));
+            _again.text = mine || votes > 0 ? Strings.Format(RungText.NextDealVotes, votes, RungModel.Seats) : RungText.NextDeal;
+            _again.SetEnabled(!mine && !model.Spectating);
+            _switch.style.display = model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
+            _changeRules.style.display = _onChangeRules != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
+            _fair.style.display = DisplayStyle.None;
+            _share.style.display = DisplayStyle.None;
+        }
+
+        /// <summary>The game-over screen owns the screen: the calm sky, and the table underneath steps out of view.</summary>
+        private void ShowScreen(bool on)
+        {
+            _result.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            _result.parent?.EnableInClassList("table--results", on);
+            if (on)
+            {
+                Hulla.Presentation.Theme.Backdrop.Set(_result, Hulla.Presentation.Theme.BackdropKind.Calm);
+                _result.BringToFront();
+            }
+        }
+
+        /// <summary>The last five deals of the bazi: our tricks, theirs, and a Court stamp on the side that took one.</summary>
+        private void FillTally(TableModel model, RungModel rung)
+        {
+            _tally.Clear();
+            var deals = rung.Deals;
+            _tally.style.display = deals.Count == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            if (deals.Count == 0)
+            {
+                return;
+            }
+
+            var team = RungModel.TeamOf(model.MySeat ?? 0);
+            var head = TallyRow("rung-tally__head");
+            head.Add(TallyCell("", "rung-tally__deal"));
+            head.Add(TallyCell(RungText.Us, "rung-tally__us"));
+            head.Add(TallyCell(RungText.Them, "rung-tally__them"));
+            _tally.Add(head);
+            for (var i = Math.Max(0, deals.Count - 5); i < deals.Count; i++)
+            {
+                var deal = deals[i];
+                var row = TallyRow(i % 2 == 0 ? "rung-tally__row--shade" : null);
+                row.Add(TallyCell(Strings.Format(RungText.DealNumber, i + 1), "rung-tally__deal"));
+                for (var side = 0; side < 2; side++)
+                {
+                    var which = side == 0 ? team : 1 - team;
+                    var cell = TallyCell(deal.Counts[which].ToString(), side == 0 ? "rung-tally__us" : "rung-tally__them");
+                    if (deal.Kind != RungOutcomeKind.Win && deal.WinnerTeam == which)
+                    {
+                        var stamp = new VisualElement { pickingMode = PickingMode.Ignore };
+                        stamp.AddToClassList("rung-tally__court");
+                        cell.Add(stamp);
+                    }
+
+                    row.Add(cell);
+                }
+
+                _tally.Add(row);
+            }
+        }
+
+        private static VisualElement TallyRow(string? extra)
+        {
+            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.AddToClassList("rung-tally__row");
+            if (extra != null)
+            {
+                row.AddToClassList(extra);
+            }
+
+            return row;
+        }
+
+        private static Label TallyCell(string text, string cls)
+        {
+            var cell = new Label(text) { pickingMode = PickingMode.Ignore };
+            cell.AddToClassList("rung-tally__cell");
+            cell.AddToClassList(cls);
+            return cell;
+        }
+
+        private static bool Contains(IReadOnlyList<long> seats, long seat)
+        {
+            foreach (var s in seats)
+            {
+                if (s == seat)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>Shows Share on the deal result (the share card, GDD 10.9); null hides it.</summary>
