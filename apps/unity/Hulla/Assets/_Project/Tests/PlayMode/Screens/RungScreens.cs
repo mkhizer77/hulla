@@ -659,6 +659,46 @@ namespace Hulla.Screens.Tests
             Object.Destroy(texture);
         }
 
+        [UnityTest]
+        public IEnumerator ATappedChatTabKeepsItsLitFill()
+        {
+            // Owner, 2 Dec: after a tap on Phrases or Emotes the lit tab lost its fill, because a generic
+            // rule clears the background of a focused button.
+            var host = new GameObject("chat-tabs");
+            var document = host.AddComponent<UIDocument>();
+            document.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/Settings/UI/PanelSettings.asset");
+            yield return null;
+            var root = document.rootVisualElement;
+            ScreenCases.Skin(root, Hulla.Application.Settings.TableSkin.Basant);
+            var (gateway, client) = NewClient();
+            var screen = Catalog.Table!.Instantiate();
+            screen.style.flexGrow = 1;
+            root.Add(screen);
+            var view = new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { });
+            DeliverPlay(gateway);
+            yield return null;
+            var chat = screen.Q<Button>("chat");
+            Assert.IsNotNull(chat, "the chat button");
+            Tap(chat);
+            var phrases = screen.Q<Button>("chat-tab-phrases");
+            Assert.IsNotNull(phrases, "the Phrases tab");
+            Tap(phrases);
+            phrases.Focus();
+            for (var frame = 0; frame < 3; frame++)
+            {
+                yield return null;
+            }
+
+            Assert.IsTrue(phrases.ClassListContains("segment__item--on"));
+            var fill = phrases.resolvedStyle.backgroundColor;
+            Assert.Greater(fill.a, 0.9f, "the lit tab keeps its fill when focused");
+            Assert.AreEqual(252f / 255f, fill.r, 0.02f);
+            Assert.AreEqual(196f / 255f, fill.g, 0.02f);
+            view.Dispose();
+            client.Dispose();
+            Object.Destroy(host);
+        }
+
         /// <summary>Puts a screen on a live panel, so taps reach its buttons; destroy the host after.</summary>
         private static GameObject OnPanel(VisualElement screen)
         {

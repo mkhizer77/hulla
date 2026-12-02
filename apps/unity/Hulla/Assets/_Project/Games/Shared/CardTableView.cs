@@ -608,7 +608,7 @@ namespace Hulla.Games.Shared
             _chatPanel.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             if (!open)
             {
-                _chatInput?.Blur();
+                Hulla.Presentation.Navigation.KeyboardAvoidance.Dismiss(_chatInput);
             }
 
             _dim.style.display = open || _sheet.style.display == DisplayStyle.Flex ? DisplayStyle.Flex : DisplayStyle.None;
@@ -641,7 +641,7 @@ namespace Hulla.Games.Shared
             // The keyboard is for typing only (owner, 2 Dec): Phrases and Emotes put it away.
             if (!chat)
             {
-                _chatInput?.Blur();
+                Hulla.Presentation.Navigation.KeyboardAvoidance.Dismiss(_chatInput);
             }
 
             _root.Q<VisualElement>("chat-log-scroll").style.display = chat ? DisplayStyle.Flex : DisplayStyle.None;
@@ -961,6 +961,8 @@ namespace Hulla.Games.Shared
             }
 
             _chatStatus.text = "";
+            // Still typing: the field keeps the keyboard, and the panel stays above it.
+            _chatInput.Focus();
             var sent = await _sendText(text);
             if (sent.IsOk)
             {
@@ -1171,6 +1173,8 @@ namespace Hulla.Games.Shared
             _chatInput.maxLength = ITableChat.MaxLength;
             _chatInput.label = "";
             var send = root.Q<Button>("chat-send");
+            // A tap on Send leaves the field focused: the keyboard stays and the panel stays above it (owner, 2 Dec).
+            send.focusable = false;
             send.text = "";
             send.tooltip = UiText.Send;
             send.AddToClassList("chat-sheet__send");

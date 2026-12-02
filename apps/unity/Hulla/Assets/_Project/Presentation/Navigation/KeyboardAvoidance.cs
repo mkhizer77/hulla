@@ -40,6 +40,25 @@ namespace Hulla.Presentation.Navigation
             return share * panelHeight;
         }
 
+        /// <summary>
+        /// Puts the keyboard away for <paramref name="field"/>: taking focus away is not enough on a phone,
+        /// whose keyboard stays up until it is closed itself (owner, 2 Dec: Phrases and Emotes kept it up).
+        /// </summary>
+        public static void Dismiss(TextField? field)
+        {
+            if (field == null)
+            {
+                return;
+            }
+
+            var keyboard = field.touchScreenKeyboard;
+            field.Blur();
+            if (keyboard != null)
+            {
+                keyboard.active = false;
+            }
+        }
+
         /// <summary>Moves <paramref name="screen"/> so a focused text field inside it stays visible.</summary>
         public static void Apply(VisualElement root, VisualElement? screen)
         {
@@ -51,11 +70,16 @@ namespace Hulla.Presentation.Navigation
             var panelHeight = root.worldBound.height;
             var keyboard = KeyboardHeight(panelHeight);
             var shift = 0f;
+            var current = screen.resolvedStyle.translate.y;
             if (keyboard > 0f && root.focusController?.focusedElement is VisualElement focused && screen.Contains(focused) && IsTextInput(focused))
             {
                 // The field's position without the current shift.
-                var current = screen.resolvedStyle.translate.y;
                 shift = Shift(focused.worldBound.yMax - current, panelHeight, keyboard);
+            }
+            else if (keyboard > 0f && current < 0f)
+            {
+                // The keyboard is still up but focus blinked away (a tap on Send): stay lifted until it closes.
+                shift = -current;
             }
 
             if (!Mathf.Approximately(screen.resolvedStyle.translate.y, -shift))
