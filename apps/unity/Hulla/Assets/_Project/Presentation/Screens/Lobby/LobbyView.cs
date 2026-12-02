@@ -110,6 +110,8 @@ namespace Hulla.Presentation.Screens.Lobby
             _chatInput.maxLength = ITableChat.MaxLength;
             _chatStatus = root.Q<Label>("chat-status");
             var send = root.Q<Button>("chat-send");
+            // A tap on Send leaves the field focused: the keyboard stays and the sheet stays above it (owner, 2 Dec).
+            send.focusable = false;
             send.text = UiText.Send;
             send.clicked += SendTyped;
             var chatOpen = root.Q<Button>("chat-open");
@@ -471,7 +473,7 @@ namespace Hulla.Presentation.Screens.Lobby
                 }
             }, TrickleDown.TrickleDown);
             compose.Add(_sheetInput);
-            var send = new Button(SendFromSheet) { text = "", tooltip = UiText.Send };
+            var send = new Button(SendFromSheet) { text = "", tooltip = UiText.Send, focusable = false };
             send.AddToClassList("chat-sheet__send");
             var arrow = new VisualElement { pickingMode = PickingMode.Ignore };
             arrow.AddToClassList("chat-sheet__send-icon");
@@ -489,7 +491,7 @@ namespace Hulla.Presentation.Screens.Lobby
             {
                 if (tab != "chat" || !type)
                 {
-                    _sheetInput?.Blur();
+                    Navigation.KeyboardAvoidance.Dismiss(_sheetInput);
                 }
                 else
                 {
@@ -606,6 +608,8 @@ namespace Hulla.Presentation.Screens.Lobby
 
             var text = input.value;
             input.value = "";
+            // Still typing: the field keeps the keyboard, and the sheet stays above it.
+            input.Focus();
             var sent = await _sendText(text);
             if (!sent.IsOk && _sheetStatus != null)
             {
@@ -623,6 +627,7 @@ namespace Hulla.Presentation.Screens.Lobby
             }
 
             _chatStatus.text = "";
+            _chatInput.Focus();
             var sent = await _sendText(text);
             if (sent.IsOk)
             {

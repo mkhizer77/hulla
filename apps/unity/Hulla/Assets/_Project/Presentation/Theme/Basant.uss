@@ -15298,3 +15298,127 @@
 .skin--basant .go__screen > .go__ribbon > .go__ribbon-text {
     height: 180px;
 }
+
+/* Owner, 2 Dec: tabs inside the lobby (its chat sheet) lost their look, and the lit tab vanished once
+   tapped: the lobby's own button rules (.lobby .unity-button and its :focus) are more specific. These win
+   in every screen, in every state. */
+.skin--basant .segment > .segment__item.unity-button,
+.skin--basant .segment > .segment__item.unity-button:hover,
+.skin--basant .segment > .segment__item.unity-button:active,
+.skin--basant .segment > .segment__item.unity-button:focus {
+    height: 132px;
+    min-height: 132px;
+    margin: 0;
+    padding: 0 12px;
+    flex-grow: 1;
+    flex-basis: 0;
+    -unity-text-align: middle-center;
+    color: rgb(128, 82, 56);
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+}
+
+.skin--basant .segment > .segment__item--on.unity-button,
+.skin--basant .segment > .segment__item--on.unity-button:hover,
+.skin--basant .segment > .segment__item--on.unity-button:active,
+.skin--basant .segment > .segment__item--on.unity-button:focus {
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(252, 196, 40);
+    border-bottom-width: 5px;
+    border-bottom-color: rgb(212, 138, 18);
+}
+
+/* The small tabs (All | Thulla | Rung, This week | This month, Everyone | Friends, Settings): the same
+   plain track and inset saffron pill as the big ones, and strong enough that a tap never clears the fill. */
+.skin--basant .mini-seg {
+    height: 144px;
+    padding: 6px;
+    background-image: none;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 72px;
+    border-top-right-radius: 72px;
+    border-bottom-left-radius: 72px;
+    border-bottom-right-radius: 72px;
+}
+
+.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    height: 132px;
+    min-height: 132px;
+    margin: 0;
+    padding: 0 2px;
+    -unity-text-align: middle-center;
+    color: rgb(128, 82, 56);
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+}
+
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:focus {
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(252, 196, 40);
+    border-bottom-width: 5px;
+    border-bottom-color: rgb(212, 138, 18);
+}
+
+/* Rung's rule sets on its page (Double Sar | Single Sar | Hokm): the same plain tabs. */
+.skin--basant .home .home__sets {
+    height: 148px;
+    padding: 6px;
+    background-image: none;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 74px;
+    border-top-right-radius: 74px;
+    border-bottom-left-radius: 74px;
+    border-bottom-right-radius: 74px;
+}
+
+.skin--basant .home .home__sets > .home__set.unity-button,
+.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.skin--basant .home .home__sets > .home__set.unity-button:active,
+.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    position: relative;
+    height: 132px;
+    margin: 0;
+    padding: 0 10px;
+    -unity-text-align: middle-center;
+    color: rgb(128, 82, 56);
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+}
+
+.skin--basant .home .home__sets > .home__set--on.unity-button,
+.skin--basant .home .home__sets > .home__set--on.unity-button:hover,
+.skin--basant .home .home__sets > .home__set--on.unity-button:active,
+.skin--basant .home .home__sets > .home__set--on.unity-button:focus {
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(252, 196, 40);
+    border-bottom-width: 5px;
+    border-bottom-color: rgb(212, 138, 18);
+}
