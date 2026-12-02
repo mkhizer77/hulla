@@ -72,6 +72,34 @@ namespace Hulla.Screens.Tests
         private static void Shown(VisualElement element, string what) =>
             Assert.AreNotEqual(DisplayStyle.None, element.resolvedStyle.display, what + " is shown");
 
+        /// <summary>Phone check, 2 Dec: the mic and chat buttons sat a little below the "Say something" bar.</summary>
+        [UnityTest]
+        public IEnumerator TheLobbysMicAndChatButtonsAreLevelWithTheChatBar()
+        {
+            VisualElement root = null!;
+            var gateway = new Fakes.Gateway();
+            var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
+            yield return Open(Catalog.Lobby, r =>
+            {
+                root = r;
+                ScreenCases.Skin(r, TableSkin.Basant);
+                new LobbyView(r, client, () => 0, () => { }, _ => true, _ => Fakes.Done(Hulla.Domain.Result<bool>.Ok(true)));
+                var state = Fakes.InRound(5);
+                state.Status = TableStatus.Open;
+                state.Round = null;
+                gateway.Deliver(MessageTypes.TableState, 5, state);
+            });
+            var strip = root.Q("chat");
+            var bar = strip.worldBound.center.y;
+            // Before the fix the buttons sat 9 units low at the 1080-wide reference; allow a quarter of that.
+            var tolerance = 2.25f * strip.worldBound.width / 726f;
+            foreach (var name in new[] { "mic", "chat-open" })
+            {
+                var face = root.Q<Button>(name).Q(className: "lobby__face").worldBound.center.y;
+                Assert.AreEqual(bar, face, tolerance, name + " is level with the chat bar");
+            }
+        }
+
         [UnityTest]
         public IEnumerator HomeShowsActionsAndAFriendsTableToJoin()
         {
@@ -274,7 +302,7 @@ namespace Hulla.Screens.Tests
             var sheet = root.Q<VisualElement>("player-sheet");
             Shown(sheet, "the request");
             Assert.AreEqual("Sana asks for your hand", root.Q<Label>("sheet-title").text);
-            StringAssert.Contains("4 cards", root.Q<Label>("sheet-status").text);
+            StringAssert.Contains("4 cards", root.Q<Label>(className: "ask__body").text);
             var buttons = root.Q<VisualElement>("sheet-actions").Query<Button>().ToList();
             CollectionAssert.AreEqual(new[] { "Hand over", "Keep playing" }, buttons.Select(b => b.text).ToList());
             using (var click = NavigationSubmitEvent.GetPooled())

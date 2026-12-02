@@ -1175,6 +1175,7 @@ namespace Hulla.Games.Shared
             var send = root.Q<Button>("chat-send");
             // A tap on Send leaves the field focused: the keyboard stays and the panel stays above it (owner, 2 Dec).
             send.focusable = false;
+            send.AddToClassList(Hulla.Presentation.Navigation.KeyboardAvoidance.KeepsKeyboard);
             send.text = "";
             send.tooltip = UiText.Send;
             send.AddToClassList("chat-sheet__send");

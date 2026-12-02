@@ -534,11 +534,18 @@ namespace Hulla.Games.Thulla
         /// <summary>The asked player decides (R33, R34): hand everything over and sit out safe, or keep playing.</summary>
         private void ShowAskSheet(HandAsked asked)
         {
+            // The player sheet hides its title for a profile; the request shows it (phone check, 2 Dec).
+            _sheetTitle.style.display = DisplayStyle.Flex;
             _sheetTitle.text = Strings.Format(UiText.AskSheetTitle, NameOf(asked.Asker));
-            _sheetStatus.text = Strings.Format(UiText.AskSheetBody, asked.CardCount);
+            _sheetStatus.text = "";
             _sheetActions.Clear();
-            SheetButton(UiText.HandOver, () => AnswerAsk(true));
-            SheetButton(UiText.KeepPlaying, () => AnswerAsk(false));
+            _sheetActions.Add(Line(Strings.Format(UiText.AskSheetBody, asked.CardCount), "ask__body"));
+            var give = new Button(() => AnswerAsk(true)) { text = UiText.HandOver };
+            give.AddToClassList("ask__give");
+            _sheetActions.Add(give);
+            var keep = new Button(() => AnswerAsk(false)) { text = UiText.KeepPlaying };
+            keep.AddToClassList("ask__keep");
+            _sheetActions.Add(keep);
             _askSheetOpen = true;
             OpenPlayerSheet();
         }

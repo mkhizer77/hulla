@@ -379,6 +379,9 @@ namespace Hulla.Presentation.Navigation
         private void Awake()
         {
             Root.AddToClassList("shell-root");
+            // A tap anywhere but a text field (or a chat's Send) puts the keyboard away and unfocuses the
+            // field, before the tapped control's own handler runs (phone check, 2 Dec).
+            Root.RegisterCallback<PointerDownEvent>(OnPressAnywhere, TrickleDown.TrickleDown);
             // A copy, so turning the reference on rotation never edits the asset; Expand per brief §2.2.
             var document = GetComponent<UIDocument>();
             if (document.panelSettings != null)
@@ -390,6 +393,14 @@ namespace Hulla.Presentation.Navigation
             }
 
             Relayout();
+        }
+
+        private void OnPressAnywhere(PointerDownEvent evt)
+        {
+            if (KeyboardAvoidance.ClosesKeyboard(evt.target as VisualElement))
+            {
+                KeyboardAvoidance.Close(Root);
+            }
         }
 
         /// <summary>The size class the shell is laid out for now.</summary>
@@ -724,6 +735,7 @@ namespace Hulla.Presentation.Navigation
         private void LateUpdate()
         {
             Relayout();
+            KeyboardAvoidance.Track(Root);
             // Every layer that can hold a text field: the screen, its overlay, a bottom sheet, a dialog and
             // the first-launch gate (phone check, 2 Dec: only the first two moved, so sheet fields hid).
             KeyboardAvoidance.Apply(Root, _current);
