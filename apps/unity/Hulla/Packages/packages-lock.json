@@ -289,13 +289,12 @@
       "hash": "6fdfae30629814b22b971453d87665d10e1c2ed4"
     },
     "io.livekit.livekit-sdk": {
-      "version": "2.1.0",
+      "version": "file:io.livekit.livekit-sdk",
       "depth": 0,
-      "source": "registry",
+      "source": "embedded",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
-      },
-      "url": "https://package.openupm.com"
+      }
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",

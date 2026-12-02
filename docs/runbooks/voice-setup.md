@@ -50,5 +50,12 @@ Audio only: a listener at a six-seat table receives at most five Opus streams of
 7. Five players through a full round (#32 done-when).
 8. Leave everyone quiet for five minutes: voice stays. Send the app to the background and back: voice leaves and returns without a tap.
 
+## The vendored SDK (OQ-073)
+`apps/unity/Hulla/Packages/io.livekit.livekit-sdk` is LiveKit's Unity SDK 2.1.1 embedded in the project with the native library of `livekit-ffi` 0.13.3 (`version.ini`), not the registry package. 0.13.3 carries rust-sdks#1570, which detaches the senders before a session closes; no Unity release has it yet. Only the platforms we ship are kept (iOS arm64, Android arm64 and armv7, Apple-silicon Mac); the binaries go through Git LFS. To update: unpack the new package from OpenUPM into that folder without its samples and tests, replace each `liblivekit_ffi` with the matching `ffi-<platform>.zip` from the rust-sdks release, check the zips against the digests GitHub lists, and run the voice play-mode tests and the phone probe below.
+
+Even with 0.13.3, a session that ends while the mic track is still on the room aborts the process on iOS: LiveKit unpublishes the track after the connection has closed, and the C++ error from that is never caught (rust-sdks#1309). The app therefore takes the mic off the room before anything can end the session: before every hang-up, when the app leaves the foreground, and as soon as the signal drops (`Room.Reconnecting`); it puts it back on return and on `Reconnected`.
+
+The phone probe replays this on an iPhone. In a development build, launch with `xcrun devicectl device process launch --console --environment-variables '{"HULLA_VOICE_PROBE":"<mac-ip>:7350"}' gg.hulla.app` against the compose server (with `HULLA_BIND=0.0.0.0`, `HULLA_VOICE_IP=<mac-ip>` and `LIVEKIT_URL` set to the Mac's address); add `"HULLA_VOICE_PROBE_MODE":"network"` and stop the `livekit` container when the log says so. "voice probe: survived" is the pass.
+
 ## Not done yet
 Keeping voice for two minutes with the screen locked (VoIP background mode), Bluetooth and earpiece choice in settings, the under-16 voice limits (needs an age field at sign-up), and the web client's adapter (#109).
