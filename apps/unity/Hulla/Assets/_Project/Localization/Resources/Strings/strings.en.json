@@ -2713,6 +2713,16 @@
    "smart": false
   },
   {
+   "key": "results.fair_deal",
+   "text": "Fair deal",
+   "smart": false
+  },
+  {
+   "key": "results.round_over",
+   "text": "Round over",
+   "smart": false
+  },
+  {
    "key": "rulebook.auto_follow",
    "text": "Following suit: your lowest card of the led suit.",
    "smart": false
@@ -3258,6 +3268,11 @@
    "smart": false
   },
   {
+   "key": "rung.between_deals",
+   "text": "This deal is over",
+   "smart": false
+  },
+  {
    "key": "rung.called",
    "text": "{0} calls {1}",
    "smart": true
@@ -3321,6 +3336,11 @@
    "key": "rung.deal_lost",
    "text": "They won the deal",
    "smart": false
+  },
+  {
+   "key": "rung.deal_number",
+   "text": "Deal {0}",
+   "smart": true
   },
   {
    "key": "rung.deal_seen",

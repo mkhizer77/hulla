@@ -64,15 +64,8 @@ namespace Hulla.Presentation.Theme
         /// <summary>A line at the top of the emote grid saying which shop pack a locked emote comes from.</summary>
         public static void ShowLockNote(VisualElement grid, string text)
         {
-            var note = grid.Q<Label>("emote-lock-note");
-            if (note == null)
-            {
-                note = new Label { name = "emote-lock-note", pickingMode = PickingMode.Ignore };
-                note.AddToClassList("emote-lock-note");
-                grid.Insert(0, note);
-            }
-
-            note.text = text;
+            // The top notice, like every short note in the app (owner, 2 Dec).
+            Navigation.Toasts.Show(text);
         }
     }
 }

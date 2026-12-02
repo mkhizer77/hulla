@@ -524,6 +524,12 @@ namespace Hulla.Presentation.Text
         /// <summary>The one line beside the microphone prompt (GDD 11.4).</summary>
         public static string VoiceWhy => Strings.Text("ui.voice.why");
 
+        /// <summary>The game-over screen's ribbon after a Thulla round.</summary>
+        public static string RoundOver => Strings.Text("results.round_over");
+
+        /// <summary>The game-over screen's Fair deal button.</summary>
+        public static string FairDealButton => Strings.Text("results.fair_deal");
+
         public static string VoiceWaiting => Strings.Text("ui.voice.waiting");
 
         public static string VoiceJoining => Strings.Text("ui.voice.joining");

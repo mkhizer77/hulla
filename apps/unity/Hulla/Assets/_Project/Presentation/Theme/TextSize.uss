@@ -2282,6 +2282,42 @@
     font-size: 58px;
 }
 
+.text--125.skin--basant .lobby .lobby__dock .lobby__rules-card .lobby__rules-line {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .segment__item,
+.text--125.skin--basant .segment__item:hover,
+.text--125.skin--basant .segment__item:active,
+.text--125.skin--basant .segment__item:focus,
+.text--125.skin--basant .lobby .lobby__game-pick > .segment__item,
+.text--125.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.text--125.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .go__screen > .go__ribbon > .go__ribbon-text {
+    font-size: 82px;
+}
+
+.text--125.skin--basant .go__actions .go__primary {
+    font-size: 61px;
+}
+
+.text--125.skin--basant .go__actions .go__row--pair > .go__secondary,
+.text--125.skin--basant .go__actions .go__row--pair > .go__secondary:hover,
+.text--125.skin--basant .go__actions .go__row--pair > .go__secondary:active {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .go__screen .rung-tally__cell {
+    font-size: 48px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4569,6 +4605,42 @@
     font-size: 60px;
 }
 
+.text--150.skin--basant .lobby .lobby__dock .lobby__rules-card .lobby__rules-line {
+    font-size: 48px;
+}
+
+.text--150.skin--basant .segment__item,
+.text--150.skin--basant .segment__item:hover,
+.text--150.skin--basant .segment__item:active,
+.text--150.skin--basant .segment__item:focus,
+.text--150.skin--basant .lobby .lobby__game-pick > .segment__item,
+.text--150.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.text--150.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    font-size: 38px;
+}
+
+.text--150.skin--basant .go__screen > .go__ribbon > .go__ribbon-text {
+    font-size: 89px;
+}
+
+.text--150.skin--basant .go__actions .go__primary {
+    font-size: 65px;
+}
+
+.text--150.skin--basant .go__actions .go__row--pair > .go__secondary,
+.text--150.skin--basant .go__actions .go__row--pair > .go__secondary:hover,
+.text--150.skin--basant .go__actions .go__row--pair > .go__secondary:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .go__screen .rung-tally__cell {
+    font-size: 57px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -6854,6 +6926,42 @@
 
 .text--200.skin--basant .rung-bar .rung-bar__ribbon > .rung-bar__bazi {
     font-size: 61px;
+}
+
+.text--200.skin--basant .lobby .lobby__dock .lobby__rules-card .lobby__rules-line {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .segment__item,
+.text--200.skin--basant .segment__item:hover,
+.text--200.skin--basant .segment__item:active,
+.text--200.skin--basant .segment__item:focus,
+.text--200.skin--basant .lobby .lobby__game-pick > .segment__item,
+.text--200.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.text--200.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    font-size: 38px;
+}
+
+.text--200.skin--basant .go__screen > .go__ribbon > .go__ribbon-text {
+    font-size: 101px;
+}
+
+.text--200.skin--basant .go__actions .go__primary {
+    font-size: 75px;
+}
+
+.text--200.skin--basant .go__actions .go__row--pair > .go__secondary,
+.text--200.skin--basant .go__actions .go__row--pair > .go__secondary:hover,
+.text--200.skin--basant .go__actions .go__row--pair > .go__secondary:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .go__screen .rung-tally__cell {
+    font-size: 60px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

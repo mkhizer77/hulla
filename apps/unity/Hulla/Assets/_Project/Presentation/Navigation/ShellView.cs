@@ -724,8 +724,13 @@ namespace Hulla.Presentation.Navigation
         private void LateUpdate()
         {
             Relayout();
+            // Every layer that can hold a text field: the screen, its overlay, a bottom sheet, a dialog and
+            // the first-launch gate (phone check, 2 Dec: only the first two moved, so sheet fields hid).
             KeyboardAvoidance.Apply(Root, _current);
             KeyboardAvoidance.Apply(Root, Root.Q("shell-overlay"));
+            KeyboardAvoidance.Apply(Root, Root.Q(Sheet.Name));
+            KeyboardAvoidance.Apply(Root, Root.Q("shell-dialog"));
+            KeyboardAvoidance.Apply(Root, Root.Q("shell-gate"));
             PadToSafeArea(Root.Q("shell-overlay"), false);
             BleedList(Root.Q("shell-overlay"), true);
             BleedList(_current, false);

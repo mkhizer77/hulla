@@ -156,7 +156,10 @@ namespace Hulla.Presentation.Navigation
             return shortSideDp >= TabletShortSideDp;
         }
 
-        /// <summary>Locks a phone to portrait or frees a tablet; again when a foldable opens or closes.</summary>
+        /// <summary>
+        /// Portrait on every device, tablets included (owner, 2 Dec). The player settings allow portrait
+        /// only, which also covers the splash; this keeps it so if anything asks for another orientation.
+        /// </summary>
         public static void Apply()
         {
             if (UnityEngine.Application.isEditor)
@@ -164,17 +167,10 @@ namespace Hulla.Presentation.Navigation
                 return;
             }
 
-            if (IsTablet(Screen.width, Screen.height, Screen.dpi))
-            {
-                Screen.autorotateToPortrait = true;
-                Screen.autorotateToPortraitUpsideDown = true;
-                Screen.autorotateToLandscapeLeft = true;
-                Screen.autorotateToLandscapeRight = true;
-
-                // Reading Screen.orientation gives the current one, never AutoRotation, so set it each time.
-                Screen.orientation = ScreenOrientation.AutoRotation;
-            }
-            else if (Screen.orientation != ScreenOrientation.Portrait)
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.autorotateToLandscapeLeft = false;
+            Screen.autorotateToLandscapeRight = false;
+            if (Screen.orientation != ScreenOrientation.Portrait)
             {
                 Screen.orientation = ScreenOrientation.Portrait;
             }

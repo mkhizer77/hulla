@@ -31,6 +31,12 @@ namespace Hulla.Games.Rung
         public static string BaziLost => Strings.Text("rung.bazi_lost");
         public static string Bazi => Strings.Text("rung.bazi");
         public static string NextDeal => Strings.Text("rung.next_deal");
+
+        /// <summary>A row of the game-over tally: "Deal 3".</summary>
+        public static string DealNumber => Strings.Text("rung.deal_number");
+
+        /// <summary>The deal-result panel's title when the player came back after the deal ended.</summary>
+        public static string BetweenDeals => Strings.Text("rung.between_deals");
         public static string NextDealVotes => Strings.Text("rung.next_deal_votes");
         public static string NewBazi => Strings.Text("rung.new_bazi");
         public static string Partner => Strings.Text("rung.partner");

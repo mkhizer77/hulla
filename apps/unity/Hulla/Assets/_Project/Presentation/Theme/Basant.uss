@@ -14752,3 +14752,549 @@
 .skin--basant .rung-pile > .rung-pile__cards {
     margin-left: -235px;
 }
+
+/* ==================== Phone check, 2 Dec: the lobby's lower column ==================== */
+/* Under the rug down to the stage's foot. Its parts flow one under the other (LobbyView.BuildLower),
+   so the rules card, the tools, chat, Ready and the hint can never overlap. */
+.skin--basant .lobby .lobby__dock {
+    left: 53px;
+    top: 1318px;
+    width: 974px;
+    bottom: 18px;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+}
+
+.skin--basant .lobby .lobby__dock > * {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.skin--basant .lobby .lobby__dock > .lobby__dock-gap {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.skin--basant .lobby .lobby__dock > .lobby__lower {
+    left: 0;
+    top: 0;
+    width: auto;
+    margin: 0 17px;
+}
+
+.skin--basant .lobby .lobby__dock > .lobby__strip {
+    left: 0;
+    top: 0;
+    margin-top: 14px;
+}
+
+.skin--basant .lobby .lobby__dock > .lobby__play {
+    left: 0;
+    top: 0;
+    align-self: center;
+    margin-top: 10px;
+}
+
+.skin--basant .lobby .lobby__dock > .lobby__hint,
+.skin--basant .lobby .lobby__dock > .lobby__hint.lobby__hint--alone {
+    left: 0;
+    top: 0;
+    align-self: center;
+    margin-top: 2px;
+}
+
+.skin--basant .lobby .lobby__dock > .lobby__hint {
+    width: 960px;
+}
+
+/* The card: the title with the pencil beside it, then one line of chips that scrolls sideways. */
+.skin--basant .lobby .lobby__dock .lobby__rules-card--host {
+    padding-right: 34px;
+}
+
+.skin--basant .lobby .lobby__dock .lobby__rules-card--host .lobby__rules-title,
+.skin--basant .lobby .lobby__dock .lobby__rules-card--host .lobby__rules-line {
+    margin-right: 80px;
+}
+
+.skin--basant .lobby .lobby__dock .lobby__rules-chips {
+    flex-wrap: nowrap;
+    height: 78px;
+    margin-top: 2px;
+    margin-right: -20px;
+}
+
+.skin--basant .lobby .lobby__dock .lobby__rules-chips .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.skin--basant .lobby .lobby__dock .lobby__rules-chips .lobby__rule-chip {
+    position: relative;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    height: 60px;
+    margin: 12px 12px 0 0;
+    padding: 0 20px 0 10px;
+    background-color: rgb(255, 250, 242);
+    border-width: 3px;
+    border-color: rgb(206, 176, 146);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+}
+
+.skin--basant .lobby .lobby__dock .lobby__rules-card .lobby__rules-line {
+    font-size: 32px;
+}
+
+/* ==================== Owner's ask, 2 Dec: plain panels ==================== */
+/* Outside Home, no panel wears the lace border: a cream card with one plain dark outline. */
+.skin--basant .lobby .lobby__card,
+.skin--basant .lobby .lobby__rules-card,
+.skin--basant .kit__panel,
+.skin--basant .results__panel,
+.skin--basant .settings .panel,
+.skin--basant .settings .code-box,
+.skin--basant .panel,
+.skin--basant .game,
+.skin--basant .coach,
+.skin--basant .sheet,
+.skin--basant .player-sheet,
+.skin--basant .chat-panel {
+    background-image: none;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+}
+
+/* Sheets rise from the foot of the screen: round on top only, no outline along the bottom edge. */
+.skin--basant .sheet,
+.skin--basant .player-sheet,
+.skin--basant .chat-panel {
+    border-bottom-width: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 44px;
+    border-top-right-radius: 44px;
+}
+
+/* Phone check, 2 Dec: the faces wrapped to two rows but the sheet's column squashed the row to one (or
+   none, with a photo on) and the photo buttons drew over the faces. Nothing in the picture block shrinks. */
+.skin--basant .avatar-picker,
+.skin--basant .avatar-picker__tile,
+.skin--basant .photo-block,
+.skin--basant .photo-block > * {
+    flex-shrink: 0;
+}
+
+/* Phone check, 2 Dec: the rung sat low in its medallion. The suit now fills a box laid exactly over
+   the art's cream circle (measured on rung-medallion.png: 12.2% from the left, 22.8% from the top,
+   75.3% wide, 62.7% tall), centred both ways. */
+.skin--basant .rung-bar .rung-bar__board > .rung-bar__medallion,
+.skin--basant .rung-result__medallion {
+    padding-top: 0;
+}
+
+.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump,
+.skin--basant .rung-result__medallion > .rung-bar__trump {
+    position: absolute;
+    left: 12.2%;
+    top: 22.8%;
+    width: 75.3%;
+    height: 62.7%;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+}
+
+/* Owner, 2 Dec: Home's face poked out of the profile plate on the left; now it sits inside it. */
+.skin--basant .home .home__me > .home__avatar {
+    left: 8px;
+}
+
+/* ==================== Owner, 2 Dec: tabs ==================== */
+/* The track and the lit tab were two stretched pictures of different heights, so the lit tab never sat
+   evenly inside the track. Now both are drawn: a cream track with one dark outline, and the lit tab a
+   saffron pill inset by the same 8 px on every side, whatever the screen or the words. */
+.skin--basant .segment,
+.skin--basant .lobby .lobby__game-pick {
+    height: 148px;
+    padding: 6px;
+    background-image: none;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 74px;
+    border-top-right-radius: 74px;
+    border-bottom-left-radius: 74px;
+    border-bottom-right-radius: 74px;
+}
+
+.skin--basant .lobby .lobby__game-pick {
+    top: 40px;
+}
+
+.skin--basant .segment__item,
+.skin--basant .segment__item:hover,
+.skin--basant .segment__item:active,
+.skin--basant .segment__item:focus,
+.skin--basant .lobby .lobby__game-pick > .segment__item,
+.skin--basant .lobby .lobby__game-pick > .segment__item:hover,
+.skin--basant .lobby .lobby__game-pick > .segment__item:active {
+    height: 132px;
+    min-height: 132px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 38px;
+    -unity-text-align: middle-center;
+    color: rgb(128, 82, 56);
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+}
+
+.skin--basant .segment__item--on,
+.skin--basant .segment__item--on:hover,
+.skin--basant .segment__item--on:active,
+.skin--basant .segment__item--on:focus,
+.skin--basant .lobby .lobby__game-pick > .segment__item--on,
+.skin--basant .lobby .lobby__game-pick > .segment__item--on:hover,
+.skin--basant .lobby .lobby__game-pick > .segment__item--on:active {
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(252, 196, 40);
+    border-bottom-width: 5px;
+    border-bottom-color: rgb(212, 138, 18);
+}
+
+/* ==================== Owner, 2 Dec: the game-over screens (concept set B) ==================== */
+/* Both games: a whole screen on the calm sky, the title on a cream ribbon, the game's own middle, and
+   one block of actions laid out the same way (GameOverLayout). */
+.skin--basant .go__screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 40px 28px 40px;
+    background-color: rgb(176, 216, 244);
+}
+
+.skin--basant .go__screen > .go__ribbon {
+    width: 900px;
+    height: 242px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/ribbon-title.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.skin--basant .go__screen > .go__ribbon > .go__ribbon-text {
+    position: relative;
+    width: 620px;
+    height: 120px;
+    margin: -14px 0 0 0;
+    padding: 0;
+    font-size: 76px;
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/LilitaOne.ttf");
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    -unity-text-auto-size: best-fit 40px 76px;
+    white-space: nowrap;
+    color: rgb(74, 30, 14);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+/* The middle sits on the sky; its own cards (numbers, tally, reward) carry the plain outline. */
+.skin--basant .go__screen > .results__panel,
+.skin--basant .go__screen > .rung-result__panel {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 960px;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.skin--basant .go__actions {
+    position: relative;
+    width: 960px;
+    flex-shrink: 0;
+    margin-top: 12px;
+}
+
+.skin--basant .go__actions > .go__row {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.skin--basant .go__actions > .go__row--pair {
+    margin-left: -9px;
+    margin-right: -9px;
+}
+
+.skin--basant .go__actions .go__primary {
+    position: relative;
+    flex-grow: 1;
+    height: 150px;
+    margin: 0;
+    font-size: 56px;
+}
+
+.skin--basant .go__actions .go__share,
+.skin--basant .go__actions .go__share:hover,
+.skin--basant .go__actions .go__share:active {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+    margin: 0 0 0 22px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background-image: none;
+    background-color: rgb(43, 163, 160);
+    border-width: 5px;
+    border-color: rgb(74, 30, 14);
+    border-bottom-width: 9px;
+    border-top-left-radius: 70px;
+    border-top-right-radius: 70px;
+    border-bottom-left-radius: 70px;
+    border-bottom-right-radius: 70px;
+}
+
+.skin--basant .go__actions .go__share .go__share-icon {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-share.png");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.skin--basant .go__actions .go__share .results__share-icon {
+    display: none;
+}
+
+.skin--basant .go__actions .go__row--pair > .go__secondary,
+.skin--basant .go__actions .go__row--pair > .go__secondary:hover,
+.skin--basant .go__actions .go__row--pair > .go__secondary:active {
+    position: relative;
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 124px;
+    margin: 0 9px;
+    font-size: 40px;
+}
+
+.skin--basant .go__actions > .go__extra {
+    position: relative;
+    flex-direction: row;
+    margin-top: 12px;
+}
+
+.skin--basant .go__actions > .go__extra > * {
+    position: relative;
+    flex-grow: 1;
+    margin: 0;
+}
+
+.skin--basant .go__actions > .go__leave,
+.skin--basant .go__actions > .go__leave:hover,
+.skin--basant .go__actions > .go__leave:active {
+    position: relative;
+    align-self: center;
+    height: 96px;
+    margin: 10px 0 0 0;
+    padding: 0 24px;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.skin--basant .go__actions > .go__leave .go__leave-text {
+    position: relative;
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    border-bottom-width: 4px;
+    border-bottom-color: rgb(74, 30, 14);
+}
+
+/* Rung's tally: deal by deal, our tricks in blue and theirs in orange, a Court stamp where one fell. */
+.skin--basant .go__screen .rung-tally {
+    position: relative;
+    margin-top: 18px;
+    padding: 10px 18px 14px 18px;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+}
+
+.skin--basant .go__screen .rung-tally__row {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    height: 66px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.skin--basant .go__screen .rung-tally__row--shade {
+    background-color: rgb(247, 230, 204);
+}
+
+.skin--basant .go__screen .rung-tally__head {
+    height: 54px;
+}
+
+.skin--basant .go__screen .rung-tally__cell {
+    position: relative;
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 100%;
+    margin: 0;
+    font-size: 38px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .go__screen .rung-tally__deal {
+    -unity-text-align: middle-left;
+    padding-left: 20px;
+}
+
+.skin--basant .go__screen .rung-tally__head > .rung-tally__us {
+    color: rgb(47, 111, 214);
+}
+
+.skin--basant .go__screen .rung-tally__head > .rung-tally__them {
+    color: rgb(214, 112, 14);
+}
+
+.skin--basant .go__screen .rung-tally__court {
+    position: absolute;
+    right: 18px;
+    top: 7px;
+    width: 52px;
+    height: 52px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Table/stamp-court.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* The game-over screen is a screen of its own (owner, 2 Dec): the table goes and the calm sky shows. */
+.skin--basant .table .results.go__screen,
+.skin--basant .table .rung-result.go__screen {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.skin--basant .table.table--results > .table__zone {
+    visibility: hidden;
+}
+
+/* The tally spans the panel (its parts are laid out absolutely elsewhere), and its header words are a
+   shade darker than the pair colours so they read on cream at 4.5:1. */
+.skin--basant .go__screen .rung-result__panel > .rung-tally {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 100%;
+    align-self: stretch;
+}
+
+.skin--basant .go__screen .rung-tally__head > .rung-tally__us {
+    color: rgb(30, 84, 176);
+}
+
+.skin--basant .go__screen .rung-tally__head > .rung-tally__them {
+    color: rgb(156, 72, 0);
+}
+
+/* A long title wraps to a second line on the ribbon instead of running off it. */
+.skin--basant .go__screen > .go__ribbon > .go__ribbon-text {
+    width: 680px;
+    white-space: normal;
+}
+
+/* The game-over middle sits in the middle of the screen, the podium and the boards at the concept's size. */
+.skin--basant .go__screen > .results__panel,
+.skin--basant .go__screen > .rung-result__panel {
+    justify-content: center;
+    align-items: stretch;
+}
+
+.skin--basant .go__screen > .results__panel > .results__scroll {
+    flex-grow: 0;
+    flex-shrink: 1;
+}
+
+.skin--basant .go__screen.results .podium {
+    margin-top: 40px;
+    margin-bottom: 16px;
+}
+
+.skin--basant .go__screen .rung-result__score {
+    scale: 1.55 1.55;
+    transform-origin: 50% 50%;
+    margin-top: 70px;
+    margin-bottom: 80px;
+    align-self: center;
+}
+
+/* Change rules and Fair deal are the concept's cream buttons with one dark outline, in both games. */
+.skin--basant .go__actions .go__row--pair > .go__secondary,
+.skin--basant .go__actions .go__row--pair > .go__secondary:hover,
+.skin--basant .go__actions .go__row--pair > .go__secondary:active {
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+.skin--basant .go__screen > .go__ribbon > .go__ribbon-text {
+    height: 180px;
+}

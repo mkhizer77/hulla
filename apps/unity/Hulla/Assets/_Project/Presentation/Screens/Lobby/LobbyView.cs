@@ -266,7 +266,9 @@ namespace Hulla.Presentation.Screens.Lobby
         }
 
         /// <summary>The voice line's text; empty when it is hidden. Read by tests.</summary>
-        public string VoiceNote => _voicePill.style.display == DisplayStyle.Flex ? _voicePill.text : "";
+        public string VoiceNote => _voiceNote;
+
+        private string _voiceNote = "";
 
         private void ShowVoice()
         {
@@ -284,8 +286,13 @@ namespace Hulla.Presentation.Screens.Lobby
             _mic.EnableInClassList("lobby__mic--held", voice.Talking);
             _mic.tooltip = _micControl.Label();
             var note = MicControl.Line(voice, _micControl.Render());
-            _voicePill.text = note;
-            _voicePill.style.display = note.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            // Said once in the top notice, like every short note (owner, 2 Dec), not in a pill of its own.
+            _voicePill.style.display = DisplayStyle.None;
+            if (note != _voiceNote)
+            {
+                _voiceNote = note;
+                Hulla.Presentation.Navigation.Toasts.Show(note);
+            }
             // No floating speaker button: a green ring on the mic says the voice room is live (playtest, 1 Dec).
             _speaker.style.display = DisplayStyle.None;
             _mic.EnableInClassList("lobby__mic--live", state == VoiceState.Live && voice.SpeakerOn);
@@ -476,8 +483,19 @@ namespace Hulla.Presentation.Screens.Lobby
             panel.Add(_sheetStatus);
             var log = _sheetLog;
             var status = _sheetStatus;
-            void Show(string tab)
+            // The keyboard is for typing only (owner, 2 Dec): the Chat tab opened by hand brings it up, the
+            // phrase and emote tabs put it away, and going back to the log after sending one leaves it down.
+            void Show(string tab, bool type = false)
             {
+                if (tab != "chat" || !type)
+                {
+                    _sheetInput?.Blur();
+                }
+                else
+                {
+                    _sheetInput?.schedule.Execute(() => _sheetInput?.Focus()).StartingIn(50);
+                }
+
                 foreach (var item in tabs.Children())
                 {
                     item.EnableInClassList("segment__item--on", item.name == "lobby-chat-" + tab);
@@ -525,15 +543,14 @@ namespace Hulla.Presentation.Screens.Lobby
             foreach (var (tabName, label) in new[] { ("chat", UiText.Chat), ("phrases", UiText.Phrases), ("emotes", UiText.Emotes) })
             {
                 var tab = tabName;
-                var item = new Button(() => Show(tab)) { name = "lobby-chat-" + tab, text = label };
+                var item = new Button(() => Show(tab, type: true)) { name = "lobby-chat-" + tab, text = label };
                 item.AddToClassList("segment__item");
                 item.style.display = tab == "chat" || _catalog != null ? DisplayStyle.Flex : DisplayStyle.None;
                 tabs.Add(item);
             }
 
-            Show("chat");
+            Show("chat", type: true);
             _sheetLog.schedule.Execute(() => _sheetLog!.scrollOffset = new Vector2(0, float.MaxValue)).StartingIn(30);
-            _sheetInput.schedule.Execute(() => _sheetInput?.Focus()).StartingIn(50);
         }
 
         /// <summary>One chat line as a bubble; an emote line shows its sticker instead of words (GDD 11.3).</summary>
@@ -681,7 +698,6 @@ namespace Hulla.Presentation.Screens.Lobby
 
         private VisualElement? _stage;
         private string _noteShown = "";
-        private IVisualElementScheduledItem? _noteHide;
 
         /// <summary>How long a note such as "Khizer switched the room to Rung" stays up.</summary>
         public const int NoteMs = 4000;
@@ -735,7 +751,13 @@ namespace Hulla.Presentation.Screens.Lobby
 
         private readonly VisualElement _rulesCard = new VisualElement { name = "rules-card" };
         private readonly Label _rulesTitle = new Label { name = "rules-title" };
-        private readonly VisualElement _rulesChips = new VisualElement { name = "rules-chips" };
+        // One line that scrolls sideways, never a second row: the card keeps one height whatever the rules say.
+        private readonly ScrollView _rulesChips = new ScrollView(ScrollViewMode.Horizontal)
+        {
+            name = "rules-chips",
+            horizontalScrollerVisibility = ScrollerVisibility.Hidden,
+            verticalScrollerVisibility = ScrollerVisibility.Hidden,
+        };
         private string _chipsShown = "";
 
         /// <summary>The rules card's contents from the room's settings; null shows the summary line.</summary>
@@ -762,8 +784,60 @@ namespace Hulla.Presentation.Screens.Lobby
             _rulesCard.Add(_editRules);
             lower.Add(_rulesCard);
             lower.Add(_games);
-            stage?.Add(lower);
+            if (stage == null)
+            {
+                return;
+            }
+
+            // Everything under the rug in one column (phone check, 2 Dec): the rules card, the host's tools,
+            // a gap that takes the spare height, then chat, Ready or Start and the hint. Each keeps its own
+            // height and the column pushes the next one down, so nothing can sit on top of another.
+            var dock = new VisualElement { name = "lobby-dock", pickingMode = PickingMode.Ignore };
+            dock.AddToClassList("lobby__dock");
+            dock.Add(lower);
+            var gap = new VisualElement { name = "lobby-dock-gap", pickingMode = PickingMode.Ignore };
+            gap.AddToClassList("lobby__dock-gap");
+            dock.Add(gap);
+            foreach (var name in new[] { "chat", "ready", "start", "status" })
+            {
+                if (stage.Q<VisualElement>(name) is { } part)
+                {
+                    dock.Add(part);
+                }
+            }
+
+            stage.Add(dock);
+            dock.RegisterCallback<GeometryChangedEvent>(_ => FitDock(dock));
         }
+
+        /// <summary>
+        /// The last guard: if a long translation or a big text size makes the column taller than the room
+        /// under the rug, the whole column shrinks to fit rather than run past the screen's foot.
+        /// </summary>
+        private static void FitDock(VisualElement dock)
+        {
+            var need = 0f;
+            foreach (var child in dock.Children())
+            {
+                if (child.resolvedStyle.display == DisplayStyle.None || child.ClassListContains("lobby__dock-gap"))
+                {
+                    continue;
+                }
+
+                need += child.layout.height + child.resolvedStyle.marginTop + child.resolvedStyle.marginBottom;
+            }
+
+            var room = dock.layout.height;
+            var scale = need > room && need > 0f && room > 0f ? room / need : 1f;
+            if (Math.Abs(dock.resolvedStyle.scale.value.x - scale) > 0.001f)
+            {
+                dock.style.transformOrigin = new TransformOrigin(Length.Percent(50), 0);
+                dock.style.scale = new Scale(new UnityEngine.Vector2(scale, scale));
+            }
+        }
+
+        /// <summary>The lower column's scale: 1 unless it had to shrink to fit. Read by tests.</summary>
+        public float DockScale => _root.Q<VisualElement>("lobby-dock")?.resolvedStyle.scale.value.x ?? 1f;
 
         private void RefreshRulesCard()
         {
@@ -1100,13 +1174,8 @@ namespace Hulla.Presentation.Screens.Lobby
             if (_rulesChanged.text != _noteShown)
             {
                 _noteShown = _rulesChanged.text;
-                _rulesChanged.style.display = _noteShown.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
-                _noteHide?.Pause();
-                if (_noteShown.Length > 0)
-                {
-                    _rulesChanged.BringToFront();
-                    _noteHide = _rulesChanged.schedule.Execute(() => _rulesChanged.style.display = DisplayStyle.None).StartingIn(NoteMs);
-                }
+                _rulesChanged.style.display = DisplayStyle.None;
+                Navigation.Toasts.Show(_noteShown, Navigation.BannerTone.Normal, NoteMs / 1000f);
             }
 
             // One yellow button: READY for a player, START for a host who is ready (three or more seated).
