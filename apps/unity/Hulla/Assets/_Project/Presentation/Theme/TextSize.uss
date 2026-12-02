@@ -2318,6 +2318,26 @@
     font-size: 48px;
 }
 
+.text--125.skin--basant .table .coach.player-sheet .coach__text {
+    font-size: 61px;
+}
+
+.text--125.skin--basant .player-sheet .ask__body {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .player-sheet .ask__give,
+.text--125.skin--basant .player-sheet .ask__give:hover,
+.text--125.skin--basant .player-sheet .ask__give:active {
+    font-size: 60px;
+}
+
+.text--125.skin--basant .player-sheet .ask__keep,
+.text--125.skin--basant .player-sheet .ask__keep:hover,
+.text--125.skin--basant .player-sheet .ask__keep:active {
+    font-size: 60px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4641,6 +4661,26 @@
     font-size: 57px;
 }
 
+.text--150.skin--basant .table .coach.player-sheet .coach__text {
+    font-size: 65px;
+}
+
+.text--150.skin--basant .player-sheet .ask__body {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .player-sheet .ask__give,
+.text--150.skin--basant .player-sheet .ask__give:hover,
+.text--150.skin--basant .player-sheet .ask__give:active {
+    font-size: 61px;
+}
+
+.text--150.skin--basant .player-sheet .ask__keep,
+.text--150.skin--basant .player-sheet .ask__keep:hover,
+.text--150.skin--basant .player-sheet .ask__keep:active {
+    font-size: 60px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -6962,6 +7002,26 @@
 
 .text--200.skin--basant .go__screen .rung-tally__cell {
     font-size: 60px;
+}
+
+.text--200.skin--basant .table .coach.player-sheet .coach__text {
+    font-size: 75px;
+}
+
+.text--200.skin--basant .player-sheet .ask__body {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .player-sheet .ask__give,
+.text--200.skin--basant .player-sheet .ask__give:hover,
+.text--200.skin--basant .player-sheet .ask__give:active {
+    font-size: 69px;
+}
+
+.text--200.skin--basant .player-sheet .ask__keep,
+.text--200.skin--basant .player-sheet .ask__keep:hover,
+.text--200.skin--basant .player-sheet .ask__keep:active {
+    font-size: 64px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

@@ -120,6 +120,16 @@ namespace Hulla.Screens.Tests
                 gateway.Deliver(MessageTypes.TableState, 5, Fakes.InRound(5));
                 gateway.Deliver(MessageTypes.RoundEnd, 6, new RoundEnd { RoundId = "r", BhabhiSeat = 2, EscapeOrder = new List<long> { 0, 1, 3 }, Points = new List<long>(), Stats = new List<SeatStats>(), Fairness = new Fairness { Seed = "s", Commitment = "c", DeckOrder = new List<string>() } });
             });
+            yield return new Case("hand-asked", catalog.Table, r =>
+            {
+                var gateway = new Fakes.Gateway();
+                var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
+                var view = new ThullaTableView(r, client, new Fakes.Chat(), () => 0, () => { });
+                gateway.Deliver(MessageTypes.TableState, 5, Fakes.InRound(5));
+                var asked = new HandAsked { RoundId = "r", Asker = 3, Target = 0, CardCount = 4, DeadlineTs = 20000 };
+                gateway.Deliver(MessageTypes.HandAsked, 6, asked);
+                view.Present(new ServerMessage(MessageTypes.HandAsked, 6, asked));
+            });
             yield return new Case("watching-sheet", catalog.Table, r =>
             {
                 var gateway = new Fakes.Gateway();

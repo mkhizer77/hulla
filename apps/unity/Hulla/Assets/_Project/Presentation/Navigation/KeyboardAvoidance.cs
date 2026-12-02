@@ -40,23 +40,85 @@ namespace Hulla.Presentation.Navigation
             return share * panelHeight;
         }
 
+        /// <summary>Class for controls a tap on which keeps the keyboard up (a chat's Send).</summary>
+        public const string KeepsKeyboard = "keeps-keyboard";
+
+        // The keyboard last opened for a field. A field forgets its keyboard once it loses focus, and a tap
+        // elsewhere takes focus before any handler runs, so the shell keeps hold of it to close it later.
+        private static TouchScreenKeyboard? _open;
+
+        /// <summary>Remembers the keyboard of the focused field; called every frame by the shell.</summary>
+        public static void Track(VisualElement root)
+        {
+            if (FocusedField(root)?.touchScreenKeyboard is { } keyboard)
+            {
+                _open = keyboard;
+            }
+        }
+
         /// <summary>
         /// Puts the keyboard away for <paramref name="field"/>: taking focus away is not enough on a phone,
         /// whose keyboard stays up until it is closed itself (owner, 2 Dec: Phrases and Emotes kept it up).
         /// </summary>
         public static void Dismiss(TextField? field)
         {
-            if (field == null)
+            if (field != null)
             {
-                return;
+                var keyboard = field.touchScreenKeyboard;
+                field.Blur();
+                if (keyboard != null)
+                {
+                    keyboard.active = false;
+                }
             }
 
-            var keyboard = field.touchScreenKeyboard;
-            field.Blur();
-            if (keyboard != null)
+            CloseTracked();
+        }
+
+        /// <summary>Unfocuses whatever field is being typed in and closes the keyboard.</summary>
+        public static void Close(VisualElement root)
+        {
+            Dismiss(FocusedField(root));
+        }
+
+        /// <summary>
+        /// True when a press on <paramref name="target"/> should put the keyboard away (phone check, 2 Dec:
+        /// a tap outside the Join code field left the keyboard up and the sheet dropped behind it): anything
+        /// but a text field itself or a control that keeps the keyboard.
+        /// </summary>
+        public static bool ClosesKeyboard(VisualElement? target)
+        {
+            for (var e = target; e != null; e = e.parent)
             {
-                keyboard.active = false;
+                if (e is TextField || e.ClassListContains(KeepsKeyboard))
+                {
+                    return false;
+                }
             }
+
+            return true;
+        }
+
+        private static void CloseTracked()
+        {
+            if (_open != null)
+            {
+                _open.active = false;
+                _open = null;
+            }
+        }
+
+        private static TextField? FocusedField(VisualElement root)
+        {
+            for (var e = root.focusController?.focusedElement as VisualElement; e != null; e = e.parent)
+            {
+                if (e is TextField field)
+                {
+                    return field;
+                }
+            }
+
+            return null;
         }
 
         /// <summary>Moves <paramref name="screen"/> so a focused text field inside it stays visible.</summary>

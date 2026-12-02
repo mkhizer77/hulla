@@ -15422,3 +15422,73 @@
     border-bottom-width: 5px;
     border-bottom-color: rgb(212, 138, 18);
 }
+
+/* ==================== Phone check, 2 Dec: mic and chat level with the chat bar ==================== */
+/* Inside its 4 px outline the bar is 88 tall; the 136 px buttons centre on it at -24 (they sat 9 px low). */
+.skin--basant .lobby .lobby__strip > .lobby__mic,
+.skin--basant .lobby .lobby__strip > .lobby__chat {
+    top: -24px;
+}
+
+/* ==================== Phone check, 2 Dec: the hand request ==================== */
+/* The player sheet also carries .coach, so the first-rounds tip's row layout laid its title, choices and
+   note side by side (one letter a line). The sheet is a column again; the request has its own block. */
+.skin--basant .table .coach.player-sheet {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 30px 44px 52px 44px;
+}
+
+.skin--basant .table .coach.player-sheet .coach__text {
+    flex-grow: 0;
+    margin: 0 0 12px 0;
+    font-size: 56px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.skin--basant .player-sheet .ask__body {
+    margin: 0 0 30px 0;
+    font-size: 40px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .player-sheet .ask__give,
+.skin--basant .player-sheet .ask__give:hover,
+.skin--basant .player-sheet .ask__give:active {
+    min-height: 132px;
+    margin: 0 0 16px 0;
+    font-size: 52px;
+    -unity-font-style: bold;
+    color: rgb(62, 26, 12);
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/btn-play-normal.png");
+    -unity-slice-left: 176;
+    -unity-slice-right: 176;
+    -unity-slice-scale: 0.45px;
+}
+
+.skin--basant .player-sheet .ask__keep,
+.skin--basant .player-sheet .ask__keep:hover,
+.skin--basant .player-sheet .ask__keep:active {
+    min-height: 132px;
+    margin: 0;
+    font-size: 48px;
+    -unity-font-style: bold;
+    color: rgb(62, 26, 12);
+    background-image: none;
+    background-color: rgb(255, 247, 234);
+    border-width: 4px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+}
+
+.skin--basant .player-sheet .ask__keep:active {
+    background-color: rgb(246, 230, 206);
+}

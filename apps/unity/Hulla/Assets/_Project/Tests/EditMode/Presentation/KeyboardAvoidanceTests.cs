@@ -24,5 +24,21 @@ namespace Hulla.Presentation.Tests
         {
             Assert.AreEqual(0f, KeyboardAvoidance.Shift(fieldBottom: 990f, panelHeight: 1000f, keyboardHeight: 0f));
         }
+
+        [Test]
+        public void ATapOutsideAFieldPutsTheKeyboardAwayButSendDoesNot()
+        {
+            var field = new UnityEngine.UIElements.TextField();
+            var send = new UnityEngine.UIElements.Button();
+            send.AddToClassList(KeyboardAvoidance.KeepsKeyboard);
+            var arrow = new UnityEngine.UIElements.VisualElement();
+            send.Add(arrow);
+            var tab = new UnityEngine.UIElements.Button();
+            Assert.IsFalse(KeyboardAvoidance.ClosesKeyboard(field), "the field itself");
+            Assert.IsFalse(KeyboardAvoidance.ClosesKeyboard(UnityEngine.UIElements.UQueryExtensions.Q(field, className: "unity-text-element") ?? field), "inside the field");
+            Assert.IsFalse(KeyboardAvoidance.ClosesKeyboard(arrow), "Send's icon");
+            Assert.IsTrue(KeyboardAvoidance.ClosesKeyboard(tab), "a tab or anything else");
+            Assert.IsTrue(KeyboardAvoidance.ClosesKeyboard(null), "empty space");
+        }
     }
 }
