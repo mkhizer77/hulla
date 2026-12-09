@@ -53,8 +53,8 @@ namespace Hulla.Presentation.Screens.Missions
             var now = DateTime.Now;
             var hours = Math.Max(1, (int)Math.Ceiling((now.Date.AddDays(1) - now).TotalHours));
             var days = ((int)DayOfWeek.Monday - (int)now.DayOfWeek + 7) % 7;
-            Section(Strings.Format(UiText.MissionsTodayResets, hours), _model.Daily, true);
-            Section(Strings.Format(UiText.MissionsWeekLeft, days == 0 ? 7 : days), _model.Weekly, false);
+            Section(UiText.MissionsToday, Strings.Format(UiText.MissionsHoursLeft, hours), Strings.Format(UiText.MissionsTodayResets, hours), _model.Daily, true);
+            Section(UiText.MissionsWeek, Strings.Format(UiText.MissionsDaysLeft, days == 0 ? 7 : days), Strings.Format(UiText.MissionsWeekLeft, days == 0 ? 7 : days), _model.Weekly, false);
         }
 
         /// <summary>Loads the missions again after an error; null hides Retry.</summary>
@@ -84,15 +84,28 @@ namespace Hulla.Presentation.Screens.Missions
         /// and the count under them; a finished one wears the yellow Claim. Today's heading carries the one
         /// free swap: tap it, then the mission to swap.
         /// </summary>
-        private void Section(string title, IReadOnlyList<MissionInfo> missions, bool today)
+        private void Section(string title, string left, string spoken, IReadOnlyList<MissionInfo> missions, bool today)
         {
             var head = new VisualElement();
             head.AddToClassList("missions__head");
+            // The heading and the time left are two pieces (owner, 9 Dec): the period as a bold title, the
+            // time in a small chip with a clock; a screen reader still reads them as one line.
             var heading = new Label(title);
-            heading.AddToClassList("caption");
-            heading.AddToClassList("settings__heading");
-            heading.AddToClassList("missions__heading");
+            heading.AddToClassList("missions__title");
             head.Add(heading);
+            var timer = new VisualElement { pickingMode = PickingMode.Ignore };
+            timer.AddToClassList("missions__left");
+            var clock = new Theme.ChunkyIcon(Theme.ChunkyIconKind.Clock);
+            clock.AddToClassList("missions__left-icon");
+            timer.Add(clock);
+            var leftText = new Label(left) { pickingMode = PickingMode.Ignore };
+            leftText.AddToClassList("missions__left-text");
+            timer.Add(leftText);
+            head.Add(timer);
+            Accessibility.Accessible.Set(heading, spoken, UnityEngine.Accessibility.AccessibilityRole.Header);
+            var spacer = new VisualElement { pickingMode = PickingMode.Ignore };
+            spacer.style.flexGrow = 1;
+            head.Add(spacer);
             if (today)
             {
                 var ad = !CanSwap && SwapAdOffered?.Invoke() == true && WatchForSwap != null;
@@ -116,8 +129,8 @@ namespace Hulla.Presentation.Screens.Missions
                 swap.EnableInClassList("chip--on", _swapping);
                 swap.EnableInClassList("missions__swap--ad", ad);
                 swap.SetEnabled(CanSwap || ad);
-                var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-                icon.AddToClassList("missions__swap-icon");
+                var icon = new Theme.ChunkyIcon(Theme.ChunkyIconKind.Refresh);
+                icon.AddToClassList("missions__swap-chunky");
                 swap.Insert(0, icon);
                 head.Add(swap);
             }

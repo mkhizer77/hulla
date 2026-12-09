@@ -4658,6 +4658,11 @@
    "smart": true
   },
   {
+   "key": "ui.daily_come_back",
+   "text": "[Tömörröw · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.daily_day",
    "text": "[Dåý {0} · ·]",
    "smart": true
@@ -5416,6 +5421,16 @@
    "key": "ui.missions",
    "text": "[Mîssîöñs · ·]",
    "smart": false
+  },
+  {
+   "key": "ui.missions_days_left",
+   "text": "[{0} dåýs léft · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.missions_hours_left",
+   "text": "[{0} h léft · ·]",
+   "smart": true
   },
   {
    "key": "ui.missions_today",

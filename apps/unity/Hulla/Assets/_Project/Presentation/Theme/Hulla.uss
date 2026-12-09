@@ -3036,15 +3036,6 @@
     color: var(--gold);
 }
 
-/* The daily card's amount line shows only while today's reward waits. */
-.home__daily-amount {
-    display: none;
-}
-
-.home__daily--amount .home__daily-amount {
-    display: flex;
-}
-
 /* A search that stopped: go again or cancel, under the status line. */
 .quick__actions {
     align-items: center;

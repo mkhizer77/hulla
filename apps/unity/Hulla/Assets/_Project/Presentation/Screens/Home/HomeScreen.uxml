@@ -69,10 +69,17 @@
                     </ui:VisualElement>
                 </ui:Button>
                 <ui:VisualElement name="daily" class="home__daily">
+                    <ui:VisualElement name="daily-face" class="home__daily-face" picking-mode="Ignore">
+                        <ui:Label name="daily-text" class="home__daily-text" picking-mode="Ignore" />
+                        <ui:VisualElement class="home__daily-pay" picking-mode="Ignore">
+                            <ui:VisualElement class="home__daily-coin" picking-mode="Ignore" />
+                            <ui:Label name="daily-amount" class="home__daily-amount" picking-mode="Ignore" />
+                            <ui:VisualElement name="daily-gem" class="home__daily-gem" picking-mode="Ignore" />
+                            <ui:Label name="daily-gems" class="home__daily-gems" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
                     <ui:VisualElement class="home__gift" picking-mode="Ignore" />
-                    <ui:Label name="daily-title" class="home__daily-title" />
-                    <ui:Label name="daily-text" class="home__daily-text" />
-                    <ui:Label name="daily-amount" class="home__daily-amount" picking-mode="Ignore" />
+                    <ui:Label name="daily-day" class="home__daily-day" picking-mode="Ignore" />
                     <ui:Button name="daily-claim" class="home__daily-claim" />
                 </ui:VisualElement>
             </ui:VisualElement>

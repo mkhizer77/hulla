@@ -2357,6 +2357,34 @@
     font-size: 34px;
 }
 
+.text--125.skin--basant .home .home__daily > .home__daily-day {
+    font-size: 24px;
+}
+
+.text--125.skin--basant .home .home__daily .home__daily-text {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .home .home__daily .home__daily-amount,
+.text--125.skin--basant .home .home__daily .home__daily-gems {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .settings .missions__title {
+    font-size: 69px;
+}
+
+.text--125.skin--basant .settings .missions__left-text {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .settings .missions__swap,
+.text--125.skin--basant .settings .missions__swap:hover,
+.text--125.skin--basant .settings .missions__swap:active,
+.text--125.skin--basant .settings .missions__swap:focus {
+    font-size: 45px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4719,6 +4747,34 @@
     font-size: 34px;
 }
 
+.text--150.skin--basant .home .home__daily > .home__daily-day {
+    font-size: 24px;
+}
+
+.text--150.skin--basant .home .home__daily .home__daily-text {
+    font-size: 50px;
+}
+
+.text--150.skin--basant .home .home__daily .home__daily-amount,
+.text--150.skin--basant .home .home__daily .home__daily-gems {
+    font-size: 38px;
+}
+
+.text--150.skin--basant .settings .missions__title {
+    font-size: 75px;
+}
+
+.text--150.skin--basant .settings .missions__left-text {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .settings .missions__swap,
+.text--150.skin--basant .settings .missions__swap:hover,
+.text--150.skin--basant .settings .missions__swap:active,
+.text--150.skin--basant .settings .missions__swap:focus {
+    font-size: 54px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7079,6 +7135,34 @@
 .text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
 .text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
     font-size: 34px;
+}
+
+.text--200.skin--basant .home .home__daily > .home__daily-day {
+    font-size: 24px;
+}
+
+.text--200.skin--basant .home .home__daily .home__daily-text {
+    font-size: 50px;
+}
+
+.text--200.skin--basant .home .home__daily .home__daily-amount,
+.text--200.skin--basant .home .home__daily .home__daily-gems {
+    font-size: 38px;
+}
+
+.text--200.skin--basant .settings .missions__title {
+    font-size: 85px;
+}
+
+.text--200.skin--basant .settings .missions__left-text {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .settings .missions__swap,
+.text--200.skin--basant .settings .missions__swap:hover,
+.text--200.skin--basant .settings .missions__swap:active,
+.text--200.skin--basant .settings .missions__swap:focus {
+    font-size: 60px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

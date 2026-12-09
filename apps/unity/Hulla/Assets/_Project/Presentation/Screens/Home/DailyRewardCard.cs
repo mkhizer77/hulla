@@ -8,8 +8,11 @@ using UnityEngine.UIElements;
 namespace Hulla.Presentation.Screens.Home
 {
     /// <summary>
-    /// The daily reward card on Home: the gift, "Daily Reward" and the day of the 7-day calendar. While
-    /// today's reward waits the card glows, shows what it pays under the day, and a tap claims it.
+    /// The daily reward button on Home, beside Join by Code and the same size: a big gift with the day of the
+    /// 7-day calendar on its tag. While today's reward waits it is a raised saffron button with a red dot,
+    /// "Claim" and the coins, and the gift wiggles now and then; a tap claims it. While the claim is out the
+    /// gift shakes; when it is paid the gift pops and the coins fly to the balance. Claimed, it is cream with
+    /// "Tomorrow" and what tomorrow pays (owner, 9 Dec).
     /// </summary>
     public sealed class DailyRewardCard : IDisposable
     {
@@ -17,15 +20,34 @@ namespace Hulla.Presentation.Screens.Home
         private readonly VisualElement _root;
         private readonly Label _text;
         private readonly Label? _amount;
+        private readonly Label? _gems;
+        private readonly VisualElement? _gem;
+        private readonly Label? _day;
         private readonly Button _claim;
+        private readonly VisualElement? _gift;
+        private readonly Action<VisualElement, long>? _celebrate;
+        private IVisualElementScheduledItem? _wiggle;
 
-        public DailyRewardCard(VisualElement root, DailyRewardViewModel model, Action claim)
+        /// <param name="celebrate">Runs once a claim is paid, with the gift and the coins it paid: Home flies
+        /// the coins from the gift to the balance.</param>
+        public DailyRewardCard(VisualElement root, DailyRewardViewModel model, Action claim, Action<VisualElement, long>? celebrate = null)
         {
             _root = root;
             _model = model;
+            _celebrate = celebrate;
+            _gift = root.Q(className: "home__gift");
             _text = root.Q<Label>("daily-text");
             _amount = root.Q<Label>("daily-amount");
-            TextArt.Mark(root.Q<Label>("daily-title"), "daily-reward").text = UiText.DailyReward;
+            _gems = root.Q<Label>("daily-gems");
+            _gem = root.Q<VisualElement>("daily-gem");
+            _day = root.Q<Label>("daily-day");
+            if (root.Q(className: "home__daily-dot") == null)
+            {
+                var dot = new VisualElement { pickingMode = PickingMode.Ignore };
+                dot.AddToClassList("home__daily-dot");
+                root.Add(dot);
+            }
+
             _claim = root.Q<Button>("daily-claim");
             _claim.text = "";
             _claim.tooltip = UiText.Claim;
@@ -34,8 +56,16 @@ namespace Hulla.Presentation.Screens.Home
             Refresh();
         }
 
-        public void Dispose() => _model.Changed -= Refresh;
+        public void Dispose()
+        {
+            _model.Changed -= Refresh;
+            _wiggle?.Pause();
+        }
 
+        /// <summary>
+        /// Waiting: the day on the gift's tag, "Claim" as the one big word and today's coins (and gems) under
+        /// it. Claimed: tomorrow's day on the tag, "Tomorrow" and what it pays (owner, 9 Dec).
+        /// </summary>
         private void Refresh()
         {
             var status = _model.Status;
@@ -45,41 +75,51 @@ namespace Hulla.Presentation.Screens.Home
                 return;
             }
 
-            _text.text = Strings.Format(UiText.DailyDay, status.Today.Day);
-            _root.EnableInClassList("home__daily--done", false);
-            _root.EnableInClassList("home__daily--ready", status.Claimable);
-            // Phones show no tooltips: what today pays is on the card while it waits.
-            _root.EnableInClassList("home__daily--amount", status.Claimable && _amount != null);
-            if (_amount != null)
+            var ready = status.Claimable;
+            var shown = ready ? status.Today : status.Next;
+            _root.EnableInClassList("home__daily--ready", ready);
+            _root.EnableInClassList("home__daily--done", !ready);
+            _root.EnableInClassList("home__daily--claiming", ready && _model.Claiming);
+            _text.text = ready ? UiText.Claim : UiText.DailyComeBack;
+            if (_day != null)
             {
-                _amount.text = !status.Claimable ? ""
-                    : status.Today.Gems > 0 ? Strings.Format(UiText.PlusRewardGems, status.Today.Coins, status.Today.Gems)
-                    : Strings.Format(UiText.PlusCoins, status.Today.Coins);
+                _day.text = Strings.Format(UiText.DailyDay, shown.Day);
             }
 
-            if (status.Claimable)
+            if (_amount != null)
+            {
+                _amount.text = shown.Coins.ToString("N0", Strings.Culture);
+            }
+
+            if (_gems != null && _gem != null)
+            {
+                var gems = shown.Gems > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+                _gems.text = shown.Gems.ToString("N0", Strings.Culture);
+                _gems.style.display = gems;
+                _gem.style.display = gems;
+            }
+
+            if (ready)
             {
                 _root.tooltip = Strings.Format(UiText.DailyReady, status.Today.Day, Amount(status.Today));
                 _claim.style.display = DisplayStyle.Flex;
                 _claim.SetEnabled(!_model.Claiming);
+                Accessibility.Accessible.Set(_claim, _root.tooltip);
+                Wiggle(_model.Claiming);
                 return;
             }
 
+            Wiggle(null);
             _claim.style.display = DisplayStyle.None;
-            // Claimed today: "Back tomorrow" and the next day of the calendar with what it pays, so the
-            // card invites a return instead of standing there as a lone gift (UI audit, 1 Dec).
-            _text.text = UiText.DailyBackTomorrow;
-            _root.EnableInClassList("home__daily--done", true);
-            if (_amount != null)
-            {
-                _root.EnableInClassList("home__daily--amount", true);
-                _amount.text = Strings.Format(UiText.DailyNextDay, status.Next.Day, Amount(status.Next));
-            }
-
             if (_model.Claimed != null && _model.Claimed != _popped)
             {
                 _popped = _model.Claimed;
                 Pop(Strings.Format(UiText.PlusCoins, _model.Claimed.Coins));
+                Burst();
+                if (_gift != null)
+                {
+                    _celebrate?.Invoke(_gift, _model.Claimed.Coins);
+                }
             }
 
             var tomorrow = Strings.Format(UiText.DailyTomorrow, Amount(status.Next));
@@ -96,6 +136,62 @@ namespace Hulla.Presentation.Screens.Home
             _root.Add(pop);
             pop.schedule.Execute(() => pop.AddToClassList("daily-pop--up")).StartingIn(30);
             pop.schedule.Execute(() => pop.RemoveFromHierarchy()).StartingIn(1600);
+        }
+
+        /// <summary>
+        /// The gift's motion: null stops it; false wiggles it every few seconds while the reward waits; true
+        /// shakes it steadily while the claim is out. Nothing moves under reduce motion.
+        /// </summary>
+        private void Wiggle(bool? claiming)
+        {
+            _wiggle?.Pause();
+            _wiggle = null;
+            if (_gift == null)
+            {
+                return;
+            }
+
+            _gift.style.rotate = StyleKeyword.Null;
+            if (claiming == null || Reduced(_root))
+            {
+                return;
+            }
+
+            var steps = new[] { -9f, 8f, -6f, 4f, 0f };
+            _wiggle = _gift.schedule.Execute(() =>
+            {
+                // One wiggle is five quick steps; while waiting they come once every 2.6 s.
+                for (var i = 0; i < steps.Length; i++)
+                {
+                    var angle = steps[i];
+                    _gift.schedule.Execute(() => _gift.style.rotate = new Rotate(new Angle(angle, AngleUnit.Degree))).StartingIn(i * 80L);
+                }
+            }).StartingIn(claiming.Value ? 0L : 900L).Every(claiming.Value ? steps.Length * 80L : 2600L);
+        }
+
+        /// <summary>The gift swells and settles as the reward is paid.</summary>
+        private void Burst()
+        {
+            if (_gift == null || Reduced(_root))
+            {
+                return;
+            }
+
+            _gift.AddToClassList("home__gift--burst");
+            _gift.schedule.Execute(() => _gift.RemoveFromClassList("home__gift--burst")).StartingIn(220);
+        }
+
+        public static bool Reduced(VisualElement element)
+        {
+            for (var at = element; at != null; at = at.parent)
+            {
+                if (at.ClassListContains(Theme.ThemeClasses.ReducedMotion))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>"70 coins" or "80 coins + 2 gems".</summary>

@@ -84,6 +84,7 @@ namespace Hulla.Presentation.Screens.Home
             _coins = root.Q<Label>("coins");
             _gems = root.Q<Label>("gems");
             _wallet = root.Q<VisualElement>("wallet");
+            _homeRoot = root;
             _avatar = root.Q<VisualElement>("avatar");
             _avatarInitial = root.Q<Label>("avatar-initial");
             _nameLabel = root.Q<Label>("name-label");
@@ -969,10 +970,103 @@ namespace Hulla.Presentation.Screens.Home
             // the header keeps its shape instead of filling in a second later.
             _level.EnableInClassList("home__level--loading", info == null);
             var known = _progress?.BalancesKnown == true;
+            if (known && _coinsHeld)
+            {
+                // Coins are on their way to the pill: the number waits for them and then counts up.
+                _gems.text = _progress!.Gems.ToString("N0", Strings.Culture);
+                return;
+            }
+
+            _shownCoins = known ? _progress!.Coins : -1;
             _coins.text = known ? _progress!.Coins.ToString("N0", Strings.Culture) : "";
             _gems.text = known ? _progress!.Gems.ToString("N0", Strings.Culture) : "";
             _wallet.tooltip = known ? Strings.Format(UiText.Balances, _progress!.Coins, _progress.Gems) : "";
             _wallet.EnableInClassList("home__wallet--loading", !known);
+        }
+
+        private readonly VisualElement _homeRoot;
+        private bool _coinsHeld;
+        private long _shownCoins = -1;
+
+        /// <summary>
+        /// A paid reward (owner, 9 Dec): coins burst out of <paramref name="from"/> and fly into the coin pill,
+        /// which bumps as each lands while its number counts up to the new balance. <paramref name="landed"/>
+        /// runs per coin with its index (a tick that climbs). Under reduce motion the number just updates.
+        /// </summary>
+        public void CelebrateCoins(VisualElement from, long amount, Action<int>? landed = null)
+        {
+            var target = _wallet.Q(className: "home__coin") ?? _coins;
+            var layer = _homeRoot.panel?.visualTree;
+            if (layer == null || amount <= 0 || DailyRewardCard.Reduced(_homeRoot) || float.IsNaN(from.worldBound.x))
+            {
+                return;
+            }
+
+            var start = _shownCoins >= 0 ? _shownCoins : (_progress?.Coins ?? 0) - amount;
+            _coinsHeld = true;
+            var count = (int)Math.Min(10, 4 + amount / 20);
+            // A little larger than the pill's coin, so they read as coins on the way.
+            var size = (target.worldBound.width > 0 ? target.worldBound.width : 40f) * 1.5f;
+            var origin = layer.WorldToLocal(from.worldBound.center);
+            var goal = layer.WorldToLocal(target.worldBound.center);
+            var random = new System.Random();
+            const long burst = 200, fly = 560, gap = 55;
+            for (var i = 0; i < count; i++)
+            {
+                var index = i;
+                var coin = new VisualElement { pickingMode = PickingMode.Ignore };
+                coin.AddToClassList("coin-fly");
+                coin.style.position = Position.Absolute;
+                coin.style.left = origin.x - size / 2f;
+                coin.style.top = origin.y - size / 2f;
+                coin.style.width = size;
+                coin.style.height = size;
+                coin.style.scale = new Scale(new UnityEngine.Vector2(0.4f, 0.4f));
+                layer.Add(coin);
+                var angle = random.NextDouble() * Math.PI * 2;
+                var reach = size * (1.2f + (float)random.NextDouble() * 1.4f);
+                var dx = (float)Math.Cos(angle) * reach;
+                var dy = (float)Math.Sin(angle) * reach - size;
+                // Out of the gift in a small burst, then one after another into the pill.
+                coin.schedule.Execute(() =>
+                {
+                    coin.style.translate = new Translate(dx, dy);
+                    coin.style.scale = new Scale(UnityEngine.Vector2.one);
+                }).StartingIn(20);
+                coin.schedule.Execute(() =>
+                {
+                    coin.AddToClassList("coin-fly--go");
+                    coin.style.translate = new Translate(goal.x - origin.x, goal.y - origin.y);
+                    coin.style.scale = new Scale(new UnityEngine.Vector2(0.6f, 0.6f));
+                }).StartingIn(burst + index * gap);
+                coin.schedule.Execute(() =>
+                {
+                    coin.RemoveFromHierarchy();
+                    _wallet.AddToClassList("home__wallet--bump");
+                    _wallet.schedule.Execute(() => _wallet.RemoveFromClassList("home__wallet--bump")).StartingIn(110);
+                    landed?.Invoke(index);
+                }).StartingIn(burst + index * gap + fly);
+            }
+
+            // The number counts from the old balance to the new one while the coins land.
+            var countFrom = burst + fly;
+            var countFor = (count - 1) * gap + 120;
+            var began = 0L;
+            IVisualElementScheduledItem? counter = null;
+            counter = _coins.schedule.Execute(timer =>
+            {
+                began += timer.deltaTime;
+                var end = _progress?.BalancesKnown == true ? Math.Max(_progress.Coins, start + amount) : start + amount;
+                var t = Math.Min(1f, began / (float)countFor);
+                var value = start + (long)Math.Round((end - start) * t);
+                _coins.text = value.ToString("N0", Strings.Culture);
+                if (t >= 1f)
+                {
+                    counter?.Pause();
+                    _coinsHeld = false;
+                    RefreshProgress();
+                }
+            }).StartingIn(countFrom).Every(30);
         }
 
         /// <summary>Friends online as faces with a green dot, the table banner under them when a friend has seats open.</summary>

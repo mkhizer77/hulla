@@ -15710,3 +15710,343 @@
     width: 68px;
     height: 68px;
 }
+
+/* ==================== Owner, 9 Dec: the daily reward ==================== */
+/* A button the size of Join by Code beside it (352 x 120 face, 6 px down), so the two sit as a pair. A big
+   gift pops out over its top edge with the day on a tag; one big word ("Claim", or "Tomorrow" once claimed)
+   and the coins (and gems) under it. Waiting: raised saffron with a red dot, white word with a brown outline
+   like READY. Claimed: cream, brown word, the gift dimmed. */
+.skin--basant .home .home__stage > .home__daily {
+    left: 552px;
+    top: 1568px;
+}
+
+.skin--basant .home .home__daily,
+.skin--basant .home .home__daily:active,
+.skin--basant .home .home__daily.home__daily--ready,
+.skin--basant .home .home__daily.home__daily--ready:active {
+    width: 352px;
+    height: 132px;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    translate: 0 0;
+}
+
+.skin--basant .home .home__daily > .home__daily-face {
+    left: 0;
+    top: 6px;
+    width: 352px;
+    height: 120px;
+    background-image: none;
+    background-color: rgb(255, 247, 234);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+}
+
+.skin--basant .home .home__daily--ready > .home__daily-face {
+    background-color: rgb(253, 200, 48);
+}
+
+.skin--basant .home .home__daily--ready:active > .home__daily-face {
+    top: 10px;
+    border-bottom-width: 5px;
+    background-color: rgb(240, 182, 30);
+}
+
+.skin--basant .home .home__daily > .home__gift,
+.skin--basant .home .home__daily--ready > .home__gift {
+    left: 4px;
+    top: -30px;
+    width: 128px;
+    height: 136px;
+    scale: 1 1;
+    opacity: 1;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.skin--basant .home .home__gift {
+    transition-property: rotate, scale;
+    transition-duration: 0.08s, 0.2s;
+    transition-timing-function: ease-in-out, ease-out-back;
+}
+
+.skin--basant .home .home__daily--done > .home__gift {
+    opacity: 0.7;
+    -unity-background-image-tint-color: rgb(225, 210, 196);
+}
+
+.skin--basant .home .home__daily > .home__gift.home__gift--burst {
+    scale: 1.35 1.35;
+}
+
+.skin--basant .home .home__daily > .home__daily-day {
+    left: 14px;
+    top: 86px;
+    width: 112px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    -unity-text-auto-size: best-fit 16px 24px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(74, 30, 14);
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+}
+
+.skin--basant .home .home__daily .home__daily-text {
+    position: absolute;
+    left: 132px;
+    top: -22px;
+    width: 196px;
+    height: 96px;
+    margin: 0;
+    padding: 0;
+    font-size: 50px;
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/Baloo2.ttf");
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    -unity-text-auto-size: best-fit 30px 54px;
+    color: rgb(74, 30, 14);
+    -unity-text-outline-width: 0;
+}
+
+.skin--basant .home .home__daily--ready .home__daily-text {
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(74, 30, 14);
+}
+
+.skin--basant .home .home__daily .home__daily-pay {
+    position: absolute;
+    left: 132px;
+    top: 52px;
+    width: 196px;
+    height: 56px;
+    flex-direction: row;
+    align-items: center;
+    overflow: visible;
+}
+
+.skin--basant .home .home__daily .home__daily-coin,
+.skin--basant .home .home__daily .home__daily-gem {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.skin--basant .home .home__daily .home__daily-coin {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/icon-coin.png");
+}
+
+.skin--basant .home .home__daily .home__daily-gem {
+    margin-left: 14px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/icon-gem.png");
+}
+
+.skin--basant .home .home__daily .home__daily-amount,
+.skin--basant .home .home__daily .home__daily-gems {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: auto;
+    display: flex;
+    min-width: 20px;
+    height: 56px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 38px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    -unity-text-auto-size: none;
+    white-space: nowrap;
+    overflow: visible;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .home .home__daily > .home__daily-claim,
+.skin--basant .home .home__daily > .home__daily-claim:hover,
+.skin--basant .home .home__daily > .home__daily-claim:active {
+    left: 0;
+    top: 0;
+    width: 352px;
+    height: 132px;
+    margin: 0;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.skin--basant .home .home__daily-dot {
+    display: none;
+    right: -8px;
+    top: -4px;
+    width: 36px;
+    height: 36px;
+    background-color: rgb(226, 48, 48);
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+}
+
+.skin--basant .home .home__daily--ready .home__daily-dot {
+    display: flex;
+}
+
+/* The coins flying to the balance, and the pill's bump as each lands (HomeView.CelebrateCoins). */
+.coin-fly {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/icon-coin.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: translate, scale;
+    transition-duration: 0.2s, 0.2s;
+    transition-timing-function: ease-out, ease-out-back;
+}
+
+.coin-fly.coin-fly--go {
+    transition-duration: 0.56s, 0.56s;
+    transition-timing-function: ease-in-cubic, ease-in;
+}
+
+.skin--basant .home .home__wallet {
+    transition-property: scale;
+    transition-duration: 0.11s;
+}
+
+.skin--basant .home .home__wallet.home__wallet--bump {
+    scale: 1.1 1.1;
+}
+
+/* ==================== Owner, 9 Dec: the Missions header ==================== */
+/* "Today · resets in 4 h" was one small boxed caption and Swap one a plain outlined chip. Now: the period
+   as a bold title on the sky, the time left in a cream chip with a clock, and Swap one a raised teal button
+   (Share, Add bot) with the chunky refresh icon, saffron while choosing, muted once used. */
+.skin--basant .settings .missions__head {
+    flex-direction: row;
+    align-items: center;
+    margin: 30px 4px 16px 4px;
+}
+
+.skin--basant .settings .missions__title {
+    margin: 0 14px 0 6px;
+    padding: 0;
+    font-size: 64px;
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/Baloo2.ttf");
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(74, 30, 14);
+    text-shadow: 0 3px 0 rgb(74, 30, 14);
+}
+
+.skin--basant .settings .missions__left {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: 60px;
+    padding: 0 22px 0 12px;
+    background-color: rgb(255, 247, 234);
+    border-width: 3px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 29px;
+    border-top-right-radius: 29px;
+    border-bottom-left-radius: 29px;
+    border-bottom-right-radius: 29px;
+}
+
+.skin--basant .settings .missions__left-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 8px;
+}
+
+.skin--basant .settings .missions__left-text {
+    margin: 0;
+    padding: 0;
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+}
+
+.skin--basant .settings .missions__swap,
+.skin--basant .settings .missions__swap:hover,
+.skin--basant .settings .missions__swap:active,
+.skin--basant .settings .missions__swap:focus {
+    position: relative;
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 290px;
+    min-width: 290px;
+    height: 80px;
+    min-height: 80px;
+    margin: 0;
+    padding: 0 22px 0 78px;
+    font-size: 36px;
+    white-space: nowrap;
+    -unity-text-auto-size: best-fit 22px 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(20, 70, 72);
+    background-image: none;
+    background-color: rgb(34, 150, 152);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 46px;
+    border-top-right-radius: 46px;
+    border-bottom-left-radius: 46px;
+    border-bottom-right-radius: 46px;
+}
+
+.skin--basant .settings .missions__swap:active {
+    border-bottom-width: 5px;
+    translate: 0 4px;
+}
+
+.skin--basant .settings .missions__swap.chip--on,
+.skin--basant .settings .missions__swap.chip--on:hover,
+.skin--basant .settings .missions__swap.chip--on:active {
+    color: rgb(62, 26, 12);
+    -unity-text-outline-width: 0;
+    background-color: rgb(253, 200, 48);
+}
+
+.skin--basant .settings .missions__swap:disabled {
+    opacity: 1;
+    color: rgb(150, 108, 82);
+    -unity-text-outline-width: 0;
+    background-color: rgb(244, 226, 198);
+    border-bottom-width: 4px;
+}
+
+.skin--basant .settings .missions__swap .missions__swap-chunky {
+    position: absolute;
+    left: 24px;
+    top: 14px;
+    width: 42px;
+    height: 42px;
+}
+
+.skin--basant .settings .missions__swap:disabled .missions__swap-chunky {
+    opacity: 0.5;
+}

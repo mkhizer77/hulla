@@ -4658,6 +4658,11 @@
    "smart": true
   },
   {
+   "key": "ui.daily_come_back",
+   "text": "Tomorrow",
+   "smart": false
+  },
+  {
    "key": "ui.daily_day",
    "text": "Day {0}",
    "smart": true
@@ -5416,6 +5421,16 @@
    "key": "ui.missions",
    "text": "Missions",
    "smart": false
+  },
+  {
+   "key": "ui.missions_days_left",
+   "text": "{0} days left",
+   "smart": true
+  },
+  {
+   "key": "ui.missions_hours_left",
+   "text": "{0} h left",
+   "smart": true
   },
   {
    "key": "ui.missions_today",

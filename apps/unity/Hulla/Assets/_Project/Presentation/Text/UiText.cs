@@ -61,6 +61,12 @@ namespace Hulla.Presentation.Text
 
         public static string DailyNextDay => Strings.Text("ui.daily_next_day");
 
+        public static string DailyComeBack => Strings.Text("ui.daily_come_back");
+
+        public static string MissionsHoursLeft => Strings.Text("ui.missions_hours_left");
+
+        public static string MissionsDaysLeft => Strings.Text("ui.missions_days_left");
+
         public static string PlusCoins => Strings.Text("ui.plus_coins");
 
         public static string CodeHint => Strings.Text("ui.code_hint");

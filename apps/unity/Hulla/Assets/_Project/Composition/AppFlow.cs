@@ -697,7 +697,17 @@ namespace Hulla.Composition
             var left = LastTableCode();
             home.ShowRejoin(left, left == null ? null : () => Rejoin(home, left));
             RefreshRejoin(home);
-            _daily = new DailyRewardCard(UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.VisualElement>(root, "daily"), _app.DailyReward, ClaimDailyReward);
+            _daily = new DailyRewardCard(UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.VisualElement>(root, "daily"), _app.DailyReward, ClaimDailyReward, (gift, coins) =>
+            {
+                // Paid: a chime, a buzz, and the coins fly to the balance with a tick each, climbing.
+                _sounds.Play(Hulla.Presentation.Audio.Sound.Escape);
+                if (_app.Settings.Haptics)
+                {
+                    Hulla.Presentation.TableKit.Haptics.Play(Hulla.Presentation.TableKit.Haptic.Escape);
+                }
+
+                home.CelebrateCoins(gift, coins, i => _sounds.Play(Hulla.Presentation.Audio.Sound.Tick, 1f + i * 0.06f));
+            });
             _app.HomeFriends.Active = _app.Sessions.Current != null;
             _app.HomeFriends.RefreshSoon();
             if (_app.Sessions.Current != null)
