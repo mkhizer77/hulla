@@ -2385,6 +2385,10 @@
     font-size: 45px;
 }
 
+.text--125.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4775,6 +4779,10 @@
     font-size: 54px;
 }
 
+.text--150.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7163,6 +7171,10 @@
 .text--200.skin--basant .settings .missions__swap:active,
 .text--200.skin--basant .settings .missions__swap:focus {
     font-size: 60px;
+}
+
+.text--200.skin--basant .home .home__game .home__players {
+    font-size: 32px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

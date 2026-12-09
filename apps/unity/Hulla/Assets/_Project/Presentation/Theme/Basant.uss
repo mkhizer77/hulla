@@ -16050,3 +16050,112 @@
 .skin--basant .settings .missions__swap:disabled .missions__swap-chunky {
     opacity: 0.5;
 }
+
+/* ==================== Owner, 9 Dec: Home's game cards, redesigned ==================== */
+/* No kites. Each game is a sunburst panel with one big playing card breaking out over its top edge:
+   Thulla yellow with the ace of spades and its red THULLA stamp, the words on the right; Rung teal with
+   the crowned king of hearts, the words on the left. The button is the panel; the art is drawn larger
+   around it so the card can overhang. The player count sits in the art's own colour, without a chip. */
+.skin--basant .home .home__game {
+    left: 190px;
+    width: 698px;
+}
+
+.skin--basant .home .home__game--thulla {
+    top: 530px;
+    height: 371px;
+}
+
+.skin--basant .home .home__game--rung {
+    top: 1047px;
+    height: 395px;
+}
+
+.skin--basant .home .home__game > .home__face {
+    -unity-slice-left: 0;
+    -unity-slice-right: 0;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 1px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.skin--basant .home .home__game--thulla > .home__face {
+    left: -57px;
+    top: -49px;
+    width: 760px;
+    height: 442px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/game-plate-thulla.png");
+}
+
+.skin--basant .home .home__game--rung > .home__face {
+    left: -6px;
+    top: -17px;
+    width: 726px;
+    height: 425px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/game-plate-rung.png");
+}
+
+.skin--basant .home .home__game .home__kite,
+.skin--basant .home .home__game--thulla .home__fan,
+.skin--basant .home .home__game .home__pairs {
+    display: none;
+}
+
+.skin--basant .home .home__game--thulla .home__title {
+    left: 384px;
+    top: 104px;
+    width: 326px;
+    height: 99px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/game-title-thulla.png");
+}
+
+.skin--basant .home .home__game--rung .home__title {
+    left: 56px;
+    top: 66px;
+    width: 330px;
+    height: 114px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/game-title-rung.png");
+}
+
+.skin--basant .home .home__game--thulla .home__tagline {
+    left: 384px;
+    top: 218px;
+    width: 326px;
+    height: 47px;
+}
+
+.skin--basant .home .home__game--rung .home__tagline {
+    left: 36px;
+    top: 200px;
+    width: 356px;
+    height: 41px;
+}
+
+/* The seats: quiet words in the panel's own darker tone, no plate. */
+.skin--basant .home .home__game .home__players {
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.skin--basant .home .home__game--thulla .home__players {
+    left: 384px;
+    top: 280px;
+    width: 326px;
+    color: rgba(128, 52, 6, 0.9);
+}
+
+.skin--basant .home .home__game--rung .home__players {
+    left: 36px;
+    top: 258px;
+    width: 356px;
+    color: rgba(0, 72, 78, 0.9);
+}
