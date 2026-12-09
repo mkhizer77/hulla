@@ -2342,6 +2342,14 @@
     font-size: 60px;
 }
 
+.text--125.skin--basant .lobby .lobby__game-name {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
+    font-size: 42px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4689,6 +4697,14 @@
     font-size: 60px;
 }
 
+.text--150.skin--basant .lobby .lobby__game-name {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
+    font-size: 42px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7034,6 +7050,14 @@
 .text--200.skin--basant .player-sheet .ask__keep:hover,
 .text--200.skin--basant .player-sheet .ask__keep:active {
     font-size: 64px;
+}
+
+.text--200.skin--basant .lobby .lobby__game-name {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
+    font-size: 42px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

@@ -15509,3 +15509,82 @@
 .skin--basant .player-sheet .ask__keep:active {
     background-color: rgb(246, 230, 206);
 }
+
+/* ==================== Owner, 9 Dec: the host's game switch ==================== */
+/* Was a flat yellow half on cream. Now each side carries its game's kite from Home, the lit side is a raised
+   saffron pill with the dark outline the other Basant buttons have, and the other side is muted. */
+.skin--basant .lobby .lobby__game-pick {
+    background-color: rgb(244, 226, 198);
+}
+
+.skin--basant .lobby .lobby__game-pick > .lobby__game-side,
+.skin--basant .lobby .lobby__game-pick > .lobby__game-side:hover,
+.skin--basant .lobby .lobby__game-pick > .lobby__game-side:active {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 128px;
+    min-height: 128px;
+    padding: 0 12px;
+    border-width: 0;
+}
+
+.skin--basant .lobby .lobby__game-pick > .lobby__game-side.segment__item--on,
+.skin--basant .lobby .lobby__game-pick > .lobby__game-side.segment__item--on:hover,
+.skin--basant .lobby .lobby__game-pick > .lobby__game-side.segment__item--on:active {
+    background-color: rgb(253, 200, 48);
+    border-width: 3px;
+    border-bottom-width: 8px;
+    border-color: rgb(74, 30, 14);
+    border-bottom-color: rgb(74, 30, 14);
+}
+
+.skin--basant .lobby .lobby__game-kite {
+    width: 50px;
+    height: 54px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0.45;
+}
+
+.skin--basant .lobby .lobby__game-kite--thulla {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/kite-hero.png");
+}
+
+.skin--basant .lobby .lobby__game-kite--rung {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/kite-rung.png");
+}
+
+.skin--basant .lobby .lobby__game-name {
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    -unity-font-definition: url("/Assets/_Project/Presentation/Theme/Fonts/Baloo2.ttf");
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(150, 108, 82);
+}
+
+.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-kite {
+    opacity: 1;
+}
+
+.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
+    font-size: 42px;
+    color: rgb(62, 26, 12);
+}
+
+/* ==================== Owner, 9 Dec: mic and chat icons centred ==================== */
+/* The icon sits inside the face's 4 px border, but its offsets were measured from the face's outer edge,
+   so both icons sat 4 px right and 4 px low. Centred in the 92 px inside the border. */
+.skin--basant .lobby .lobby__mic .lobby__icon--mic,
+.skin--basant .lobby .lobby__mic .lobby__icon--mic-off {
+    left: 24px;
+    top: 18px;
+}
+
+.skin--basant .lobby .lobby__chat .lobby__icon--chat {
+    left: 18px;
+    top: 20px;
+}

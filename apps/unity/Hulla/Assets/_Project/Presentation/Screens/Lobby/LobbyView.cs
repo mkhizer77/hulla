@@ -934,6 +934,8 @@ namespace Hulla.Presentation.Screens.Lobby
                 }, rung ? "rung" : "thulla");
                 _gamePick.name = "game-pick";
                 _gamePick.AddToClassList("lobby__game-pick");
+                MarkGame("thulla", UiText.GameThulla);
+                MarkGame("rung", UiText.GameRung);
                 (_stage ?? _root).Add(_gamePick);
                 // In the title's slot, it rises with the top row on a tall phone like the title does.
                 _gamePick.style.translate = title.style.translate;
@@ -949,6 +951,28 @@ namespace Hulla.Presentation.Screens.Lobby
         }
 
         private bool _pickFollowsTitle;
+
+        /// <summary>Each side of the switch carries its game's kite from Home beside the name, so the two read as
+        /// the two games at a glance. The words move into a label of their own; the button keeps its spoken name.</summary>
+        private void MarkGame(string game, string name)
+        {
+            var item = _gamePick?.Q<Button>("segment-" + game);
+            if (item == null)
+            {
+                return;
+            }
+
+            item.text = string.Empty;
+            item.AddToClassList("lobby__game-side");
+            var kite = new VisualElement { pickingMode = PickingMode.Ignore };
+            kite.AddToClassList("lobby__game-kite");
+            kite.AddToClassList("lobby__game-kite--" + game);
+            var label = new Label(name) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList("lobby__game-name");
+            item.Add(kite);
+            item.Add(label);
+            Accessibility.Accessible.Set(item, name);
+        }
 
         private void FollowTitle(Label title)
         {
