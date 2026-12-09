@@ -16062,12 +16062,12 @@
 }
 
 .skin--basant .home .home__game--thulla {
-    top: 530px;
+    top: 596px;
     height: 371px;
 }
 
 .skin--basant .home .home__game--rung {
-    top: 1047px;
+    top: 1020px;
     height: 395px;
 }
 
@@ -16158,4 +16158,111 @@
     top: 258px;
     width: 356px;
     color: rgba(0, 72, 78, 0.9);
+}
+
+/* One block with the cards: Join by Code and the daily reward are two equal tiles in the cards' sunburst
+   and rim, as wide together as a card, 40 px under Rung. Join is pink with a golden key; the daily reward
+   is saffron while it waits and pale cream once claimed. */
+.skin--basant .home .home__stage > .home__room--join {
+    left: 190px;
+    top: 1455px;
+    width: 341px;
+    height: 139px;
+}
+
+.skin--basant .home .home__stage > .home__room--join > .home__face,
+.skin--basant .home .home__stage > .home__room--join:active > .home__face {
+    left: 0;
+    top: 0;
+    width: 341px;
+    height: 139px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-join.png");
+    -unity-slice-left: 0;
+    -unity-slice-right: 0;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 1px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.skin--basant .home .home__stage > .home__room--join:active > .home__face {
+    translate: 0 5px;
+}
+
+.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
+    left: 112px;
+    top: 40px;
+    width: 214px;
+    height: 52px;
+    font-size: 40px;
+    -unity-text-align: middle-center;
+}
+
+.skin--basant .home .home__stage > .home__daily {
+    left: 547px;
+    top: 1455px;
+}
+
+.skin--basant .home .home__daily,
+.skin--basant .home .home__daily:active,
+.skin--basant .home .home__daily.home__daily--ready,
+.skin--basant .home .home__daily.home__daily--ready:active {
+    width: 341px;
+    height: 139px;
+}
+
+.skin--basant .home .home__daily > .home__daily-face,
+.skin--basant .home .home__daily--ready > .home__daily-face,
+.skin--basant .home .home__daily--ready:active > .home__daily-face {
+    left: 0;
+    top: 0;
+    width: 341px;
+    height: 139px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-daily-done.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.skin--basant .home .home__daily--ready > .home__daily-face {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-daily-ready.png");
+}
+
+.skin--basant .home .home__daily--ready:active > .home__daily-face {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-daily-ready.png");
+    translate: 0 5px;
+}
+
+.skin--basant .home .home__daily > .home__gift,
+.skin--basant .home .home__daily--ready > .home__gift {
+    left: 6px;
+    top: -26px;
+}
+
+.skin--basant .home .home__daily > .home__daily-day {
+    left: 16px;
+    top: 90px;
+}
+
+.skin--basant .home .home__daily .home__daily-text {
+    left: 136px;
+    top: -10px;
+    width: 186px;
+}
+
+.skin--basant .home .home__daily .home__daily-pay {
+    left: 136px;
+    top: 64px;
+    width: 186px;
+}
+
+.skin--basant .home .home__daily > .home__daily-claim,
+.skin--basant .home .home__daily > .home__daily-claim:hover,
+.skin--basant .home .home__daily > .home__daily-claim:active {
+    width: 341px;
+    height: 139px;
 }

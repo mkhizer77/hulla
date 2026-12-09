@@ -35,6 +35,8 @@ WIDTH = {
     "title_rung": 520, "kite_rung": 480, "cards_rung": 260,
     # Home's game cards, 9 Dec: a plate per game with its picture, and its title on top.
     "game_plate_thulla": 760, "game_plate_rung": 726, "game_title": 340,
+    # The row under them, in the same sunburst and rim: Join by Code and the daily reward.
+    "tile_join": 341, "tile_daily": 341,
 }
 
 # The shared kit (art-design/extraction/02_lobby_basant.md): blank plates, buttons and icons every

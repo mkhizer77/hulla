@@ -32,7 +32,7 @@ namespace Hulla.Presentation.Screens.Home
 
         /// <summary>The friends panel's foot and the body under it (the Thulla kite's tip to the daily card's foot).</summary>
         private const float FriendsFoot = 397f;
-        private const float BodyTop = 556f;
+        private const float BodyTop = 547f;
 
         /// <summary>The table banner's middle on the stage; it sits in the gap between friends and the cards.</summary>
         private const float BannerMiddle = 500f;
@@ -390,11 +390,11 @@ namespace Hulla.Presentation.Screens.Home
                     }
                 }
 
-                // The header rose to the top bar's line and a tall phone has room to spare: it spreads over
-                // the gaps (most above the cards and over the dock, a little between the cards and the row)
-                // instead of opening one hole above the cards.
+                // The header rose to the top bar's line and a tall phone has room to spare: the two cards and
+                // the row under them stay together as one block, with the spare height split above and below
+                // it, so the gaps inside the block never open up (owner, 9 Dec).
                 var extra = Math.Max(0f, (StageHeight + (spare / scale)) - (FriendsFoot + lift) - (StageHeight - FriendsFoot));
-                var steps = new[] { 0.35f, 0.5f, 0.65f, 0.65f };
+                var steps = new[] { 0.5f, 0.5f, 0.5f, 0.5f };
                 for (var i = 0; i < body.Length; i++)
                 {
                     if (body[i] != null)

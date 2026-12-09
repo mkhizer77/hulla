@@ -2389,6 +2389,10 @@
     font-size: 32px;
 }
 
+.text--125.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
+    font-size: 40px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4783,6 +4787,10 @@
     font-size: 32px;
 }
 
+.text--150.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
+    font-size: 40px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7175,6 +7183,10 @@
 
 .text--200.skin--basant .home .home__game .home__players {
     font-size: 32px;
+}
+
+.text--200.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
+    font-size: 40px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,
