@@ -15588,3 +15588,90 @@
     left: 18px;
     top: 20px;
 }
+
+/* ==================== Owner, 9 Dec: every tab row ==================== */
+/* The main tabs (Trophies, Shop and Pass, chat sheets, Rung's rule sets) get the lobby switch's look: a
+   warmer recessed track, the lit tab a raised saffron pill with the dark outline of the other Basant
+   buttons, the others muted. */
+.skin--basant .segment,
+.skin--basant .home .home__sets {
+    background-color: rgb(244, 226, 198);
+}
+
+.skin--basant .segment > .segment__item.unity-button,
+.skin--basant .segment > .segment__item.unity-button:hover,
+.skin--basant .segment > .segment__item.unity-button:active,
+.skin--basant .segment > .segment__item.unity-button:focus,
+.skin--basant .home .home__sets > .home__set.unity-button,
+.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.skin--basant .home .home__sets > .home__set.unity-button:active,
+.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    height: 128px;
+    min-height: 128px;
+    color: rgb(150, 108, 82);
+}
+
+.skin--basant .segment > .segment__item--on.unity-button,
+.skin--basant .segment > .segment__item--on.unity-button:hover,
+.skin--basant .segment > .segment__item--on.unity-button:active,
+.skin--basant .segment > .segment__item--on.unity-button:focus,
+.skin--basant .home .home__sets > .home__set--on.unity-button,
+.skin--basant .home .home__sets > .home__set--on.unity-button:hover,
+.skin--basant .home .home__sets > .home__set--on.unity-button:active,
+.skin--basant .home .home__sets > .home__set--on.unity-button:focus {
+    color: rgb(62, 26, 12);
+    background-color: rgb(253, 200, 48);
+    border-width: 3px;
+    border-bottom-width: 8px;
+    border-color: rgb(74, 30, 14);
+    border-bottom-color: rgb(74, 30, 14);
+}
+
+/* The second-level filters (All | Thulla | Rung, This week | This month, Everyone | Friends, Settings) read
+   as one step down: a slimmer track and a teal pill, the colour of Share and Add bot, so a filter under the
+   tabs is no longer a second copy of them. */
+.skin--basant .mini-seg {
+    height: 112px;
+    padding: 6px;
+    background-color: rgb(244, 226, 198);
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 56px;
+    border-top-right-radius: 56px;
+    border-bottom-left-radius: 56px;
+    border-bottom-right-radius: 56px;
+}
+
+.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    height: 92px;
+    min-height: 92px;
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(150, 108, 82);
+    border-top-left-radius: 46px;
+    border-top-right-radius: 46px;
+    border-bottom-left-radius: 46px;
+    border-bottom-right-radius: 46px;
+}
+
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:focus {
+    color: rgb(255, 255, 255);
+    background-color: rgb(24, 124, 128);
+    border-width: 3px;
+    border-bottom-width: 6px;
+    border-color: rgb(74, 30, 14);
+    border-bottom-color: rgb(74, 30, 14);
+}
+
+/* A focused text field showed Unity's default blue outline, the only blue line in the theme; it is now the
+   saffron of the lit tabs and buttons. */
+.skin--basant .unity-base-text-field:focus > .unity-base-text-field__input,
+.skin--basant .unity-text-field:focus > .unity-base-text-field__input {
+    border-color: rgb(232, 150, 24);
+}

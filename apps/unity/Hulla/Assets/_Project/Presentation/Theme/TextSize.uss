@@ -2350,6 +2350,13 @@
     font-size: 42px;
 }
 
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 34px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4705,6 +4712,13 @@
     font-size: 42px;
 }
 
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 34px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7058,6 +7072,13 @@
 
 .text--200.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
     font-size: 42px;
+}
+
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 34px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,
