@@ -446,6 +446,11 @@ namespace Hulla.Presentation.Screens.Lobby
             var chipsBox = new VisualElement();
             chipsBox.AddToClassList("chips");
             picks.Add(chipsBox);
+            // The list fades into the sheet at its bottom edge instead of cutting a row in half; the chips keep
+            // room under their last row so it scrolls clear of the fade.
+            var fade = new VisualElement { pickingMode = PickingMode.Ignore };
+            fade.AddToClassList("chat-sheet__fade");
+            picks.hierarchy.Add(fade);
             _sheetLog = new ScrollView { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             _sheetLog.AddToClassList("chat-sheet__log");
             if (_lines.Count == 0)

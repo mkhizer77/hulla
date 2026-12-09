@@ -15675,3 +15675,38 @@
 .skin--basant .unity-text-field:focus > .unity-base-text-field__input {
     border-color: rgb(232, 150, 24);
 }
+
+/* ==================== Owner, 9 Dec: phrases fade at the sheet's edge ==================== */
+/* The phrase and emote list stopped at a hard line through a row. It now fades into the sheet's cream over
+   its last 110 px, and the chips leave that much room under the last row so it scrolls fully clear. */
+.skin--basant .chat-sheet__picks .chips {
+    padding-bottom: 110px;
+}
+
+.skin--basant .chat-sheet__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 110px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/fade-bottom.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* ==================== Owner, 9 Dec: no close button on sheets ==================== */
+/* The handle sits in a strip that spans the sheet's top edge to edge (over its 30 px top and 64 px side
+   padding); a tap anywhere on it closes the sheet. The handle stays where it was. */
+.skin--basant .sheet > .sheet__grab-zone {
+    flex-shrink: 0;
+    align-items: center;
+    margin: -30px -64px 0 -64px;
+    padding: 30px 64px 0 64px;
+}
+
+/* ==================== Owner, 9 Dec: the chat bar's sticker ==================== */
+/* An 80 px sticker 13 px down ran past the bar's 88 px inside and sat on its bottom edge. 68 px, centred. */
+.skin--basant .lobby .lobby__strip-sticker {
+    top: 10px;
+    width: 68px;
+    height: 68px;
+}
