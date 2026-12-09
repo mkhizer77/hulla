@@ -411,6 +411,7 @@ namespace Hulla.Presentation.Text
         public static string Ready => Strings.Text("ui.ready");
         public static string NotReady => Strings.Text("ui.not_ready");
         public static string Start => Strings.Text("ui.start");
+        public static string StartDeal => Strings.Text("ui.start_deal");
         public static string Leave => Strings.Text("ui.leave");
         public static string Host => Strings.Text("ui.host");
         public static string Waiting => Strings.Text("ui.waiting");

@@ -2286,6 +2286,10 @@
     font-size: 40px;
 }
 
+.text--125.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-text {
+    font-size: 39px;
+}
+
 .text--125.skin--basant .segment__item,
 .text--125.skin--basant .segment__item:hover,
 .text--125.skin--basant .segment__item:active,
@@ -4629,6 +4633,10 @@
     font-size: 48px;
 }
 
+.text--150.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-text {
+    font-size: 47px;
+}
+
 .text--150.skin--basant .segment__item,
 .text--150.skin--basant .segment__item:hover,
 .text--150.skin--basant .segment__item:active,
@@ -6969,6 +6977,10 @@
 }
 
 .text--200.skin--basant .lobby .lobby__dock .lobby__rules-card .lobby__rules-line {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-text {
     font-size: 60px;
 }
 

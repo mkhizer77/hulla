@@ -6643,6 +6643,11 @@
    "smart": false
   },
   {
+   "key": "ui.start_deal",
+   "text": "Start deal",
+   "smart": false
+  },
+  {
    "key": "ui.start_with",
    "text": "Start · {0} of {1} seated",
    "smart": true

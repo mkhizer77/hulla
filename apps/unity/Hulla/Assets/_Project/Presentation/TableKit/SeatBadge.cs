@@ -231,7 +231,9 @@ namespace Hulla.Presentation.TableKit
                 HideTimer();
             }
 
-            ShowVoids(voids);
+            // A seat that is out plays no more cards, so what it is void in no longer helps anyone, and
+            // the chip sat over its "Out" tag (playtest, 9 Dec).
+            ShowVoids(state == Text.UiText.Escaped ? null : voids);
         }
 
         /// <summary>

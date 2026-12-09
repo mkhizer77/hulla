@@ -135,10 +135,11 @@ namespace Hulla.Integration.Tests
             Assert.IsTrue(model.ShowsTable);
             Assert.IsFalse(model.InRound);
 
-            // Back to Thulla in the same match: the bots go home and the lobby shows again.
+            // Back to Thulla in the same match: the lobby shows again, and the bots keep their seats, since
+            // private Thulla rooms seat bots at the host's word too (PR 341).
             _client.SwitchGame();
             // game_changed comes first; the table state with the seats follows it.
-            await WaitFor(() => !model.IsRung && Bots(model) == 0, 10f, "the room plays Thulla again without bots");
+            await WaitFor(() => !model.IsRung && Bots(model) == 3, 10f, "the room plays Thulla again with its bots");
             Assert.IsFalse(model.ShowsTable);
             Assert.AreEqual(ticket.Code, model.Code, "the same room");
         }

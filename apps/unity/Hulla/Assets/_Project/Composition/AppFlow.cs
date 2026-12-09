@@ -2330,9 +2330,10 @@ namespace Hulla.Composition
                 client.SetRules(new RulesSelection { GameId = GameId.Rung, Preset = chosen });
             }
 
-            if (model.IsRung && model.InRound && FirstLaunch.AskRungAtDeal(RungTutorialSeen, !model.Spectating && model.MySeat != null))
+            if (model.IsRung && FirstLaunch.AskRung(RungTutorialSeen, !model.Spectating && model.MySeat != null, model.InRound))
             {
-                // Asked once; shown after this call has put the Rung table up, which clears the screen.
+                // Asked once, in the lobby or between deals; shown after this call has put the right screen
+                // up, which clears it.
                 MarkRungTutorialSeen();
                 _shell.Root.schedule.Execute(AskRungAtTable);
             }
@@ -3277,13 +3278,13 @@ namespace Hulla.Composition
         private bool _rungTutorialOnHome;
 
         /// <summary>
-        /// A first Rung deal for a player who never met Rung's page (invited, or the host switched the room):
-        /// the same question as a sheet over the table, since the tutorial can't take the seat's screen.
-        /// "No" opens Rung's rules now and offers the tutorial back on Home.
+        /// A Rung room for a player who never met Rung's page (invited, or the host switched the room): the
+        /// same question as a sheet over the lobby or the table between deals, since the tutorial can't take
+        /// the seat's screen. "No" opens Rung's rules now and offers the tutorial back on Home.
         /// </summary>
         private void AskRungAtTable()
         {
-            if (_rungView == null)
+            if (_app.Session?.Table == null)
             {
                 return;
             }

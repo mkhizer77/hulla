@@ -36,6 +36,35 @@ namespace Hulla.Application.Social
         /// <returns>The room code in an invite link, upper-cased, or null for any other link.</returns>
         public static string? CodeFrom(string? url) => Parse(url, "j", CodeLength);
 
+        /// <returns>
+        /// The room code in what a player copied: a code as the server makes it, or an invite link; null for
+        /// anything else, so a word on the clipboard is not offered as a code (playtest, 9 Dec).
+        /// </returns>
+        public static string? CodeIn(string? copied)
+        {
+            var link = CodeFrom(copied);
+            if (link != null || copied == null)
+            {
+                return link;
+            }
+
+            var code = copied.Trim().ToUpperInvariant();
+            return code.Length == CodeLength && IsCode(code) ? code : null;
+        }
+
+        private static bool IsCode(string code)
+        {
+            foreach (var c in code)
+            {
+                if (Alphabet.IndexOf(c) < 0)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         /// <returns>The friend code in a referral link, upper-cased, or null for any other link.</returns>
         public static string? FriendCodeFrom(string? url) => Parse(url, "r", FriendCodeLength);
 
@@ -72,20 +101,7 @@ namespace Hulla.Application.Social
             }
 
             var code = path.Trim('/').ToUpperInvariant();
-            if (code.Length != length)
-            {
-                return null;
-            }
-
-            foreach (var c in code)
-            {
-                if (Alphabet.IndexOf(c) < 0)
-                {
-                    return null;
-                }
-            }
-
-            return code;
+            return code.Length == length && IsCode(code) ? code : null;
         }
     }
 }

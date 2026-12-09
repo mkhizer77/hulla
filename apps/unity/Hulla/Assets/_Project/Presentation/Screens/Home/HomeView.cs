@@ -285,8 +285,7 @@ namespace Hulla.Presentation.Screens.Home
                 Show(clean);
                 go?.SetEnabled(clean.Length == CodeLength);
             });
-            var clipboard = Clean(UnityEngine.GUIUtility.systemCopyBuffer ?? "");
-            if (clipboard.Length == CodeLength)
+            if (InviteLink.CodeIn(UnityEngine.GUIUtility.systemCopyBuffer) is { } clipboard)
             {
                 var paste = Navigation.Sheet.Line(Strings.Format(UiText.PasteCode, clipboard), "join-sheet__paste");
                 paste.RegisterCallback<ClickEvent>(_ => field.value = clipboard);

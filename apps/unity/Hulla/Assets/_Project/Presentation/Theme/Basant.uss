@@ -14852,6 +14852,23 @@
     font-size: 32px;
 }
 
+/* Three Thulla chips fit a 378 pt phone in one line (playtest, 9 Dec: "Loser: Bhabhi" ran off the card).
+   A longer set still scrolls sideways. */
+.skin--basant .lobby .lobby__dock .lobby__rules-chips .lobby__rule-chip {
+    margin-right: 8px;
+    padding: 0 14px 0 8px;
+}
+
+.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-icon {
+    width: 38px;
+    height: 38px;
+    margin-right: 6px;
+}
+
+.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-text {
+    font-size: 31px;
+}
+
 /* ==================== Owner's ask, 2 Dec: plain panels ==================== */
 /* Outside Home, no panel wears the lace border: a cream card with one plain dark outline. */
 .skin--basant .lobby .lobby__card,

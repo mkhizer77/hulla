@@ -21,9 +21,11 @@ namespace Hulla.Application.Tutorial
             consent == null ? Step.Consent : !tutorialSeen ? Step.KnowThulla : Step.None;
 
         /// <summary>
-        /// "Do you know Rung?" at the start of a Rung deal for a player who never answered it on Rung's
-        /// page (invited to a Rung room, or the host switched the room): not for a watcher.
+        /// "Do you know Rung?" for a seated player who never answered it on Rung's page (invited to a Rung
+        /// room, or the host switched the room): in the lobby or between deals, never during one, where the
+        /// sheet would cover the call and the cards while the turn timer runs (playtest, 9 Dec). Not for a
+        /// watcher.
         /// </summary>
-        public static bool AskRungAtDeal(bool rungSeen, bool seated) => !rungSeen && seated;
+        public static bool AskRung(bool rungSeen, bool seated, bool inDeal) => !rungSeen && seated && !inDeal;
     }
 }

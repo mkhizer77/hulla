@@ -1140,7 +1140,7 @@ namespace Hulla.Presentation.Screens.Lobby
             _start.SetEnabled(canStart);
             // Too few seated: a hint line says what is missing instead of a greyed-out button (audit 1 Dec).
             var tooFew = seated < need;
-            _startLabel.text = Upper(seated < need ? (model.IsRung ? UiText.NeedFour : Strings.Format(UiText.SeatedOfThree, seated)) : unready > 0 ? Strings.Format(UiText.WaitingReady, unready) : UiText.Start);
+            _startLabel.text = Upper(seated < need ? (model.IsRung ? UiText.NeedFour : Strings.Format(UiText.SeatedOfThree, seated)) : unready > 0 ? Strings.Format(UiText.WaitingReady, unready) : model.IsRung ? UiText.StartDeal : UiText.Start);
             RefreshGameRow(model, seated);
             _startLabel.EnableInClassList("lobby__play-label--small", !canStart);
             RefreshRulesCard();

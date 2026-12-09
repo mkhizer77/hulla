@@ -979,6 +979,7 @@
     "ui.sort_by_suit": "By suit",
     "ui.spotlight": "This week",
     "ui.start": "Start round",
+    "ui.start_deal": "Start deal",
     "ui.start_with": "Start · {0} of {1} seated",
     "ui.starts_in": "Dealing in {0}s",
     "ui.stats_line": "{0} rounds · {1} escapes · {2} times Bhabhi · {3} thullas given",
