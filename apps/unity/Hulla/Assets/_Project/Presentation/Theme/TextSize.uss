@@ -1849,7 +1849,7 @@
 }
 
 .text--125.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
-    font-size: 121px;
+    font-size: 143px;
 }
 
 .text--125.skin--basant .rung-bar__pile {
@@ -2382,7 +2382,7 @@
 .text--125.skin--basant .settings .missions__swap:hover,
 .text--125.skin--basant .settings .missions__swap:active,
 .text--125.skin--basant .settings .missions__swap:focus {
-    font-size: 45px;
+    font-size: 40px;
 }
 
 .text--125.skin--basant .home .home__game .home__players {
@@ -4247,7 +4247,7 @@
 }
 
 .text--150.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
-    font-size: 131px;
+    font-size: 154px;
 }
 
 .text--150.skin--basant .rung-bar__pile {
@@ -4780,7 +4780,7 @@
 .text--150.skin--basant .settings .missions__swap:hover,
 .text--150.skin--basant .settings .missions__swap:active,
 .text--150.skin--basant .settings .missions__swap:focus {
-    font-size: 54px;
+    font-size: 48px;
 }
 
 .text--150.skin--basant .home .home__game .home__players {
@@ -6645,7 +6645,7 @@
 }
 
 .text--200.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
-    font-size: 149px;
+    font-size: 176px;
 }
 
 .text--200.skin--basant .rung-bar__pile {
