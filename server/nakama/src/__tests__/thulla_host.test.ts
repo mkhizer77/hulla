@@ -377,7 +377,8 @@ describe("the Thulla host at the table core", () => {
     const t = table();
     t.send("s0", "start_round", {});
     t.core.leave(t.state, [{ sessionId: "s3", userId: "u3", username: "Player3" }], t.now);
-    expect(t.state.seats[3]).toMatchObject({ connected: false, autoPlay: true });
+    // The seat keeps its timer first (owner, 10 Dec); its first timeout hands it to auto-play.
+    expect(t.state.seats[3]).toMatchObject({ connected: false, autoPlay: false });
     playRound(t, [3]);
     expect(t.state.phase).toBe("roundEnded");
     const autoPlays = t.sent.filter(

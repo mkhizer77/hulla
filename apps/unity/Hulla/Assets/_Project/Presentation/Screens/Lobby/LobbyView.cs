@@ -175,7 +175,27 @@ namespace Hulla.Presentation.Screens.Lobby
             var leaveButton = root.Q<Button>("leave");
             leaveButton.text = "";
             root.Q<Label>("leave-label").text = UiText.Leave;
-            leaveButton.clicked += leave;
+            leaveButton.clicked += () =>
+            {
+                // A host leaving people behind is asked first and told the room stays (UI audit, 9 Dec).
+                var model = _client.Model;
+                var others = 0;
+                foreach (var seat in model.Seats)
+                {
+                    if (seat.Occupied && !seat.Bot && seat.Seat != model.MySeat)
+                    {
+                        others++;
+                    }
+                }
+
+                if (model.IsHost && others > 0)
+                {
+                    Navigation.Sheet.Confirm(_root, UiText.LeaveRoomTitle, UiText.LeaveRoomBody, UiText.Stay, UiText.Leave, leave);
+                    return;
+                }
+
+                leave();
+            };
             _ready.clicked += ToggleReady;
             _start.clicked += () =>
             {

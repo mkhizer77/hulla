@@ -167,7 +167,8 @@ namespace Hulla.Application.ViewModels
             var update = new ProfileUpdate
             {
                 DisplayName = current == null || displayName.Trim() != current.DisplayName ? displayName.Trim() : null,
-                Handle = current == null || handle.Trim() != current.Handle ? handle.Trim() : null,
+                // An empty field keeps the handle: the page leaves a made-up handle out of the field.
+                Handle = handle.Trim().Length > 0 && (current == null || handle.Trim() != current.Handle) ? handle.Trim() : null,
                 Bio = current == null || bio.Trim() != current.Bio ? bio.Trim() : null,
             };
             Saved = false;

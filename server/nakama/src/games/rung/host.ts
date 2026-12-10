@@ -34,7 +34,7 @@ export const RUNG_PILE_MS = 1_800;
 export const RUNG_CALL_MS = 1_200;
 
 /** RG41: the caller's clock and the court choice's; the turn timer is a table setting. */
-export const RUNG_CALL_SECONDS = 20;
+export const RUNG_CALL_SECONDS = 25;
 export const RUNG_COURT_CHOICE_SECONDS = 8;
 /** RG43: a seat this long disconnected is played by the bot. */
 export const RUNG_COVER_AFTER_MS = 20_000;
@@ -277,7 +277,7 @@ export const rungHost: RungHost = {
   firstDealer: (seed) => rungFirstDealer(seed),
   // RGE14: the run of deals won in a row does not carry across a game switch.
   resumeSeries: rungSeriesAfterSwitch,
-  // RG41: 20 s for the call (longer when the table's turns are longer), 8 s for the court choice.
+  // RG41: 25 s for the call, its own clock (owner, 10 Dec; longer when turns are longer), 8 s for the court choice.
   phaseSeconds(phase, turnSeconds) {
     if (phase === "call") return Math.max(RUNG_CALL_SECONDS, turnSeconds);
     if (phase === "courtChoice") return RUNG_COURT_CHOICE_SECONDS;

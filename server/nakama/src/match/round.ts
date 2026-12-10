@@ -485,9 +485,10 @@ export function fireDeadlines<S, M, V, E, R>(
     if (due === undefined) break;
     const slot = state.seats[due];
     const cover = deps.host.coverAbsent;
-    // A seat that dropped and ran out its own timer: the timeout rule makes this one move (RGE1,
-    // RG9 for the call), and the bot has the seat from the next one without a second timeout.
-    const droppedOut = cover !== undefined && slot?.autoPlay === false && !slot.connected;
+    // A seat that dropped and ran out its own timer, in any game: the timeout rule makes this one
+    // move at once (RGE1, RG9 for the call) and the bot has the seat from the next one without a
+    // second timeout (owner, 10 Dec).
+    const droppedOut = slot?.autoPlay === false && !slot.connected;
     if (slot !== undefined && !slot.autoPlay) {
       slot.timeouts += 1;
       if (droppedOut || slot.timeouts >= (cover?.afterTimeouts ?? 3)) {

@@ -810,9 +810,9 @@ export interface TableState {
   resumeToken: string | null;
   rematch?: {
     /**
-     * Unix milliseconds from the server clock
+     * When the vote closes; null in a private room, which waits for every player
      */
-    deadlineTs?: number;
+    deadlineTs?: number | null;
     votes?: SeatList;
   };
   /**

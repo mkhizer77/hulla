@@ -240,9 +240,7 @@ namespace Hulla.Games.Shared
                 return;
             }
 
-            who.text = string.IsNullOrEmpty(profile.Title)
-                ? Strings.Format(UiText.PlayerLine, profile.Handle)
-                : Strings.Format(UiText.PlayerLineTitle, profile.Handle, UiText.TitleName(profile.Title!));
+            who.text = UiText.PlayerLineFor(profile.Handle, profile.Title);
             if (profile.Stats != null)
             {
                 stats.text = Strings.Format(UiText.PlayerStats, Strings.Get("ui.rounds_count", profile.Stats.Rounds), Strings.Get("ui.times_bhabhi", profile.Stats.Bhabhis));
@@ -372,6 +370,20 @@ namespace Hulla.Games.Shared
         }
 
         /// <summary>The speaker toggle's text; empty when it is hidden. Read by tests.</summary>
+        private bool OtherPeopleSeated()
+        {
+            var model = _client.Model;
+            foreach (var seat in model.Seats)
+            {
+                if (seat.PlayerId != null && !seat.Bot && seat.Seat != model.MySeat)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public string SpeakerNote => _voice == null || _voice.State == VoiceState.Hidden || _voice.State == VoiceState.Suspended ? "" : _voice.SpeakerOn ? UiText.MuteVoices : UiText.HearVoices;
 
         /// <summary>Whether the mic wears the live ring (the voice room is open and heard). Read by tests.</summary>
@@ -720,7 +732,8 @@ namespace Hulla.Games.Shared
                 Item(Strings.Text("rulebook.title"), () => _openRules(null));
             }
 
-            if (SpeakerNote.Length > 0)
+            // Nobody to hear at a table of bots, so no "Mute all voices" there (UI audit, 9 Dec).
+            if (SpeakerNote.Length > 0 && (_client.Model.IsPrivate || OtherPeopleSeated()))
             {
                 Item(SpeakerNote, ToggleVoices);
             }

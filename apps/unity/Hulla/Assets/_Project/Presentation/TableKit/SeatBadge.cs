@@ -223,7 +223,7 @@ namespace Hulla.Presentation.TableKit
             _pointer.style.display = turn ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList("seat--leader", leader);
             _state.EnableInClassList("seat__state--ready", false);
-            _state.EnableInClassList("seat__state--away", state == Text.UiText.SeatAwayAutoPlay || state == Text.UiText.SeatAutoPlay);
+            _state.EnableInClassList("seat__state--away", state == Text.UiText.SeatAwayAutoPlay || state == Text.UiText.SeatAutoPlay || state == Text.UiText.SeatAwayWaiting);
             _state.EnableInClassList("seat__state--out", state == Text.UiText.Escaped);
             EnableInClassList("seat--out", state == Text.UiText.Escaped);
             if (!turn)

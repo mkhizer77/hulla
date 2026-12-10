@@ -31,7 +31,18 @@ namespace Hulla.Infrastructure.Nakama
         public Awaitable<Result<TableTicket>> CreateTableAsync(CancellationToken cancellation) => CreateTableAsync("thulla", cancellation);
 
         public Awaitable<Result<TableTicket>> CreateTableAsync(string gameId, CancellationToken cancellation) =>
-            CallAsync("table_create", new JObject { ["gameId"] = gameId == "rung" ? "rung" : "thulla", ["mode"] = "private" }, cancellation);
+            CreateTableAsync(gameId, null, cancellation);
+
+        public Awaitable<Result<TableTicket>> CreateTableAsync(string gameId, int? seats, CancellationToken cancellation)
+        {
+            var input = new JObject { ["gameId"] = gameId == "rung" ? "rung" : "thulla", ["mode"] = "private" };
+            if (seats != null)
+            {
+                input["seats"] = seats.Value;
+            }
+
+            return CallAsync("table_create", input, cancellation);
+        }
 
         public Awaitable<Result<TableTicket>> JoinByCodeAsync(string code, CancellationToken cancellation) =>
             CallAsync("table_join_by_code", new JObject { ["code"] = code.Trim().ToUpperInvariant() }, cancellation);

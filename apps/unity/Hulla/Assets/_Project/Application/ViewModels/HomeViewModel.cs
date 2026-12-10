@@ -51,6 +51,10 @@ namespace Hulla.Application.ViewModels
         public Awaitable<Result<TableTicket>> CreateAsync(string name, CancellationToken cancellation) =>
             RunAsync(name, null, cancellation);
 
+        /// <summary>A Thulla room with the seat count picked on the game's page (UI audit, 9 Dec).</summary>
+        public Awaitable<Result<TableTicket>> CreateAsync(string name, int? seats, CancellationToken cancellation) =>
+            RunAsync(name, null, cancellation, "thulla", seats);
+
         /// <summary>A private room for the chosen game ("thulla" or "rung").</summary>
         public Awaitable<Result<TableTicket>> CreateAsync(string name, string gameId, CancellationToken cancellation) =>
             RunAsync(name, null, cancellation, gameId);
@@ -124,7 +128,7 @@ namespace Hulla.Application.ViewModels
             return mine.IsOk ? mine.Value : null;
         }
 
-        private async Awaitable<Result<TableTicket>> RunAsync(string name, string? code, CancellationToken cancellation, string gameId = "thulla")
+        private async Awaitable<Result<TableTicket>> RunAsync(string name, string? code, CancellationToken cancellation, string gameId = "thulla", int? seats = null)
         {
             if (Busy)
             {
@@ -149,7 +153,7 @@ namespace Hulla.Application.ViewModels
                 }
 
                 var ticket = code == null
-                    ? await _tables.CreateTableAsync(gameId, cancellation)
+                    ? await _tables.CreateTableAsync(gameId, seats, cancellation)
                     : await _tables.JoinByCodeAsync(code, cancellation);
                 return ticket.IsOk ? ticket : Fail(ticket.Error);
             }

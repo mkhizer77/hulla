@@ -163,7 +163,7 @@ export function tableStateFor<S, M, V, E, R>(
   if (queued !== null) base.queuedGame = { gameId: queued.gameId, rules: queued.rules };
   const starting = state.autoStart?.startsAtTs ?? null;
   const withStart = starting === null ? base : { ...base, autoStart: { startsAtTs: starting } };
-  if (state.phase !== "roundEnded" || state.rematchDeadlineTs === null) return withStart;
+  if (state.phase !== "roundEnded") return withStart;
   return {
     ...withStart,
     rematch: {

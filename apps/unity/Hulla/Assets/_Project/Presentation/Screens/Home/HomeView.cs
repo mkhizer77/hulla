@@ -351,8 +351,9 @@ namespace Hulla.Presentation.Screens.Home
         {
             var holder = root.Q<VisualElement>("stage-holder");
             var stage = root.Q<VisualElement>("stage");
-            var top = new[] { root.Q<VisualElement>("settings"), root.Q<VisualElement>("me"), root.Q<VisualElement>("wallet"), root.Q<VisualElement>("friends-panel") };
-            var body = new[] { root.Q<VisualElement>("card-thulla"), root.Q<VisualElement>("card-rung"), root.Q<VisualElement>("join-toggle"), root.Q<VisualElement>("daily") };
+            // The daily reward is a small button under the wallet, so it moves with the header (owner, 10 Dec).
+            var top = new[] { root.Q<VisualElement>("settings"), root.Q<VisualElement>("me"), root.Q<VisualElement>("wallet"), root.Q<VisualElement>("daily"), root.Q<VisualElement>("friends-panel") };
+            var body = new[] { root.Q<VisualElement>("card-thulla"), root.Q<VisualElement>("card-rung"), root.Q<VisualElement>("join-toggle") };
             var banners = new[] { root.Q<VisualElement>("hero"), root.Q<VisualElement>("rejoin") };
             holder.RegisterCallback<GeometryChangedEvent>(_ =>
             {
@@ -394,7 +395,7 @@ namespace Hulla.Presentation.Screens.Home
                 // the row under them stay together as one block, with the spare height split above and below
                 // it, so the gaps inside the block never open up (owner, 9 Dec).
                 var extra = Math.Max(0f, (StageHeight + (spare / scale)) - (FriendsFoot + lift) - (StageHeight - FriendsFoot));
-                var steps = new[] { 0.5f, 0.5f, 0.5f, 0.5f };
+                var steps = new[] { 0.5f, 0.5f, 0.5f };
                 for (var i = 0; i < body.Length; i++)
                 {
                     if (body[i] != null)

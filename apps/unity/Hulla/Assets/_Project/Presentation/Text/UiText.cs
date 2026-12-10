@@ -96,6 +96,8 @@ namespace Hulla.Presentation.Text
         public static string LeaveTableBody => Strings.Text("ui.leave_table_body");
 
         public static string Stay => Strings.Text("ui.stay");
+        public static string LeaveRoomTitle => Strings.Text("ui.leave_room_title");
+        public static string LeaveRoomBody => Strings.Text("ui.leave_room_body");
 
         public static string Score => Strings.Text("ui.score");
 
@@ -395,6 +397,65 @@ namespace Hulla.Presentation.Text
 
         public static string PlayerLine => Strings.Text("ui.player_line");
 
+        /// <summary>
+        /// The handle a player chose, or null for one the server made up at sign-up (ten random letters,
+        /// such as "AvvCYdxJag"), which means nothing next to a name (UI audit, 9 Dec).
+        /// </summary>
+        public static string? ChosenHandle(string? handle)
+        {
+            if (string.IsNullOrEmpty(handle))
+            {
+                return null;
+            }
+
+            if (handle!.Length != 10)
+            {
+                return handle;
+            }
+
+            var flips = 0;
+            for (var i = 0; i < handle.Length; i++)
+            {
+                if (!char.IsLetter(handle[i]))
+                {
+                    return handle;
+                }
+
+                if (i > 0 && char.IsUpper(handle[i]) != char.IsUpper(handle[i - 1]))
+                {
+                    flips++;
+                }
+            }
+
+            return flips >= 4 ? null : handle;
+        }
+
+        /// <summary>"@handle" or "@handle · Title" under a name; the title alone when the handle was made up.</summary>
+        public static string PlayerLineFor(string? handle, string? title)
+        {
+            var chosen = ChosenHandle(handle);
+            var named = string.IsNullOrEmpty(title) ? null : TitleName(title!);
+            if (chosen == null)
+            {
+                return named ?? "";
+            }
+
+            return named == null ? Strings.Format(PlayerLine, chosen) : Strings.Format(PlayerLineTitle, chosen, named);
+        }
+
+        /// <summary>The profile's line: handle, level and title, without a made-up handle.</summary>
+        public static string ProfileLineFor(string? handle, long level, string? title)
+        {
+            var chosen = ChosenHandle(handle);
+            var named = string.IsNullOrEmpty(title) ? null : TitleName(title!);
+            if (chosen == null)
+            {
+                return named == null ? Strings.Format(Strings.Text("ui.profile_line_level"), level) : Strings.Format(Strings.Text("ui.profile_line_level_title"), level, named);
+            }
+
+            return named == null ? Strings.Format(ProfileLine, chosen, level) : Strings.Format(ProfileLineTitle, chosen, level, named);
+        }
+
         public static string PlayerLineTitle => Strings.Text("ui.player_line_title");
 
         public static string Dot => Strings.Text("ui.dot");
@@ -444,6 +505,7 @@ namespace Hulla.Presentation.Text
 
         /// <summary>A seat whose player left or lost connection; the server plays it for the rest of the round.</summary>
         public static string SeatAwayAutoPlay => Strings.Text("ui.seat_away_auto_play");
+        public static string SeatAwayWaiting => Strings.Text("ui.seat_away_waiting");
 
         /// <summary>A present player whose turns time out, so the server plays for them (R45).</summary>
         public static string SeatAutoPlay => Strings.Text("ui.seat_auto_play");

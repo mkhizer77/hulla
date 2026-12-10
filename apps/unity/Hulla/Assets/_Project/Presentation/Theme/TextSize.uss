@@ -2390,7 +2390,7 @@
 }
 
 .text--125.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
-    font-size: 40px;
+    font-size: 44px;
 }
 
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
@@ -4788,7 +4788,7 @@
 }
 
 .text--150.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
-    font-size: 40px;
+    font-size: 44px;
 }
 
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
@@ -7186,7 +7186,7 @@
 }
 
 .text--200.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
-    font-size: 40px;
+    font-size: 44px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

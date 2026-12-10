@@ -8,11 +8,10 @@ using UnityEngine.UIElements;
 namespace Hulla.Presentation.Screens.Home
 {
     /// <summary>
-    /// The daily reward button on Home, beside Join by Code and the same size: a big gift with the day of the
-    /// 7-day calendar on its tag. While today's reward waits it is a raised saffron button with a red dot,
-    /// "Claim" and the coins, and the gift wiggles now and then; a tap claims it. While the claim is out the
-    /// gift shakes; when it is paid the gift pops and the coins fly to the balance. Claimed, it is cream with
-    /// "Tomorrow" and what tomorrow pays (owner, 9 Dec).
+    /// The daily reward button on Home: a small round gift under the coins and gems (owner, 10 Dec). While
+    /// today's reward waits it is saffron with a red dot and the gift wiggles now and then; a tap claims it.
+    /// While the claim is out the gift shakes; when it is paid the gift pops and the coins fly to the
+    /// balance. Claimed, it is cream and a tap says what tomorrow pays.
     /// </summary>
     public sealed class DailyRewardCard : IDisposable
     {
@@ -51,7 +50,18 @@ namespace Hulla.Presentation.Screens.Home
             _claim = root.Q<Button>("daily-claim");
             _claim.text = "";
             _claim.tooltip = UiText.Claim;
-            _claim.clicked += claim;
+            // Claimed, the button stays: a tap says what tomorrow pays (owner, 10 Dec).
+            _claim.clicked += () =>
+            {
+                if (_model.Status?.Claimable == true)
+                {
+                    claim();
+                }
+                else
+                {
+                    Navigation.Toasts.Show(_root.tooltip);
+                }
+            };
             _model.Changed += Refresh;
             Refresh();
         }
@@ -110,7 +120,8 @@ namespace Hulla.Presentation.Screens.Home
             }
 
             Wiggle(null);
-            _claim.style.display = DisplayStyle.None;
+            _claim.style.display = DisplayStyle.Flex;
+            _claim.SetEnabled(true);
             if (_model.Claimed != null && _model.Claimed != _popped)
             {
                 _popped = _model.Claimed;

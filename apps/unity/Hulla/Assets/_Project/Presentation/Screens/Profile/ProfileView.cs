@@ -156,10 +156,8 @@ namespace Hulla.Presentation.Screens.Profile
                 DrawPhotoBlock();
                 var level = Level?.Invoke();
                 _line.text = level == null
-                    ? "@" + card.Handle
-                    : card.Title != null
-                        ? Strings.Format(UiText.ProfileLineTitle, card.Handle, level, UiText.TitleName(card.Title))
-                        : Strings.Format(UiText.ProfileLine, card.Handle, level);
+                    ? UiText.PlayerLineFor(card.Handle, null)
+                    : UiText.ProfileLineFor(card.Handle, (long)level, card.Title);
                 // Each game's numbers under its own name, both on the page (UI audit, 1 Dec: Rung's were
                 // behind a switch that only showed once the player had played it).
                 _tiles.Clear();
@@ -178,7 +176,7 @@ namespace Hulla.Presentation.Screens.Profile
                 {
                     _filled = true;
                     _name.value = card.DisplayName;
-                    _handle.value = card.Handle;
+                    _handle.value = UiText.ChosenHandle(card.Handle) ?? "";
                     _bio.value = card.Bio;
                 }
             }

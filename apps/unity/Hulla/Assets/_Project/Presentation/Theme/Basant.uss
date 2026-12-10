@@ -11381,7 +11381,7 @@
 }
 
 .skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
-    font-size: 112px;
+    font-size: 132px;
     color: rgb(34, 24, 26);
 }
 
@@ -12719,9 +12719,9 @@
 }
 
 .skin--basant .settings .board__me .board__me-row .board__face {
-    width: 112px;
-    height: 112px;
-    min-width: 112px;
+    width: 132px;
+    height: 132px;
+    min-width: 132px;
     margin: 0 28px 0 12px;
     border-top-left-radius: 56px;
     border-top-right-radius: 56px;
@@ -15631,7 +15631,7 @@
    as one step down: a slimmer track and a teal pill, the colour of Share and Add bot, so a filter under the
    tabs is no longer a second copy of them. */
 .skin--basant .mini-seg {
-    height: 112px;
+    height: 132px;
     padding: 6px;
     background-color: rgb(244, 226, 198);
     border-width: 4px;
@@ -15789,7 +15789,7 @@
 .skin--basant .home .home__daily > .home__daily-day {
     left: 14px;
     top: 86px;
-    width: 112px;
+    width: 132px;
     height: 36px;
     margin: 0;
     padding: 0;
@@ -16160,55 +16160,55 @@
     color: rgba(0, 72, 78, 0.9);
 }
 
-/* One block with the cards: Join by Code and the daily reward are two equal tiles in the cards' sunburst
-   and rim, as wide together as a card, 40 px under Rung. Join is pink with a golden key; the daily reward
-   is saffron while it waits and pale cream once claimed. */
+/* Join by Code is one full-width button under the cards, in the same glossy style as Create Room, in pink
+   (owner, 10 Dec). The daily reward is a small round gift under the coins and gems, saffron with a red dot
+   and a wiggle while a reward waits, cream once claimed; a tap then says what tomorrow pays. */
 .skin--basant .home .home__stage > .home__room--join {
     left: 190px;
     top: 1455px;
-    width: 341px;
-    height: 139px;
+    width: 698px;
+    height: 132px;
 }
 
 .skin--basant .home .home__stage > .home__room--join > .home__face,
 .skin--basant .home .home__stage > .home__room--join:active > .home__face {
     left: 0;
-    top: 0;
-    width: 341px;
-    height: 139px;
-    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-join.png");
-    -unity-slice-left: 0;
-    -unity-slice-right: 0;
+    top: 6px;
+    width: 698px;
+    height: 120px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/btn-join-code-normal.png");
+    -unity-slice-left: 104;
+    -unity-slice-right: 104;
     -unity-slice-top: 0;
     -unity-slice-bottom: 0;
-    -unity-slice-scale: 1px;
+    -unity-slice-scale: 0.574px;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
 .skin--basant .home .home__stage > .home__room--join:active > .home__face {
-    translate: 0 5px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/btn-join-code-pressed.png");
 }
 
 .skin--basant .home .home__stage > .home__room--join #join-toggle-label {
-    left: 112px;
-    top: 40px;
-    width: 214px;
-    height: 52px;
-    font-size: 40px;
+    left: 0;
+    top: 34px;
+    width: 698px;
+    height: 48px;
+    font-size: 44px;
     -unity-text-align: middle-center;
 }
 
 .skin--basant .home .home__stage > .home__daily {
-    left: 547px;
-    top: 1455px;
+    left: 912px;
+    top: 180px;
 }
 
 .skin--basant .home .home__daily,
 .skin--basant .home .home__daily:active,
 .skin--basant .home .home__daily.home__daily--ready,
 .skin--basant .home .home__daily.home__daily--ready:active {
-    width: 341px;
-    height: 139px;
+    width: 132px;
+    height: 132px;
 }
 
 .skin--basant .home .home__daily > .home__daily-face,
@@ -16216,53 +16216,104 @@
 .skin--basant .home .home__daily--ready:active > .home__daily-face {
     left: 0;
     top: 0;
-    width: 341px;
-    height: 139px;
+    width: 132px;
+    height: 132px;
     background-color: rgba(0, 0, 0, 0);
     border-width: 0;
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-daily-done.png");
-    -unity-background-scale-mode: stretch-to-fill;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-round-normal.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
+/* Waiting: a teal disc, so the yellow and red gift stands out (owner, 10 Dec). */
 .skin--basant .home .home__daily--ready > .home__daily-face {
-    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-daily-ready.png");
+    -unity-background-image-tint-color: rgb(64, 196, 186);
 }
 
 .skin--basant .home .home__daily--ready:active > .home__daily-face {
-    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/tile-daily-ready.png");
-    translate: 0 5px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/btn-round-pressed.png");
+    -unity-background-image-tint-color: rgb(52, 170, 160);
+}
+
+/* Claimed: a grey disc and a faded grey gift read as "not yet"; a tap still says what tomorrow pays. */
+.skin--basant .home .home__daily--done > .home__daily-face {
+    -unity-background-image-tint-color: rgb(196, 190, 184);
+}
+
+.skin--basant .home .home__daily--done > .home__gift {
+    opacity: 0.55;
+    -unity-background-image-tint-color: rgb(150, 142, 134);
+}
+
+.skin--basant .home .home__daily--done > .home__daily-dot {
+    display: none;
+}
+
+.skin--basant .home .home__daily .home__daily-text,
+.skin--basant .home .home__daily .home__daily-pay,
+.skin--basant .home .home__daily > .home__daily-day {
+    display: none;
 }
 
 .skin--basant .home .home__daily > .home__gift,
 .skin--basant .home .home__daily--ready > .home__gift {
-    left: 6px;
-    top: -26px;
+    left: 22px;
+    top: 18px;
+    width: 88px;
+    height: 94px;
 }
 
-.skin--basant .home .home__daily > .home__daily-day {
-    left: 16px;
-    top: 90px;
-}
-
-.skin--basant .home .home__daily .home__daily-text {
-    left: 136px;
-    top: -10px;
-    width: 186px;
-}
-
-.skin--basant .home .home__daily .home__daily-pay {
-    left: 136px;
-    top: 64px;
-    width: 186px;
+/* On the disc's rim at the top right, not in the empty corner of its square (owner, 10 Dec). */
+.skin--basant .home .home__daily > .home__daily-dot {
+    right: 4px;
+    top: 4px;
+    width: 32px;
+    height: 32px;
 }
 
 .skin--basant .home .home__daily > .home__daily-claim,
 .skin--basant .home .home__daily > .home__daily-claim:hover,
 .skin--basant .home .home__daily > .home__daily-claim:active {
-    width: 341px;
-    height: 139px;
+    left: 0;
+    top: 0;
+    width: 132px;
+    height: 132px;
+}
+
+.skin--basant .home .home__daily .daily-pop {
+    left: -200px;
+    top: 100px;
+}
+
+/* ---------- "Do you know this game?": one bottom sheet for both games (owner, 9 Dec) ---------- */
+.skin--basant .know-sheet__fan {
+    align-self: center;
+    width: 440px;
+    height: 270px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+}
+
+.skin--basant .gate__card.know-sheet__card {
+    top: 20px;
+    left: 145px;
+    width: 150px;
+    height: 210px;
+}
+
+.skin--basant .know-sheet__card--0 {
+    rotate: -16deg;
+    translate: -96px 14px;
+}
+
+.skin--basant .know-sheet__card--1 {
+    translate: 0 -4px;
+}
+
+.skin--basant .know-sheet__card--2 {
+    rotate: 16deg;
+    translate: 96px 14px;
 }

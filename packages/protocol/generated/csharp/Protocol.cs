@@ -2001,7 +2001,10 @@ namespace Hulla.Protocol
 
     public partial class Rematch
     {
-        [JsonProperty("deadlineTs", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        /// <summary>
+        /// When the vote closes; null in a private room, which waits for every player
+        /// </summary>
+        [JsonProperty("deadlineTs")]
         public long? DeadlineTs { get; set; }
 
         [JsonProperty("votes", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]

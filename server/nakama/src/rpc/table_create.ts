@@ -78,6 +78,18 @@ export function tableCreate(deps: TableCreateDeps, payload: string): TableCreate
   const rules = rulesInput as RulesSelection;
   const resolved = entry.host.resolveRules(rules, mode as TableMode);
   if (!resolved.ok) return fail(resolved.error);
+  // The seat count picked on the game's page (UI audit, 9 Dec); outside the game's range is refused.
+  const seatsInput = input["seats"];
+  const { min, max } = entry.host.module.seats;
+  if (
+    seatsInput !== undefined &&
+    (typeof seatsInput !== "number" ||
+      !Number.isInteger(seatsInput) ||
+      seatsInput < min ||
+      seatsInput > max)
+  ) {
+    return fail(ruleError(ErrorCodes.table.invalidPayload, { reason: "seats" }));
+  }
   const ttlInput = input["codeTtlSeconds"];
   const ttlSeconds =
     typeof ttlInput === "number" &&
@@ -99,6 +111,7 @@ export function tableCreate(deps: TableCreateDeps, payload: string): TableCreate
       gameId: rules.gameId,
       mode: mode as TableMode,
       rules,
+      ...(typeof seatsInput === "number" ? { seats: seatsInput } : {}),
     });
     const registered = deps.store.create(code, {
       matchId,

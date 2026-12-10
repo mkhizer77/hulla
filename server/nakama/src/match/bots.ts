@@ -14,37 +14,41 @@ import type { SeatSlot } from "./types";
  */
 export const MAX_BOTS = 3;
 
-/** Regional first names for bots (GDD bot roster); the client tags them as bots, so none passes as human. */
-export const BOT_NAMES: readonly string[] = [
-  "Rafiq",
-  "Mehak",
-  "Bilal",
-  "Dadi",
-  "Sunny",
-  "Tanvir",
-  "Priyanka",
-  "Rohan",
-  "Mithu",
-  "Zara",
-  "Kabir",
-  "Noor",
-];
+/**
+ * Regional first names for bots, by the face the bot shows (GDD bot roster): a grandfather is never
+ * "Zara" (UI audit, 9 Dec). The client tags them as bots, so none passes as human.
+ */
+export const BOT_NAMES_BY_AVATAR: Readonly<Record<string, readonly string[]>> = {
+  a01: ["Bilal", "Rafiq", "Kabir"],
+  a02: ["Zara", "Noor", "Ayesha"],
+  a03: ["Harjeet", "Sunny", "Gurpreet"],
+  a04: ["Priyanka", "Meera", "Anjali"],
+  a05: ["Tanvir", "Chacha", "Mamu"],
+  a06: ["Mehak", "Rani", "Sana"],
+  a07: ["Dada", "Bauji", "Nana"],
+  a08: ["Mithu", "Pinky", "Gudiya"],
+};
+
+/** Every bot name, for a face without its own list. */
+export const BOT_NAMES: readonly string[] = Object.values(BOT_NAMES_BY_AVATAR).flat();
 
 /** How many bots fill a table of `seats` for one player: everyone else, at most three. */
 export function botsFor(seats: number): number {
   return Math.max(0, Math.min(MAX_BOTS, Math.floor(seats) - 1));
 }
 
-/** A bot's seat at `index`: ready, present and always under auto-play, with a face nobody else shows. */
+/**
+ * A bot's seat at `index`: ready, present and always under auto-play, with a face nobody else shows
+ * and a name that fits it. `seed` turns the face's list so tables differ.
+ */
 export function botSlot(
   seats: readonly SeatSlot[],
   index: number,
-  name: string,
+  seed: number,
   now: number,
 ): SeatSlot {
   const slot = emptySlot();
   slot.playerId = `bot_${index}`;
-  slot.displayName = name;
   slot.bot = true;
   slot.ready = true;
   slot.connected = true;
@@ -52,26 +56,26 @@ export function botSlot(
   slot.rematch = true;
   slot.joinedTs = now;
   slot.avatar = pickSeatAvatar([...seats.slice(0, index), slot], index, null);
+  slot.displayName = botName(slot.avatar, seats, seed);
   return slot;
 }
 
-/** Bot names for one table, distinct, starting from a seed so tables differ. */
-export function botNames(seed: number, count: number): string[] {
-  const start = Math.abs(Math.floor(seed)) % BOT_NAMES.length;
-  return Array.from(
-    { length: count },
-    (_, i) => BOT_NAMES[(start + i * 5) % BOT_NAMES.length] ?? "Bot",
-  );
+/** A name for a bot showing `avatar` that nobody at the table shows, from that face's list first. */
+export function botName(avatar: string | null, seats: readonly SeatSlot[], seed: number): string {
+  const taken = new Set(seats.map((s) => s.displayName?.toLowerCase() ?? ""));
+  const own = BOT_NAMES_BY_AVATAR[avatar ?? ""] ?? [];
+  const start = Math.abs(Math.floor(seed)) % Math.max(1, own.length);
+  const turned = [...own.slice(start), ...own.slice(0, start)];
+  return [...turned, ...BOT_NAMES].find((n) => !taken.has(n.toLowerCase())) ?? "Bot";
 }
 
-/** A bot never shares a seated person's name: on a clash it takes a free name from the roster. */
+/** A bot never shares a seated person's name: on a clash it takes another name for its face. */
 export function renameClashingBots(seats: readonly SeatSlot[], name: string | null): void {
   const key = name?.trim().toLowerCase();
   if (key === undefined || key === "") return;
   for (const slot of seats) {
     if (!slot.bot || slot.displayName?.toLowerCase() !== key) continue;
-    const taken = new Set(seats.map((s) => s.displayName?.toLowerCase() ?? ""));
-    slot.displayName = BOT_NAMES.find((n) => !taken.has(n.toLowerCase())) ?? slot.displayName;
+    slot.displayName = botName(slot.avatar, seats, 0);
   }
 }
 
@@ -111,10 +115,4 @@ export function renumberBots(seats: readonly SeatSlot[]): void {
   seats.forEach((slot, index) => {
     if (slot.bot) slot.playerId = `bot_${String(index)}`;
   });
-}
-
-/** A roster name nobody at the table shows, for a bot that sits down at `index`. */
-export function freeBotName(seats: readonly SeatSlot[], seed: number): string {
-  const taken = new Set(seats.map((s) => s.displayName?.toLowerCase() ?? ""));
-  return botNames(seed, BOT_NAMES.length).find((n) => !taken.has(n.toLowerCase())) ?? "Bot";
 }

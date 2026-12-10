@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { tableMatchInit } from "../games/table_match";
-import { botsFor, MAX_BOTS } from "../match/bots";
+import { BOT_NAMES_BY_AVATAR, botName, botsFor, MAX_BOTS } from "../match/bots";
+import { emptySlot } from "../match/lobby";
 import { DEFAULT_TABLE_CONFIG } from "../match/types";
 import { quickPlayBots } from "../rpc/quick_play_bots";
 
@@ -26,6 +27,28 @@ describe("Quick Play with bots for a lone player (owner decision, 29 Oct)", () =
     }
     expect(new Set(bots.map((b) => b.displayName)).size).toBe(3);
     expect(new Set(bots.map((b) => b.avatar)).size).toBe(3);
+  });
+
+  it("opens with the seats asked for, within the game's range", () => {
+    const most = harness({}).state.seats.length;
+    expect(harness({ seats: 3 }).state.seats).toHaveLength(3);
+    expect(harness({ seats: 99 }).state.seats).toHaveLength(most);
+    expect(harness({ seats: 1 }).state.seats).toHaveLength(3);
+  });
+
+  it("gives each bot a name that fits the face it shows (UI audit, 9 Dec)", () => {
+    const h = harness({ bots: 3 });
+    for (const bot of h.state.seats.filter((s) => s.bot)) {
+      expect(BOT_NAMES_BY_AVATAR[bot.avatar ?? ""]).toContain(bot.displayName);
+    }
+  });
+
+  it("takes another name for the same face when a seated player has it", () => {
+    const person = emptySlot();
+    person.playerId = "u1";
+    person.displayName = "zara";
+    expect(botName("a02", [person], 0)).toBe("Noor");
+    expect(botName("a99", [person], 0)).not.toBe("Zara");
   });
 
   it("deals once the player sits, marks bots in table_state and keeps them out of the round record", () => {
