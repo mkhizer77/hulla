@@ -286,7 +286,8 @@ namespace Hulla.Presentation.Navigation
                     var rest = question.Substring(i + 2).Trim();
                     if (rest.Length > 0)
                     {
-                        return (question.Substring(0, i + 1), rest);
+                        // A title never ends with a full stop (UI audit, 9 Dec); ? and ! stay.
+                        return (question.Substring(0, c == '.' ? i : i + 1), rest);
                     }
                 }
             }

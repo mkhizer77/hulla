@@ -12,7 +12,6 @@ import { describe, expect, it } from "vitest";
 import { rungHost } from "../games/rung/host";
 import { hostFor } from "../match/registry";
 import { tableCore, type PresenceInfo, type TableCore } from "../match/table_core";
-import { DEFAULT_TABLE_CONFIG } from "../match/types";
 import { botBench } from "../rpc/ops";
 import { botHeavy } from "../services/reward_types";
 
@@ -175,7 +174,7 @@ describe("Rung: bots fill empty seats in a private room (design 6.5)", () => {
     expect(plays.filter((p) => p.seat !== 0).every((p) => p.auto)).toBe(true);
   });
 
-  it("bots stay ready when nobody votes for the next deal and the room returns to the lobby", () => {
+  it("bots stay ready when the player says no to the next deal and the room returns to the lobby", () => {
     const r = room("rung", 1);
     for (let i = 0; i < 3; i += 1) r.send("s0", "add_bot", {});
     start(r);
@@ -188,7 +187,10 @@ describe("Rung: bots fill empty seats in a private room (design 6.5)", () => {
       r.tick(200);
     }
     expect(r.state.phase).toBe("roundEnded");
-    r.tick(DEFAULT_TABLE_CONFIG.rematchWindowMs + 1_000);
+    // A private room keeps the result until each player answers (owner, 10 Dec).
+    r.tick(60_000);
+    expect(r.state.phase).toBe("roundEnded");
+    r.send("s0", "vote_rematch", { yes: false });
     expect(r.state.phase).toBe("lobby");
     expect(r.state.seats.map((s) => s.ready)).toEqual([false, true, true, true]);
   });

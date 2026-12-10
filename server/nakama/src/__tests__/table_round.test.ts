@@ -270,7 +270,7 @@ describe("deadlines and auto-play", () => {
     });
   });
 
-  it("with the timer off a connected seat never times out but an absent seat acts after 3 s (OQ-003)", () => {
+  it("with the timer off a connected seat never times out but an absent seat is covered after 20 s (OQ-003, RG43)", () => {
     const h = harness({ settings: { turnTimerSeconds: null } });
     opened(h);
     expect(h.state.round?.deadline?.humanTs).toBeNull();
@@ -282,9 +282,12 @@ describe("deadlines and auto-play", () => {
     });
     // The seat is held for a reconnect, so its voice room is kept too (ADR-0024).
     expect(gone.voiceRemovals).toEqual([]);
+    // The player keeps the seat first (owner, 10 Dec); with no timer to run out, 20 s away hands it on.
+    expect(h.state.seats[0]).toMatchObject({ connected: false, autoPlay: false });
+    expect(types(h.tick(19_900))).toEqual([]);
+    h.tick(100);
     expect(h.state.seats[0]).toMatchObject({ connected: false, autoPlay: true });
-    expect(types(h.tick(2_900))).toEqual([]);
-    expect(broadcasts(h.tick(100))[0]).toMatchObject({
+    expect(broadcasts(h.tick(200))[0]).toMatchObject({
       type: "move_applied",
       payload: { seat: 0, auto: true },
     });
@@ -471,7 +474,8 @@ describe("round end, series and rematch", () => {
       players: ["u0", "u1", "u2"],
     });
     const view = payloadOf<TableStateFor<ToyView>>(sentTo(last, "s1").at(-1));
-    expect(view.rematch).toEqual({ deadlineTs: h.now + 20_000, votes: [] });
+    // A private room keeps the result until each player answers (owner, 10 Dec).
+    expect(view.rematch).toEqual({ deadlineTs: null, votes: [] });
     expect(view.round?.phase).toBe("ended");
     expect(h.state.seats.slice(0, 3).every((s) => !s.ready && s.rematch === null)).toBe(true);
   });
@@ -516,7 +520,7 @@ describe("round end, series and rematch", () => {
     opened(h, 4);
     playToEnd(h);
     for (const s of ["s0", "s1", "s2"]) h.send(s, "vote_rematch", { yes: true });
-    const resolved = h.tick(20_000);
+    const resolved = h.send("s3", "vote_rematch", { yes: false });
     expect(h.state.phase).toBe("inRound");
     expect(h.state.round?.seatCount).toBe(3);
     expect(h.state.presences["s3"]?.seat).toBeNull();
@@ -541,7 +545,9 @@ describe("round end, series and rematch", () => {
     opened(pub);
     playToEnd(pub);
     pub.send("s0", "vote_rematch", { yes: true });
-    const closed = pub.tick(20_000);
+    // A public table gives the result 30 s (owner, 10 Dec).
+    expect(pub.state.rematchDeadlineTs).toBe(pub.now + 30_000);
+    const closed = pub.tick(30_000);
     expect(broadcasts(closed).at(-1)).toMatchObject({
       type: "table_closed",
       payload: { reason: "dissolved" },
@@ -570,11 +576,12 @@ describe("round end, series and rematch", () => {
     h.tick(30_000);
     expect(h.state.seats[1]?.left).toBe(true);
     let guard = 0;
-    while (h.state.phase === "inRound" && guard < 60) {
+    // The dropped seats keep their timers, then auto-play has them (owner, 10 Dec).
+    while (h.state.phase === "inRound" && guard < 400) {
       if (h.state.round?.state.turnSeat === 0) {
         h.send("s0", "play_card", { roundId: roundIdOf(h), clientSeq: 300 + guard, card: 2 });
       }
-      h.tick(1);
+      h.tick(500);
       guard += 1;
     }
     expect(h.state.phase).toBe("closing");

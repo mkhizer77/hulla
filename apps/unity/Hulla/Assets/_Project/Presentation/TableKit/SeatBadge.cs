@@ -223,7 +223,7 @@ namespace Hulla.Presentation.TableKit
             _pointer.style.display = turn ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList("seat--leader", leader);
             _state.EnableInClassList("seat__state--ready", false);
-            _state.EnableInClassList("seat__state--away", state == Text.UiText.SeatAwayAutoPlay || state == Text.UiText.SeatAutoPlay);
+            _state.EnableInClassList("seat__state--away", state == Text.UiText.SeatAwayAutoPlay || state == Text.UiText.SeatAutoPlay || state == Text.UiText.SeatAwayWaiting);
             _state.EnableInClassList("seat__state--out", state == Text.UiText.Escaped);
             EnableInClassList("seat--out", state == Text.UiText.Escaped);
             if (!turn)
@@ -231,7 +231,9 @@ namespace Hulla.Presentation.TableKit
                 HideTimer();
             }
 
-            ShowVoids(voids);
+            // A seat that is out plays no more cards, so what it is void in no longer helps anyone, and
+            // the chip sat over its "Out" tag (playtest, 9 Dec).
+            ShowVoids(state == Text.UiText.Escaped ? null : voids);
         }
 
         /// <summary>

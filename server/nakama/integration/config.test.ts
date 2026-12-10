@@ -57,10 +57,15 @@ describe.skipIf(NAKAMA_HOST === undefined)("remote config against Nakama (GDD 22
     await expect(
       client.socket.joinMatch(created.matchId, undefined, { clientVersion: "0.1.0" }),
     ).rejects.toBeDefined();
+    // Put back the flags the server had, so a run against a dev server leaves its switches (rung,
+    // shop) as it found them instead of a fixed set (test pass, 9 Dec).
+    const kept = Object.fromEntries(
+      Object.entries(base.flags).map(([flag, value]) => [flag, [{ value }]]),
+    );
     const restored = await configSet({
       version: base.version + 2,
       minClientVersion: "0.1.0",
-      flags: { quick_play: [{ value: true }], voice: [{ value: true }], shop: [{ value: false }] },
+      flags: kept,
       updatedTs: 0,
     });
     expect(restored).toMatchObject({ ok: true });

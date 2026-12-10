@@ -53,6 +53,9 @@ namespace Hulla.Application.Table
         /// <summary>When the rematch vote closes (R52); null when no vote is open.</summary>
         public long? RematchDeadlineTs { get; private set; }
 
+        /// <summary>The vote after a round is open; a private room's has no deadline (owner, 10 Dec).</summary>
+        public bool RematchOpen { get; private set; }
+
         /// <summary>The seats that voted to play again.</summary>
         public IReadOnlyList<long> RematchVotes { get; private set; } = Array.Empty<long>();
 
@@ -113,7 +116,7 @@ namespace Hulla.Application.Table
         /// deal ended (phone check, 2 Dec: a relaunch two seconds after the deal ended landed in the lobby).
         /// The table shows the bazi score and the next-deal vote instead.
         /// </summary>
-        public bool BetweenRungDeals => IsRung && !InRound && Rung.LastResult == null && RematchDeadlineTs != null && Rung.DealsPlayed > 0 && !Rung.BaziFinished;
+        public bool BetweenRungDeals => IsRung && !InRound && Rung.LastResult == null && RematchOpen && Rung.DealsPlayed > 0 && !Rung.BaziFinished;
 
         public bool IsPrivate => Mode == TableMode.Private;
 
@@ -433,6 +436,7 @@ namespace Hulla.Application.Table
                 }
             }
             RematchDeadlineTs = state.Rematch?.DeadlineTs;
+            RematchOpen = state.Rematch != null;
             RematchVotes = state.Rematch?.Votes ?? (IReadOnlyList<long>)Array.Empty<long>();
             AutoStartAtTs = state.AutoStart?.StartsAtTs;
             HostSeat = state.HostSeat;

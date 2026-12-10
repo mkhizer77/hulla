@@ -263,7 +263,8 @@ namespace Hulla.Games.Thulla
 
         private void ShowDueHint()
         {
-            var hint = _hints?.Due(_client.Model, _thullaJustPlayed);
+            // "A thulla! Say something" is for the others, not for whoever just picked up (UI audit, 9 Dec).
+            var hint = _hints?.Due(_client.Model, _thullaJustPlayed && _client.Model.LastPicker != _client.Model.MySeat);
             _thullaJustPlayed = false;
             if (hint != null)
             {
@@ -578,6 +579,13 @@ namespace Hulla.Games.Thulla
             if (_micControl is { Stale: true })
             {
                 ShowVoice();
+            }
+
+            // The recap never covers the felt on my turn: it steps aside as soon as I have to play (UI audit, 9 Dec).
+            if (_recapLeft > 0f && _client.Model.MyTurn)
+            {
+                _recapLeft = 0f;
+                _recap.style.display = DisplayStyle.None;
             }
 
             Countdown(ref _recapLeft, deltaSeconds, _recap);
@@ -1085,8 +1093,9 @@ namespace Hulla.Games.Thulla
                     ? UiText.BotTag
                     : model.IsEscaped((int)seat)
                     ? UiText.Escaped
+                    // Away keeps the seat's timer; the bot plays only once it has run out (owner, 10 Dec).
                     : info.Occupied && !info.Connected
-                        ? UiText.SeatAwayAutoPlay
+                        ? (info.AutoPlay ? UiText.SeatAwayAutoPlay : UiText.SeatAwayWaiting)
                     : info.AutoPlay
                         ? UiText.SeatAutoPlay
                         : "";

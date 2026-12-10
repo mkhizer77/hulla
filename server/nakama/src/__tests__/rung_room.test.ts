@@ -172,12 +172,12 @@ describe("Rung Quick Play: a leaver's seat stays with a bot to the end of the ba
     expect(q.attempt(presence(9))).toEqual({ accept: true });
     expect(q.state.admissions["s9"]).toMatchObject({ kind: "spectator" });
     // Nobody votes: the bazi is played on anyway when the window closes.
-    q.tick(DEFAULT_TABLE_CONFIG.rematchWindowMs + 1_000);
+    q.tick(30_000 + 1_000);
     expect(q.state.phase).toBe("inRound");
     expect(q.state.round?.index).toBe(2);
     for (let deals = 0; deals < 20 && !baziOver(q); deals += 1) {
       playDeal(q);
-      if (!baziOver(q)) q.tick(DEFAULT_TABLE_CONFIG.rematchWindowMs + 1_000);
+      if (!baziOver(q)) q.tick(30_000 + 1_000);
     }
     const last = q.records[q.records.length - 1];
     expect(last?.series?.finished).toBe(true);
@@ -263,7 +263,7 @@ describe("a private room with bots waits for its people", () => {
     expect(r.state.phase).toBe("roundEnded");
     r.drop(presence(0));
     r.tick(1_000);
-    r.tick(DEFAULT_TABLE_CONFIG.rematchWindowMs + 1_000);
+    r.tick(30_000 + 1_000);
     expect(r.state.phase).toBe("lobby");
     expect(r.state.closeReason).toBeNull();
   });
@@ -362,12 +362,12 @@ describe("Rung: a seat that drops keeps its turn timer (RGE1, RG43)", () => {
     const caller = rung(r).callerSeat;
     const policy = rungModule.onDeadline(rung(r), caller);
     r.drop(presence(caller));
-    for (let i = 0; i < 19; i += 1) r.tick(1_000);
+    for (let i = 0; i < 24; i += 1) r.tick(1_000);
     expect(rung(r).trump).toBeNull();
     r.tick(1_000);
     // The timeout rule's suit (RG9), not a second timeout and not a pick of the bot's.
     expect(policy).toMatchObject({ type: "call_trump", suit: rung(r).trump });
-    expect(r.now - dealtTs).toBe(20_000);
+    expect(r.now - dealtTs).toBe(25_000);
     expect(r.state.seats[caller]).toMatchObject({ autoPlay: true, timeouts: 1 });
     // The caller leads (RG10): covered now, the seat plays within seconds, not a full timer.
     const calledTs = r.now;
@@ -390,22 +390,23 @@ describe("Rung: a seat that drops keeps its turn timer (RGE1, RG43)", () => {
     expect(rung(r).trump).not.toBeNull();
   });
 
-  it("R46 Thulla's auto-play still takes a dropped seat at once", () => {
+  it("R46 a dropped Thulla seat keeps its turn timer too, then auto-play takes it over", () => {
     const h = harness();
     for (let i = 0; i < 3; i += 1) h.join(presence(i));
     for (let i = 0; i < 3; i += 1) h.send(`s${String(i)}`, "ready", { ready: true });
     h.send("s0", "start_round", {});
     h.core.leave(h.state, [presence(1)], h.now);
-    expect(h.state.seats[1]?.autoPlay).toBe(true);
+    // Owner, 10 Dec: no bot while the player's own timer runs.
+    expect(h.state.seats[1]?.autoPlay).toBe(false);
   });
 });
 
 describe("Rung timers (RG41)", () => {
-  it("RG41 the call runs twenty seconds, a turn the table's turn seconds, the court choice eight", () => {
+  it("RG41 the call runs twenty-five seconds on its own clock, a turn the table's turn seconds, the court choice eight", () => {
     const q = room({ matched: true });
     dealt(q);
     const call = q.state.round?.deadline;
-    expect((call?.humanTs ?? 0) - (call?.notBeforeTs ?? 0)).toBe(20_000);
+    expect((call?.humanTs ?? 0) - (call?.notBeforeTs ?? 0)).toBe(25_000);
     const caller = rung(q).callerSeat;
     const session = q.state.seats[caller]?.sessionId ?? "";
     q.send(session, "call_trump", { roundId: q.state.round?.roundId, clientSeq: 1, suit: "S" });

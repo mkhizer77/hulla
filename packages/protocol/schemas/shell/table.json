@@ -467,7 +467,15 @@
           "additionalProperties": false,
           "properties": {
             "deadlineTs": {
-              "$ref": "../common.json#/definitions/timestamp"
+              "description": "When the vote closes; null in a private room, which waits for every player",
+              "anyOf": [
+                {
+                  "$ref": "../common.json#/definitions/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "votes": {
               "$ref": "../common.json#/definitions/seatList"

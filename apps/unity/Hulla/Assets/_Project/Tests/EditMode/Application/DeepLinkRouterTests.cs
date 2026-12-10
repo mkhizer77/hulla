@@ -32,6 +32,20 @@ namespace Hulla.Application.Tests
             Assert.IsNull(InviteLink.CodeFrom(url));
         }
 
+        [TestCase("K7Q2MX", "K7Q2MX")]
+        [TestCase(" k7q2mx\n", "K7Q2MX")]
+        [TestCase("https://playhulla.pages.dev/j/K7Q2MX", "K7Q2MX")]
+        [TestCase("ALSOWE", null)]
+        [TestCase("K7Q2M", null)]
+        [TestCase("K7Q2M1", null)]
+        [TestCase("hello there", null)]
+        [TestCase("", null)]
+        [TestCase(null, null)]
+        public void OnlyACodeOrAnInviteOnTheClipboardIsOfferedToJoin(string? copied, string? code)
+        {
+            Assert.AreEqual(code, InviteLink.CodeIn(copied));
+        }
+
         [Test]
         public void TheSharedLinkParsesBack()
         {

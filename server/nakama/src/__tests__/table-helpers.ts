@@ -39,6 +39,8 @@ export function harness(
     readonly names?: NameSource;
     /** A Quick Play table for one player with this many bots (match/bots.ts). */
     readonly bots?: number;
+    /** The seats the table opens with (CreateTableParams.seats). */
+    readonly seats?: number;
   } = {},
 ): Harness {
   const records: RoundRecord[] = [];
@@ -63,6 +65,7 @@ export function harness(
       ...(options.bots === undefined
         ? {}
         : { bots: options.bots, autoStart: { expected: options.bots + 1 }, parties: [] }),
+      ...(options.seats === undefined ? {} : { seats: options.seats }),
       rules: {
         gameId: "thulla",
         ...(options.settings === undefined ? {} : { settings: options.settings }),

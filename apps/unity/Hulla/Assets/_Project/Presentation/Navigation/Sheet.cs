@@ -28,7 +28,12 @@ namespace Hulla.Presentation.Navigation
             panel.AddToClassList("sheet");
             var grabber = new VisualElement { pickingMode = PickingMode.Ignore };
             grabber.AddToClassList("sheet__grabber");
-            panel.Add(grabber);
+            // The handle sits in a strip across the sheet's top; on a sheet the dim closes, a tap on the strip
+            // closes it too, so the handle does what it looks like it does.
+            var grabZone = new VisualElement { name = "sheet-grab" };
+            grabZone.AddToClassList("sheet__grab-zone");
+            grabZone.Add(grabber);
+            panel.Add(grabZone);
             if (!string.IsNullOrEmpty(title))
             {
                 var label = new Label(title) { name = "sheet-title" };
@@ -40,19 +45,24 @@ namespace Hulla.Presentation.Navigation
             scrim.EnableInClassList(LockedClass, !closeOnDim);
             if (closeOnDim)
             {
-                // A close button as well as the handle and the dim (UI audit, 1 Dec): not everyone
-                // knows a sheet goes away with a tap above it.
-                var close = new Button(() =>
+                // No close button (owner, 9 Dec: it looked out of place): the handle's strip, a tap on the dim
+                // and the back key close the sheet. A screen reader reads the strip as Close.
+                void CloseSheet()
                 {
                     scrim.RemoveFromHierarchy();
                     closed?.Invoke();
-                }) { name = "sheet-close", text = "", tooltip = Text.UiText.Close };
-                close.AddToClassList("sheet__close");
-                var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-                icon.AddToClassList("sheet__close-icon");
-                close.Add(icon);
-                panel.Add(close);
+                }
 
+                grabZone.AddManipulator(new Clickable(CloseSheet));
+                Accessibility.Accessible.Set(grabZone, Text.UiText.Close, UnityEngine.Accessibility.AccessibilityRole.Button, CloseSheet);
+            }
+            else
+            {
+                grabZone.pickingMode = PickingMode.Ignore;
+            }
+
+            if (closeOnDim)
+            {
                 scrim.RegisterCallback<PointerDownEvent>(evt =>
                 {
                     if (evt.target == scrim)

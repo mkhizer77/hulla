@@ -66,6 +66,17 @@ describe("table_create", () => {
     });
   });
 
+  it("opens a room with the seat count picked on the game's page, within the game's range", () => {
+    const d = deps();
+    expect(tableCreate(d, JSON.stringify({ seats: 4 }))).toMatchObject({ ok: true });
+    expect(d.created[0]?.params).toMatchObject({ seats: 4 });
+    for (const seats of [2, 7, 4.5, "4"]) {
+      expect(tableCreate(deps(), JSON.stringify({ seats }))).toMatchObject({
+        error: { detail: { reason: "seats" } },
+      });
+    }
+  });
+
   it("rejects callers without a session, unknown games, bad modes, bad rules and bad JSON", () => {
     expect(tableCreate(deps(null), "")).toMatchObject({
       ok: false,

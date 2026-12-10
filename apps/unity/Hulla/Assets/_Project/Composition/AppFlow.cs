@@ -491,6 +491,9 @@ namespace Hulla.Composition
                 return;
             }
 
+            // An unlock can pay coins or gems: the balance on Home and the Shop follows at once (UI audit, 9 Dec).
+            _ = _app.Progress.RefreshAsync(LocalOffsetMinutes(), _app.Lifetime);
+
             // The round's game, not the table's: the notice can arrive after the player moved on.
             var game = Hulla.Infrastructure.Nakama.ServerNotices.UnlockedGame(content);
             foreach (var id in Hulla.Infrastructure.Nakama.ServerNotices.UnlockedIds(content))
@@ -697,7 +700,17 @@ namespace Hulla.Composition
             var left = LastTableCode();
             home.ShowRejoin(left, left == null ? null : () => Rejoin(home, left));
             RefreshRejoin(home);
-            _daily = new DailyRewardCard(UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.VisualElement>(root, "daily"), _app.DailyReward, ClaimDailyReward);
+            _daily = new DailyRewardCard(UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.VisualElement>(root, "daily"), _app.DailyReward, ClaimDailyReward, (gift, coins) =>
+            {
+                // Paid: a chime, a buzz, and the coins fly to the balance with a tick each, climbing.
+                _sounds.Play(Hulla.Presentation.Audio.Sound.Escape);
+                if (_app.Settings.Haptics)
+                {
+                    Hulla.Presentation.TableKit.Haptics.Play(Hulla.Presentation.TableKit.Haptic.Escape);
+                }
+
+                home.CelebrateCoins(gift, coins, i => _sounds.Play(Hulla.Presentation.Audio.Sound.Tick, 1f + i * 0.06f));
+            });
             _app.HomeFriends.Active = _app.Sessions.Current != null;
             _app.HomeFriends.RefreshSoon();
             if (_app.Sessions.Current != null)
@@ -896,7 +909,8 @@ namespace Hulla.Composition
         private async void OnCreate(string name, string? server)
         {
             ApplyServer(server);
-            var ticket = await _app.Home.CreateAsync(name, _app.Lifetime);
+            // The room has the seats picked on the Thulla page, not always six (UI audit, 9 Dec).
+            var ticket = await _app.Home.CreateAsync(name, (_view as HomeView)?.Seats, _app.Lifetime);
             if (ticket.IsOk)
             {
                 _app.Analytics.Track(AnalyticsEvents.TableCreate("private"));
@@ -1678,44 +1692,42 @@ namespace Hulla.Composition
 
         /// <summary>First launch, step two: "Do you know Bhabhi?" with two round answers.</summary>
         private void AskBhabhi() =>
-            AskKnowGame(TutorialText.Gate, TutorialText.GateYes, TutorialText.GateNo, new[] { "JD", "KS", "QH" }, OfferRefresher, () => StartTutorial(false));
+            AskKnowGame(TutorialText.Gate, TutorialText.GateYes, TutorialText.GateNo, new[] { "JD", "KS", "QH" }, MarkTutorialSeen, () => StartTutorial(false));
 
         /// <summary>
-        /// "Do you know this game?" on the first-launch card: a fan of three cards drawn with the table's
-        /// own faces, Yes on the left and No on the right (concept: First launch). Thulla and Rung ask it
-        /// the same way (playtest, 1 Dec: Rung asked on a plain sheet with the answers swapped).
+        /// "Do you know this game?" as one bottom sheet for both games, wherever it is asked (owner, 9 Dec:
+        /// a popup from the bottom, not a full screen): a fan of three cards drawn with the table's own
+        /// faces, "I know it" on the left and the way in on the right. One question, no second
+        /// refresher question: How to play starts the tutorial again.
         /// </summary>
-        private void AskKnowGame(string question, string yesText, string noText, string[] faces, Action yes, Action no)
+        private void AskKnowGame(string question, string knowText, string teachText, string[] faces, Action know, Action teach)
         {
-            var plate = _shell.ShowGate(question, "fan");
-            var fan = UnityEngine.UIElements.UQueryExtensions.Q(plate, className: "gate__picture");
+            var panel = Hulla.Presentation.Navigation.Sheet.Open(_shell.Root, question, closeOnDim: false);
+            panel.AddToClassList("know-sheet");
+            var fan = new UnityEngine.UIElements.VisualElement { pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            fan.AddToClassList("know-sheet__fan");
             for (var i = 0; i < faces.Length; i++)
             {
                 var card = new Hulla.Presentation.TableKit.CardElement().Show(faces[i]);
                 card.AddToClassList("gate__card");
-                card.AddToClassList("gate__card--" + i);
+                card.AddToClassList("know-sheet__card");
+                card.AddToClassList("know-sheet__card--" + i);
                 card.pickingMode = UnityEngine.UIElements.PickingMode.Ignore;
                 fan.Add(card);
             }
 
-            var row = new UnityEngine.UIElements.VisualElement();
-            row.AddToClassList("gate__answers");
-            var yesButton = new UnityEngine.UIElements.Button(() =>
+            panel.Add(fan);
+            var answers = Hulla.Presentation.Navigation.Sheet.Answers(panel);
+            answers.Add(Hulla.Presentation.Navigation.Sheet.Button(knowText, () =>
             {
-                _shell.CloseGate();
-                yes();
-            }) { text = yesText };
-            yesButton.AddToClassList("gate__round");
-            yesButton.AddToClassList("gate__round--yes");
-            var noButton = new UnityEngine.UIElements.Button(() =>
+                Hulla.Presentation.Navigation.Sheet.Close(panel);
+                know();
+            }));
+            answers.Add(Hulla.Presentation.Navigation.Sheet.Button(teachText, () =>
             {
-                _shell.CloseGate();
-                no();
-            }) { text = noText };
-            noButton.AddToClassList("gate__round");
-            row.Add(yesButton);
-            row.Add(noButton);
-            plate.Add(row);
+                Hulla.Presentation.Navigation.Sheet.Close(panel);
+                teach();
+            }, "yes"));
         }
 
         /// <summary>A small icon after the word on a first-launch choice (design: First launch).</summary>
@@ -1948,6 +1960,13 @@ namespace Hulla.Composition
                 }
 
                 var leaving = _app.Session?.Table?.Client.Model;
+                // Back to the page of the game the room was playing, which the host may have switched
+                // since the room was opened (UI audit, 9 Dec).
+                if (_returnPage != null && leaving != null)
+                {
+                    _returnPage = leaving.IsRung ? HomeView.Rung : HomeView.Thulla;
+                }
+
                 _tracker?.Left(leaving?.RemovedByHost == true ? "removed" : leaving?.Closed == true ? "closed" : "left");
                 var voice = _app.Session?.Table?.Voice;
                 if (voice != null)
@@ -2330,9 +2349,10 @@ namespace Hulla.Composition
                 client.SetRules(new RulesSelection { GameId = GameId.Rung, Preset = chosen });
             }
 
-            if (model.IsRung && model.InRound && FirstLaunch.AskRungAtDeal(RungTutorialSeen, !model.Spectating && model.MySeat != null))
+            if (model.IsRung && FirstLaunch.AskRung(RungTutorialSeen, !model.Spectating && model.MySeat != null, model.InRound))
             {
-                // Asked once; shown after this call has put the Rung table up, which clears the screen.
+                // Asked once, in the lobby or between deals; shown after this call has put the right screen
+                // up, which clears it.
                 MarkRungTutorialSeen();
                 _shell.Root.schedule.Execute(AskRungAtTable);
             }
@@ -3202,14 +3222,6 @@ namespace Hulla.Composition
         private static bool TutorialSeen =>
             PlayerPrefs.GetInt(Hulla.Infrastructure.Settings.DeviceProfile.Key(TutorialSeenPrefKey), 0) != 0;
 
-        /// <summary>"Yes" to the gate skips to Home with a short refresher offer (GDD 17.2).</summary>
-
-        private void OfferRefresher()
-        {
-            MarkTutorialSeen();
-            _shell.ShowDialog(TutorialText.RefresherAsk, TutorialText.ShowMe, TutorialText.Skip, () => StartTutorial(true), () => { });
-        }
-
         /// <summary>The scripted mini-hands through the normal table (GDD 17.3); the refresher is the thulla steps only.</summary>
         private void StartTutorial(bool refresher)
         {
@@ -3266,8 +3278,7 @@ namespace Hulla.Composition
             // short refresher, as Thulla's question does.
             MarkRungTutorialSeen();
             AskKnowGame(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, Hulla.Games.Rung.RungTutorialText.GateNo, new[] { "AS", "KH", "AD" },
-                () => _shell.ShowDialog(TutorialText.RefresherAsk, TutorialText.Next, TutorialText.Skip, () => StartRungTutorial(true), () => { }),
-                () => StartRungTutorial(false));
+                () => { }, () => StartRungTutorial(false));
         }
 
         private static bool RungTutorialSeen =>
@@ -3277,24 +3288,26 @@ namespace Hulla.Composition
         private bool _rungTutorialOnHome;
 
         /// <summary>
-        /// A first Rung deal for a player who never met Rung's page (invited, or the host switched the room):
-        /// the same question as a sheet over the table, since the tutorial can't take the seat's screen.
-        /// "No" opens Rung's rules now and offers the tutorial back on Home.
+        /// A Rung room for a player who never met Rung's page (invited, or the host switched the room): the
+        /// same question as a sheet over the lobby or the table between deals, since the tutorial can't take
+        /// the seat's screen. "No" opens Rung's rules now and offers the tutorial back on Home.
         /// </summary>
         private void AskRungAtTable()
         {
-            if (_rungView == null)
+            if (_app.Session?.Table == null)
             {
                 return;
             }
 
-            _shell.ShowDialog(Hulla.Games.Rung.RungTutorialText.Gate, UiText.RungShowRules, Hulla.Games.Rung.RungTutorialText.GateYes,
+            // The same sheet as on Rung's page; the tutorial can't take the seat's screen, so the way in is
+            // the rules now and the tutorial back on Home.
+            AskKnowGame(Hulla.Games.Rung.RungTutorialText.Gate, Hulla.Games.Rung.RungTutorialText.GateYes, UiText.RungShowRules, new[] { "AS", "KH", "AD" },
+                () => { },
                 () =>
                 {
                     _rungTutorialOnHome = true;
                     OpenRules(null, HomeView.Rung);
-                },
-                () => { });
+                });
         }
 
         /// <summary>Back on Home after a table where Rung's rules were asked for: its tutorial, once.</summary>

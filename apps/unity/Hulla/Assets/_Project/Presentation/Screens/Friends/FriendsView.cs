@@ -279,10 +279,10 @@ namespace Hulla.Presentation.Screens.Friends
                     ? Strings.Format(UiText.AtTableSeats, UiText.GameName(presence.Game), presence.OpenSeats)
                     : Strings.Format(UiText.PlayingGame, UiText.GameName(presence.Game));
             });
-            Section(UiText.Requests, Filter(_model.Received, filter), friend => Primary(UiText.Accept, () => _actions.Add(friend.UserId)), friend => friend.Handle != null ? "@" + friend.Handle : "", friend => Dismiss(() => _actions.Remove(friend.UserId)), counted: true);
+            Section(UiText.Requests, Filter(_model.Received, filter), friend => Primary(UiText.Accept, () => _actions.Add(friend.UserId)), friend => UiText.PlayerLineFor(friend.Handle, null), friend => Dismiss(() => _actions.Remove(friend.UserId)), counted: true);
             Section(UiText.Recent, Filter(_model.Recent, filter), friend => Primary(UiText.Add, () => _actions.Add(friend.UserId)), friend => Strings.Get("ui.rounds_together", friend.Rounds));
             Section(UiText.Online, online, friend => Teal(UiText.Invite, () => InviteToMine?.Invoke(friend.UserId)), _ => UiText.OnHome);
-            Section(UiText.SentRequests, Filter(_model.Sent, filter), friend => Quiet(UiText.CancelRequest, () => _actions.Remove(friend.UserId)), friend => friend.Handle != null ? "@" + friend.Handle : "");
+            Section(UiText.SentRequests, Filter(_model.Sent, filter), friend => Quiet(UiText.CancelRequest, () => _actions.Remove(friend.UserId)), friend => UiText.PlayerLineFor(friend.Handle, null));
             // Offline friends can be invited too: the invite reaches them as a notification.
             Section(Strings.Format(UiText.EveryoneElse, rest.Count), rest, InviteToMine == null ? null : friend => Quiet(UiText.Invite, () => InviteToMine?.Invoke(friend.UserId)), friend => LastSeen(PresenceOf?.Invoke(friend.UserId)?.LastSeenTs));
         }
@@ -548,16 +548,14 @@ namespace Hulla.Presentation.Screens.Friends
 
         private async void FillProfile(FriendEntry entry, Label handle, Label stats)
         {
-            handle.text = entry.Handle != null ? Strings.Format(UiText.PlayerLine, entry.Handle) : "";
+            handle.text = UiText.PlayerLineFor(entry.Handle, null);
             var profile = LookUpProfile == null ? null : await LookUpProfile(entry.UserId);
             if (profile == null)
             {
                 return;
             }
 
-            handle.text = string.IsNullOrEmpty(profile.Title)
-                ? Strings.Format(UiText.PlayerLine, profile.Handle)
-                : Strings.Format(UiText.PlayerLineTitle, profile.Handle, UiText.TitleName(profile.Title!));
+            handle.text = UiText.PlayerLineFor(profile.Handle, profile.Title);
             stats.text = Strings.Format(UiText.PlayerStats, Strings.Get("ui.rounds_count", profile.Rounds), Strings.Get("ui.times_bhabhi", profile.Bhabhis));
             if (profile.Level is long level)
             {

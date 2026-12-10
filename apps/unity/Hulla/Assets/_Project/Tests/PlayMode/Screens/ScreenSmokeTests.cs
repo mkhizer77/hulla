@@ -123,10 +123,13 @@ namespace Hulla.Screens.Tests
             StringAssert.Contains("Ayesha", root.Q<Label>("hero-text").text);
             Assert.AreEqual(4, root.Q<VisualElement>("seats").childCount, "3, 4, 5 and 6 seat medallions");
             Shown(root.Q<VisualElement>("daily"), "the daily reward");
-            Assert.AreEqual("Day 4", root.Q<Label>("daily-text").text);
+            Assert.AreEqual("Claim", root.Q<Label>("daily-text").text, "one big word while today's reward waits");
+            Assert.AreEqual("Day 4", root.Q<Label>("daily-day").text, "the day on the gift's tag");
             Assert.AreEqual("Daily reward, day 4: 80 coins + 2 gems", root.Q<VisualElement>("daily").tooltip, "the amount is in the tooltip");
-            Assert.AreEqual("+80 · 2 gems", root.Q<Label>("daily-amount").text, "and on the card, since phones show no tooltips");
-            Shown(root.Q<Label>("daily-amount"), "the amount line");
+            Assert.AreEqual("80", root.Q<Label>("daily-amount").text, "and on the card beside a coin, since phones show no tooltips");
+            Assert.AreEqual("2", root.Q<Label>("daily-gems").text, "and the gems beside a gem");
+            Shown(root.Q<Label>("daily-amount"), "the coins");
+            Shown(root.Q<Label>("daily-gems"), "the gems");
         }
 
         [UnityTest]

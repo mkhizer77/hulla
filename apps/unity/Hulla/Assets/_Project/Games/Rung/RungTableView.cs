@@ -380,6 +380,12 @@ namespace Hulla.Games.Rung
                 var whole = (left + 999) / 1000;
                 _statusSecs.text = Strings.Format(UiText.SecondsShort, whole);
                 _statusSecs.style.display = whole <= 10 ? DisplayStyle.Flex : DisplayStyle.None;
+                // The call has its own clock, shown on the call itself (owner, 10 Dec).
+                if (_askShown.StartsWith("call:", StringComparison.Ordinal))
+                {
+                    _askHint.text = Strings.Format(RungText.ChooseHintTimed, whole);
+                }
+
                 return;
             }
 
@@ -736,7 +742,7 @@ namespace Hulla.Games.Rung
                 var seat = _ring.SeatAt(i);
                 var info = seat < model.Seats.Count ? model.Seats[(int)seat] : default;
                 var partner = !model.Spectating && seat == RungModel.PartnerOf(mySeat);
-                var state = info.Bot ? UiText.BotTag : info.Occupied && !info.Connected ? UiText.SeatAwayAutoPlay : info.AutoPlay ? UiText.SeatAutoPlay : partner ? RungText.Partner : "";
+                var state = info.Bot ? UiText.BotTag : info.Occupied && !info.Connected ? (info.AutoPlay ? UiText.SeatAwayAutoPlay : UiText.SeatAwayWaiting) : info.AutoPlay ? UiText.SeatAutoPlay : partner ? RungText.Partner : "";
                 // The crown marks the seat whose run is alive: one more trick takes the pile (RG17).
                 _ring.Badges[i].Show(NameOf(seat), rung.HandCount((int)seat), model.InRound && model.TurnSeat == seat, state, model.InRound && rung.RunSeat == seat, null, info.Avatar, false, info.PhotoRef);
                 _ring.Badges[i].EnableInClassList("seat--partner", partner);

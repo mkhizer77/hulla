@@ -10,15 +10,7 @@ import {
 
 import { BUNDLED_CHAT, type ChatContent } from "../content/chat";
 
-import {
-  BOT_NAMES,
-  botNames,
-  botSlot,
-  freeBotName,
-  MAX_BOTS,
-  renameClashingBots,
-  renumberBots,
-} from "./bots";
+import { botSlot, MAX_BOTS, renameClashingBots, renumberBots } from "./bots";
 import {
   canStart,
   changedRuleKeys,
@@ -73,8 +65,7 @@ function withBots(seats: SeatSlot[], params: CreateTableParams, now: number): Se
   const count = Math.max(0, Math.min(MAX_BOTS, params.bots ?? 0, seats.length - 1));
   let seed = 0;
   for (const c of params.code) seed = (seed * 31 + c.charCodeAt(0)) % 100_003;
-  const names = botNames(seed, count);
-  for (let i = 0; i < count; i += 1) seats[i] = botSlot(seats, i, names[i] ?? "Bot", now);
+  for (let i = 0; i < count; i += 1) seats[i] = botSlot(seats, i, seed + i, now);
   return seats;
 }
 
@@ -362,7 +353,7 @@ export function tableCore<S, M, V, E, R>(
     !state.series.finished;
 
   const coverBot = (state: TableState<S, M>, seat: SeatIndex, now: number): SeatSlot => {
-    const slot = botSlot(state.seats, seat, freeBotName(state.seats, state.createdTs + seat), now);
+    const slot = botSlot(state.seats, seat, state.createdTs + seat, now);
     slot.cover = true;
     return slot;
   };
@@ -488,6 +479,12 @@ export function tableCore<S, M, V, E, R>(
    * people before bots. Players without a seat stay in the room on the bench, first in line for
    * the next free seat; bots without a seat go.
    */
+  /** The seats a table opens with: the count asked for within the game's range, else its most. */
+  const openingSeats = (asked: number | undefined): number =>
+    asked === undefined || !Number.isInteger(asked)
+      ? host.module.seats.max
+      : Math.max(host.module.seats.min, Math.min(host.module.seats.max, asked));
+
   const resizeSeats = (state: TableState<S, M>, max: number, emit: Emitter): void => {
     const occupied = state.seats.flatMap((slot, index) => (slot.playerId === null ? [] : [index]));
     const hostSeat = state.hostSeat;
@@ -666,7 +663,8 @@ export function tableCore<S, M, V, E, R>(
     if (ended === null) return;
     if (ended.result === null) return;
     state.phase = "roundEnded";
-    state.rematchDeadlineTs = now + config.rematchWindowMs;
+    const window = config.rematchWindowMs[state.mode];
+    state.rematchDeadlineTs = window === null ? null : now + window;
     const hostBefore = state.hostSeat;
     settleSeatsAfterRound(
       state,
@@ -689,6 +687,17 @@ export function tableCore<S, M, V, E, R>(
     state.queuedGame = null;
     broadcastTableState(state, emit);
   };
+
+  /**
+   * Every player still at the table has answered. A dropped player is not waited for: a private
+   * room has no deadline, so it would wait for them for ever (owner, 10 Dec).
+   */
+  const rematchSettled = (state: TableState<S, M>): boolean =>
+    activeSeats(state.seats).every((seat) => {
+      const slot = state.seats[seat];
+      if (slot === undefined) return true;
+      return slot.rematch !== null || !slot.connected || slot.left;
+    });
 
   /** The rematch vote closed: continue with the yes votes or return to the lobby (R52, OQ-005). */
   const resolveRematch = (state: TableState<S, M>, emit: Emitter, now: number): void => {
@@ -958,7 +967,8 @@ export function tableCore<S, M, V, E, R>(
           hostChanged(state, emit, "host_left");
         }
         if (Object.keys(state.presences).length === 0) state.emptySinceTs = now;
-        broadcastTableState(state, emit);
+        if (state.phase === "roundEnded" && rematchSettled(state)) resolveRematch(state, emit, now);
+        else broadcastTableState(state, emit);
         return;
       }
       case "ready": {
@@ -1183,12 +1193,7 @@ export function tableCore<S, M, V, E, R>(
           reject(ruleError(ErrorCodes.table.invalidPayload, { reason: "seat" }));
           return;
         }
-        const taken = new Set(state.seats.map((s) => s.displayName?.toLowerCase() ?? ""));
-        const name =
-          botNames(state.createdTs + target, BOT_NAMES.length).find(
-            (n) => !taken.has(n.toLowerCase()),
-          ) ?? "Bot";
-        state.seats[target] = botSlot(state.seats, target, name, now);
+        state.seats[target] = botSlot(state.seats, target, state.createdTs + target, now);
         broadcastTableState(state, emit);
         return;
       }
@@ -1370,8 +1375,7 @@ export function tableCore<S, M, V, E, R>(
         }
         slot.rematch = payload["yes"] === true;
         broadcastTableState(state, emit);
-        const pending = activeSeats(state.seats).filter((s) => state.seats[s]?.rematch === null);
-        if (pending.length === 0) resolveRematch(state, emit, now);
+        if (rematchSettled(state)) resolveRematch(state, emit, now);
         return;
       }
       case "quick_chat": {
@@ -1443,7 +1447,7 @@ export function tableCore<S, M, V, E, R>(
         lockedByHost: false,
         hostSeat: null,
         rules: normalised(params.rules ?? { gameId: params.gameId }),
-        seats: withBots(Array.from({ length: host.module.seats.max }, emptySlot), params, now),
+        seats: withBots(Array.from({ length: openingSeats(params.seats) }, emptySlot), params, now),
         presences: {},
         admissions: {},
         kicked: [],
@@ -1697,18 +1701,10 @@ export function tableCore<S, M, V, E, R>(
         slot.mic = false;
         slot.disconnectedTs = now;
         if (state.phase === "inRound") {
-          // Thulla's auto-play takes the seat at once (R46). In a game that covers absent seats
-          // the player keeps their turn timer first (Rung RGE1): a short drop costs no move.
-          const covered = host.coverAbsent !== undefined;
-          if (!covered) slot.autoPlay = true;
+          // A dropped player keeps their turn timer in every game (owner, 10 Dec; Rung RGE1): a
+          // short drop costs no move. When the timer runs out the bot plays at once and keeps the
+          // seat until they are back (fireDeadlines).
           slot.awaySinceTs ??= now;
-          const current = state.round;
-          if (!covered && current !== null && current.deadline?.seats.includes(seat) === true) {
-            current.deadline = {
-              ...current.deadline,
-              autoTs: Math.max(current.deadline.autoTs, now + config.autoPlayDelayMs),
-            };
-          }
           emit.public(
             "presence",
             presencePayload(
@@ -1727,7 +1723,10 @@ export function tableCore<S, M, V, E, R>(
             migrateHost(state);
             hostChanged(state, emit, "host_left");
           }
-          broadcastTableState(state, emit);
+          // The results wait for everyone still here; the last answer may have been this one.
+          if (state.phase === "roundEnded" && rematchSettled(state))
+            resolveRematch(state, emit, now);
+          else broadcastTableState(state, emit);
         }
       }
       if (Object.keys(state.presences).length === 0) state.emptySinceTs = now;
@@ -1844,7 +1843,9 @@ export function tableCore<S, M, V, E, R>(
       flushVoiceLeaving(state, emit.batch, now, state.phase === "closing");
       if (state.phase === "closing") return emit.batch;
       dropStaleAdmissions(state, now);
-      const coverAfterMs = host.coverAbsent?.afterDisconnectMs;
+      // With the turn timer off nothing would ever time a dropped seat out, so it is covered after
+      // this long away; with the timer on the seat keeps its timer first (owner, 10 Dec).
+      const coverAfterMs = host.coverAbsent?.afterDisconnectMs ?? config.coverAfterDisconnectMs;
       const droppedAt = state.seats.map((slot) => slot.disconnectedTs);
       for (const [index, slot] of state.seats.entries()) {
         if (slot.playerId === null || slot.connected || slot.disconnectedTs === null) continue;
@@ -1870,9 +1871,11 @@ export function tableCore<S, M, V, E, R>(
         }
         finishRound(state, emit, now);
       }
-      if (coverAfterMs !== undefined && state.phase === "inRound") {
-        // RG43: away this long, the bot plays the seat until the player is back. Checked after
-        // the timers, so a turn timer ending on the same tick is the timeout rule's (RGE1).
+      const timerOff = state.round?.deadline !== null && state.round?.deadline?.humanTs === null;
+      if (timerOff && state.phase === "inRound") {
+        // RG43 with the timer off: away this long, the bot plays the seat until the player is
+        // back. With a timer the seat keeps its turn timer and the bot takes over when it runs
+        // out (fireDeadlines), never during it (owner, 10 Dec).
         for (const [index, slot] of state.seats.entries()) {
           const since = droppedAt[index] ?? null;
           if (slot.playerId === null || slot.connected || slot.autoPlay || since === null) continue;
@@ -1909,13 +1912,10 @@ export function tableCore<S, M, V, E, R>(
           seated < host.module.seats.min
         ) {
           // Someone who was matched never arrived: bots take the empty seats so the rest can play.
-          const names = botNames(state.createdTs, BOT_NAMES.length);
           state.seats.forEach((slot, index) => {
             const bots = state.seats.filter((s) => s.bot).length;
             if (slot.playerId !== null || bots >= MAX_BOTS) return;
-            const taken = new Set(state.seats.map((s) => s.displayName?.toLowerCase() ?? ""));
-            const name = names.find((n) => !taken.has(n.toLowerCase())) ?? "Bot";
-            state.seats[index] = botSlot(state.seats, index, name, now);
+            state.seats[index] = botSlot(state.seats, index, state.createdTs + index, now);
           });
           seated = activeSeats(state.seats).length;
         }

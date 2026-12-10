@@ -214,7 +214,10 @@ export interface TableConfig {
   /** A bot acts this long after its turn starts: quicker than an away player, slow enough to follow. */
   readonly botPlayDelayMs: number;
   readonly reconnectWindowMs: number;
-  readonly rematchWindowMs: number;
+  /** How long the results stay before the vote closes; null waits for every player (owner, 10 Dec). */
+  readonly rematchWindowMs: Readonly<Record<TableMode, number | null>>;
+  /** With the turn timer off, a dropped seat is covered by auto-play after this long (RG43). */
+  readonly coverAfterDisconnectMs: number;
   readonly emptyTtlMs: Readonly<Record<TableMode, number>>;
   readonly defaultTurnSeconds: Readonly<Record<TableMode, number>>;
   readonly snapshotEvery: number;
@@ -237,7 +240,9 @@ export const DEFAULT_TABLE_CONFIG: TableConfig = {
   autoPlayDelayMs: 3_000,
   botPlayDelayMs: 1_400,
   reconnectWindowMs: 30_000,
-  rematchWindowMs: 20_000,
+  // A private room keeps the results until each player taps Continue; a public table gives 30 s.
+  rematchWindowMs: { private: null, public: 30_000, ranked: 30_000 },
+  coverAfterDisconnectMs: 20_000,
   emptyTtlMs: { private: 30 * 60_000, public: 60_000, ranked: 60_000 },
   defaultTurnSeconds: { private: 20, public: 15, ranked: 12 },
   snapshotEvery: 25,
@@ -489,4 +494,6 @@ export interface CreateTableParams {
   readonly parties?: readonly { readonly id: string; readonly members: readonly string[] }[];
   /** Quick Play with bots: how many bot seats the table opens with (at most three). */
   readonly bots?: number;
+  /** How many seats the table opens with, within the game's range; absent: the game's most. */
+  readonly seats?: number;
 }

@@ -16,11 +16,12 @@ namespace Hulla.Application.Tests
         }
 
         [Test]
-        public void RungIsAskedAtAFirstDealOnlyForASeatedPlayerWhoNeverAnswered()
+        public void RungIsAskedOutsideADealOnlyForASeatedPlayerWhoNeverAnswered()
         {
-            Assert.IsTrue(FirstLaunch.AskRungAtDeal(rungSeen: false, seated: true));
-            Assert.IsFalse(FirstLaunch.AskRungAtDeal(rungSeen: true, seated: true));
-            Assert.IsFalse(FirstLaunch.AskRungAtDeal(rungSeen: false, seated: false), "not a watcher");
+            Assert.IsTrue(FirstLaunch.AskRung(rungSeen: false, seated: true, inDeal: false));
+            Assert.IsFalse(FirstLaunch.AskRung(rungSeen: true, seated: true, inDeal: false));
+            Assert.IsFalse(FirstLaunch.AskRung(rungSeen: false, seated: false, inDeal: false), "not a watcher");
+            Assert.IsFalse(FirstLaunch.AskRung(rungSeen: false, seated: true, inDeal: true), "not over a live deal");
         }
     }
 }

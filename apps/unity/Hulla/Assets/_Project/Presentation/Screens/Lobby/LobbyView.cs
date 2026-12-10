@@ -175,7 +175,27 @@ namespace Hulla.Presentation.Screens.Lobby
             var leaveButton = root.Q<Button>("leave");
             leaveButton.text = "";
             root.Q<Label>("leave-label").text = UiText.Leave;
-            leaveButton.clicked += leave;
+            leaveButton.clicked += () =>
+            {
+                // A host leaving people behind is asked first and told the room stays (UI audit, 9 Dec).
+                var model = _client.Model;
+                var others = 0;
+                foreach (var seat in model.Seats)
+                {
+                    if (seat.Occupied && !seat.Bot && seat.Seat != model.MySeat)
+                    {
+                        others++;
+                    }
+                }
+
+                if (model.IsHost && others > 0)
+                {
+                    Navigation.Sheet.Confirm(_root, UiText.LeaveRoomTitle, UiText.LeaveRoomBody, UiText.Stay, UiText.Leave, leave);
+                    return;
+                }
+
+                leave();
+            };
             _ready.clicked += ToggleReady;
             _start.clicked += () =>
             {
@@ -446,6 +466,11 @@ namespace Hulla.Presentation.Screens.Lobby
             var chipsBox = new VisualElement();
             chipsBox.AddToClassList("chips");
             picks.Add(chipsBox);
+            // The list fades into the sheet at its bottom edge instead of cutting a row in half; the chips keep
+            // room under their last row so it scrolls clear of the fade.
+            var fade = new VisualElement { pickingMode = PickingMode.Ignore };
+            fade.AddToClassList("chat-sheet__fade");
+            picks.hierarchy.Add(fade);
             _sheetLog = new ScrollView { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             _sheetLog.AddToClassList("chat-sheet__log");
             if (_lines.Count == 0)
@@ -934,6 +959,8 @@ namespace Hulla.Presentation.Screens.Lobby
                 }, rung ? "rung" : "thulla");
                 _gamePick.name = "game-pick";
                 _gamePick.AddToClassList("lobby__game-pick");
+                MarkGame("thulla", UiText.GameThulla);
+                MarkGame("rung", UiText.GameRung);
                 (_stage ?? _root).Add(_gamePick);
                 // In the title's slot, it rises with the top row on a tall phone like the title does.
                 _gamePick.style.translate = title.style.translate;
@@ -949,6 +976,28 @@ namespace Hulla.Presentation.Screens.Lobby
         }
 
         private bool _pickFollowsTitle;
+
+        /// <summary>Each side of the switch carries its game's kite from Home beside the name, so the two read as
+        /// the two games at a glance. The words move into a label of their own; the button keeps its spoken name.</summary>
+        private void MarkGame(string game, string name)
+        {
+            var item = _gamePick?.Q<Button>("segment-" + game);
+            if (item == null)
+            {
+                return;
+            }
+
+            item.text = string.Empty;
+            item.AddToClassList("lobby__game-side");
+            var kite = new VisualElement { pickingMode = PickingMode.Ignore };
+            kite.AddToClassList("lobby__game-kite");
+            kite.AddToClassList("lobby__game-kite--" + game);
+            var label = new Label(name) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList("lobby__game-name");
+            item.Add(kite);
+            item.Add(label);
+            Accessibility.Accessible.Set(item, name);
+        }
 
         private void FollowTitle(Label title)
         {
@@ -1140,7 +1189,7 @@ namespace Hulla.Presentation.Screens.Lobby
             _start.SetEnabled(canStart);
             // Too few seated: a hint line says what is missing instead of a greyed-out button (audit 1 Dec).
             var tooFew = seated < need;
-            _startLabel.text = Upper(seated < need ? (model.IsRung ? UiText.NeedFour : Strings.Format(UiText.SeatedOfThree, seated)) : unready > 0 ? Strings.Format(UiText.WaitingReady, unready) : UiText.Start);
+            _startLabel.text = Upper(seated < need ? (model.IsRung ? UiText.NeedFour : Strings.Format(UiText.SeatedOfThree, seated)) : unready > 0 ? Strings.Format(UiText.WaitingReady, unready) : model.IsRung ? UiText.StartDeal : UiText.Start);
             RefreshGameRow(model, seated);
             _startLabel.EnableInClassList("lobby__play-label--small", !canStart);
             RefreshRulesCard();

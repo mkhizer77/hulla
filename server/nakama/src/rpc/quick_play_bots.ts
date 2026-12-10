@@ -47,9 +47,11 @@ export function quickPlayBots(deps: QuickPlayBotsDeps, payload: string): TableCr
   }
   const entry = gameEntry(gameId);
   if (entry === null) return { ok: false, error: ruleError(ErrorCodes.table.notFound) };
-  const bots = botsFor(
-    Math.max(entry.host.module.seats.min, Math.min(entry.host.module.seats.max, seats)),
+  const tableSeats = Math.max(
+    entry.host.module.seats.min,
+    Math.min(entry.host.module.seats.max, seats),
   );
+  const bots = botsFor(tableSeats);
   const seed = sha256(utf8Encode(deps.runtime.uuidv4() + deps.userId));
   const code = generateRoomCode(Xoshiro128StarStar.fromState(stateFromSeed(seed)));
   const matchId = deps.matchCreate(entry.matchName, {
@@ -61,6 +63,8 @@ export function quickPlayBots(deps: QuickPlayBotsDeps, payload: string): TableCr
     autoStart: { expected: bots + 1 },
     parties: [],
     bots,
+    // Exactly the seats asked for, so nobody moves when the round starts (UI audit, 9 Dec).
+    ...(bots + 1 === tableSeats ? { seats: tableSeats } : {}),
   });
   return { ok: true, matchId, code, tableId: tableId(code) };
 }

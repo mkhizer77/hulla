@@ -1849,7 +1849,7 @@
 }
 
 .text--125.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
-    font-size: 121px;
+    font-size: 143px;
 }
 
 .text--125.skin--basant .rung-bar__pile {
@@ -2286,6 +2286,10 @@
     font-size: 40px;
 }
 
+.text--125.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-text {
+    font-size: 39px;
+}
+
 .text--125.skin--basant .segment__item,
 .text--125.skin--basant .segment__item:hover,
 .text--125.skin--basant .segment__item:active,
@@ -2336,6 +2340,57 @@
 .text--125.skin--basant .player-sheet .ask__keep:hover,
 .text--125.skin--basant .player-sheet .ask__keep:active {
     font-size: 60px;
+}
+
+.text--125.skin--basant .lobby .lobby__game-name {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
+    font-size: 42px;
+}
+
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 34px;
+}
+
+.text--125.skin--basant .home .home__daily > .home__daily-day {
+    font-size: 24px;
+}
+
+.text--125.skin--basant .home .home__daily .home__daily-text {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .home .home__daily .home__daily-amount,
+.text--125.skin--basant .home .home__daily .home__daily-gems {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .settings .missions__title {
+    font-size: 69px;
+}
+
+.text--125.skin--basant .settings .missions__left-text {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .settings .missions__swap,
+.text--125.skin--basant .settings .missions__swap:hover,
+.text--125.skin--basant .settings .missions__swap:active,
+.text--125.skin--basant .settings .missions__swap:focus {
+    font-size: 40px;
+}
+
+.text--125.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
+.text--125.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
+    font-size: 44px;
 }
 
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
@@ -4192,7 +4247,7 @@
 }
 
 .text--150.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
-    font-size: 131px;
+    font-size: 154px;
 }
 
 .text--150.skin--basant .rung-bar__pile {
@@ -4629,6 +4684,10 @@
     font-size: 48px;
 }
 
+.text--150.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-text {
+    font-size: 47px;
+}
+
 .text--150.skin--basant .segment__item,
 .text--150.skin--basant .segment__item:hover,
 .text--150.skin--basant .segment__item:active,
@@ -4679,6 +4738,57 @@
 .text--150.skin--basant .player-sheet .ask__keep:hover,
 .text--150.skin--basant .player-sheet .ask__keep:active {
     font-size: 60px;
+}
+
+.text--150.skin--basant .lobby .lobby__game-name {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
+    font-size: 42px;
+}
+
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 34px;
+}
+
+.text--150.skin--basant .home .home__daily > .home__daily-day {
+    font-size: 24px;
+}
+
+.text--150.skin--basant .home .home__daily .home__daily-text {
+    font-size: 50px;
+}
+
+.text--150.skin--basant .home .home__daily .home__daily-amount,
+.text--150.skin--basant .home .home__daily .home__daily-gems {
+    font-size: 38px;
+}
+
+.text--150.skin--basant .settings .missions__title {
+    font-size: 75px;
+}
+
+.text--150.skin--basant .settings .missions__left-text {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .settings .missions__swap,
+.text--150.skin--basant .settings .missions__swap:hover,
+.text--150.skin--basant .settings .missions__swap:active,
+.text--150.skin--basant .settings .missions__swap:focus {
+    font-size: 48px;
+}
+
+.text--150.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
+.text--150.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
+    font-size: 44px;
 }
 
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
@@ -6535,7 +6645,7 @@
 }
 
 .text--200.skin--basant .rung-bar .rung-bar__medallion .rung-bar__trump {
-    font-size: 149px;
+    font-size: 176px;
 }
 
 .text--200.skin--basant .rung-bar__pile {
@@ -6972,6 +7082,10 @@
     font-size: 60px;
 }
 
+.text--200.skin--basant .lobby .lobby__dock .lobby__rule-chip .lobby__rule-text {
+    font-size: 60px;
+}
+
 .text--200.skin--basant .segment__item,
 .text--200.skin--basant .segment__item:hover,
 .text--200.skin--basant .segment__item:active,
@@ -7022,6 +7136,57 @@
 .text--200.skin--basant .player-sheet .ask__keep:hover,
 .text--200.skin--basant .player-sheet .ask__keep:active {
     font-size: 64px;
+}
+
+.text--200.skin--basant .lobby .lobby__game-name {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .lobby .lobby__game-side.segment__item--on .lobby__game-name {
+    font-size: 42px;
+}
+
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 34px;
+}
+
+.text--200.skin--basant .home .home__daily > .home__daily-day {
+    font-size: 24px;
+}
+
+.text--200.skin--basant .home .home__daily .home__daily-text {
+    font-size: 50px;
+}
+
+.text--200.skin--basant .home .home__daily .home__daily-amount,
+.text--200.skin--basant .home .home__daily .home__daily-gems {
+    font-size: 38px;
+}
+
+.text--200.skin--basant .settings .missions__title {
+    font-size: 85px;
+}
+
+.text--200.skin--basant .settings .missions__left-text {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .settings .missions__swap,
+.text--200.skin--basant .settings .missions__swap:hover,
+.text--200.skin--basant .settings .missions__swap:active,
+.text--200.skin--basant .settings .missions__swap:focus {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .home .home__game .home__players {
+    font-size: 32px;
+}
+
+.text--200.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
+    font-size: 44px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

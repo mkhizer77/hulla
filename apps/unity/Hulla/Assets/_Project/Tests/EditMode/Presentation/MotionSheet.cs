@@ -64,6 +64,10 @@ namespace Hulla.Presentation.Tests
             new Entry(".seat__avatar", "160ms", "ease", Reduced.Stylesheet, "the seat whose turn it is grows to 1.08 under its gold ring; reduced: it snaps"),
             new Entry(".seat__avatar", "220ms", "ease-out-back", Reduced.Stylesheet, "a lobby seat's face pops in from 0.6; reduced: it is there at full size"),
             new Entry(".skin--basant .home .daily-pop", "1.3s, 1.3s", "ease-out, ease-in", Reduced.Stylesheet, "the daily coins rise 120 px and fade; reduced: fade in place"),
+            new Entry(".skin--basant .home .home__gift", "0.08s, 0.2s", "ease-in-out, ease-out-back", Reduced.Code, "the daily gift wiggles while it waits, shakes while claiming and swells when paid; reduced: still (DailyRewardCard)"),
+            new Entry(".coin-fly", "0.2s, 0.2s", "ease-out, ease-out-back", Reduced.Code, "paid coins burst out of the gift; reduced: no coins fly (HomeView.CelebrateCoins)"),
+            new Entry(".coin-fly.coin-fly--go", "0.56s, 0.56s", "ease-in-cubic, ease-in", Reduced.Code, "then fly into the coin pill, 55 ms apart; reduced: no coins fly"),
+            new Entry(".skin--basant .home .home__wallet", "0.11s", "ease", Reduced.Code, "the coin pill bumps to 1.1 as each coin lands; reduced: no bump"),
         };
     }
 }
