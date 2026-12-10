@@ -717,10 +717,7 @@ namespace Hulla.Games.Rung
             var model = _client.Model;
             var rung = model.Rung;
             _info.text = _tutorialHeader?.Invoke() ?? (model.IsPrivate && model.Code.Length > 0 ? model.Code : UiText.QuickPlayTable) + (model.FairDealCommitted ? " ✓" : "");
-            var watchers = model.Spectators.Count;
-            _watchIcon.style.display = watchers > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            _watchCount.style.display = watchers > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            _watchCount.text = Strings.Format("{0}", watchers);
+            RefreshEye(model);
             RefreshSeats(model, rung);
             RefreshBar(model, rung);
             RefreshTrick(rung);

@@ -8,73 +8,57 @@ namespace Hulla.Composition
 {
     /// <summary>
     /// The age question (GDD 24.6, 25.4, #87): "How old are you?" before anything else on the first
-    /// launch, two digits on the number pad, with no hint of the age that matters. Under 13 asks once
-    /// more, since one typo would close the app on this phone for good; then the app stays closed.
-    /// Otherwise the age goes to the server after sign-in, which applies the limits for younger players
-    /// to exactly that age (OQ-076).
+    /// launch, with the line that Hulla is for players 13 and over and two answers, 13 to 17 and 18 or
+    /// older (owner, 10 Dec). 13 to 17 counts as 13, so every limit for younger players applies (no
+    /// voice or free text with strangers, contextual ads only); 18 or older counts as 18. "I'm under
+    /// 13" asks once more, then the app stays closed on this phone.
     /// </summary>
     public sealed partial class AppFlow
     {
+        /// <summary>The age sent for "13 to 17": the youngest who may play, so all the younger limits apply.</summary>
+        private const int TeenAnswer = 13;
+
         /// <summary>Asks once; false when the player is under 13.</summary>
         private Awaitable<bool> AskAgeAsync()
         {
             var answered = new AwaitableCompletionSource<bool>();
-            ShowAgeQuestion(answered, "");
+            ShowAgeQuestion(answered);
             return answered.Awaitable;
         }
 
-        private void ShowAgeQuestion(AwaitableCompletionSource<bool> answered, string typed)
+        private void ShowAgeQuestion(AwaitableCompletionSource<bool> answered)
         {
             var plate = _shell.ShowGate(UiText.AgeTitle);
             plate.Add(Line(UiText.AgeLine, "gate__line"));
-            var field = new TextField { maxLength = 2, keyboardType = TouchScreenKeyboardType.NumberPad, value = typed };
-            field.AddToClassList("gate__name");
-            field.textEdition.placeholder = UiText.AgePlaceholder;
-            field.textEdition.hidePlaceholderOnFocus = true;
-            // Digits only: a pasted or typed letter never reaches the check.
-            field.RegisterValueChangedCallback(evt =>
+            void Answer(int age)
             {
-                var digits = Digits(evt.newValue);
-                if (digits != evt.newValue)
-                {
-                    field.SetValueWithoutNotify(digits);
-                }
-            });
-            plate.Add(field);
-            var guard = Line("", "gate__guard");
-            plate.Add(guard);
-            var go = new Button(() =>
-            {
-                if (!int.TryParse(field.value.Trim(), out var age) || !AgeRules.ValidAge(age))
-                {
-                    guard.text = UiText.AgeInvalid;
-                    return;
-                }
-
-                if (AgeRules.AgeTooYoung(age))
-                {
-                    ConfirmYoung(answered, age);
-                    return;
-                }
-
                 _shell.CloseGate();
                 _app.Settings.AgeGiven = age;
                 _app.Settings.AgeGivenDay = AgeRules.Day(DateTime.UtcNow);
                 _app.Ads.UnderEighteen = age < AgeRules.AdultAge;
                 answered.SetResult(true);
-            }) { text = UiText.Continue };
-            go.AddToClassList("gate__go");
-            plate.Add(go);
-            field.schedule.Execute(() => field.Focus()).StartingIn(50);
+            }
+
+            var teen = new Button(() => Answer(TeenAnswer)) { text = UiText.AgeTeen };
+            teen.AddToClassList("gate__go");
+            teen.AddToClassList("gate__go--answer");
+            plate.Add(teen);
+            var adult = new Button(() => Answer(AgeRules.AdultAge)) { text = UiText.AgeAdult };
+            adult.AddToClassList("gate__go");
+            adult.AddToClassList("gate__go--answer");
+            plate.Add(adult);
+            var under = new Button(() => ConfirmYoung(answered)) { text = UiText.AgeUnder };
+            under.AddToClassList("gate__link");
+            plate.Add(under);
         }
 
-        /// <summary>"You said 12. Is that right?": Yes closes the app on this phone, Change it asks again.</summary>
-        private void ConfirmYoung(AwaitableCompletionSource<bool> answered, int age)
+        /// <summary>"You're under 13. Is that right?": Yes closes the app on this phone, Change it asks again.</summary>
+        private void ConfirmYoung(AwaitableCompletionSource<bool> answered)
         {
-            var plate = _shell.ShowGate(Strings.Format(UiText.AgeConfirm, age));
+            var plate = _shell.ShowGate(UiText.AgeConfirmUnder);
             var row = new VisualElement();
             row.AddToClassList("gate__row");
-            var change = new Button(() => ShowAgeQuestion(answered, "")) { text = UiText.AgeChange };
+            var change = new Button(() => ShowAgeQuestion(answered)) { text = UiText.AgeChange };
             change.AddToClassList("gate__small");
             row.Add(change);
             plate.Add(row);
@@ -86,20 +70,6 @@ namespace Hulla.Composition
             }) { text = UiText.AgeConfirmYes };
             yes.AddToClassList("gate__go");
             plate.Add(yes);
-        }
-
-        private static string Digits(string text)
-        {
-            var builder = new System.Text.StringBuilder();
-            foreach (var c in text)
-            {
-                if (c >= '0' && c <= '9')
-                {
-                    builder.Append(c);
-                }
-            }
-
-            return builder.ToString();
         }
 
         /// <summary>The closed door for under-13s: no way on, and no account is made.</summary>

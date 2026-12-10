@@ -2377,6 +2377,7 @@ namespace Hulla.Composition
                 _lobbyView.OwnsEmotePack = OwnsEmotePack;
                 LoadEmotePacks();
                 _lobbyView.SeatSpectator = client.SeatSpectator;
+                _lobbyView.SetMuted = (id, muted) => _ = _app.Mutes.SetAsync(id, muted, _app.Lifetime);
                 _lobbyView.UseChat(_app.Chat);
                 if (_app.Session?.Table is { } lobbyTable)
                 {

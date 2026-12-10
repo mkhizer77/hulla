@@ -2393,6 +2393,45 @@
     font-size: 44px;
 }
 
+.text--125.skin--basant .lobby .lobby__eye .lobby__badge {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .watch-sheet .watch-sheet__empty {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .watch-sheet .watch-sheet__foot {
+    font-size: 45px;
+}
+
+.text--125.skin--basant .watch-sheet .watch-row__friend,
+.text--125.skin--basant .watch-sheet .watch-row__tag {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .watch-sheet .watch-row__seat,
+.text--125.skin--basant .watch-sheet .watch-row__seat:hover,
+.text--125.skin--basant .watch-sheet .watch-row__seat:active {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .watch-sheet .watch-sheet__move,
+.text--125.skin--basant .watch-sheet .watch-sheet__move:hover,
+.text--125.skin--basant .watch-sheet .watch-sheet__move:active {
+    font-size: 53px;
+}
+
+.text--125.skin--basant .gate__link,
+.text--125.skin--basant .gate__link:hover,
+.text--125.skin--basant .gate__link:active {
+    font-size: 50px;
+}
+
+.text--125.skin--basant .watch-sheet .watch-sheet__line {
+    font-size: 45px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4791,6 +4830,45 @@
     font-size: 44px;
 }
 
+.text--150.skin--basant .lobby .lobby__eye .lobby__badge {
+    font-size: 45px;
+}
+
+.text--150.skin--basant .watch-sheet .watch-sheet__empty {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .watch-sheet .watch-sheet__foot {
+    font-size: 54px;
+}
+
+.text--150.skin--basant .watch-sheet .watch-row__friend,
+.text--150.skin--basant .watch-sheet .watch-row__tag {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .watch-sheet .watch-row__seat,
+.text--150.skin--basant .watch-sheet .watch-row__seat:hover,
+.text--150.skin--basant .watch-sheet .watch-row__seat:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .watch-sheet .watch-sheet__move,
+.text--150.skin--basant .watch-sheet .watch-sheet__move:hover,
+.text--150.skin--basant .watch-sheet .watch-sheet__move:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .gate__link,
+.text--150.skin--basant .gate__link:hover,
+.text--150.skin--basant .gate__link:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .watch-sheet .watch-sheet__line {
+    font-size: 54px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7187,6 +7265,45 @@
 
 .text--200.skin--basant .home .home__stage > .home__room--join #join-toggle-label {
     font-size: 44px;
+}
+
+.text--200.skin--basant .lobby .lobby__eye .lobby__badge {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .watch-sheet .watch-sheet__empty {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .watch-sheet .watch-sheet__foot {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .watch-sheet .watch-row__friend,
+.text--200.skin--basant .watch-sheet .watch-row__tag {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .watch-sheet .watch-row__seat,
+.text--200.skin--basant .watch-sheet .watch-row__seat:hover,
+.text--200.skin--basant .watch-sheet .watch-row__seat:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .watch-sheet .watch-sheet__move,
+.text--200.skin--basant .watch-sheet .watch-sheet__move:hover,
+.text--200.skin--basant .watch-sheet .watch-sheet__move:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .gate__link,
+.text--200.skin--basant .gate__link:hover,
+.text--200.skin--basant .gate__link:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .watch-sheet .watch-sheet__line {
+    font-size: 60px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

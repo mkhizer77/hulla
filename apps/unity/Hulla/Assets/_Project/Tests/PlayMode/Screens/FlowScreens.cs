@@ -71,20 +71,23 @@ namespace Hulla.Screens.Tests
                     ScreenCases.Skin(root, TableSkin.Basant);
                     var (overlay, plate) = ShellView.Gate(UiText.AgeTitle);
                     plate.Add(Line(UiText.AgeLine, "gate__line"));
-                    var field = new TextField { maxLength = 2, value = "" };
-                    field.AddToClassList("gate__name");
-                    field.textEdition.placeholder = UiText.AgePlaceholder;
-                    plate.Add(field);
-                    plate.Add(Line("", "gate__guard"));
-                    var go = new Button { text = UiText.Continue };
-                    go.AddToClassList("gate__go");
-                    plate.Add(go);
+                    foreach (var answer in new[] { UiText.AgeTeen, UiText.AgeAdult })
+                    {
+                        var go = new Button { text = answer };
+                        go.AddToClassList("gate__go");
+                        go.AddToClassList("gate__go--answer");
+                        plate.Add(go);
+                    }
+
+                    var under = new Button { text = UiText.AgeUnder };
+                    under.AddToClassList("gate__link");
+                    plate.Add(under);
                     root.Add(overlay);
                 }),
                 ("flow-age-confirm", root =>
                 {
                     ScreenCases.Skin(root, TableSkin.Basant);
-                    var (overlay, plate) = ShellView.Gate(Strings.Format(UiText.AgeConfirm, 12));
+                    var (overlay, plate) = ShellView.Gate(UiText.AgeConfirmUnder);
                     var row = new VisualElement();
                     row.AddToClassList("gate__row");
                     var change = new Button { text = UiText.AgeChange };

@@ -122,9 +122,8 @@ namespace Hulla.Presentation.Screens.Home
             Wiggle(null);
             _claim.style.display = DisplayStyle.Flex;
             _claim.SetEnabled(true);
-            if (_model.Claimed != null && _model.Claimed != _popped)
+            if (_model.Claimed != null && _model.TakeCelebration())
             {
-                _popped = _model.Claimed;
                 Pop(Strings.Format(UiText.PlusCoins, _model.Claimed.Coins));
                 Burst();
                 if (_gift != null)
@@ -136,8 +135,6 @@ namespace Hulla.Presentation.Screens.Home
             var tomorrow = Strings.Format(UiText.DailyTomorrow, Amount(status.Next));
             _root.tooltip = _model.Claimed != null ? Strings.Format(UiText.DailyClaimed, Amount(_model.Claimed)) + " " + tomorrow : tomorrow;
         }
-
-        private DailyRewardDay? _popped;
 
         /// <summary>The amount rises off the card and fades (design: Moments).</summary>
         private void Pop(string text)

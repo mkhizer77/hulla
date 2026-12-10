@@ -381,6 +381,47 @@ describe("spectators are friends of the table (GDD 7.6, 7.7, 9.10)", () => {
     expect(h.state.bench ?? []).not.toContain("u2");
   });
 
+  it("lets the host swap a watcher into a held seat between rounds, the player going to watch", () => {
+    const h = harness();
+    for (let i = 0; i < 3; i += 1) h.join(presence(i));
+    h.join(presence(9), { asSpectator: "true" });
+    expect(
+      sentTo(h.send("s1", "swap_spectator", { userId: "u9", seat: 2 }), "s1")[0]?.payload,
+    ).toMatchObject({ code: "table.not_host" });
+    expect(
+      sentTo(h.send("s0", "swap_spectator", { userId: "u9", seat: 0 }), "s0")[0]?.payload,
+    ).toMatchObject({ code: "table.invalid_payload" });
+    expect(
+      sentTo(h.send("s0", "swap_spectator", { userId: "u2", seat: 1 }), "s0")[0]?.payload,
+    ).toMatchObject({ code: "table.invalid_payload" });
+    const batch = h.send("s0", "swap_spectator", { userId: "u9", seat: 2 });
+    expect(h.state.seats[2]).toMatchObject({ playerId: "u9", sessionId: "s9" });
+    expect(h.state.presences["s9"]?.seat).toBe(2);
+    expect(h.state.presences["s2"]).toMatchObject({ seat: null, mic: false });
+    expect(h.state.bench).toContain("u2");
+    expect(h.state.bench ?? []).not.toContain("u9");
+    const state = payloadOf<TableStateFor<ToyView>>(sentTo(batch, "s2").at(-1));
+    expect(state.spectators.map((w) => w.userId)).toEqual(["u2"]);
+  });
+
+  it("gives a watcher seated by the host their own avatar in the same broadcast", () => {
+    const h = harness({ ownAvatar: (id) => (id === "u9" ? "a05" : null) });
+    for (let i = 0; i < 2; i += 1) h.join(presence(i));
+    h.join(presence(9), { asSpectator: "true" });
+    h.send("s0", "swap_spectator", { userId: "u9", seat: 1 });
+    expect(h.state.seats[1]).toMatchObject({ playerId: "u9", avatar: "a05" });
+  });
+
+  it("refuses a swap in a public room", () => {
+    const h = harness({ mode: "public" });
+    h.join(presence(0));
+    h.join(presence(1));
+    h.join(presence(9), { asSpectator: "true" });
+    expect(
+      sentTo(h.send("s0", "swap_spectator", { userId: "u9", seat: 1 }), "s0")[0]?.payload,
+    ).toMatchObject({ code: expect.stringMatching(/table\.(locked|not_host)/) });
+  });
+
   it("lets a watcher in a private room turn their mic on, and nowhere else", () => {
     const h = harness();
     h.join(presence(0));

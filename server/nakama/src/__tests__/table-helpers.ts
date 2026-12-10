@@ -37,6 +37,7 @@ export function harness(
     readonly target?: number;
     readonly social?: SocialGate;
     readonly names?: NameSource;
+    readonly ownAvatar?: (userId: string) => string | null;
     /** A Quick Play table for one player with this many bots (match/bots.ts). */
     readonly bots?: number;
     /** The seats the table opens with (CreateTableParams.seats). */
@@ -56,6 +57,7 @@ export function harness(
     ...(options.config === undefined ? {} : { config: options.config }),
     ...(options.social === undefined ? {} : { social: options.social }),
     ...(options.names === undefined ? {} : { names: options.names }),
+    ...(options.ownAvatar === undefined ? {} : { ownAvatar: options.ownAvatar }),
   });
   const state = core.create(
     {

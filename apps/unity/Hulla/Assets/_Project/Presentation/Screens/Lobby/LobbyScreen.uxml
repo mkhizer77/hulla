@@ -43,9 +43,14 @@
                 </ui:Button>
                 <ui:Label name="rules-changed" class="lobby__note" />
                 <ui:Label name="countdown" class="lobby__countdown" />
-                <ui:VisualElement name="watchers" class="lobby__watchers" />
                 <ui:VisualElement name="chat" class="lobby__strip">
                     <ui:Label name="chat-last" class="lobby__strip-text" />
+                    <ui:Button name="watchers" class="lobby__round lobby__chat lobby__eye">
+                        <ui:VisualElement class="lobby__face" picking-mode="Ignore">
+                            <ui:VisualElement class="lobby__icon lobby__icon--eye" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="watchers-count" class="lobby__badge" picking-mode="Ignore" />
+                    </ui:Button>
                     <ui:Button name="mic" class="lobby__round lobby__mic">
                         <ui:VisualElement class="lobby__face" picking-mode="Ignore">
                             <ui:VisualElement name="mic-icon" class="lobby__icon lobby__icon--mic" picking-mode="Ignore" />

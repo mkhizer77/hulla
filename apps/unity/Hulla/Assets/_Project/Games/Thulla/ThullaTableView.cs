@@ -1065,11 +1065,7 @@ namespace Hulla.Games.Thulla
             }
 
             _info.text = _tutorialHeader?.Invoke() ?? text;
-            var watchers = model.Spectators.Count;
-            var showEye = watchers > 0;
-            _watchIcon.style.display = showEye ? DisplayStyle.Flex : DisplayStyle.None;
-            _watchCount.style.display = showEye ? DisplayStyle.Flex : DisplayStyle.None;
-            _watchCount.text = Strings.Format("{0}", watchers);
+            RefreshEye(model);
         }
 
         private void RefreshOpponents()

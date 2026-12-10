@@ -663,6 +663,11 @@
    "smart": false
   },
   {
+   "key": "age.adult",
+   "text": "18 or older",
+   "smart": false
+  },
+  {
    "key": "age.blocked",
    "text": "Hulla is for players 13 and over.",
    "smart": false
@@ -683,6 +688,11 @@
    "smart": true
   },
   {
+   "key": "age.confirm_under",
+   "text": "You're under 13. Is that right?",
+   "smart": false
+  },
+  {
    "key": "age.confirm_yes",
    "text": "Yes",
    "smart": false
@@ -694,7 +704,7 @@
   },
   {
    "key": "age.line",
-   "text": "We ask everyone once. It sets which features you can use.",
+   "text": "Hulla is for players 13 and over. We ask once; it sets which features you can use.",
    "smart": false
   },
   {
@@ -703,8 +713,18 @@
    "smart": false
   },
   {
+   "key": "age.teen",
+   "text": "13 to 17",
+   "smart": false
+  },
+  {
    "key": "age.title",
    "text": "How old are you?",
+   "smart": false
+  },
+  {
+   "key": "age.under",
+   "text": "I'm under 13",
    "smart": false
   },
   {
@@ -5493,9 +5513,24 @@
    "smart": false
   },
   {
+   "key": "ui.move_to_watchers_action",
+   "text": "Move a player to watchers",
+   "smart": false
+  },
+  {
    "key": "ui.move_to_watchers_line",
    "text": "{0} keeps watching, talking and chatting, and you can seat them again.",
    "smart": true
+  },
+  {
+   "key": "ui.move_to_watchers_line_all",
+   "text": "They keep watching, talking and chatting.",
+   "smart": false
+  },
+  {
+   "key": "ui.move_to_watchers_pick",
+   "text": "Who moves to the watchers?",
+   "smart": false
   },
   {
    "key": "ui.must_follow",
@@ -6133,6 +6168,16 @@
    "smart": false
   },
   {
+   "key": "ui.remove_watcher_ask",
+   "text": "Remove {0}?",
+   "smart": true
+  },
+  {
+   "key": "ui.remove_watcher_line",
+   "text": "They leave this table and can't come back to it.",
+   "smart": false
+  },
+  {
    "key": "ui.removed_by_host",
    "text": "The host removed you from this table.",
    "smart": false
@@ -6405,6 +6450,11 @@
   {
    "key": "ui.seated_of_three",
    "text": "{0} of 3 seated",
+   "smart": true
+  },
+  {
+   "key": "ui.seats_free",
+   "text": "{0:plural:{} seat free|{} seats free}",
    "smart": true
   },
   {
@@ -6773,6 +6823,16 @@
    "smart": false
   },
   {
+   "key": "ui.swap_pick_title",
+   "text": "Who gives {0} their seat?",
+   "smart": true
+  },
+  {
+   "key": "ui.swap_them",
+   "text": "Swap",
+   "smart": false
+  },
+  {
    "key": "ui.swapped",
    "text": "Swapped",
    "smart": false
@@ -7093,6 +7153,11 @@
    "smart": false
   },
   {
+   "key": "ui.watchers_button",
+   "text": "Watching",
+   "smart": false
+  },
+  {
    "key": "ui.watching",
    "text": "Watching",
    "smart": false
@@ -7101,6 +7166,11 @@
    "key": "ui.watching1",
    "text": "Watching: {0}",
    "smart": true
+  },
+  {
+   "key": "ui.watching_between_rounds",
+   "text": "Seats and watchers change between rounds.",
+   "smart": false
   },
   {
    "key": "ui.watching_count",
@@ -7120,6 +7190,11 @@
   {
    "key": "ui.watching_no_seats",
    "text": "No free seats",
+   "smart": false
+  },
+  {
+   "key": "ui.watching_nobody",
+   "text": "Nobody is watching. Friends of the players can watch from Home.",
    "smart": false
   },
   {

@@ -131,7 +131,7 @@
     "age.confirm": "You said {0}. Is that right?",
     "age.confirm_yes": "Yes",
     "age.invalid": "Type your age in numbers, like 21.",
-    "age.line": "We ask everyone once. It sets which features you can use.",
+    "age.line": "Hulla is for players 13 and over. We ask once; it sets which features you can use.",
     "age.placeholder": "Your age",
     "age.title": "How old are you?",
     "avatar.a01": "Avatar 1",
@@ -1448,7 +1448,22 @@
     "ui.loser_chip": "Loser: {0}",
     "ui.no_hand_taking_chip": "No hand-taking",
     "rung.choose_hint": "Pick trumps from your first five cards",
-    "rung.choose_hint_timed": "Pick trumps from your first five cards · {0}s"
+    "rung.choose_hint_timed": "Pick trumps from your first five cards · {0}s",
+    "age.teen": "13 to 17",
+    "age.adult": "18 or older",
+    "age.under": "I'm under 13",
+    "age.confirm_under": "You're under 13. Is that right?",
+    "ui.seats_free": "{0, plural, one {# seat free} other {# seats free}}",
+    "ui.watching_nobody": "Nobody is watching. Friends of the players can watch from Home.",
+    "ui.watching_between_rounds": "Seats and watchers change between rounds.",
+    "ui.move_to_watchers_action": "Move a player to watchers",
+    "ui.move_to_watchers_pick": "Who moves to the watchers?",
+    "ui.move_to_watchers_line_all": "They keep watching, talking and chatting.",
+    "ui.swap_them": "Swap",
+    "ui.swap_pick_title": "Who gives {0} their seat?",
+    "ui.remove_watcher_ask": "Remove {0}?",
+    "ui.remove_watcher_line": "They leave this table and can't come back to it.",
+    "ui.watchers_button": "Watching"
   },
   "notes": {
     "welcome.invite": "{0} the game's name (Thulla or Rung).",
@@ -1580,6 +1595,8 @@
     "rung.share_result_with_code": "{0} and {1} the winning partners' names, {2} room code, {3} the invite link.",
     "ui.share_text_rung": "{0} room code, {1} the invite link.",
     "ui.invite_received_rung": "{0} inviter's name, {1} room code.",
-    "push.table_invite_rung_body": "{0} inviter's name, {1} room code. The push for a Rung table."
+    "push.table_invite_rung_body": "{0} inviter's name, {1} room code. The push for a Rung table.",
+    "ui.swap_pick_title": "{0} the watcher who will take the seat.",
+    "ui.remove_watcher_ask": "{0} the watcher's name."
   }
 }

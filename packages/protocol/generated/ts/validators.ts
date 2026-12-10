@@ -39,6 +39,8 @@ export const swapSeatsPayloadSchema = z.object({ "a": z.number().int().gte(0).lt
 
 export const standUpPayloadSchema = z.object({ "userId": z.string().describe("Server-issued; no length constraint because nullable constrained strings crash quicktype's generated converter") }).strict().describe("Host only, between rounds in a private room: a seated player moves to the watchers and keeps the room's voice and chat");
 
+export const swapSpectatorPayloadSchema = z.object({ "userId": z.string().describe("Server-issued; no length constraint because nullable constrained strings crash quicktype's generated converter"), "seat": z.number().int().gte(0).lte(7) }).strict().describe("Host only, between rounds in a private room: a watcher takes a seat and the player (or bot) in it moves to the watchers");
+
 export const chatTextPayloadSchema = z.object({ "text": z.string().min(1).max(140) }).strict();
 
 export const quickChatPayloadSchema = z.object({ "phraseId": z.string().regex(new RegExp("^[A-Z][0-9]{2}$")), "pack": z.string().optional() }).strict();
@@ -921,6 +923,7 @@ export const payloadValidators = {
   change_game: changeGamePayloadSchema,
   swap_seats: swapSeatsPayloadSchema,
   stand_up: standUpPayloadSchema,
+  swap_spectator: swapSpectatorPayloadSchema,
   chat_text: chatTextPayloadSchema,
   quick_chat: quickChatPayloadSchema,
   emote: emotePayloadSchema,
