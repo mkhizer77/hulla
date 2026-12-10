@@ -325,6 +325,20 @@
         }
       }
     },
+    "swap_spectator": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Host only, between rounds in a private room: a watcher takes a seat and the player (or bot) in it moves to the watchers",
+      "required": ["userId", "seat"],
+      "properties": {
+        "userId": {
+          "$ref": "../common.json#/definitions/playerId"
+        },
+        "seat": {
+          "$ref": "../common.json#/definitions/seatIndex"
+        }
+      }
+    },
     "remove_spectator": {
       "type": "object",
       "additionalProperties": false,

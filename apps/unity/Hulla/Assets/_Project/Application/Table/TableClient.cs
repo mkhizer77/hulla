@@ -109,6 +109,9 @@ namespace Hulla.Application.Table
         /// <summary>The host moves a seated player to the watchers between rounds (stand_up).</summary>
         public void StandUp(string userId) => Send(MessageTypes.StandUp, new StandUp { UserId = userId });
 
+        /// <summary>The host gives a watcher a held seat between rounds; its player moves to the watchers (swap_spectator).</summary>
+        public void SwapSpectator(string userId, long seat) => Send(MessageTypes.SwapSpectator, new SwapSpectator { UserId = userId, Seat = seat });
+
         public void RemoveSpectator(string userId) => Send(MessageTypes.RemoveSpectator, new RemoveSpectator { UserId = userId });
 
         /// <summary>The host's rules for the next deal; the server checks the host and the lobby phase.</summary>

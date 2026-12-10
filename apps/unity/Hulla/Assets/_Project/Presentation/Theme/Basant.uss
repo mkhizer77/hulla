@@ -16317,3 +16317,317 @@
     rotate: 16deg;
     translate: 96px 14px;
 }
+
+/* ==================== Owner, 10 Dec: the Watching button and sheet ==================== */
+/* The lobby's watcher list sat over the top seat. Watchers now live in one sheet, the same in the lobby
+   and at the table: the lobby opens it from an eye button in the chat row (left of the mic), with the
+   watcher count on a badge; it shows when someone watches, and always for a private room's host. */
+.skin--basant .lobby .lobby__strip > .lobby__eye {
+    left: 618px;
+    top: -24px;
+}
+
+.skin--basant .lobby .lobby__strip.lobby__strip--eye {
+    width: 610px;
+}
+
+.skin--basant .lobby .lobby__strip--eye .lobby__strip-text {
+    width: 524px;
+}
+
+.skin--basant .lobby .lobby__eye .lobby__icon--eye {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 64px;
+    height: 64px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-eye.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.skin--basant .lobby .lobby__eye .lobby__badge {
+    position: absolute;
+    right: -6px;
+    top: -10px;
+    min-width: 50px;
+    height: 50px;
+    padding: 0 10px;
+    border-width: 4px;
+    border-color: rgb(255, 247, 234);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    background-color: rgb(42, 154, 154);
+    font-size: 30px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+}
+
+/* The table's eye in the code plate: the filled eye, a bigger target. */
+.skin--basant .table__eye {
+    width: 64px;
+    height: 64px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-eye.png");
+}
+
+/* The sheet: the eye and "Watching · N" on the left, the free seats on the right, then a plate per
+   watcher with face, name and whose friend, and on the right its actions: the mute toggle for
+   everyone, Seat or Swap and the remove cross for the host. The host's "Move a player to watchers"
+   closes it. */
+.skin--basant .watch-sheet .watch-sheet__eye {
+    width: 76px;
+    height: 76px;
+    margin-right: 18px;
+    flex-shrink: 0;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-eye.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.skin--basant .watch-sheet .watch-sheet__head {
+    justify-content: flex-start;
+}
+
+.skin--basant .watch-sheet .watch-sheet__title {
+    flex-grow: 1;
+}
+
+.skin--basant .watch-sheet .watch-sheet__list {
+    max-height: 900px;
+    flex-shrink: 1;
+}
+
+.skin--basant .watch-sheet .watch-sheet__empty {
+    margin: 20px 8px 30px 8px;
+    font-size: 40px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(120, 92, 76);
+}
+
+.skin--basant .watch-sheet .watch-sheet__foot {
+    margin-top: 12px;
+    font-size: 36px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(120, 92, 76);
+}
+
+.skin--basant .watch-sheet .watch-row__who {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.skin--basant .watch-sheet .watch-row__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.skin--basant .watch-sheet .watch-row__friend,
+.skin--basant .watch-sheet .watch-row__tag {
+    font-size: 34px;
+    color: rgb(120, 92, 76);
+}
+
+.skin--basant .watch-sheet .watch-row__tag {
+    color: rgb(30, 130, 60);
+}
+
+.skin--basant .watch-sheet .watch-row__actions {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.skin--basant .watch-sheet .watch-row__icon,
+.skin--basant .watch-sheet .watch-row__icon:hover,
+.skin--basant .watch-sheet .watch-row__icon:active {
+    width: 132px;
+    height: 132px;
+    min-height: 132px;
+    margin: 0 0 0 12px;
+    padding: 0;
+    border-width: 4px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+    background-color: rgb(255, 247, 234);
+    align-items: center;
+    justify-content: center;
+}
+
+.skin--basant .watch-sheet .watch-row__icon:active {
+    background-color: rgb(246, 230, 206);
+}
+
+.skin--basant .watch-sheet .watch-row__icon--muted {
+    background-color: rgb(250, 226, 220);
+    border-color: rgb(210, 58, 42);
+}
+
+.skin--basant .watch-sheet .watch-row__seat,
+.skin--basant .watch-sheet .watch-row__seat:hover,
+.skin--basant .watch-sheet .watch-row__seat:active {
+    min-width: 160px;
+    height: 132px;
+    min-height: 132px;
+    margin: 0 0 0 12px;
+    padding: 0 24px;
+    border-width: 4px;
+    border-color: rgb(52, 24, 16);
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+    background-image: none;
+    background-color: rgb(255, 196, 40);
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(52, 24, 16);
+}
+
+.skin--basant .watch-sheet .watch-row__seat:active {
+    background-color: rgb(240, 170, 20);
+}
+
+.skin--basant .watch-sheet .watch-row__chevron {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-back.png");
+    -unity-background-scale-mode: scale-to-fit;
+    rotate: 180deg;
+}
+
+.skin--basant .watch-sheet .watch-sheet__move,
+.skin--basant .watch-sheet .watch-sheet__move:hover,
+.skin--basant .watch-sheet .watch-sheet__move:active {
+    height: 132px;
+    min-height: 132px;
+    margin: 14px 0 0 0;
+    border-width: 4px;
+    border-color: rgb(196, 166, 140);
+    border-top-left-radius: 62px;
+    border-top-right-radius: 62px;
+    border-bottom-left-radius: 62px;
+    border-bottom-right-radius: 62px;
+    background-image: none;
+    background-color: rgb(255, 247, 234);
+    font-size: 42px;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+}
+
+/* ==================== Owner, 10 Dec: the age question as two answers ==================== */
+/* "13 to 17" and "18 or older" are the gate's two big buttons; "I'm under 13" is a quiet link under them. */
+.skin--basant .gate__go.gate__go--answer {
+    margin-top: 24px;
+}
+
+.skin--basant .gate__link,
+.skin--basant .gate__link:hover,
+.skin--basant .gate__link:active {
+    margin-top: 26px;
+    padding: 10px 30px;
+    border-width: 0;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(120, 92, 76);
+}
+
+/* ==================== Owner, 10 Dec: the game pages wear their Home card's art ==================== */
+/* The kite behind the title gives way to the game's card from Home (Thulla's stamped ace, Rung's king
+   with the ribbon); the title and the line sit under it. */
+.skin--basant .home .home__page-kite,
+.skin--basant .home .home__page--rung .home__page-kite {
+    left: 375px;
+    top: 96px;
+    width: 330px;
+    height: 349px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/page-card-thulla.png");
+}
+
+.skin--basant .home .home__page--rung .home__page-kite {
+    left: 380px;
+    width: 320px;
+    height: 346px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Home/page-card-rung.png");
+}
+
+.skin--basant .home .home__page .home__page-title {
+    top: 448px;
+    height: 150px;
+}
+
+.skin--basant .home .home__page .home__page-line {
+    top: 600px;
+}
+
+/* The rows' words: name and line stacked on the left, centred on the face; the green "Seated next
+   round" is plain green words, not the table's tag plate. */
+.skin--basant .watch-sheet .watch-row__who {
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.skin--basant .watch-sheet .watch-row__name,
+.skin--basant .watch-sheet .watch-row__friend,
+.skin--basant .watch-sheet .watch-row__tag {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-left;
+}
+
+.skin--basant .watch-sheet .watch-row__tag {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.skin--basant .watch-sheet .watch-sheet__line {
+    margin: 0 8px 18px 8px;
+    font-size: 36px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(120, 92, 76);
+}
+
+/* Owner, 10 Dec: the kit's own icons in the rows, drawn at a fixed size inside each round button: the
+   mic (mic-off when muted) and the cross. */
+.skin--basant .watch-sheet .watch-row__glyph {
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.skin--basant .watch-sheet .watch-row__glyph--mute {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-mic.png");
+}
+
+.skin--basant .watch-sheet .watch-row__glyph--muted {
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-mic-off.png");
+}
+
+.skin--basant .watch-sheet .watch-row__glyph--remove {
+    width: 44px;
+    height: 44px;
+    background-image: url("/Assets/_Project/Presentation/Theme/Art/Basant/Kit/icon-close.png");
+}
+
+/* The original line eye, sized like the other icons in the chat row. */
+.skin--basant .lobby .lobby__eye .lobby__icon--eye {
+    left: 10px;
+    top: 26px;
+    width: 72px;
+    height: 40px;
+}

@@ -51,6 +51,19 @@ namespace Hulla.Application.Tests
         }
 
         [Test]
+        public void AClaimIsCelebratedOnceNotOnEveryHomeVisit()
+        {
+            var model = new DailyRewardViewModel(new FakeDaily());
+            _ = model.RefreshAsync(0, CancellationToken.None);
+            Assert.IsFalse(model.TakeCelebration());
+            _ = model.ClaimAsync(CancellationToken.None);
+            Assert.IsTrue(model.TakeCelebration());
+            Assert.IsFalse(model.TakeCelebration());
+            _ = model.RefreshAsync(0, CancellationToken.None);
+            Assert.IsFalse(model.TakeCelebration());
+        }
+
+        [Test]
         public void AClaimedDayShowsTomorrow()
         {
             var model = new DailyRewardViewModel(new FakeDaily { Claimable = false });

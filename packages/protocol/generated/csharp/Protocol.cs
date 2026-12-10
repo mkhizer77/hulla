@@ -246,6 +246,9 @@ namespace Hulla.Protocol
         [JsonProperty("swapSeatsPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
         public SwapSeats? SwapSeatsPayload { get; set; }
 
+        [JsonProperty("swapSpectatorPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        public SwapSpectator? SwapSpectatorPayload { get; set; }
+
         [JsonProperty("tableClosedPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
         public TableClosed? TableClosedPayload { get; set; }
 
@@ -2298,6 +2301,19 @@ namespace Hulla.Protocol
 
         [JsonProperty("b", Required = Required.Always)]
         public long B { get; set; }
+    }
+
+    /// <summary>
+    /// Host only, between rounds in a private room: a watcher takes a seat and the player (or
+    /// bot) in it moves to the watchers
+    /// </summary>
+    public partial class SwapSpectator
+    {
+        [JsonProperty("seat", Required = Required.Always)]
+        public long Seat { get; set; }
+
+        [JsonProperty("userId", Required = Required.Always)]
+        public string UserId { get; set; }
     }
 
     public partial class TableClosed

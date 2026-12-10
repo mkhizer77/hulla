@@ -6231,24 +6231,99 @@ validate59.errors = vErrors;
 return errors === 0;
 }
 
-const check_chat_text = validate61;
-const schema108 = {"type":"object","additionalProperties":false,"required":["text"],"properties":{"text":{"type":"string","minLength":1,"maxLength":140}}};
+const check_swap_spectator = validate60;
+const schema107 = {"type":"object","additionalProperties":false,"description":"Host only, between rounds in a private room: a watcher takes a seat and the player (or bot) in it moves to the watchers","required":["userId","seat"],"properties":{"userId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"}}};
 
-function validate61(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate60(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if(((data.userId === undefined) && (missing0 = "userId")) || ((data.seat === undefined) && (missing0 = "seat"))){
+validate60.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!((key0 === "userId") || (key0 === "seat"))){
+validate60.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.userId !== undefined){
+const _errs2 = errors;
+if(typeof data.userId !== "string"){
+validate60.errors = [{instancePath:instancePath+"/userId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+var valid0 = _errs2 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.seat !== undefined){
+let data1 = data.seat;
+const _errs5 = errors;
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate60.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate60.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data1 < 0 || isNaN(data1)){
+validate60.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs5 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
+}
+else {
+validate60.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate60.errors = vErrors;
+return errors === 0;
+}
+
+const check_chat_text = validate62;
+const schema111 = {"type":"object","additionalProperties":false,"required":["text"],"properties":{"text":{"type":"string","minLength":1,"maxLength":140}}};
+
+function validate62(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((data.text === undefined) && (missing0 = "text")){
-validate61.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate62.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(key0 === "text")){
-validate61.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate62.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -6260,89 +6335,20 @@ const _errs2 = errors;
 if(errors === _errs2){
 if(typeof data0 === "string"){
 if(data0.length > 140){
-validate61.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/maxLength",keyword:"maxLength",params:{limit: 140}}];
+validate62.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/maxLength",keyword:"maxLength",params:{limit: 140}}];
 return false;
 }
 else {
 if(data0.length < 1){
-validate61.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/minLength",keyword:"minLength",params:{limit: 1}}];
+validate62.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/minLength",keyword:"minLength",params:{limit: 1}}];
 return false;
 }
 }
 }
 else {
-validate61.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/type",keyword:"type",params:{type: "string"}}];
+validate62.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
-}
-}
-}
-}
-}
-else {
-validate61.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-validate61.errors = vErrors;
-return errors === 0;
-}
-
-const check_quick_chat = validate62;
-const schema109 = {"type":"object","additionalProperties":false,"required":["phraseId"],"properties":{"phraseId":{"type":"string","pattern":"^[A-Z][0-9]{2}$"},"pack":{"type":"string"}}};
-const pattern19 = new RegExp("^[A-Z][0-9]{2}$", "");
-
-function validate62(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(data && typeof data == "object" && !Array.isArray(data)){
-let missing0;
-if((data.phraseId === undefined) && (missing0 = "phraseId")){
-validate62.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
-return false;
-}
-else {
-const _errs1 = errors;
-for(const key0 in data){
-if(!((key0 === "phraseId") || (key0 === "pack"))){
-validate62.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
-return false;
-break;
-}
-}
-if(_errs1 === errors){
-if(data.phraseId !== undefined){
-let data0 = data.phraseId;
-const _errs2 = errors;
-if(errors === _errs2){
-if(typeof data0 === "string"){
-if(!pattern19.test(data0)){
-validate62.errors = [{instancePath:instancePath+"/phraseId",schemaPath:"#/properties/phraseId/pattern",keyword:"pattern",params:{pattern: "^[A-Z][0-9]{2}$"}}];
-return false;
-}
-}
-else {
-validate62.errors = [{instancePath:instancePath+"/phraseId",schemaPath:"#/properties/phraseId/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs2 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.pack !== undefined){
-const _errs4 = errors;
-if(typeof data.pack !== "string"){
-validate62.errors = [{instancePath:instancePath+"/pack",schemaPath:"#/properties/pack/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-var valid0 = _errs4 === errors;
-}
-else {
-var valid0 = true;
 }
 }
 }
@@ -6357,8 +6363,9 @@ validate62.errors = vErrors;
 return errors === 0;
 }
 
-const check_emote = validate63;
-const schema110 = {"type":"object","additionalProperties":false,"required":["emoteId"],"properties":{"emoteId":{"type":"string","minLength":1,"maxLength":32},"targetSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"}}};
+const check_quick_chat = validate63;
+const schema112 = {"type":"object","additionalProperties":false,"required":["phraseId"],"properties":{"phraseId":{"type":"string","pattern":"^[A-Z][0-9]{2}$"},"pack":{"type":"string"}}};
+const pattern19 = new RegExp("^[A-Z][0-9]{2}$", "");
 
 function validate63(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -6366,38 +6373,32 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((data.emoteId === undefined) && (missing0 = "emoteId")){
+if((data.phraseId === undefined) && (missing0 = "phraseId")){
 validate63.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "emoteId") || (key0 === "targetSeat"))){
+if(!((key0 === "phraseId") || (key0 === "pack"))){
 validate63.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
 }
 if(_errs1 === errors){
-if(data.emoteId !== undefined){
-let data0 = data.emoteId;
+if(data.phraseId !== undefined){
+let data0 = data.phraseId;
 const _errs2 = errors;
 if(errors === _errs2){
 if(typeof data0 === "string"){
-if(data0.length > 32){
-validate63.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/maxLength",keyword:"maxLength",params:{limit: 32}}];
-return false;
-}
-else {
-if(data0.length < 1){
-validate63.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/minLength",keyword:"minLength",params:{limit: 1}}];
+if(!pattern19.test(data0)){
+validate63.errors = [{instancePath:instancePath+"/phraseId",schemaPath:"#/properties/phraseId/pattern",keyword:"pattern",params:{pattern: "^[A-Z][0-9]{2}$"}}];
 return false;
 }
 }
-}
 else {
-validate63.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/type",keyword:"type",params:{type: "string"}}];
+validate63.errors = [{instancePath:instancePath+"/phraseId",schemaPath:"#/properties/phraseId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -6407,27 +6408,11 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.targetSeat !== undefined){
-let data1 = data.targetSeat;
+if(data.pack !== undefined){
 const _errs4 = errors;
-const _errs5 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate63.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+if(typeof data.pack !== "string"){
+validate63.errors = [{instancePath:instancePath+"/pack",schemaPath:"#/properties/pack/type",keyword:"type",params:{type: "string"}}];
 return false;
-}
-if(errors === _errs5){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate63.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data1 < 0 || isNaN(data1)){
-validate63.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
 }
 var valid0 = _errs4 === errors;
 }
@@ -6447,44 +6432,47 @@ validate63.errors = vErrors;
 return errors === 0;
 }
 
-const check_play_card = validate65;
-const schema113 = {"type":"object","additionalProperties":false,"required":["roundId","clientSeq","card"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"}}};
-const schema114 = {"type":"string","pattern":"^r_[0-9]+$"};
-const pattern20 = new RegExp("^r_[0-9]+$", "");
+const check_emote = validate64;
+const schema113 = {"type":"object","additionalProperties":false,"required":["emoteId"],"properties":{"emoteId":{"type":"string","minLength":1,"maxLength":32},"targetSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"}}};
 
-function validate65(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate64(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))) || ((data.card === undefined) && (missing0 = "card"))){
-validate65.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+if((data.emoteId === undefined) && (missing0 = "emoteId")){
+validate64.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((key0 === "roundId") || (key0 === "clientSeq")) || (key0 === "card"))){
-validate65.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!((key0 === "emoteId") || (key0 === "targetSeat"))){
+validate64.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
 }
 if(_errs1 === errors){
-if(data.roundId !== undefined){
-let data0 = data.roundId;
+if(data.emoteId !== undefined){
+let data0 = data.emoteId;
 const _errs2 = errors;
-const _errs3 = errors;
-if(errors === _errs3){
+if(errors === _errs2){
 if(typeof data0 === "string"){
-if(!pattern20.test(data0)){
-validate65.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+if(data0.length > 32){
+validate64.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/maxLength",keyword:"maxLength",params:{limit: 32}}];
+return false;
+}
+else {
+if(data0.length < 1){
+validate64.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/minLength",keyword:"minLength",params:{limit: 1}}];
 return false;
 }
 }
+}
 else {
-validate65.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate64.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -6494,45 +6482,29 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.clientSeq !== undefined){
-let data1 = data.clientSeq;
+if(data.targetSeat !== undefined){
+let data1 = data.targetSeat;
+const _errs4 = errors;
 const _errs5 = errors;
-const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate65.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+validate64.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs6){
+if(errors === _errs5){
 if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate64.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
 if(data1 < 0 || isNaN(data1)){
-validate65.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate64.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
 }
-var valid0 = _errs5 === errors;
 }
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.card !== undefined){
-let data2 = data.card;
-const _errs8 = errors;
-const _errs9 = errors;
-if(errors === _errs9){
-if(typeof data2 === "string"){
-if(!pattern2.test(data2)){
-validate65.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
-return false;
-}
-}
-else {
-validate65.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs8 === errors;
+var valid0 = _errs4 === errors;
 }
 else {
 var valid0 = true;
@@ -6541,18 +6513,19 @@ var valid0 = true;
 }
 }
 }
-}
 else {
-validate65.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate64.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate65.errors = vErrors;
+validate64.errors = vErrors;
 return errors === 0;
 }
 
-const check_take_hand = validate66;
-const schema117 = {"type":"object","additionalProperties":false,"required":["roundId","clientSeq"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"}}};
+const check_play_card = validate66;
+const schema116 = {"type":"object","additionalProperties":false,"required":["roundId","clientSeq","card"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"}}};
+const schema117 = {"type":"string","pattern":"^r_[0-9]+$"};
+const pattern20 = new RegExp("^r_[0-9]+$", "");
 
 function validate66(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -6560,14 +6533,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))){
+if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))) || ((data.card === undefined) && (missing0 = "card"))){
 validate66.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "roundId") || (key0 === "clientSeq"))){
+if(!(((key0 === "roundId") || (key0 === "clientSeq")) || (key0 === "card"))){
 validate66.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -6617,6 +6590,29 @@ var valid0 = _errs5 === errors;
 else {
 var valid0 = true;
 }
+if(valid0){
+if(data.card !== undefined){
+let data2 = data.card;
+const _errs8 = errors;
+const _errs9 = errors;
+if(errors === _errs9){
+if(typeof data2 === "string"){
+if(!pattern2.test(data2)){
+validate66.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
+return false;
+}
+}
+else {
+validate66.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+}
 }
 }
 }
@@ -6630,8 +6626,8 @@ validate66.errors = vErrors;
 return errors === 0;
 }
 
-const check_cancel_take = validate67;
-const schema120 = {"type":"object","additionalProperties":false,"description":"Cancels a hold before its confirmation lands (R34); the engine never sees it","required":["roundId","clientSeq"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"}}};
+const check_take_hand = validate67;
+const schema120 = {"type":"object","additionalProperties":false,"required":["roundId","clientSeq"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"}}};
 
 function validate67(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -6709,8 +6705,8 @@ validate67.errors = vErrors;
 return errors === 0;
 }
 
-const check_answer_hand = validate68;
-const schema123 = {"type":"object","additionalProperties":false,"description":"The asked player's answer to a hand request (R33, R34); on accept the table core applies the take for the asker","required":["roundId","accept"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"accept":{"type":"boolean"}}};
+const check_cancel_take = validate68;
+const schema123 = {"type":"object","additionalProperties":false,"description":"Cancels a hold before its confirmation lands (R34); the engine never sees it","required":["roundId","clientSeq"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"}}};
 
 function validate68(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -6718,14 +6714,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.accept === undefined) && (missing0 = "accept"))){
+if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))){
 validate68.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "roundId") || (key0 === "accept"))){
+if(!((key0 === "roundId") || (key0 === "clientSeq"))){
 validate68.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -6754,11 +6750,21 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.accept !== undefined){
+if(data.clientSeq !== undefined){
+let data1 = data.clientSeq;
 const _errs5 = errors;
-if(typeof data.accept !== "boolean"){
-validate68.errors = [{instancePath:instancePath+"/accept",schemaPath:"#/properties/accept/type",keyword:"type",params:{type: "boolean"}}];
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate68.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
 return false;
+}
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 < 0 || isNaN(data1)){
+validate68.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
 }
 var valid0 = _errs5 === errors;
 }
@@ -6778,24 +6784,24 @@ validate68.errors = vErrors;
 return errors === 0;
 }
 
-const check_call_trump = validate70;
-const schema126 = {"type":"object","additionalProperties":false,"description":"The caller names the rung from their first five cards (RG6)","required":["roundId","clientSeq","suit"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"},"suit":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"}}};
+const check_answer_hand = validate69;
+const schema126 = {"type":"object","additionalProperties":false,"description":"The asked player's answer to a hand request (R33, R34); on accept the table core applies the take for the asker","required":["roundId","accept"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"accept":{"type":"boolean"}}};
 
-function validate70(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate69(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))) || ((data.suit === undefined) && (missing0 = "suit"))){
-validate70.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.accept === undefined) && (missing0 = "accept"))){
+validate69.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((key0 === "roundId") || (key0 === "clientSeq")) || (key0 === "suit"))){
-validate70.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!((key0 === "roundId") || (key0 === "accept"))){
+validate69.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -6808,12 +6814,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate70.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate69.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate70.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate69.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -6823,60 +6829,32 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.clientSeq !== undefined){
-let data1 = data.clientSeq;
+if(data.accept !== undefined){
 const _errs5 = errors;
-const _errs6 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate70.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+if(typeof data.accept !== "boolean"){
+validate69.errors = [{instancePath:instancePath+"/accept",schemaPath:"#/properties/accept/type",keyword:"type",params:{type: "boolean"}}];
 return false;
-}
-if(errors === _errs6){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 < 0 || isNaN(data1)){
-validate70.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
 }
-if(valid0){
-if(data.suit !== undefined){
-let data2 = data.suit;
-const _errs8 = errors;
-if(typeof data2 !== "string"){
-validate70.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-if(!((((data2 === "S") || (data2 === "H")) || (data2 === "C")) || (data2 === "D"))){
-validate70.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
-return false;
-}
-var valid0 = _errs8 === errors;
-}
-else {
-var valid0 = true;
-}
-}
 }
 }
 }
 }
 else {
-validate70.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate69.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate70.errors = vErrors;
+validate69.errors = vErrors;
 return errors === 0;
 }
 
-const check_redeal = validate71;
-const schema130 = {"type":"object","additionalProperties":false,"description":"The caller asks for a new deal instead of calling (RG7)","required":["roundId","clientSeq"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"}},"title":"RungRedeal"};
+const check_call_trump = validate71;
+const schema129 = {"type":"object","additionalProperties":false,"description":"The caller names the rung from their first five cards (RG6)","required":["roundId","clientSeq","suit"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"},"suit":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"}}};
 
 function validate71(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -6884,14 +6862,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))){
+if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))) || ((data.suit === undefined) && (missing0 = "suit"))){
 validate71.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "roundId") || (key0 === "clientSeq"))){
+if(!(((key0 === "roundId") || (key0 === "clientSeq")) || (key0 === "suit"))){
 validate71.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -6941,6 +6919,24 @@ var valid0 = _errs5 === errors;
 else {
 var valid0 = true;
 }
+if(valid0){
+if(data.suit !== undefined){
+let data2 = data.suit;
+const _errs8 = errors;
+if(typeof data2 !== "string"){
+validate71.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+if(!((((data2 === "S") || (data2 === "H")) || (data2 === "C")) || (data2 === "D"))){
+validate71.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
+return false;
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+}
 }
 }
 }
@@ -6954,8 +6950,8 @@ validate71.errors = vErrors;
 return errors === 0;
 }
 
-const check_court_choice = validate72;
-const schema133 = {"type":"object","additionalProperties":false,"description":"Stop with the court or play on for the bigger prize (RG26)","required":["roundId","clientSeq","playOn"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"},"playOn":{"type":"boolean"}}};
+const check_redeal = validate72;
+const schema133 = {"type":"object","additionalProperties":false,"description":"The caller asks for a new deal instead of calling (RG7)","required":["roundId","clientSeq"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"}},"title":"RungRedeal"};
 
 function validate72(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -6963,14 +6959,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))) || ((data.playOn === undefined) && (missing0 = "playOn"))){
+if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))){
 validate72.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((key0 === "roundId") || (key0 === "clientSeq")) || (key0 === "playOn"))){
+if(!((key0 === "roundId") || (key0 === "clientSeq"))){
 validate72.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -7020,19 +7016,6 @@ var valid0 = _errs5 === errors;
 else {
 var valid0 = true;
 }
-if(valid0){
-if(data.playOn !== undefined){
-const _errs8 = errors;
-if(typeof data.playOn !== "boolean"){
-validate72.errors = [{instancePath:instancePath+"/playOn",schemaPath:"#/properties/playOn/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs8 === errors;
-}
-else {
-var valid0 = true;
-}
-}
 }
 }
 }
@@ -7046,27 +7029,119 @@ validate72.errors = vErrors;
 return errors === 0;
 }
 
-const check_table_state = validate73;
-const schema136 = {"type":"object","additionalProperties":false,"description":"The full table as the recipient may see it; the round view is redacted per recipient","required":["code","gameId","mode","status","hostSeat","rules","seats","spectatorCount","spectators","series","round","lastSeq","resumeToken"],"properties":{"code":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roomCode"},"gameId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId"},"mode":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableMode"},"status":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableStatus"},"hostSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"},"seats":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/seat"}},"spectatorCount":{"type":"integer","minimum":0},"spectators":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/spectator"}},"series":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seriesState"},"round":{"oneOf":[{"$ref":"https://hulla.gg/schemas/protocol/games/thulla/views.json#/definitions/view"},{"type":"null"}],"description":"The Thulla round view; null between rounds and while the room plays another game"},"rungRound":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/views.json#/definitions/view","description":"The Rung deal view while the room plays a Rung deal; absent otherwise"},"lastSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"resumeToken":{"type":["string","null"]},"rematch":{"type":"object","additionalProperties":false,"properties":{"deadlineTs":{"description":"When the vote closes; null in a private room, which waits for every player","anyOf":[{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"},{"type":"null"}]},"votes":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatList"}}},"autoStart":{"type":"object","additionalProperties":false,"required":["startsAtTs"],"description":"A public table counting down to its first deal (GDD 9.5)","properties":{"startsAtTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}},"handAsk":{"type":"object","additionalProperties":false,"description":"A hand request still waiting for its answer (R33), so a rejoining player sees it","required":["asker","target","cardCount","deadlineTs"],"properties":{"asker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardCount":{"type":"integer","minimum":1},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}},"queuedGame":{"type":"object","additionalProperties":false,"description":"The game the host chose for after this round","required":["gameId","rules"],"properties":{"gameId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId"},"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"}}}}};
-const schema139 = {"type":"string","enum":["private","public","ranked"]};
-const schema140 = {"type":"string","enum":["open","locked","inRound","closed"]};
-const schema142 = {"type":"object","additionalProperties":false,"required":["seat","playerId","displayName","ready","connected","autoPlay"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"playerId":{"oneOf":[{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},{"type":"null"}]},"displayName":{"type":["string","null"]},"ready":{"type":"boolean"},"connected":{"type":"boolean"},"autoPlay":{"type":"boolean","description":"The auto-play policy holds this seat (R45, R46)"},"bot":{"type":"boolean"},"mic":{"type":"boolean","description":"The seat's microphone is on (GDD 11.4); off while disconnected"},"party":{"type":["string","null"],"description":"Players who queued together share a party id (GDD 7.2); shown as a link icon"},"avatar":{"type":["string","null"],"pattern":"^[a-z0-9_]{1,32}$","description":"The avatar this seat shows, assigned when the player sits and unique at the table (GDD 15.6)"},"photo":{"type":"string","pattern":"^[a-f0-9]{12}$","description":"The player's photo at a private room only (OQ-074); absent at public and ranked tables, where the avatar shows"},"cosmetics":{"type":["object","null"],"description":"What the seat has equipped for this table, by catalog category; null until the inventory is read","additionalProperties":false,"properties":{"cardBack":{"type":"string"},"cardFace":{"type":"string"},"table":{"type":"string"},"emotePack":{"type":"string"},"celebration":{"type":"string"},"soundSet":{"type":"string"}}}}};
+const check_court_choice = validate73;
+const schema136 = {"type":"object","additionalProperties":false,"description":"Stop with the court or play on for the bigger prize (RG26)","required":["roundId","clientSeq","playOn"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"Idempotency key with the seat (ARCHITECTURE 8.4)"},"playOn":{"type":"boolean"}}};
 
-function validate75(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate73(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))) || ((data.playOn === undefined) && (missing0 = "playOn"))){
+validate73.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!(((key0 === "roundId") || (key0 === "clientSeq")) || (key0 === "playOn"))){
+validate73.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.roundId !== undefined){
+let data0 = data.roundId;
+const _errs2 = errors;
+const _errs3 = errors;
+if(errors === _errs3){
+if(typeof data0 === "string"){
+if(!pattern20.test(data0)){
+validate73.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+return false;
+}
+}
+else {
+validate73.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs2 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.clientSeq !== undefined){
+let data1 = data.clientSeq;
+const _errs5 = errors;
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate73.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 < 0 || isNaN(data1)){
+validate73.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs5 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.playOn !== undefined){
+const _errs8 = errors;
+if(typeof data.playOn !== "boolean"){
+validate73.errors = [{instancePath:instancePath+"/playOn",schemaPath:"#/properties/playOn/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
+}
+}
+else {
+validate73.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate73.errors = vErrors;
+return errors === 0;
+}
+
+const check_table_state = validate74;
+const schema139 = {"type":"object","additionalProperties":false,"description":"The full table as the recipient may see it; the round view is redacted per recipient","required":["code","gameId","mode","status","hostSeat","rules","seats","spectatorCount","spectators","series","round","lastSeq","resumeToken"],"properties":{"code":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roomCode"},"gameId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId"},"mode":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableMode"},"status":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableStatus"},"hostSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"},"seats":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/seat"}},"spectatorCount":{"type":"integer","minimum":0},"spectators":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/spectator"}},"series":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seriesState"},"round":{"oneOf":[{"$ref":"https://hulla.gg/schemas/protocol/games/thulla/views.json#/definitions/view"},{"type":"null"}],"description":"The Thulla round view; null between rounds and while the room plays another game"},"rungRound":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/views.json#/definitions/view","description":"The Rung deal view while the room plays a Rung deal; absent otherwise"},"lastSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"resumeToken":{"type":["string","null"]},"rematch":{"type":"object","additionalProperties":false,"properties":{"deadlineTs":{"description":"When the vote closes; null in a private room, which waits for every player","anyOf":[{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"},{"type":"null"}]},"votes":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatList"}}},"autoStart":{"type":"object","additionalProperties":false,"required":["startsAtTs"],"description":"A public table counting down to its first deal (GDD 9.5)","properties":{"startsAtTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}},"handAsk":{"type":"object","additionalProperties":false,"description":"A hand request still waiting for its answer (R33), so a rejoining player sees it","required":["asker","target","cardCount","deadlineTs"],"properties":{"asker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardCount":{"type":"integer","minimum":1},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}},"queuedGame":{"type":"object","additionalProperties":false,"description":"The game the host chose for after this round","required":["gameId","rules"],"properties":{"gameId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId"},"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"}}}}};
+const schema142 = {"type":"string","enum":["private","public","ranked"]};
+const schema143 = {"type":"string","enum":["open","locked","inRound","closed"]};
+const schema145 = {"type":"object","additionalProperties":false,"required":["seat","playerId","displayName","ready","connected","autoPlay"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"playerId":{"oneOf":[{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},{"type":"null"}]},"displayName":{"type":["string","null"]},"ready":{"type":"boolean"},"connected":{"type":"boolean"},"autoPlay":{"type":"boolean","description":"The auto-play policy holds this seat (R45, R46)"},"bot":{"type":"boolean"},"mic":{"type":"boolean","description":"The seat's microphone is on (GDD 11.4); off while disconnected"},"party":{"type":["string","null"],"description":"Players who queued together share a party id (GDD 7.2); shown as a link icon"},"avatar":{"type":["string","null"],"pattern":"^[a-z0-9_]{1,32}$","description":"The avatar this seat shows, assigned when the player sits and unique at the table (GDD 15.6)"},"photo":{"type":"string","pattern":"^[a-f0-9]{12}$","description":"The player's photo at a private room only (OQ-074); absent at public and ranked tables, where the avatar shows"},"cosmetics":{"type":["object","null"],"description":"What the seat has equipped for this table, by catalog category; null until the inventory is read","additionalProperties":false,"properties":{"cardBack":{"type":"string"},"cardFace":{"type":"string"},"table":{"type":"string"},"emotePack":{"type":"string"},"celebration":{"type":"string"},"soundSet":{"type":"string"}}}}};
+
+function validate76(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if(((((((data.seat === undefined) && (missing0 = "seat")) || ((data.playerId === undefined) && (missing0 = "playerId"))) || ((data.displayName === undefined) && (missing0 = "displayName"))) || ((data.ready === undefined) && (missing0 = "ready"))) || ((data.connected === undefined) && (missing0 = "connected"))) || ((data.autoPlay === undefined) && (missing0 = "autoPlay"))){
-validate75.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate76.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(func2.call(schema142.properties, key0))){
-validate75.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!(func2.call(schema145.properties, key0))){
+validate76.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -7077,18 +7152,18 @@ let data0 = data.seat;
 const _errs2 = errors;
 const _errs3 = errors;
 if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate75.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate76.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs3){
 if((typeof data0 == "number") && (isFinite(data0))){
 if(data0 > 7 || isNaN(data0)){
-validate75.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate76.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data0 < 0 || isNaN(data0)){
-validate75.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate76.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7153,7 +7228,7 @@ else {
 vErrors.push(err2);
 }
 errors++;
-validate75.errors = vErrors;
+validate76.errors = vErrors;
 return false;
 }
 else {
@@ -7177,7 +7252,7 @@ if(data.displayName !== undefined){
 let data2 = data.displayName;
 const _errs12 = errors;
 if((typeof data2 !== "string") && (data2 !== null)){
-validate75.errors = [{instancePath:instancePath+"/displayName",schemaPath:"#/properties/displayName/type",keyword:"type",params:{type: schema142.properties.displayName.type}}];
+validate76.errors = [{instancePath:instancePath+"/displayName",schemaPath:"#/properties/displayName/type",keyword:"type",params:{type: schema145.properties.displayName.type}}];
 return false;
 }
 var valid0 = _errs12 === errors;
@@ -7189,7 +7264,7 @@ if(valid0){
 if(data.ready !== undefined){
 const _errs14 = errors;
 if(typeof data.ready !== "boolean"){
-validate75.errors = [{instancePath:instancePath+"/ready",schemaPath:"#/properties/ready/type",keyword:"type",params:{type: "boolean"}}];
+validate76.errors = [{instancePath:instancePath+"/ready",schemaPath:"#/properties/ready/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs14 === errors;
@@ -7201,7 +7276,7 @@ if(valid0){
 if(data.connected !== undefined){
 const _errs16 = errors;
 if(typeof data.connected !== "boolean"){
-validate75.errors = [{instancePath:instancePath+"/connected",schemaPath:"#/properties/connected/type",keyword:"type",params:{type: "boolean"}}];
+validate76.errors = [{instancePath:instancePath+"/connected",schemaPath:"#/properties/connected/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs16 === errors;
@@ -7213,7 +7288,7 @@ if(valid0){
 if(data.autoPlay !== undefined){
 const _errs18 = errors;
 if(typeof data.autoPlay !== "boolean"){
-validate75.errors = [{instancePath:instancePath+"/autoPlay",schemaPath:"#/properties/autoPlay/type",keyword:"type",params:{type: "boolean"}}];
+validate76.errors = [{instancePath:instancePath+"/autoPlay",schemaPath:"#/properties/autoPlay/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs18 === errors;
@@ -7225,7 +7300,7 @@ if(valid0){
 if(data.bot !== undefined){
 const _errs20 = errors;
 if(typeof data.bot !== "boolean"){
-validate75.errors = [{instancePath:instancePath+"/bot",schemaPath:"#/properties/bot/type",keyword:"type",params:{type: "boolean"}}];
+validate76.errors = [{instancePath:instancePath+"/bot",schemaPath:"#/properties/bot/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs20 === errors;
@@ -7237,7 +7312,7 @@ if(valid0){
 if(data.mic !== undefined){
 const _errs22 = errors;
 if(typeof data.mic !== "boolean"){
-validate75.errors = [{instancePath:instancePath+"/mic",schemaPath:"#/properties/mic/type",keyword:"type",params:{type: "boolean"}}];
+validate76.errors = [{instancePath:instancePath+"/mic",schemaPath:"#/properties/mic/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs22 === errors;
@@ -7250,7 +7325,7 @@ if(data.party !== undefined){
 let data8 = data.party;
 const _errs24 = errors;
 if((typeof data8 !== "string") && (data8 !== null)){
-validate75.errors = [{instancePath:instancePath+"/party",schemaPath:"#/properties/party/type",keyword:"type",params:{type: schema142.properties.party.type}}];
+validate76.errors = [{instancePath:instancePath+"/party",schemaPath:"#/properties/party/type",keyword:"type",params:{type: schema145.properties.party.type}}];
 return false;
 }
 var valid0 = _errs24 === errors;
@@ -7263,13 +7338,13 @@ if(data.avatar !== undefined){
 let data9 = data.avatar;
 const _errs26 = errors;
 if((typeof data9 !== "string") && (data9 !== null)){
-validate75.errors = [{instancePath:instancePath+"/avatar",schemaPath:"#/properties/avatar/type",keyword:"type",params:{type: schema142.properties.avatar.type}}];
+validate76.errors = [{instancePath:instancePath+"/avatar",schemaPath:"#/properties/avatar/type",keyword:"type",params:{type: schema145.properties.avatar.type}}];
 return false;
 }
 if(errors === _errs26){
 if(typeof data9 === "string"){
 if(!pattern8.test(data9)){
-validate75.errors = [{instancePath:instancePath+"/avatar",schemaPath:"#/properties/avatar/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9_]{1,32}$"}}];
+validate76.errors = [{instancePath:instancePath+"/avatar",schemaPath:"#/properties/avatar/pattern",keyword:"pattern",params:{pattern: "^[a-z0-9_]{1,32}$"}}];
 return false;
 }
 }
@@ -7286,12 +7361,12 @@ const _errs28 = errors;
 if(errors === _errs28){
 if(typeof data10 === "string"){
 if(!pattern9.test(data10)){
-validate75.errors = [{instancePath:instancePath+"/photo",schemaPath:"#/properties/photo/pattern",keyword:"pattern",params:{pattern: "^[a-f0-9]{12}$"}}];
+validate76.errors = [{instancePath:instancePath+"/photo",schemaPath:"#/properties/photo/pattern",keyword:"pattern",params:{pattern: "^[a-f0-9]{12}$"}}];
 return false;
 }
 }
 else {
-validate75.errors = [{instancePath:instancePath+"/photo",schemaPath:"#/properties/photo/type",keyword:"type",params:{type: "string"}}];
+validate76.errors = [{instancePath:instancePath+"/photo",schemaPath:"#/properties/photo/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -7305,7 +7380,7 @@ if(data.cosmetics !== undefined){
 let data11 = data.cosmetics;
 const _errs30 = errors;
 if((!(data11 && typeof data11 == "object" && !Array.isArray(data11))) && (data11 !== null)){
-validate75.errors = [{instancePath:instancePath+"/cosmetics",schemaPath:"#/properties/cosmetics/type",keyword:"type",params:{type: schema142.properties.cosmetics.type}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics",schemaPath:"#/properties/cosmetics/type",keyword:"type",params:{type: schema145.properties.cosmetics.type}}];
 return false;
 }
 if(errors === _errs30){
@@ -7313,7 +7388,7 @@ if(data11 && typeof data11 == "object" && !Array.isArray(data11)){
 const _errs32 = errors;
 for(const key1 in data11){
 if(!((((((key1 === "cardBack") || (key1 === "cardFace")) || (key1 === "table")) || (key1 === "emotePack")) || (key1 === "celebration")) || (key1 === "soundSet"))){
-validate75.errors = [{instancePath:instancePath+"/cosmetics",schemaPath:"#/properties/cosmetics/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics",schemaPath:"#/properties/cosmetics/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
 return false;
 break;
 }
@@ -7322,7 +7397,7 @@ if(_errs32 === errors){
 if(data11.cardBack !== undefined){
 const _errs33 = errors;
 if(typeof data11.cardBack !== "string"){
-validate75.errors = [{instancePath:instancePath+"/cosmetics/cardBack",schemaPath:"#/properties/cosmetics/properties/cardBack/type",keyword:"type",params:{type: "string"}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics/cardBack",schemaPath:"#/properties/cosmetics/properties/cardBack/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid4 = _errs33 === errors;
@@ -7334,7 +7409,7 @@ if(valid4){
 if(data11.cardFace !== undefined){
 const _errs35 = errors;
 if(typeof data11.cardFace !== "string"){
-validate75.errors = [{instancePath:instancePath+"/cosmetics/cardFace",schemaPath:"#/properties/cosmetics/properties/cardFace/type",keyword:"type",params:{type: "string"}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics/cardFace",schemaPath:"#/properties/cosmetics/properties/cardFace/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid4 = _errs35 === errors;
@@ -7346,7 +7421,7 @@ if(valid4){
 if(data11.table !== undefined){
 const _errs37 = errors;
 if(typeof data11.table !== "string"){
-validate75.errors = [{instancePath:instancePath+"/cosmetics/table",schemaPath:"#/properties/cosmetics/properties/table/type",keyword:"type",params:{type: "string"}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics/table",schemaPath:"#/properties/cosmetics/properties/table/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid4 = _errs37 === errors;
@@ -7358,7 +7433,7 @@ if(valid4){
 if(data11.emotePack !== undefined){
 const _errs39 = errors;
 if(typeof data11.emotePack !== "string"){
-validate75.errors = [{instancePath:instancePath+"/cosmetics/emotePack",schemaPath:"#/properties/cosmetics/properties/emotePack/type",keyword:"type",params:{type: "string"}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics/emotePack",schemaPath:"#/properties/cosmetics/properties/emotePack/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid4 = _errs39 === errors;
@@ -7370,7 +7445,7 @@ if(valid4){
 if(data11.celebration !== undefined){
 const _errs41 = errors;
 if(typeof data11.celebration !== "string"){
-validate75.errors = [{instancePath:instancePath+"/cosmetics/celebration",schemaPath:"#/properties/cosmetics/properties/celebration/type",keyword:"type",params:{type: "string"}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics/celebration",schemaPath:"#/properties/cosmetics/properties/celebration/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid4 = _errs41 === errors;
@@ -7382,7 +7457,7 @@ if(valid4){
 if(data11.soundSet !== undefined){
 const _errs43 = errors;
 if(typeof data11.soundSet !== "string"){
-validate75.errors = [{instancePath:instancePath+"/cosmetics/soundSet",schemaPath:"#/properties/cosmetics/properties/soundSet/type",keyword:"type",params:{type: "string"}}];
+validate76.errors = [{instancePath:instancePath+"/cosmetics/soundSet",schemaPath:"#/properties/cosmetics/properties/soundSet/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid4 = _errs43 === errors;
@@ -7418,31 +7493,31 @@ var valid0 = true;
 }
 }
 else {
-validate75.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate76.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate75.errors = vErrors;
+validate76.errors = vErrors;
 return errors === 0;
 }
 
-const schema145 = {"type":"object","additionalProperties":false,"description":"A friend watching the table; seatNext when they take a seat at the next round","required":["userId","displayName","seatNext"],"properties":{"userId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},"displayName":{"type":["string","null"]},"seatNext":{"type":"boolean"},"friendOfSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull","description":"The lowest seat whose player the watcher is a friend of (GDD 7.7); null when none is seated now"},"mic":{"type":"boolean","description":"A watcher in a private room may talk: their mic is on"}}};
+const schema148 = {"type":"object","additionalProperties":false,"description":"A friend watching the table; seatNext when they take a seat at the next round","required":["userId","displayName","seatNext"],"properties":{"userId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},"displayName":{"type":["string","null"]},"seatNext":{"type":"boolean"},"friendOfSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull","description":"The lowest seat whose player the watcher is a friend of (GDD 7.7); null when none is seated now"},"mic":{"type":"boolean","description":"A watcher in a private room may talk: their mic is on"}}};
 
-function validate77(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate78(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((data.userId === undefined) && (missing0 = "userId")) || ((data.displayName === undefined) && (missing0 = "displayName"))) || ((data.seatNext === undefined) && (missing0 = "seatNext"))){
-validate77.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate78.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((((key0 === "userId") || (key0 === "displayName")) || (key0 === "seatNext")) || (key0 === "friendOfSeat")) || (key0 === "mic"))){
-validate77.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate78.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -7451,7 +7526,7 @@ if(_errs1 === errors){
 if(data.userId !== undefined){
 const _errs2 = errors;
 if(typeof data.userId !== "string"){
-validate77.errors = [{instancePath:instancePath+"/userId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId/type",keyword:"type",params:{type: "string"}}];
+validate78.errors = [{instancePath:instancePath+"/userId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid0 = _errs2 === errors;
@@ -7464,7 +7539,7 @@ if(data.displayName !== undefined){
 let data1 = data.displayName;
 const _errs5 = errors;
 if((typeof data1 !== "string") && (data1 !== null)){
-validate77.errors = [{instancePath:instancePath+"/displayName",schemaPath:"#/properties/displayName/type",keyword:"type",params:{type: schema145.properties.displayName.type}}];
+validate78.errors = [{instancePath:instancePath+"/displayName",schemaPath:"#/properties/displayName/type",keyword:"type",params:{type: schema148.properties.displayName.type}}];
 return false;
 }
 var valid0 = _errs5 === errors;
@@ -7476,7 +7551,7 @@ if(valid0){
 if(data.seatNext !== undefined){
 const _errs7 = errors;
 if(typeof data.seatNext !== "boolean"){
-validate77.errors = [{instancePath:instancePath+"/seatNext",schemaPath:"#/properties/seatNext/type",keyword:"type",params:{type: "boolean"}}];
+validate78.errors = [{instancePath:instancePath+"/seatNext",schemaPath:"#/properties/seatNext/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs7 === errors;
@@ -7490,18 +7565,18 @@ let data3 = data.friendOfSeat;
 const _errs9 = errors;
 const _errs10 = errors;
 if((!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))) && (data3 !== null)){
-validate77.errors = [{instancePath:instancePath+"/friendOfSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
+validate78.errors = [{instancePath:instancePath+"/friendOfSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
 return false;
 }
 if(errors === _errs10){
 if((typeof data3 == "number") && (isFinite(data3))){
 if(data3 > 7 || isNaN(data3)){
-validate77.errors = [{instancePath:instancePath+"/friendOfSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate78.errors = [{instancePath:instancePath+"/friendOfSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data3 < 0 || isNaN(data3)){
-validate77.errors = [{instancePath:instancePath+"/friendOfSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate78.errors = [{instancePath:instancePath+"/friendOfSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7516,7 +7591,7 @@ if(valid0){
 if(data.mic !== undefined){
 const _errs12 = errors;
 if(typeof data.mic !== "boolean"){
-validate77.errors = [{instancePath:instancePath+"/mic",schemaPath:"#/properties/mic/type",keyword:"type",params:{type: "boolean"}}];
+validate78.errors = [{instancePath:instancePath+"/mic",schemaPath:"#/properties/mic/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs12 === errors;
@@ -7532,33 +7607,33 @@ var valid0 = true;
 }
 }
 else {
-validate77.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate78.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate77.errors = vErrors;
+validate78.errors = vErrors;
 return errors === 0;
 }
 
-const schema148 = {"type":"object","additionalProperties":false,"required":["roundsPlayed","points","loserTally","nextDealerSeat","finished"],"properties":{"roundsPlayed":{"type":"integer","minimum":0},"points":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/points"},"loserTally":{"type":"array","items":{"type":"integer","minimum":0}},"nextDealerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"finished":{"type":"boolean"},"teams":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams"}}};
-const schema149 = {"type":"array","items":{"type":"integer"},"description":"Per seat, in seat order"};
-const schema151 = {"type":"object","additionalProperties":false,"description":"The bazi score by team","required":["points","courts","dealsWon","streakTeam","streakDeals","winnerTeam"],"properties":{"points":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Bazi points per team (RG32)"},"courts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Courts per team (RG33)"},"dealsWon":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Deals won per team"},"streakTeam":{"type":["integer","null"],"enum":[0,1,null]},"streakDeals":{"type":"integer","minimum":0},"winnerTeam":{"type":["integer","null"],"enum":[0,1,null]}},"title":"RungTeams"};
+const schema151 = {"type":"object","additionalProperties":false,"required":["roundsPlayed","points","loserTally","nextDealerSeat","finished"],"properties":{"roundsPlayed":{"type":"integer","minimum":0},"points":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/points"},"loserTally":{"type":"array","items":{"type":"integer","minimum":0}},"nextDealerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"finished":{"type":"boolean"},"teams":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams"}}};
+const schema152 = {"type":"array","items":{"type":"integer"},"description":"Per seat, in seat order"};
+const schema154 = {"type":"object","additionalProperties":false,"description":"The bazi score by team","required":["points","courts","dealsWon","streakTeam","streakDeals","winnerTeam"],"properties":{"points":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Bazi points per team (RG32)"},"courts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Courts per team (RG33)"},"dealsWon":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Deals won per team"},"streakTeam":{"type":["integer","null"],"enum":[0,1,null]},"streakDeals":{"type":"integer","minimum":0},"winnerTeam":{"type":["integer","null"],"enum":[0,1,null]}},"title":"RungTeams"};
 
-function validate79(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate80(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((((data.roundsPlayed === undefined) && (missing0 = "roundsPlayed")) || ((data.points === undefined) && (missing0 = "points"))) || ((data.loserTally === undefined) && (missing0 = "loserTally"))) || ((data.nextDealerSeat === undefined) && (missing0 = "nextDealerSeat"))) || ((data.finished === undefined) && (missing0 = "finished"))){
-validate79.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate80.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!((((((key0 === "roundsPlayed") || (key0 === "points")) || (key0 === "loserTally")) || (key0 === "nextDealerSeat")) || (key0 === "finished")) || (key0 === "teams"))){
-validate79.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate80.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -7568,13 +7643,13 @@ if(data.roundsPlayed !== undefined){
 let data0 = data.roundsPlayed;
 const _errs2 = errors;
 if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate79.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs2){
 if((typeof data0 == "number") && (isFinite(data0))){
 if(data0 < 0 || isNaN(data0)){
-validate79.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate80.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7597,7 +7672,7 @@ for(let i0=0; i0<len0; i0++){
 let data2 = data1[i0];
 const _errs7 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate79.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 var valid2 = _errs7 === errors;
@@ -7607,7 +7682,7 @@ break;
 }
 }
 else {
-validate79.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
+validate80.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -7628,13 +7703,13 @@ for(let i1=0; i1<len1; i1++){
 let data4 = data3[i1];
 const _errs11 = errors;
 if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate79.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs11){
 if((typeof data4 == "number") && (isFinite(data4))){
 if(data4 < 0 || isNaN(data4)){
-validate79.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate80.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7646,7 +7721,7 @@ break;
 }
 }
 else {
-validate79.errors = [{instancePath:instancePath+"/loserTally",schemaPath:"#/properties/loserTally/type",keyword:"type",params:{type: "array"}}];
+validate80.errors = [{instancePath:instancePath+"/loserTally",schemaPath:"#/properties/loserTally/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -7661,18 +7736,18 @@ let data5 = data.nextDealerSeat;
 const _errs13 = errors;
 const _errs14 = errors;
 if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate79.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs14){
 if((typeof data5 == "number") && (isFinite(data5))){
 if(data5 > 7 || isNaN(data5)){
-validate79.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate80.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data5 < 0 || isNaN(data5)){
-validate79.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate80.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7687,7 +7762,7 @@ if(valid0){
 if(data.finished !== undefined){
 const _errs16 = errors;
 if(typeof data.finished !== "boolean"){
-validate79.errors = [{instancePath:instancePath+"/finished",schemaPath:"#/properties/finished/type",keyword:"type",params:{type: "boolean"}}];
+validate80.errors = [{instancePath:instancePath+"/finished",schemaPath:"#/properties/finished/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs16 === errors;
@@ -7704,14 +7779,14 @@ if(errors === _errs19){
 if(data7 && typeof data7 == "object" && !Array.isArray(data7)){
 let missing1;
 if(((((((data7.points === undefined) && (missing1 = "points")) || ((data7.courts === undefined) && (missing1 = "courts"))) || ((data7.dealsWon === undefined) && (missing1 = "dealsWon"))) || ((data7.streakTeam === undefined) && (missing1 = "streakTeam"))) || ((data7.streakDeals === undefined) && (missing1 = "streakDeals"))) || ((data7.winnerTeam === undefined) && (missing1 = "winnerTeam"))){
-validate79.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/required",keyword:"required",params:{missingProperty: missing1}}];
+validate80.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/required",keyword:"required",params:{missingProperty: missing1}}];
 return false;
 }
 else {
 const _errs21 = errors;
 for(const key1 in data7){
 if(!((((((key1 === "points") || (key1 === "courts")) || (key1 === "dealsWon")) || (key1 === "streakTeam")) || (key1 === "streakDeals")) || (key1 === "winnerTeam"))){
-validate79.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
+validate80.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
 return false;
 break;
 }
@@ -7723,12 +7798,12 @@ const _errs22 = errors;
 if(errors === _errs22){
 if(Array.isArray(data8)){
 if(data8.length > 2){
-validate79.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/maxItems",keyword:"maxItems",params:{limit: 2}}];
+validate80.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/maxItems",keyword:"maxItems",params:{limit: 2}}];
 return false;
 }
 else {
 if(data8.length < 2){
-validate79.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/minItems",keyword:"minItems",params:{limit: 2}}];
+validate80.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/minItems",keyword:"minItems",params:{limit: 2}}];
 return false;
 }
 else {
@@ -7738,13 +7813,13 @@ for(let i2=0; i2<len2; i2++){
 let data9 = data8[i2];
 const _errs24 = errors;
 if(!(((typeof data9 == "number") && (!(data9 % 1) && !isNaN(data9))) && (isFinite(data9)))){
-validate79.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs24){
 if((typeof data9 == "number") && (isFinite(data9))){
 if(data9 < 0 || isNaN(data9)){
-validate79.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate80.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7758,7 +7833,7 @@ break;
 }
 }
 else {
-validate79.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/type",keyword:"type",params:{type: "array"}}];
+validate80.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -7774,12 +7849,12 @@ const _errs26 = errors;
 if(errors === _errs26){
 if(Array.isArray(data10)){
 if(data10.length > 2){
-validate79.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/maxItems",keyword:"maxItems",params:{limit: 2}}];
+validate80.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/maxItems",keyword:"maxItems",params:{limit: 2}}];
 return false;
 }
 else {
 if(data10.length < 2){
-validate79.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/minItems",keyword:"minItems",params:{limit: 2}}];
+validate80.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/minItems",keyword:"minItems",params:{limit: 2}}];
 return false;
 }
 else {
@@ -7789,13 +7864,13 @@ for(let i3=0; i3<len3; i3++){
 let data11 = data10[i3];
 const _errs28 = errors;
 if(!(((typeof data11 == "number") && (!(data11 % 1) && !isNaN(data11))) && (isFinite(data11)))){
-validate79.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs28){
 if((typeof data11 == "number") && (isFinite(data11))){
 if(data11 < 0 || isNaN(data11)){
-validate79.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate80.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7809,7 +7884,7 @@ break;
 }
 }
 else {
-validate79.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/type",keyword:"type",params:{type: "array"}}];
+validate80.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -7825,12 +7900,12 @@ const _errs30 = errors;
 if(errors === _errs30){
 if(Array.isArray(data12)){
 if(data12.length > 2){
-validate79.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/maxItems",keyword:"maxItems",params:{limit: 2}}];
+validate80.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/maxItems",keyword:"maxItems",params:{limit: 2}}];
 return false;
 }
 else {
 if(data12.length < 2){
-validate79.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/minItems",keyword:"minItems",params:{limit: 2}}];
+validate80.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/minItems",keyword:"minItems",params:{limit: 2}}];
 return false;
 }
 else {
@@ -7840,13 +7915,13 @@ for(let i4=0; i4<len4; i4++){
 let data13 = data12[i4];
 const _errs32 = errors;
 if(!(((typeof data13 == "number") && (!(data13 % 1) && !isNaN(data13))) && (isFinite(data13)))){
-validate79.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs32){
 if((typeof data13 == "number") && (isFinite(data13))){
 if(data13 < 0 || isNaN(data13)){
-validate79.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate80.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7860,7 +7935,7 @@ break;
 }
 }
 else {
-validate79.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/type",keyword:"type",params:{type: "array"}}];
+validate80.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -7874,11 +7949,11 @@ if(data7.streakTeam !== undefined){
 let data14 = data7.streakTeam;
 const _errs34 = errors;
 if((!(((typeof data14 == "number") && (!(data14 % 1) && !isNaN(data14))) && (isFinite(data14)))) && (data14 !== null)){
-validate79.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/type",keyword:"type",params:{type: schema151.properties.streakTeam.type}}];
+validate80.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/type",keyword:"type",params:{type: schema154.properties.streakTeam.type}}];
 return false;
 }
 if(!(((data14 === 0) || (data14 === 1)) || (data14 === null))){
-validate79.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/enum",keyword:"enum",params:{allowedValues: schema151.properties.streakTeam.enum}}];
+validate80.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/enum",keyword:"enum",params:{allowedValues: schema154.properties.streakTeam.enum}}];
 return false;
 }
 var valid6 = _errs34 === errors;
@@ -7891,13 +7966,13 @@ if(data7.streakDeals !== undefined){
 let data15 = data7.streakDeals;
 const _errs36 = errors;
 if(!(((typeof data15 == "number") && (!(data15 % 1) && !isNaN(data15))) && (isFinite(data15)))){
-validate79.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/type",keyword:"type",params:{type: "integer"}}];
+validate80.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs36){
 if((typeof data15 == "number") && (isFinite(data15))){
 if(data15 < 0 || isNaN(data15)){
-validate79.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate80.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7912,11 +7987,11 @@ if(data7.winnerTeam !== undefined){
 let data16 = data7.winnerTeam;
 const _errs38 = errors;
 if((!(((typeof data16 == "number") && (!(data16 % 1) && !isNaN(data16))) && (isFinite(data16)))) && (data16 !== null)){
-validate79.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/type",keyword:"type",params:{type: schema151.properties.winnerTeam.type}}];
+validate80.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/type",keyword:"type",params:{type: schema154.properties.winnerTeam.type}}];
 return false;
 }
 if(!(((data16 === 0) || (data16 === 1)) || (data16 === null))){
-validate79.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/enum",keyword:"enum",params:{allowedValues: schema151.properties.winnerTeam.enum}}];
+validate80.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/enum",keyword:"enum",params:{allowedValues: schema154.properties.winnerTeam.enum}}];
 return false;
 }
 var valid6 = _errs38 === errors;
@@ -7933,7 +8008,7 @@ var valid6 = true;
 }
 }
 else {
-validate79.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/type",keyword:"type",params:{type: "object"}}];
+validate80.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -7951,16 +8026,16 @@ var valid0 = true;
 }
 }
 else {
-validate79.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate80.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate79.errors = vErrors;
+validate80.errors = vErrors;
 return errors === 0;
 }
 
 
-function validate83(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate84(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
@@ -7972,18 +8047,18 @@ let data0 = data[i0];
 const _errs1 = errors;
 const _errs2 = errors;
 if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate83.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate84.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs2){
 if((typeof data0 == "number") && (isFinite(data0))){
 if(data0 > 7 || isNaN(data0)){
-validate83.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate84.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data0 < 0 || isNaN(data0)){
-validate83.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate84.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -7996,30 +8071,30 @@ break;
 }
 }
 else {
-validate83.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
+validate84.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
-validate83.errors = vErrors;
+validate84.errors = vErrors;
 return errors === 0;
 }
 
 
-function validate73(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate74(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((((((((((((data.code === undefined) && (missing0 = "code")) || ((data.gameId === undefined) && (missing0 = "gameId"))) || ((data.mode === undefined) && (missing0 = "mode"))) || ((data.status === undefined) && (missing0 = "status"))) || ((data.hostSeat === undefined) && (missing0 = "hostSeat"))) || ((data.rules === undefined) && (missing0 = "rules"))) || ((data.seats === undefined) && (missing0 = "seats"))) || ((data.spectatorCount === undefined) && (missing0 = "spectatorCount"))) || ((data.spectators === undefined) && (missing0 = "spectators"))) || ((data.series === undefined) && (missing0 = "series"))) || ((data.round === undefined) && (missing0 = "round"))) || ((data.lastSeq === undefined) && (missing0 = "lastSeq"))) || ((data.resumeToken === undefined) && (missing0 = "resumeToken"))){
-validate73.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate74.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(func2.call(schema136.properties, key0))){
-validate73.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!(func2.call(schema139.properties, key0))){
+validate74.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -8032,12 +8107,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern18.test(data0)){
-validate73.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roomCode/pattern",keyword:"pattern",params:{pattern: "^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$"}}];
+validate74.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roomCode/pattern",keyword:"pattern",params:{pattern: "^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$"}}];
 return false;
 }
 }
 else {
-validate73.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roomCode/type",keyword:"type",params:{type: "string"}}];
+validate74.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roomCode/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -8051,11 +8126,11 @@ if(data.gameId !== undefined){
 let data1 = data.gameId;
 const _errs5 = errors;
 if(typeof data1 !== "string"){
-validate73.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/type",keyword:"type",params:{type: "string"}}];
+validate74.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!((data1 === "thulla") || (data1 === "rung"))){
-validate73.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/enum",keyword:"enum",params:{allowedValues: schema18.enum}}];
+validate74.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/enum",keyword:"enum",params:{allowedValues: schema18.enum}}];
 return false;
 }
 var valid0 = _errs5 === errors;
@@ -8068,11 +8143,11 @@ if(data.mode !== undefined){
 let data2 = data.mode;
 const _errs8 = errors;
 if(typeof data2 !== "string"){
-validate73.errors = [{instancePath:instancePath+"/mode",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableMode/type",keyword:"type",params:{type: "string"}}];
+validate74.errors = [{instancePath:instancePath+"/mode",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableMode/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!(((data2 === "private") || (data2 === "public")) || (data2 === "ranked"))){
-validate73.errors = [{instancePath:instancePath+"/mode",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableMode/enum",keyword:"enum",params:{allowedValues: schema139.enum}}];
+validate74.errors = [{instancePath:instancePath+"/mode",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableMode/enum",keyword:"enum",params:{allowedValues: schema142.enum}}];
 return false;
 }
 var valid0 = _errs8 === errors;
@@ -8085,11 +8160,11 @@ if(data.status !== undefined){
 let data3 = data.status;
 const _errs11 = errors;
 if(typeof data3 !== "string"){
-validate73.errors = [{instancePath:instancePath+"/status",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableStatus/type",keyword:"type",params:{type: "string"}}];
+validate74.errors = [{instancePath:instancePath+"/status",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableStatus/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!((((data3 === "open") || (data3 === "locked")) || (data3 === "inRound")) || (data3 === "closed"))){
-validate73.errors = [{instancePath:instancePath+"/status",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableStatus/enum",keyword:"enum",params:{allowedValues: schema140.enum}}];
+validate74.errors = [{instancePath:instancePath+"/status",schemaPath:"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/tableStatus/enum",keyword:"enum",params:{allowedValues: schema143.enum}}];
 return false;
 }
 var valid0 = _errs11 === errors;
@@ -8103,18 +8178,18 @@ let data4 = data.hostSeat;
 const _errs14 = errors;
 const _errs15 = errors;
 if((!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))) && (data4 !== null)){
-validate73.errors = [{instancePath:instancePath+"/hostSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
+validate74.errors = [{instancePath:instancePath+"/hostSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
 return false;
 }
 if(errors === _errs15){
 if((typeof data4 == "number") && (isFinite(data4))){
 if(data4 > 7 || isNaN(data4)){
-validate73.errors = [{instancePath:instancePath+"/hostSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate74.errors = [{instancePath:instancePath+"/hostSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data4 < 0 || isNaN(data4)){
-validate73.errors = [{instancePath:instancePath+"/hostSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate74.errors = [{instancePath:instancePath+"/hostSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8147,8 +8222,8 @@ var valid6 = true;
 const len0 = data6.length;
 for(let i0=0; i0<len0; i0++){
 const _errs20 = errors;
-if(!(validate75(data6[i0], {instancePath:instancePath+"/seats/" + i0,parentData:data6,parentDataProperty:i0,rootData}))){
-vErrors = vErrors === null ? validate75.errors : vErrors.concat(validate75.errors);
+if(!(validate76(data6[i0], {instancePath:instancePath+"/seats/" + i0,parentData:data6,parentDataProperty:i0,rootData}))){
+vErrors = vErrors === null ? validate76.errors : vErrors.concat(validate76.errors);
 errors = vErrors.length;
 }
 var valid6 = _errs20 === errors;
@@ -8158,7 +8233,7 @@ break;
 }
 }
 else {
-validate73.errors = [{instancePath:instancePath+"/seats",schemaPath:"#/properties/seats/type",keyword:"type",params:{type: "array"}}];
+validate74.errors = [{instancePath:instancePath+"/seats",schemaPath:"#/properties/seats/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -8172,13 +8247,13 @@ if(data.spectatorCount !== undefined){
 let data8 = data.spectatorCount;
 const _errs21 = errors;
 if(!(((typeof data8 == "number") && (!(data8 % 1) && !isNaN(data8))) && (isFinite(data8)))){
-validate73.errors = [{instancePath:instancePath+"/spectatorCount",schemaPath:"#/properties/spectatorCount/type",keyword:"type",params:{type: "integer"}}];
+validate74.errors = [{instancePath:instancePath+"/spectatorCount",schemaPath:"#/properties/spectatorCount/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs21){
 if((typeof data8 == "number") && (isFinite(data8))){
 if(data8 < 0 || isNaN(data8)){
-validate73.errors = [{instancePath:instancePath+"/spectatorCount",schemaPath:"#/properties/spectatorCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate74.errors = [{instancePath:instancePath+"/spectatorCount",schemaPath:"#/properties/spectatorCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8198,8 +8273,8 @@ var valid7 = true;
 const len1 = data9.length;
 for(let i1=0; i1<len1; i1++){
 const _errs25 = errors;
-if(!(validate77(data9[i1], {instancePath:instancePath+"/spectators/" + i1,parentData:data9,parentDataProperty:i1,rootData}))){
-vErrors = vErrors === null ? validate77.errors : vErrors.concat(validate77.errors);
+if(!(validate78(data9[i1], {instancePath:instancePath+"/spectators/" + i1,parentData:data9,parentDataProperty:i1,rootData}))){
+vErrors = vErrors === null ? validate78.errors : vErrors.concat(validate78.errors);
 errors = vErrors.length;
 }
 var valid7 = _errs25 === errors;
@@ -8209,7 +8284,7 @@ break;
 }
 }
 else {
-validate73.errors = [{instancePath:instancePath+"/spectators",schemaPath:"#/properties/spectators/type",keyword:"type",params:{type: "array"}}];
+validate74.errors = [{instancePath:instancePath+"/spectators",schemaPath:"#/properties/spectators/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -8221,8 +8296,8 @@ var valid0 = true;
 if(valid0){
 if(data.series !== undefined){
 const _errs26 = errors;
-if(!(validate79(data.series, {instancePath:instancePath+"/series",parentData:data,parentDataProperty:"series",rootData}))){
-vErrors = vErrors === null ? validate79.errors : vErrors.concat(validate79.errors);
+if(!(validate80(data.series, {instancePath:instancePath+"/series",parentData:data,parentDataProperty:"series",rootData}))){
+vErrors = vErrors === null ? validate80.errors : vErrors.concat(validate80.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs26 === errors;
@@ -8278,7 +8353,7 @@ else {
 vErrors.push(err1);
 }
 errors++;
-validate73.errors = vErrors;
+validate74.errors = vErrors;
 return false;
 }
 else {
@@ -8315,13 +8390,13 @@ let data14 = data.lastSeq;
 const _errs33 = errors;
 const _errs34 = errors;
 if(!(((typeof data14 == "number") && (!(data14 % 1) && !isNaN(data14))) && (isFinite(data14)))){
-validate73.errors = [{instancePath:instancePath+"/lastSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+validate74.errors = [{instancePath:instancePath+"/lastSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs34){
 if((typeof data14 == "number") && (isFinite(data14))){
 if(data14 < 0 || isNaN(data14)){
-validate73.errors = [{instancePath:instancePath+"/lastSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate74.errors = [{instancePath:instancePath+"/lastSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8336,7 +8411,7 @@ if(data.resumeToken !== undefined){
 let data15 = data.resumeToken;
 const _errs36 = errors;
 if((typeof data15 !== "string") && (data15 !== null)){
-validate73.errors = [{instancePath:instancePath+"/resumeToken",schemaPath:"#/properties/resumeToken/type",keyword:"type",params:{type: schema136.properties.resumeToken.type}}];
+validate74.errors = [{instancePath:instancePath+"/resumeToken",schemaPath:"#/properties/resumeToken/type",keyword:"type",params:{type: schema139.properties.resumeToken.type}}];
 return false;
 }
 var valid0 = _errs36 === errors;
@@ -8353,7 +8428,7 @@ if(data16 && typeof data16 == "object" && !Array.isArray(data16)){
 const _errs40 = errors;
 for(const key1 in data16){
 if(!((key1 === "deadlineTs") || (key1 === "votes"))){
-validate73.errors = [{instancePath:instancePath+"/rematch",schemaPath:"#/properties/rematch/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
+validate74.errors = [{instancePath:instancePath+"/rematch",schemaPath:"#/properties/rematch/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
 return false;
 break;
 }
@@ -8416,7 +8491,7 @@ else {
 vErrors.push(err5);
 }
 errors++;
-validate73.errors = vErrors;
+validate74.errors = vErrors;
 return false;
 }
 else {
@@ -8438,8 +8513,8 @@ var valid10 = true;
 if(valid10){
 if(data16.votes !== undefined){
 const _errs48 = errors;
-if(!(validate83(data16.votes, {instancePath:instancePath+"/rematch/votes",parentData:data16,parentDataProperty:"votes",rootData}))){
-vErrors = vErrors === null ? validate83.errors : vErrors.concat(validate83.errors);
+if(!(validate84(data16.votes, {instancePath:instancePath+"/rematch/votes",parentData:data16,parentDataProperty:"votes",rootData}))){
+vErrors = vErrors === null ? validate84.errors : vErrors.concat(validate84.errors);
 errors = vErrors.length;
 }
 var valid10 = _errs48 === errors;
@@ -8451,7 +8526,7 @@ var valid10 = true;
 }
 }
 else {
-validate73.errors = [{instancePath:instancePath+"/rematch",schemaPath:"#/properties/rematch/type",keyword:"type",params:{type: "object"}}];
+validate74.errors = [{instancePath:instancePath+"/rematch",schemaPath:"#/properties/rematch/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -8468,14 +8543,14 @@ if(errors === _errs49){
 if(data19 && typeof data19 == "object" && !Array.isArray(data19)){
 let missing1;
 if((data19.startsAtTs === undefined) && (missing1 = "startsAtTs")){
-validate73.errors = [{instancePath:instancePath+"/autoStart",schemaPath:"#/properties/autoStart/required",keyword:"required",params:{missingProperty: missing1}}];
+validate74.errors = [{instancePath:instancePath+"/autoStart",schemaPath:"#/properties/autoStart/required",keyword:"required",params:{missingProperty: missing1}}];
 return false;
 }
 else {
 const _errs51 = errors;
 for(const key2 in data19){
 if(!(key2 === "startsAtTs")){
-validate73.errors = [{instancePath:instancePath+"/autoStart",schemaPath:"#/properties/autoStart/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2}}];
+validate74.errors = [{instancePath:instancePath+"/autoStart",schemaPath:"#/properties/autoStart/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2}}];
 return false;
 break;
 }
@@ -8485,13 +8560,13 @@ if(data19.startsAtTs !== undefined){
 let data20 = data19.startsAtTs;
 const _errs53 = errors;
 if(!(((typeof data20 == "number") && (!(data20 % 1) && !isNaN(data20))) && (isFinite(data20)))){
-validate73.errors = [{instancePath:instancePath+"/autoStart/startsAtTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
+validate74.errors = [{instancePath:instancePath+"/autoStart/startsAtTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs53){
 if((typeof data20 == "number") && (isFinite(data20))){
 if(data20 < 0 || isNaN(data20)){
-validate73.errors = [{instancePath:instancePath+"/autoStart/startsAtTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate74.errors = [{instancePath:instancePath+"/autoStart/startsAtTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8501,7 +8576,7 @@ return false;
 }
 }
 else {
-validate73.errors = [{instancePath:instancePath+"/autoStart",schemaPath:"#/properties/autoStart/type",keyword:"type",params:{type: "object"}}];
+validate74.errors = [{instancePath:instancePath+"/autoStart",schemaPath:"#/properties/autoStart/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -8518,14 +8593,14 @@ if(errors === _errs55){
 if(data21 && typeof data21 == "object" && !Array.isArray(data21)){
 let missing2;
 if(((((data21.asker === undefined) && (missing2 = "asker")) || ((data21.target === undefined) && (missing2 = "target"))) || ((data21.cardCount === undefined) && (missing2 = "cardCount"))) || ((data21.deadlineTs === undefined) && (missing2 = "deadlineTs"))){
-validate73.errors = [{instancePath:instancePath+"/handAsk",schemaPath:"#/properties/handAsk/required",keyword:"required",params:{missingProperty: missing2}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk",schemaPath:"#/properties/handAsk/required",keyword:"required",params:{missingProperty: missing2}}];
 return false;
 }
 else {
 const _errs57 = errors;
 for(const key3 in data21){
 if(!((((key3 === "asker") || (key3 === "target")) || (key3 === "cardCount")) || (key3 === "deadlineTs"))){
-validate73.errors = [{instancePath:instancePath+"/handAsk",schemaPath:"#/properties/handAsk/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key3}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk",schemaPath:"#/properties/handAsk/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key3}}];
 return false;
 break;
 }
@@ -8536,18 +8611,18 @@ let data22 = data21.asker;
 const _errs58 = errors;
 const _errs59 = errors;
 if(!(((typeof data22 == "number") && (!(data22 % 1) && !isNaN(data22))) && (isFinite(data22)))){
-validate73.errors = [{instancePath:instancePath+"/handAsk/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs59){
 if((typeof data22 == "number") && (isFinite(data22))){
 if(data22 > 7 || isNaN(data22)){
-validate73.errors = [{instancePath:instancePath+"/handAsk/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data22 < 0 || isNaN(data22)){
-validate73.errors = [{instancePath:instancePath+"/handAsk/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8564,18 +8639,18 @@ let data23 = data21.target;
 const _errs61 = errors;
 const _errs62 = errors;
 if(!(((typeof data23 == "number") && (!(data23 % 1) && !isNaN(data23))) && (isFinite(data23)))){
-validate73.errors = [{instancePath:instancePath+"/handAsk/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs62){
 if((typeof data23 == "number") && (isFinite(data23))){
 if(data23 > 7 || isNaN(data23)){
-validate73.errors = [{instancePath:instancePath+"/handAsk/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data23 < 0 || isNaN(data23)){
-validate73.errors = [{instancePath:instancePath+"/handAsk/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8591,13 +8666,13 @@ if(data21.cardCount !== undefined){
 let data24 = data21.cardCount;
 const _errs64 = errors;
 if(!(((typeof data24 == "number") && (!(data24 % 1) && !isNaN(data24))) && (isFinite(data24)))){
-validate73.errors = [{instancePath:instancePath+"/handAsk/cardCount",schemaPath:"#/properties/handAsk/properties/cardCount/type",keyword:"type",params:{type: "integer"}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/cardCount",schemaPath:"#/properties/handAsk/properties/cardCount/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs64){
 if((typeof data24 == "number") && (isFinite(data24))){
 if(data24 < 1 || isNaN(data24)){
-validate73.errors = [{instancePath:instancePath+"/handAsk/cardCount",schemaPath:"#/properties/handAsk/properties/cardCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/cardCount",schemaPath:"#/properties/handAsk/properties/cardCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
 return false;
 }
 }
@@ -8613,13 +8688,13 @@ let data25 = data21.deadlineTs;
 const _errs66 = errors;
 const _errs67 = errors;
 if(!(((typeof data25 == "number") && (!(data25 % 1) && !isNaN(data25))) && (isFinite(data25)))){
-validate73.errors = [{instancePath:instancePath+"/handAsk/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs67){
 if((typeof data25 == "number") && (isFinite(data25))){
 if(data25 < 0 || isNaN(data25)){
-validate73.errors = [{instancePath:instancePath+"/handAsk/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8636,7 +8711,7 @@ var valid15 = true;
 }
 }
 else {
-validate73.errors = [{instancePath:instancePath+"/handAsk",schemaPath:"#/properties/handAsk/type",keyword:"type",params:{type: "object"}}];
+validate74.errors = [{instancePath:instancePath+"/handAsk",schemaPath:"#/properties/handAsk/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -8653,14 +8728,14 @@ if(errors === _errs69){
 if(data26 && typeof data26 == "object" && !Array.isArray(data26)){
 let missing3;
 if(((data26.gameId === undefined) && (missing3 = "gameId")) || ((data26.rules === undefined) && (missing3 = "rules"))){
-validate73.errors = [{instancePath:instancePath+"/queuedGame",schemaPath:"#/properties/queuedGame/required",keyword:"required",params:{missingProperty: missing3}}];
+validate74.errors = [{instancePath:instancePath+"/queuedGame",schemaPath:"#/properties/queuedGame/required",keyword:"required",params:{missingProperty: missing3}}];
 return false;
 }
 else {
 const _errs71 = errors;
 for(const key4 in data26){
 if(!((key4 === "gameId") || (key4 === "rules"))){
-validate73.errors = [{instancePath:instancePath+"/queuedGame",schemaPath:"#/properties/queuedGame/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key4}}];
+validate74.errors = [{instancePath:instancePath+"/queuedGame",schemaPath:"#/properties/queuedGame/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key4}}];
 return false;
 break;
 }
@@ -8670,11 +8745,11 @@ if(data26.gameId !== undefined){
 let data27 = data26.gameId;
 const _errs72 = errors;
 if(typeof data27 !== "string"){
-validate73.errors = [{instancePath:instancePath+"/queuedGame/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/type",keyword:"type",params:{type: "string"}}];
+validate74.errors = [{instancePath:instancePath+"/queuedGame/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!((data27 === "thulla") || (data27 === "rung"))){
-validate73.errors = [{instancePath:instancePath+"/queuedGame/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/enum",keyword:"enum",params:{allowedValues: schema18.enum}}];
+validate74.errors = [{instancePath:instancePath+"/queuedGame/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/enum",keyword:"enum",params:{allowedValues: schema18.enum}}];
 return false;
 }
 var valid19 = _errs72 === errors;
@@ -8699,7 +8774,7 @@ var valid19 = true;
 }
 }
 else {
-validate73.errors = [{instancePath:instancePath+"/queuedGame",schemaPath:"#/properties/queuedGame/type",keyword:"type",params:{type: "object"}}];
+validate74.errors = [{instancePath:instancePath+"/queuedGame",schemaPath:"#/properties/queuedGame/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -8729,32 +8804,32 @@ var valid0 = true;
 }
 }
 else {
-validate73.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate74.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate73.errors = vErrors;
+validate74.errors = vErrors;
 return errors === 0;
 }
 
-const check_rules_changed = validate86;
-const schema161 = {"type":"object","additionalProperties":false,"required":["rules","changedBy"],"properties":{"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"},"changedBy":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"changedKeys":{"type":"array","items":{"type":"string"},"description":"For the diff banner (E19)"}}};
+const check_rules_changed = validate87;
+const schema164 = {"type":"object","additionalProperties":false,"required":["rules","changedBy"],"properties":{"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"},"changedBy":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"changedKeys":{"type":"array","items":{"type":"string"},"description":"For the diff banner (E19)"}}};
 
-function validate86(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate87(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if(((data.rules === undefined) && (missing0 = "rules")) || ((data.changedBy === undefined) && (missing0 = "changedBy"))){
-validate86.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate87.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((key0 === "rules") || (key0 === "changedBy")) || (key0 === "changedKeys"))){
-validate86.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate87.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -8777,18 +8852,18 @@ let data1 = data.changedBy;
 const _errs3 = errors;
 const _errs4 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate86.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate87.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs4){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 > 7 || isNaN(data1)){
-validate86.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate87.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data1 < 0 || isNaN(data1)){
-validate86.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate87.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8810,7 +8885,7 @@ const len0 = data2.length;
 for(let i0=0; i0<len0; i0++){
 const _errs8 = errors;
 if(typeof data2[i0] !== "string"){
-validate86.errors = [{instancePath:instancePath+"/changedKeys/" + i0,schemaPath:"#/properties/changedKeys/items/type",keyword:"type",params:{type: "string"}}];
+validate87.errors = [{instancePath:instancePath+"/changedKeys/" + i0,schemaPath:"#/properties/changedKeys/items/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid2 = _errs8 === errors;
@@ -8820,7 +8895,7 @@ break;
 }
 }
 else {
-validate86.errors = [{instancePath:instancePath+"/changedKeys",schemaPath:"#/properties/changedKeys/type",keyword:"type",params:{type: "array"}}];
+validate87.errors = [{instancePath:instancePath+"/changedKeys",schemaPath:"#/properties/changedKeys/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -8835,32 +8910,32 @@ var valid0 = true;
 }
 }
 else {
-validate86.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate87.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate86.errors = vErrors;
+validate87.errors = vErrors;
 return errors === 0;
 }
 
-const check_presence = validate89;
-const schema164 = {"type":"object","additionalProperties":false,"required":["seat","playerId","status"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull","description":"null for a spectator"},"playerId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},"displayName":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName"},"status":{"type":"string","enum":["joined","left","disconnected","reconnected","auto_play","kicked","spectating","removed"],"description":"removed: the host removed this watcher from the table"},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp","description":"When a disconnected seat's window closes (R46)"}}};
+const check_presence = validate90;
+const schema167 = {"type":"object","additionalProperties":false,"required":["seat","playerId","status"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull","description":"null for a spectator"},"playerId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId"},"displayName":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName"},"status":{"type":"string","enum":["joined","left","disconnected","reconnected","auto_play","kicked","spectating","removed"],"description":"removed: the host removed this watcher from the table"},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp","description":"When a disconnected seat's window closes (R46)"}}};
 
-function validate89(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate90(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((data.seat === undefined) && (missing0 = "seat")) || ((data.playerId === undefined) && (missing0 = "playerId"))) || ((data.status === undefined) && (missing0 = "status"))){
-validate89.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate90.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((((key0 === "seat") || (key0 === "playerId")) || (key0 === "displayName")) || (key0 === "status")) || (key0 === "deadlineTs"))){
-validate89.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate90.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -8871,18 +8946,18 @@ let data0 = data.seat;
 const _errs2 = errors;
 const _errs3 = errors;
 if((!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))) && (data0 !== null)){
-validate89.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
+validate90.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
 return false;
 }
 if(errors === _errs3){
 if((typeof data0 == "number") && (isFinite(data0))){
 if(data0 > 7 || isNaN(data0)){
-validate89.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate90.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data0 < 0 || isNaN(data0)){
-validate89.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate90.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8897,7 +8972,7 @@ if(valid0){
 if(data.playerId !== undefined){
 const _errs5 = errors;
 if(typeof data.playerId !== "string"){
-validate89.errors = [{instancePath:instancePath+"/playerId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId/type",keyword:"type",params:{type: "string"}}];
+validate90.errors = [{instancePath:instancePath+"/playerId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/playerId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid0 = _errs5 === errors;
@@ -8913,18 +8988,18 @@ const _errs9 = errors;
 if(errors === _errs9){
 if(typeof data2 === "string"){
 if(data2.length > 20){
-validate89.errors = [{instancePath:instancePath+"/displayName",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName/maxLength",keyword:"maxLength",params:{limit: 20}}];
+validate90.errors = [{instancePath:instancePath+"/displayName",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName/maxLength",keyword:"maxLength",params:{limit: 20}}];
 return false;
 }
 else {
 if(data2.length < 2){
-validate89.errors = [{instancePath:instancePath+"/displayName",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName/minLength",keyword:"minLength",params:{limit: 2}}];
+validate90.errors = [{instancePath:instancePath+"/displayName",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName/minLength",keyword:"minLength",params:{limit: 2}}];
 return false;
 }
 }
 }
 else {
-validate89.errors = [{instancePath:instancePath+"/displayName",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName/type",keyword:"type",params:{type: "string"}}];
+validate90.errors = [{instancePath:instancePath+"/displayName",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/displayName/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -8938,11 +9013,11 @@ if(data.status !== undefined){
 let data3 = data.status;
 const _errs11 = errors;
 if(typeof data3 !== "string"){
-validate89.errors = [{instancePath:instancePath+"/status",schemaPath:"#/properties/status/type",keyword:"type",params:{type: "string"}}];
+validate90.errors = [{instancePath:instancePath+"/status",schemaPath:"#/properties/status/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!((((((((data3 === "joined") || (data3 === "left")) || (data3 === "disconnected")) || (data3 === "reconnected")) || (data3 === "auto_play")) || (data3 === "kicked")) || (data3 === "spectating")) || (data3 === "removed"))){
-validate89.errors = [{instancePath:instancePath+"/status",schemaPath:"#/properties/status/enum",keyword:"enum",params:{allowedValues: schema164.properties.status.enum}}];
+validate90.errors = [{instancePath:instancePath+"/status",schemaPath:"#/properties/status/enum",keyword:"enum",params:{allowedValues: schema167.properties.status.enum}}];
 return false;
 }
 var valid0 = _errs11 === errors;
@@ -8956,13 +9031,13 @@ let data4 = data.deadlineTs;
 const _errs13 = errors;
 const _errs14 = errors;
 if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate89.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
+validate90.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs14){
 if((typeof data4 == "number") && (isFinite(data4))){
 if(data4 < 0 || isNaN(data4)){
-validate89.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate90.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -8980,32 +9055,32 @@ var valid0 = true;
 }
 }
 else {
-validate89.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate90.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate89.errors = vErrors;
+validate90.errors = vErrors;
 return errors === 0;
 }
 
-const check_host_changed = validate90;
-const schema169 = {"type":"object","additionalProperties":false,"required":["seat"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"reason":{"type":"string","enum":["transfer","host_left"]}}};
+const check_host_changed = validate91;
+const schema172 = {"type":"object","additionalProperties":false,"required":["seat"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"reason":{"type":"string","enum":["transfer","host_left"]}}};
 
-function validate90(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate91(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((data.seat === undefined) && (missing0 = "seat")){
-validate90.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate91.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!((key0 === "seat") || (key0 === "reason"))){
-validate90.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate91.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -9016,18 +9091,18 @@ let data0 = data.seat;
 const _errs2 = errors;
 const _errs3 = errors;
 if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate90.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate91.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs3){
 if((typeof data0 == "number") && (isFinite(data0))){
 if(data0 > 7 || isNaN(data0)){
-validate90.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate91.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data0 < 0 || isNaN(data0)){
-validate90.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate91.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -9043,63 +9118,17 @@ if(data.reason !== undefined){
 let data1 = data.reason;
 const _errs5 = errors;
 if(typeof data1 !== "string"){
-validate90.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/type",keyword:"type",params:{type: "string"}}];
+validate91.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!((data1 === "transfer") || (data1 === "host_left"))){
-validate90.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/enum",keyword:"enum",params:{allowedValues: schema169.properties.reason.enum}}];
+validate91.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/enum",keyword:"enum",params:{allowedValues: schema172.properties.reason.enum}}];
 return false;
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
-}
-}
-}
-}
-}
-else {
-validate90.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-validate90.errors = vErrors;
-return errors === 0;
-}
-
-const check_table_closed = validate91;
-const schema171 = {"type":"object","additionalProperties":false,"required":["reason"],"properties":{"reason":{"type":"string","enum":["host_closed","empty","dissolved","server"]}}};
-
-function validate91(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(data && typeof data == "object" && !Array.isArray(data)){
-let missing0;
-if((data.reason === undefined) && (missing0 = "reason")){
-validate91.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
-return false;
-}
-else {
-const _errs1 = errors;
-for(const key0 in data){
-if(!(key0 === "reason")){
-validate91.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
-return false;
-break;
-}
-}
-if(_errs1 === errors){
-if(data.reason !== undefined){
-let data0 = data.reason;
-if(typeof data0 !== "string"){
-validate91.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-if(!((((data0 === "host_closed") || (data0 === "empty")) || (data0 === "dissolved")) || (data0 === "server"))){
-validate91.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/enum",keyword:"enum",params:{allowedValues: schema171.properties.reason.enum}}];
-return false;
 }
 }
 }
@@ -9114,27 +9143,73 @@ validate91.errors = vErrors;
 return errors === 0;
 }
 
-const check_error = validate93;
-const schema173 = {"type":"object","additionalProperties":false,"required":["code"],"properties":{"code":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode"},"detail":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail"},"refSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"The client message this answers"}}};
-const schema174 = {"type":"string","pattern":"^(rules|table|auth|economy|content|network|voice|profile|social)\\.[a-z0-9_]+$"};
-const schema175 = {"type":"object","additionalProperties":{"type":["string","number","boolean"]}};
+const check_table_closed = validate92;
+const schema174 = {"type":"object","additionalProperties":false,"required":["reason"],"properties":{"reason":{"type":"string","enum":["host_closed","empty","dissolved","server"]}}};
+
+function validate92(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if((data.reason === undefined) && (missing0 = "reason")){
+validate92.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!(key0 === "reason")){
+validate92.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.reason !== undefined){
+let data0 = data.reason;
+if(typeof data0 !== "string"){
+validate92.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+if(!((((data0 === "host_closed") || (data0 === "empty")) || (data0 === "dissolved")) || (data0 === "server"))){
+validate92.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/enum",keyword:"enum",params:{allowedValues: schema174.properties.reason.enum}}];
+return false;
+}
+}
+}
+}
+}
+else {
+validate92.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate92.errors = vErrors;
+return errors === 0;
+}
+
+const check_error = validate94;
+const schema176 = {"type":"object","additionalProperties":false,"required":["code"],"properties":{"code":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode"},"detail":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail"},"refSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence","description":"The client message this answers"}}};
+const schema177 = {"type":"string","pattern":"^(rules|table|auth|economy|content|network|voice|profile|social)\\.[a-z0-9_]+$"};
+const schema178 = {"type":"object","additionalProperties":{"type":["string","number","boolean"]}};
 const pattern31 = new RegExp("^(rules|table|auth|economy|content|network|voice|profile|social)\\.[a-z0-9_]+$", "");
 
-function validate93(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate94(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((data.code === undefined) && (missing0 = "code")){
-validate93.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate94.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((key0 === "code") || (key0 === "detail")) || (key0 === "refSeq"))){
-validate93.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate94.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -9147,12 +9222,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern31.test(data0)){
-validate93.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/pattern",keyword:"pattern",params:{pattern: "^(rules|table|auth|economy|content|network|voice|profile|social)\\.[a-z0-9_]+$"}}];
+validate94.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/pattern",keyword:"pattern",params:{pattern: "^(rules|table|auth|economy|content|network|voice|profile|social)\\.[a-z0-9_]+$"}}];
 return false;
 }
 }
 else {
-validate93.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/type",keyword:"type",params:{type: "string"}}];
+validate94.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -9172,7 +9247,7 @@ for(const key1 in data1){
 let data2 = data1[key1];
 const _errs9 = errors;
 if(((typeof data2 !== "string") && (!((typeof data2 == "number") && (isFinite(data2))))) && (typeof data2 !== "boolean")){
-validate93.errors = [{instancePath:instancePath+"/detail/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"),schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/additionalProperties/type",keyword:"type",params:{type: schema175.additionalProperties.type}}];
+validate94.errors = [{instancePath:instancePath+"/detail/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"),schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/additionalProperties/type",keyword:"type",params:{type: schema178.additionalProperties.type}}];
 return false;
 }
 var valid3 = _errs9 === errors;
@@ -9182,7 +9257,7 @@ break;
 }
 }
 else {
-validate93.errors = [{instancePath:instancePath+"/detail",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/type",keyword:"type",params:{type: "object"}}];
+validate94.errors = [{instancePath:instancePath+"/detail",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -9197,13 +9272,13 @@ let data3 = data.refSeq;
 const _errs11 = errors;
 const _errs12 = errors;
 if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate93.errors = [{instancePath:instancePath+"/refSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+validate94.errors = [{instancePath:instancePath+"/refSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs12){
 if((typeof data3 == "number") && (isFinite(data3))){
 if(data3 < 0 || isNaN(data3)){
-validate93.errors = [{instancePath:instancePath+"/refSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate94.errors = [{instancePath:instancePath+"/refSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -9219,32 +9294,32 @@ var valid0 = true;
 }
 }
 else {
-validate93.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate94.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate93.errors = vErrors;
+validate94.errors = vErrors;
 return errors === 0;
 }
 
-const check_snapshot = validate94;
-const schema177 = {"type":"object","additionalProperties":false,"description":"A table_state plus the events after sinceSeq, each a full envelope (ARCHITECTURE 8.6)","required":["state","events"],"properties":{"state":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/table_state"},"events":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/envelope.json"}}}};
+const check_snapshot = validate95;
+const schema180 = {"type":"object","additionalProperties":false,"description":"A table_state plus the events after sinceSeq, each a full envelope (ARCHITECTURE 8.6)","required":["state","events"],"properties":{"state":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/table_state"},"events":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/envelope.json"}}}};
 
-function validate94(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate95(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if(((data.state === undefined) && (missing0 = "state")) || ((data.events === undefined) && (missing0 = "events"))){
-validate94.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate95.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!((key0 === "state") || (key0 === "events"))){
-validate94.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate95.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -9252,8 +9327,8 @@ break;
 if(_errs1 === errors){
 if(data.state !== undefined){
 const _errs2 = errors;
-if(!(validate73(data.state, {instancePath:instancePath+"/state",parentData:data,parentDataProperty:"state",rootData}))){
-vErrors = vErrors === null ? validate73.errors : vErrors.concat(validate73.errors);
+if(!(validate74(data.state, {instancePath:instancePath+"/state",parentData:data,parentDataProperty:"state",rootData}))){
+vErrors = vErrors === null ? validate74.errors : vErrors.concat(validate74.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs2 === errors;
@@ -9282,7 +9357,7 @@ break;
 }
 }
 else {
-validate94.errors = [{instancePath:instancePath+"/events",schemaPath:"#/properties/events/type",keyword:"type",params:{type: "array"}}];
+validate95.errors = [{instancePath:instancePath+"/events",schemaPath:"#/properties/events/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -9296,32 +9371,32 @@ var valid0 = true;
 }
 }
 else {
-validate94.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate95.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate94.errors = vErrors;
+validate95.errors = vErrors;
 return errors === 0;
 }
 
-const check_pong = validate97;
-const schema178 = {"type":"object","additionalProperties":false,"required":["sentTs","serverTs"],"properties":{"sentTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"},"serverTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}};
+const check_pong = validate98;
+const schema181 = {"type":"object","additionalProperties":false,"required":["sentTs","serverTs"],"properties":{"sentTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"},"serverTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}};
 
-function validate97(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate98(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if(((data.sentTs === undefined) && (missing0 = "sentTs")) || ((data.serverTs === undefined) && (missing0 = "serverTs"))){
-validate97.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate98.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!((key0 === "sentTs") || (key0 === "serverTs"))){
-validate97.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate98.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -9332,13 +9407,13 @@ let data0 = data.sentTs;
 const _errs2 = errors;
 const _errs3 = errors;
 if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate97.errors = [{instancePath:instancePath+"/sentTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
+validate98.errors = [{instancePath:instancePath+"/sentTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs3){
 if((typeof data0 == "number") && (isFinite(data0))){
 if(data0 < 0 || isNaN(data0)){
-validate97.errors = [{instancePath:instancePath+"/sentTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate98.errors = [{instancePath:instancePath+"/sentTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -9354,13 +9429,13 @@ let data1 = data.serverTs;
 const _errs5 = errors;
 const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate97.errors = [{instancePath:instancePath+"/serverTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
+validate98.errors = [{instancePath:instancePath+"/serverTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 < 0 || isNaN(data1)){
-validate97.errors = [{instancePath:instancePath+"/serverTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate98.errors = [{instancePath:instancePath+"/serverTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -9375,32 +9450,32 @@ var valid0 = true;
 }
 }
 else {
-validate97.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate98.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate97.errors = vErrors;
+validate98.errors = vErrors;
 return errors === 0;
 }
 
-const check_game_changed = validate98;
-const schema181 = {"type":"object","additionalProperties":false,"description":"The room now plays another game; a table_state follows for everyone","required":["gameId","rules","changedBy"],"properties":{"gameId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId"},"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"},"changedBy":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"}}};
+const check_game_changed = validate99;
+const schema184 = {"type":"object","additionalProperties":false,"description":"The room now plays another game; a table_state follows for everyone","required":["gameId","rules","changedBy"],"properties":{"gameId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId"},"rules":{"$ref":"https://hulla.gg/schemas/protocol/shell/table.json#/definitions/rulesSelection"},"changedBy":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"}}};
 
-function validate98(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate99(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((data.gameId === undefined) && (missing0 = "gameId")) || ((data.rules === undefined) && (missing0 = "rules"))) || ((data.changedBy === undefined) && (missing0 = "changedBy"))){
-validate98.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate99.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((key0 === "gameId") || (key0 === "rules")) || (key0 === "changedBy"))){
-validate98.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate99.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -9410,11 +9485,11 @@ if(data.gameId !== undefined){
 let data0 = data.gameId;
 const _errs2 = errors;
 if(typeof data0 !== "string"){
-validate98.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/type",keyword:"type",params:{type: "string"}}];
+validate99.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!((data0 === "thulla") || (data0 === "rung"))){
-validate98.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/enum",keyword:"enum",params:{allowedValues: schema18.enum}}];
+validate99.errors = [{instancePath:instancePath+"/gameId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/gameId/enum",keyword:"enum",params:{allowedValues: schema18.enum}}];
 return false;
 }
 var valid0 = _errs2 === errors;
@@ -9440,18 +9515,18 @@ let data2 = data.changedBy;
 const _errs6 = errors;
 const _errs7 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate98.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate99.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs7){
 if((typeof data2 == "number") && (isFinite(data2))){
 if(data2 > 7 || isNaN(data2)){
-validate98.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate99.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data2 < 0 || isNaN(data2)){
-validate98.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate99.errors = [{instancePath:instancePath+"/changedBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -9468,32 +9543,32 @@ var valid0 = true;
 }
 }
 else {
-validate98.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate99.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate98.errors = vErrors;
+validate99.errors = vErrors;
 return errors === 0;
 }
 
-const check_chat = validate100;
-const schema184 = {"type":"object","additionalProperties":false,"required":["seat","text"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"text":{"type":"string","maxLength":140},"filtered":{"type":"boolean"}}};
+const check_chat = validate101;
+const schema187 = {"type":"object","additionalProperties":false,"required":["seat","text"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"text":{"type":"string","maxLength":140},"filtered":{"type":"boolean"}}};
 
-function validate100(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate101(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if(((data.seat === undefined) && (missing0 = "seat")) || ((data.text === undefined) && (missing0 = "text"))){
-validate100.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate101.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((key0 === "seat") || (key0 === "text")) || (key0 === "filtered"))){
-validate100.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate101.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -9504,18 +9579,18 @@ let data0 = data.seat;
 const _errs2 = errors;
 const _errs3 = errors;
 if((!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))) && (data0 !== null)){
-validate100.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
+validate101.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
 return false;
 }
 if(errors === _errs3){
 if((typeof data0 == "number") && (isFinite(data0))){
 if(data0 > 7 || isNaN(data0)){
-validate100.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate101.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data0 < 0 || isNaN(data0)){
-validate100.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate101.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -9533,12 +9608,12 @@ const _errs5 = errors;
 if(errors === _errs5){
 if(typeof data1 === "string"){
 if(data1.length > 140){
-validate100.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/maxLength",keyword:"maxLength",params:{limit: 140}}];
+validate101.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/maxLength",keyword:"maxLength",params:{limit: 140}}];
 return false;
 }
 }
 else {
-validate100.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/type",keyword:"type",params:{type: "string"}}];
+validate101.errors = [{instancePath:instancePath+"/text",schemaPath:"#/properties/text/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -9551,95 +9626,7 @@ if(valid0){
 if(data.filtered !== undefined){
 const _errs7 = errors;
 if(typeof data.filtered !== "boolean"){
-validate100.errors = [{instancePath:instancePath+"/filtered",schemaPath:"#/properties/filtered/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs7 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
-}
-else {
-validate100.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-validate100.errors = vErrors;
-return errors === 0;
-}
-
-const check_quick_chat_sent = validate101;
-const schema186 = {"type":"object","additionalProperties":false,"required":["seat","phraseId"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"phraseId":{"type":"string"},"pack":{"type":"string"}}};
-
-function validate101(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(data && typeof data == "object" && !Array.isArray(data)){
-let missing0;
-if(((data.seat === undefined) && (missing0 = "seat")) || ((data.phraseId === undefined) && (missing0 = "phraseId"))){
-validate101.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
-return false;
-}
-else {
-const _errs1 = errors;
-for(const key0 in data){
-if(!(((key0 === "seat") || (key0 === "phraseId")) || (key0 === "pack"))){
-validate101.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
-return false;
-break;
-}
-}
-if(_errs1 === errors){
-if(data.seat !== undefined){
-let data0 = data.seat;
-const _errs2 = errors;
-const _errs3 = errors;
-if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate101.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs3){
-if((typeof data0 == "number") && (isFinite(data0))){
-if(data0 > 7 || isNaN(data0)){
-validate101.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data0 < 0 || isNaN(data0)){
-validate101.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs2 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.phraseId !== undefined){
-const _errs5 = errors;
-if(typeof data.phraseId !== "string"){
-validate101.errors = [{instancePath:instancePath+"/phraseId",schemaPath:"#/properties/phraseId/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-var valid0 = _errs5 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.pack !== undefined){
-const _errs7 = errors;
-if(typeof data.pack !== "string"){
-validate101.errors = [{instancePath:instancePath+"/pack",schemaPath:"#/properties/pack/type",keyword:"type",params:{type: "string"}}];
+validate101.errors = [{instancePath:instancePath+"/filtered",schemaPath:"#/properties/filtered/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs7 === errors;
@@ -9661,8 +9648,8 @@ validate101.errors = vErrors;
 return errors === 0;
 }
 
-const check_emote_sent = validate102;
-const schema188 = {"type":"object","additionalProperties":false,"required":["seat","emoteId"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"emoteId":{"type":"string"},"targetSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"}}};
+const check_quick_chat_sent = validate102;
+const schema189 = {"type":"object","additionalProperties":false,"required":["seat","phraseId"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"phraseId":{"type":"string"},"pack":{"type":"string"}}};
 
 function validate102(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -9670,14 +9657,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((data.seat === undefined) && (missing0 = "seat")) || ((data.emoteId === undefined) && (missing0 = "emoteId"))){
+if(((data.seat === undefined) && (missing0 = "seat")) || ((data.phraseId === undefined) && (missing0 = "phraseId"))){
 validate102.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((key0 === "seat") || (key0 === "emoteId")) || (key0 === "targetSeat"))){
+if(!(((key0 === "seat") || (key0 === "phraseId")) || (key0 === "pack"))){
 validate102.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -9712,10 +9699,10 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.emoteId !== undefined){
+if(data.phraseId !== undefined){
 const _errs5 = errors;
-if(typeof data.emoteId !== "string"){
-validate102.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/type",keyword:"type",params:{type: "string"}}];
+if(typeof data.phraseId !== "string"){
+validate102.errors = [{instancePath:instancePath+"/phraseId",schemaPath:"#/properties/phraseId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 var valid0 = _errs5 === errors;
@@ -9724,27 +9711,11 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.targetSeat !== undefined){
-let data2 = data.targetSeat;
+if(data.pack !== undefined){
 const _errs7 = errors;
-const _errs8 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate102.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+if(typeof data.pack !== "string"){
+validate102.errors = [{instancePath:instancePath+"/pack",schemaPath:"#/properties/pack/type",keyword:"type",params:{type: "string"}}];
 return false;
-}
-if(errors === _errs8){
-if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 > 7 || isNaN(data2)){
-validate102.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data2 < 0 || isNaN(data2)){
-validate102.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
 }
 var valid0 = _errs7 === errors;
 }
@@ -9765,44 +9736,49 @@ validate102.errors = vErrors;
 return errors === 0;
 }
 
-const check_round_start = validate104;
-const schema192 = {"type":"object","additionalProperties":false,"required":["roundId","commitment","seatCount","dealerSeat","leaderSeat","handCounts","rulesVersion"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$","description":"SHA-256(seed || canonicalJson(deckOrder)) published before the deal (R6)"},"seatCount":{"type":"integer","minimum":3,"maximum":8},"dealerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"leaderSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"rulesVersion":{"type":"string"}}};
-const pattern33 = new RegExp("^[0-9a-f]{64}$", "");
+const check_emote_sent = validate103;
+const schema191 = {"type":"object","additionalProperties":false,"required":["seat","emoteId"],"properties":{"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"emoteId":{"type":"string"},"targetSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"}}};
 
-function validate104(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate103(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.commitment === undefined) && (missing0 = "commitment"))) || ((data.seatCount === undefined) && (missing0 = "seatCount"))) || ((data.dealerSeat === undefined) && (missing0 = "dealerSeat"))) || ((data.leaderSeat === undefined) && (missing0 = "leaderSeat"))) || ((data.handCounts === undefined) && (missing0 = "handCounts"))) || ((data.rulesVersion === undefined) && (missing0 = "rulesVersion"))){
-validate104.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+if(((data.seat === undefined) && (missing0 = "seat")) || ((data.emoteId === undefined) && (missing0 = "emoteId"))){
+validate103.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((((((key0 === "roundId") || (key0 === "commitment")) || (key0 === "seatCount")) || (key0 === "dealerSeat")) || (key0 === "leaderSeat")) || (key0 === "handCounts")) || (key0 === "rulesVersion"))){
-validate104.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!(((key0 === "seat") || (key0 === "emoteId")) || (key0 === "targetSeat"))){
+validate103.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
 }
 if(_errs1 === errors){
-if(data.roundId !== undefined){
-let data0 = data.roundId;
+if(data.seat !== undefined){
+let data0 = data.seat;
 const _errs2 = errors;
 const _errs3 = errors;
-if(errors === _errs3){
-if(typeof data0 === "string"){
-if(!pattern20.test(data0)){
-validate104.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
+validate103.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
+if(errors === _errs3){
+if((typeof data0 == "number") && (isFinite(data0))){
+if(data0 > 7 || isNaN(data0)){
+validate103.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
 }
 else {
-validate104.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+if(data0 < 0 || isNaN(data0)){
+validate103.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
+}
+}
 }
 }
 var valid0 = _errs2 === errors;
@@ -9811,20 +9787,11 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.commitment !== undefined){
-let data1 = data.commitment;
+if(data.emoteId !== undefined){
 const _errs5 = errors;
-if(errors === _errs5){
-if(typeof data1 === "string"){
-if(!pattern33.test(data1)){
-validate104.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
+if(typeof data.emoteId !== "string"){
+validate103.errors = [{instancePath:instancePath+"/emoteId",schemaPath:"#/properties/emoteId/type",keyword:"type",params:{type: "string"}}];
 return false;
-}
-}
-else {
-validate104.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
 }
 var valid0 = _errs5 === errors;
 }
@@ -9832,22 +9799,23 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.seatCount !== undefined){
-let data2 = data.seatCount;
+if(data.targetSeat !== undefined){
+let data2 = data.targetSeat;
 const _errs7 = errors;
+const _errs8 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate104.errors = [{instancePath:instancePath+"/seatCount",schemaPath:"#/properties/seatCount/type",keyword:"type",params:{type: "integer"}}];
+validate103.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs7){
+if(errors === _errs8){
 if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 > 8 || isNaN(data2)){
-validate104.errors = [{instancePath:instancePath+"/seatCount",schemaPath:"#/properties/seatCount/maximum",keyword:"maximum",params:{comparison: "<=", limit: 8}}];
+if(data2 > 7 || isNaN(data2)){
+validate103.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
-if(data2 < 3 || isNaN(data2)){
-validate104.errors = [{instancePath:instancePath+"/seatCount",schemaPath:"#/properties/seatCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 3}}];
+if(data2 < 0 || isNaN(data2)){
+validate103.errors = [{instancePath:instancePath+"/targetSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -9858,173 +9826,23 @@ var valid0 = _errs7 === errors;
 else {
 var valid0 = true;
 }
-if(valid0){
-if(data.dealerSeat !== undefined){
-let data3 = data.dealerSeat;
-const _errs9 = errors;
-const _errs10 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate104.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs10){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 > 7 || isNaN(data3)){
-validate104.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data3 < 0 || isNaN(data3)){
-validate104.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs9 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.leaderSeat !== undefined){
-let data4 = data.leaderSeat;
-const _errs12 = errors;
-const _errs13 = errors;
-if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate104.errors = [{instancePath:instancePath+"/leaderSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs13){
-if((typeof data4 == "number") && (isFinite(data4))){
-if(data4 > 7 || isNaN(data4)){
-validate104.errors = [{instancePath:instancePath+"/leaderSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data4 < 0 || isNaN(data4)){
-validate104.errors = [{instancePath:instancePath+"/leaderSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs12 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.handCounts !== undefined){
-let data5 = data.handCounts;
-const _errs15 = errors;
-const _errs16 = errors;
-if(errors === _errs16){
-if(Array.isArray(data5)){
-var valid5 = true;
-const len0 = data5.length;
-for(let i0=0; i0<len0; i0++){
-let data6 = data5[i0];
-const _errs18 = errors;
-if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
-validate104.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs18){
-if((typeof data6 == "number") && (isFinite(data6))){
-if(data6 < 0 || isNaN(data6)){
-validate104.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid5 = _errs18 === errors;
-if(!valid5){
-break;
-}
-}
-}
-else {
-validate104.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid0 = _errs15 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.rulesVersion !== undefined){
-const _errs20 = errors;
-if(typeof data.rulesVersion !== "string"){
-validate104.errors = [{instancePath:instancePath+"/rulesVersion",schemaPath:"#/properties/rulesVersion/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-var valid0 = _errs20 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
 }
 }
 }
 }
 }
 else {
-validate104.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate103.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate104.errors = vErrors;
+validate103.errors = vErrors;
 return errors === 0;
 }
 
-const check_turn_start = validate105;
-const schema197 = {"type":"object","additionalProperties":false,"description":"Sent to the acting seat only: the legal mask reveals suit holdings. Every card game uses it and adds its own optional fields","required":["roundId","seat","legal","canTakeHand","deadlineTs"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"legal":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"canTakeHand":{"type":"boolean","description":"Always false outside Thulla"},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"},"phase":{"type":"string","description":"Rung: call, play or courtChoice"},"suits":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},"description":"Rung, the call: the suits the caller may name"},"canRedeal":{"type":"boolean","description":"Rung, the call: the caller may ask for a redeal (RG7)"},"simultaneous":{"type":"boolean","description":"The opening window: every pending seat acts at once (R13)"}}};
-
-function validate106(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(Array.isArray(data)){
-var valid0 = true;
-const len0 = data.length;
-for(let i0=0; i0<len0; i0++){
-let data0 = data[i0];
-const _errs1 = errors;
-const _errs2 = errors;
-if(errors === _errs2){
-if(typeof data0 === "string"){
-if(!pattern2.test(data0)){
-validate106.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
-return false;
-}
-}
-else {
-validate106.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs1 === errors;
-if(!valid0){
-break;
-}
-}
-}
-else {
-validate106.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-validate106.errors = vErrors;
-return errors === 0;
-}
-
+const check_round_start = validate105;
+const schema195 = {"type":"object","additionalProperties":false,"required":["roundId","commitment","seatCount","dealerSeat","leaderSeat","handCounts","rulesVersion"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$","description":"SHA-256(seed || canonicalJson(deckOrder)) published before the deal (R6)"},"seatCount":{"type":"integer","minimum":3,"maximum":8},"dealerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"leaderSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"rulesVersion":{"type":"string"}}};
+const pattern33 = new RegExp("^[0-9a-f]{64}$", "");
 
 function validate105(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -10032,14 +9850,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.legal === undefined) && (missing0 = "legal"))) || ((data.canTakeHand === undefined) && (missing0 = "canTakeHand"))) || ((data.deadlineTs === undefined) && (missing0 = "deadlineTs"))){
+if((((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.commitment === undefined) && (missing0 = "commitment"))) || ((data.seatCount === undefined) && (missing0 = "seatCount"))) || ((data.dealerSeat === undefined) && (missing0 = "dealerSeat"))) || ((data.leaderSeat === undefined) && (missing0 = "leaderSeat"))) || ((data.handCounts === undefined) && (missing0 = "handCounts"))) || ((data.rulesVersion === undefined) && (missing0 = "rulesVersion"))){
 validate105.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(func2.call(schema197.properties, key0))){
+if(!(((((((key0 === "roundId") || (key0 === "commitment")) || (key0 === "seatCount")) || (key0 === "dealerSeat")) || (key0 === "leaderSeat")) || (key0 === "handCounts")) || (key0 === "rulesVersion"))){
 validate105.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -10068,26 +9886,19 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.seat !== undefined){
-let data1 = data.seat;
+if(data.commitment !== undefined){
+let data1 = data.commitment;
 const _errs5 = errors;
-const _errs6 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate105.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+if(errors === _errs5){
+if(typeof data1 === "string"){
+if(!pattern33.test(data1)){
+validate105.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
 return false;
 }
-if(errors === _errs6){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate105.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
 }
 else {
-if(data1 < 0 || isNaN(data1)){
-validate105.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate105.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/type",keyword:"type",params:{type: "string"}}];
 return false;
-}
-}
 }
 }
 var valid0 = _errs5 === errors;
@@ -10096,23 +9907,54 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.legal !== undefined){
-const _errs8 = errors;
-if(!(validate106(data.legal, {instancePath:instancePath+"/legal",parentData:data,parentDataProperty:"legal",rootData}))){
-vErrors = vErrors === null ? validate106.errors : vErrors.concat(validate106.errors);
-errors = vErrors.length;
+if(data.seatCount !== undefined){
+let data2 = data.seatCount;
+const _errs7 = errors;
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate105.errors = [{instancePath:instancePath+"/seatCount",schemaPath:"#/properties/seatCount/type",keyword:"type",params:{type: "integer"}}];
+return false;
 }
-var valid0 = _errs8 === errors;
+if(errors === _errs7){
+if((typeof data2 == "number") && (isFinite(data2))){
+if(data2 > 8 || isNaN(data2)){
+validate105.errors = [{instancePath:instancePath+"/seatCount",schemaPath:"#/properties/seatCount/maximum",keyword:"maximum",params:{comparison: "<=", limit: 8}}];
+return false;
+}
+else {
+if(data2 < 3 || isNaN(data2)){
+validate105.errors = [{instancePath:instancePath+"/seatCount",schemaPath:"#/properties/seatCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 3}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs7 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
-if(data.canTakeHand !== undefined){
+if(data.dealerSeat !== undefined){
+let data3 = data.dealerSeat;
 const _errs9 = errors;
-if(typeof data.canTakeHand !== "boolean"){
-validate105.errors = [{instancePath:instancePath+"/canTakeHand",schemaPath:"#/properties/canTakeHand/type",keyword:"type",params:{type: "boolean"}}];
+const _errs10 = errors;
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate105.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
+}
+if(errors === _errs10){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 > 7 || isNaN(data3)){
+validate105.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data3 < 0 || isNaN(data3)){
+validate105.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
 }
 var valid0 = _errs9 === errors;
 }
@@ -10120,99 +9962,84 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.deadlineTs !== undefined){
-let data4 = data.deadlineTs;
-const _errs11 = errors;
+if(data.leaderSeat !== undefined){
+let data4 = data.leaderSeat;
 const _errs12 = errors;
+const _errs13 = errors;
 if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate105.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
+validate105.errors = [{instancePath:instancePath+"/leaderSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs12){
+if(errors === _errs13){
 if((typeof data4 == "number") && (isFinite(data4))){
+if(data4 > 7 || isNaN(data4)){
+validate105.errors = [{instancePath:instancePath+"/leaderSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
 if(data4 < 0 || isNaN(data4)){
-validate105.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate105.errors = [{instancePath:instancePath+"/leaderSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
 }
-var valid0 = _errs11 === errors;
+}
+var valid0 = _errs12 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
-if(data.phase !== undefined){
-const _errs14 = errors;
-if(typeof data.phase !== "string"){
-validate105.errors = [{instancePath:instancePath+"/phase",schemaPath:"#/properties/phase/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-var valid0 = _errs14 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.suits !== undefined){
-let data6 = data.suits;
+if(data.handCounts !== undefined){
+let data5 = data.handCounts;
+const _errs15 = errors;
 const _errs16 = errors;
 if(errors === _errs16){
-if(Array.isArray(data6)){
-var valid4 = true;
-const len0 = data6.length;
+if(Array.isArray(data5)){
+var valid5 = true;
+const len0 = data5.length;
 for(let i0=0; i0<len0; i0++){
-let data7 = data6[i0];
+let data6 = data5[i0];
 const _errs18 = errors;
-if(typeof data7 !== "string"){
-validate105.errors = [{instancePath:instancePath+"/suits/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
+if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
+validate105.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(!((((data7 === "S") || (data7 === "H")) || (data7 === "C")) || (data7 === "D"))){
-validate105.errors = [{instancePath:instancePath+"/suits/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
+if(errors === _errs18){
+if((typeof data6 == "number") && (isFinite(data6))){
+if(data6 < 0 || isNaN(data6)){
+validate105.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
-var valid4 = _errs18 === errors;
-if(!valid4){
+}
+}
+var valid5 = _errs18 === errors;
+if(!valid5){
 break;
 }
 }
 }
 else {
-validate105.errors = [{instancePath:instancePath+"/suits",schemaPath:"#/properties/suits/type",keyword:"type",params:{type: "array"}}];
+validate105.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
-var valid0 = _errs16 === errors;
+var valid0 = _errs15 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
-if(data.canRedeal !== undefined){
-const _errs21 = errors;
-if(typeof data.canRedeal !== "boolean"){
-validate105.errors = [{instancePath:instancePath+"/canRedeal",schemaPath:"#/properties/canRedeal/type",keyword:"type",params:{type: "boolean"}}];
+if(data.rulesVersion !== undefined){
+const _errs20 = errors;
+if(typeof data.rulesVersion !== "string"){
+validate105.errors = [{instancePath:instancePath+"/rulesVersion",schemaPath:"#/properties/rulesVersion/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
-var valid0 = _errs21 === errors;
+var valid0 = _errs20 === errors;
 }
 else {
 var valid0 = true;
-}
-if(valid0){
-if(data.simultaneous !== undefined){
-const _errs23 = errors;
-if(typeof data.simultaneous !== "boolean"){
-validate105.errors = [{instancePath:instancePath+"/simultaneous",schemaPath:"#/properties/simultaneous/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs23 === errors;
-}
-else {
-var valid0 = true;
-}
-}
 }
 }
 }
@@ -10232,11 +10059,259 @@ validate105.errors = vErrors;
 return errors === 0;
 }
 
-const check_move_applied = validate108;
-const schema204 = {"type":"object","additionalProperties":false,"required":["roundId","seat","move","trickIndex"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"move":{"$ref":"https://hulla.gg/schemas/protocol/games/thulla/moves.json#/definitions/move"},"trickIndex":{"type":"integer","minimum":0},"thulla":{"type":"boolean"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the auto-play policy (R44)"}}};
-const schema207 = {"oneOf":[{"type":"object","additionalProperties":false,"required":["type","card"],"properties":{"type":{"const":"play_card"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"}}},{"type":"object","additionalProperties":false,"required":["type"],"properties":{"type":{"const":"take_hand"}}}]};
+const check_turn_start = validate106;
+const schema200 = {"type":"object","additionalProperties":false,"description":"Sent to the acting seat only: the legal mask reveals suit holdings. Every card game uses it and adds its own optional fields","required":["roundId","seat","legal","canTakeHand","deadlineTs"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"legal":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"canTakeHand":{"type":"boolean","description":"Always false outside Thulla"},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"},"phase":{"type":"string","description":"Rung: call, play or courtChoice"},"suits":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},"description":"Rung, the call: the suits the caller may name"},"canRedeal":{"type":"boolean","description":"Rung, the call: the caller may ask for a redeal (RG7)"},"simultaneous":{"type":"boolean","description":"The opening window: every pending seat acts at once (R13)"}}};
 
-function validate109(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate107(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(Array.isArray(data)){
+var valid0 = true;
+const len0 = data.length;
+for(let i0=0; i0<len0; i0++){
+let data0 = data[i0];
+const _errs1 = errors;
+const _errs2 = errors;
+if(errors === _errs2){
+if(typeof data0 === "string"){
+if(!pattern2.test(data0)){
+validate107.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
+return false;
+}
+}
+else {
+validate107.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs1 === errors;
+if(!valid0){
+break;
+}
+}
+}
+else {
+validate107.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+validate107.errors = vErrors;
+return errors === 0;
+}
+
+
+function validate106(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.legal === undefined) && (missing0 = "legal"))) || ((data.canTakeHand === undefined) && (missing0 = "canTakeHand"))) || ((data.deadlineTs === undefined) && (missing0 = "deadlineTs"))){
+validate106.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!(func2.call(schema200.properties, key0))){
+validate106.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.roundId !== undefined){
+let data0 = data.roundId;
+const _errs2 = errors;
+const _errs3 = errors;
+if(errors === _errs3){
+if(typeof data0 === "string"){
+if(!pattern20.test(data0)){
+validate106.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+return false;
+}
+}
+else {
+validate106.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs2 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.seat !== undefined){
+let data1 = data.seat;
+const _errs5 = errors;
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate106.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate106.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data1 < 0 || isNaN(data1)){
+validate106.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs5 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.legal !== undefined){
+const _errs8 = errors;
+if(!(validate107(data.legal, {instancePath:instancePath+"/legal",parentData:data,parentDataProperty:"legal",rootData}))){
+vErrors = vErrors === null ? validate107.errors : vErrors.concat(validate107.errors);
+errors = vErrors.length;
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.canTakeHand !== undefined){
+const _errs9 = errors;
+if(typeof data.canTakeHand !== "boolean"){
+validate106.errors = [{instancePath:instancePath+"/canTakeHand",schemaPath:"#/properties/canTakeHand/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs9 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.deadlineTs !== undefined){
+let data4 = data.deadlineTs;
+const _errs11 = errors;
+const _errs12 = errors;
+if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
+validate106.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs12){
+if((typeof data4 == "number") && (isFinite(data4))){
+if(data4 < 0 || isNaN(data4)){
+validate106.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs11 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.phase !== undefined){
+const _errs14 = errors;
+if(typeof data.phase !== "string"){
+validate106.errors = [{instancePath:instancePath+"/phase",schemaPath:"#/properties/phase/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+var valid0 = _errs14 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.suits !== undefined){
+let data6 = data.suits;
+const _errs16 = errors;
+if(errors === _errs16){
+if(Array.isArray(data6)){
+var valid4 = true;
+const len0 = data6.length;
+for(let i0=0; i0<len0; i0++){
+let data7 = data6[i0];
+const _errs18 = errors;
+if(typeof data7 !== "string"){
+validate106.errors = [{instancePath:instancePath+"/suits/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+if(!((((data7 === "S") || (data7 === "H")) || (data7 === "C")) || (data7 === "D"))){
+validate106.errors = [{instancePath:instancePath+"/suits/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
+return false;
+}
+var valid4 = _errs18 === errors;
+if(!valid4){
+break;
+}
+}
+}
+else {
+validate106.errors = [{instancePath:instancePath+"/suits",schemaPath:"#/properties/suits/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs16 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.canRedeal !== undefined){
+const _errs21 = errors;
+if(typeof data.canRedeal !== "boolean"){
+validate106.errors = [{instancePath:instancePath+"/canRedeal",schemaPath:"#/properties/canRedeal/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs21 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.simultaneous !== undefined){
+const _errs23 = errors;
+if(typeof data.simultaneous !== "boolean"){
+validate106.errors = [{instancePath:instancePath+"/simultaneous",schemaPath:"#/properties/simultaneous/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs23 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+else {
+validate106.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate106.errors = vErrors;
+return errors === 0;
+}
+
+const check_move_applied = validate109;
+const schema207 = {"type":"object","additionalProperties":false,"required":["roundId","seat","move","trickIndex"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"move":{"$ref":"https://hulla.gg/schemas/protocol/games/thulla/moves.json#/definitions/move"},"trickIndex":{"type":"integer","minimum":0},"thulla":{"type":"boolean"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the auto-play policy (R44)"}}};
+const schema210 = {"oneOf":[{"type":"object","additionalProperties":false,"required":["type","card"],"properties":{"type":{"const":"play_card"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"}}},{"type":"object","additionalProperties":false,"required":["type"],"properties":{"type":{"const":"take_hand"}}}]};
+
+function validate110(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 const _errs0 = errors;
@@ -10419,7 +10494,7 @@ else {
 vErrors.push(err10);
 }
 errors++;
-validate109.errors = vErrors;
+validate110.errors = vErrors;
 return false;
 }
 else {
@@ -10433,26 +10508,26 @@ vErrors = null;
 }
 }
 }
-validate109.errors = vErrors;
+validate110.errors = vErrors;
 return errors === 0;
 }
 
 
-function validate108(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate109(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.move === undefined) && (missing0 = "move"))) || ((data.trickIndex === undefined) && (missing0 = "trickIndex"))){
-validate108.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate109.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((((((key0 === "roundId") || (key0 === "seat")) || (key0 === "move")) || (key0 === "trickIndex")) || (key0 === "thulla")) || (key0 === "clientSeq")) || (key0 === "auto"))){
-validate108.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate109.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -10465,12 +10540,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate108.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate109.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate108.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate109.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -10485,18 +10560,18 @@ let data1 = data.seat;
 const _errs5 = errors;
 const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate108.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate109.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 > 7 || isNaN(data1)){
-validate108.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate109.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data1 < 0 || isNaN(data1)){
-validate108.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate109.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -10510,8 +10585,8 @@ var valid0 = true;
 if(valid0){
 if(data.move !== undefined){
 const _errs8 = errors;
-if(!(validate109(data.move, {instancePath:instancePath+"/move",parentData:data,parentDataProperty:"move",rootData}))){
-vErrors = vErrors === null ? validate109.errors : vErrors.concat(validate109.errors);
+if(!(validate110(data.move, {instancePath:instancePath+"/move",parentData:data,parentDataProperty:"move",rootData}))){
+vErrors = vErrors === null ? validate110.errors : vErrors.concat(validate110.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs8 === errors;
@@ -10524,13 +10599,13 @@ if(data.trickIndex !== undefined){
 let data3 = data.trickIndex;
 const _errs9 = errors;
 if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate108.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
+validate109.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs9){
 if((typeof data3 == "number") && (isFinite(data3))){
 if(data3 < 0 || isNaN(data3)){
-validate108.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate109.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -10544,7 +10619,7 @@ if(valid0){
 if(data.thulla !== undefined){
 const _errs11 = errors;
 if(typeof data.thulla !== "boolean"){
-validate108.errors = [{instancePath:instancePath+"/thulla",schemaPath:"#/properties/thulla/type",keyword:"type",params:{type: "boolean"}}];
+validate109.errors = [{instancePath:instancePath+"/thulla",schemaPath:"#/properties/thulla/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs11 === errors;
@@ -10558,13 +10633,13 @@ let data5 = data.clientSeq;
 const _errs13 = errors;
 const _errs14 = errors;
 if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate108.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+validate109.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs14){
 if((typeof data5 == "number") && (isFinite(data5))){
 if(data5 < 0 || isNaN(data5)){
-validate108.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate109.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -10578,7 +10653,7 @@ if(valid0){
 if(data.auto !== undefined){
 const _errs16 = errors;
 if(typeof data.auto !== "boolean"){
-validate108.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
+validate109.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs16 === errors;
@@ -10596,33 +10671,33 @@ var valid0 = true;
 }
 }
 else {
-validate108.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate109.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate108.errors = vErrors;
+validate109.errors = vErrors;
 return errors === 0;
 }
 
-const check_move_rejected = validate111;
-const schema210 = {"type":"object","additionalProperties":false,"required":["roundId","clientSeq","error"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"error":{"$ref":"https://hulla.gg/schemas/protocol/shell/errors.json#/definitions/ruleError"}}};
-const schema213 = {"type":"object","additionalProperties":false,"required":["code"],"properties":{"code":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode"},"detail":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail"}}};
+const check_move_rejected = validate112;
+const schema213 = {"type":"object","additionalProperties":false,"required":["roundId","clientSeq","error"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"error":{"$ref":"https://hulla.gg/schemas/protocol/shell/errors.json#/definitions/ruleError"}}};
+const schema216 = {"type":"object","additionalProperties":false,"required":["code"],"properties":{"code":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode"},"detail":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail"}}};
 
-function validate112(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate113(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((data.code === undefined) && (missing0 = "code")){
-validate112.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate113.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!((key0 === "code") || (key0 === "detail"))){
-validate112.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate113.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -10635,12 +10710,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern31.test(data0)){
-validate112.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/pattern",keyword:"pattern",params:{pattern: "^(rules|table|auth|economy|content|network|voice|profile|social)\\.[a-z0-9_]+$"}}];
+validate113.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/pattern",keyword:"pattern",params:{pattern: "^(rules|table|auth|economy|content|network|voice|profile|social)\\.[a-z0-9_]+$"}}];
 return false;
 }
 }
 else {
-validate112.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/type",keyword:"type",params:{type: "string"}}];
+validate113.errors = [{instancePath:instancePath+"/code",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorCode/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -10660,7 +10735,7 @@ for(const key1 in data1){
 let data2 = data1[key1];
 const _errs9 = errors;
 if(((typeof data2 !== "string") && (!((typeof data2 == "number") && (isFinite(data2))))) && (typeof data2 !== "boolean")){
-validate112.errors = [{instancePath:instancePath+"/detail/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"),schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/additionalProperties/type",keyword:"type",params:{type: schema175.additionalProperties.type}}];
+validate113.errors = [{instancePath:instancePath+"/detail/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"),schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/additionalProperties/type",keyword:"type",params:{type: schema178.additionalProperties.type}}];
 return false;
 }
 var valid3 = _errs9 === errors;
@@ -10670,7 +10745,7 @@ break;
 }
 }
 else {
-validate112.errors = [{instancePath:instancePath+"/detail",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/type",keyword:"type",params:{type: "object"}}];
+validate113.errors = [{instancePath:instancePath+"/detail",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/errorDetail/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -10684,30 +10759,30 @@ var valid0 = true;
 }
 }
 else {
-validate112.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate113.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate112.errors = vErrors;
+validate113.errors = vErrors;
 return errors === 0;
 }
 
 
-function validate111(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate112(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.clientSeq === undefined) && (missing0 = "clientSeq"))) || ((data.error === undefined) && (missing0 = "error"))){
-validate111.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate112.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((key0 === "roundId") || (key0 === "clientSeq")) || (key0 === "error"))){
-validate111.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate112.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -10720,12 +10795,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate111.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate112.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate111.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate112.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -10740,13 +10815,13 @@ let data1 = data.clientSeq;
 const _errs5 = errors;
 const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate111.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+validate112.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 < 0 || isNaN(data1)){
-validate111.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate112.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -10759,8 +10834,8 @@ var valid0 = true;
 if(valid0){
 if(data.error !== undefined){
 const _errs8 = errors;
-if(!(validate112(data.error, {instancePath:instancePath+"/error",parentData:data,parentDataProperty:"error",rootData}))){
-vErrors = vErrors === null ? validate112.errors : vErrors.concat(validate112.errors);
+if(!(validate113(data.error, {instancePath:instancePath+"/error",parentData:data,parentDataProperty:"error",rootData}))){
+vErrors = vErrors === null ? validate113.errors : vErrors.concat(validate113.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs8 === errors;
@@ -10774,33 +10849,33 @@ var valid0 = true;
 }
 }
 else {
-validate111.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate112.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate111.errors = vErrors;
+validate112.errors = vErrors;
 return errors === 0;
 }
 
-const check_trick_resolved = validate114;
-const schema216 = {"type":"object","additionalProperties":false,"required":["roundId","trickIndex","ledSuit","cards","thullaBy","picker","nextLeader","handCounts","escapes"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"trickIndex":{"type":"integer","minimum":0},"ledSuit":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"thullaBy":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"picker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"nextLeader":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"escapes":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/games/thulla/events.json#/definitions/escape"}}}};
-const schema223 = {"type":"object","additionalProperties":false,"required":["roundId","seat","rank"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"rank":{"type":"integer","minimum":1}}};
+const check_trick_resolved = validate115;
+const schema219 = {"type":"object","additionalProperties":false,"required":["roundId","trickIndex","ledSuit","cards","thullaBy","picker","nextLeader","handCounts","escapes"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"trickIndex":{"type":"integer","minimum":0},"ledSuit":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"thullaBy":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"picker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"nextLeader":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"escapes":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/games/thulla/events.json#/definitions/escape"}}}};
+const schema226 = {"type":"object","additionalProperties":false,"required":["roundId","seat","rank"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"rank":{"type":"integer","minimum":1}}};
 
-function validate116(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate117(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.rank === undefined) && (missing0 = "rank"))){
-validate116.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate117.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!(((key0 === "roundId") || (key0 === "seat")) || (key0 === "rank"))){
-validate116.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate117.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -10813,12 +10888,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate116.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate117.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate116.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate117.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -10833,18 +10908,18 @@ let data1 = data.seat;
 const _errs5 = errors;
 const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate116.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate117.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 > 7 || isNaN(data1)){
-validate116.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate117.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data1 < 0 || isNaN(data1)){
-validate116.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate117.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -10860,13 +10935,13 @@ if(data.rank !== undefined){
 let data2 = data.rank;
 const _errs8 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate116.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/type",keyword:"type",params:{type: "integer"}}];
+validate117.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs8){
 if((typeof data2 == "number") && (isFinite(data2))){
 if(data2 < 1 || isNaN(data2)){
-validate116.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
+validate117.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
 return false;
 }
 }
@@ -10882,30 +10957,30 @@ var valid0 = true;
 }
 }
 else {
-validate116.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate117.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate116.errors = vErrors;
+validate117.errors = vErrors;
 return errors === 0;
 }
 
 
-function validate114(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate115(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if((((((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.trickIndex === undefined) && (missing0 = "trickIndex"))) || ((data.ledSuit === undefined) && (missing0 = "ledSuit"))) || ((data.cards === undefined) && (missing0 = "cards"))) || ((data.thullaBy === undefined) && (missing0 = "thullaBy"))) || ((data.picker === undefined) && (missing0 = "picker"))) || ((data.nextLeader === undefined) && (missing0 = "nextLeader"))) || ((data.handCounts === undefined) && (missing0 = "handCounts"))) || ((data.escapes === undefined) && (missing0 = "escapes"))){
-validate114.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate115.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(func2.call(schema216.properties, key0))){
-validate114.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!(func2.call(schema219.properties, key0))){
+validate115.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -10918,12 +10993,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate114.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate115.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate114.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate115.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -10937,13 +11012,13 @@ if(data.trickIndex !== undefined){
 let data1 = data.trickIndex;
 const _errs5 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate114.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
+validate115.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs5){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 < 0 || isNaN(data1)){
-validate114.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate115.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -10958,11 +11033,11 @@ if(data.ledSuit !== undefined){
 let data2 = data.ledSuit;
 const _errs7 = errors;
 if(typeof data2 !== "string"){
-validate114.errors = [{instancePath:instancePath+"/ledSuit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
+validate115.errors = [{instancePath:instancePath+"/ledSuit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!((((data2 === "S") || (data2 === "H")) || (data2 === "C")) || (data2 === "D"))){
-validate114.errors = [{instancePath:instancePath+"/ledSuit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
+validate115.errors = [{instancePath:instancePath+"/ledSuit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
 return false;
 }
 var valid0 = _errs7 === errors;
@@ -10973,8 +11048,8 @@ var valid0 = true;
 if(valid0){
 if(data.cards !== undefined){
 const _errs10 = errors;
-if(!(validate106(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
-vErrors = vErrors === null ? validate106.errors : vErrors.concat(validate106.errors);
+if(!(validate107(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
+vErrors = vErrors === null ? validate107.errors : vErrors.concat(validate107.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs10 === errors;
@@ -10988,18 +11063,18 @@ let data4 = data.thullaBy;
 const _errs11 = errors;
 const _errs12 = errors;
 if((!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))) && (data4 !== null)){
-validate114.errors = [{instancePath:instancePath+"/thullaBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
+validate115.errors = [{instancePath:instancePath+"/thullaBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
 return false;
 }
 if(errors === _errs12){
 if((typeof data4 == "number") && (isFinite(data4))){
 if(data4 > 7 || isNaN(data4)){
-validate114.errors = [{instancePath:instancePath+"/thullaBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate115.errors = [{instancePath:instancePath+"/thullaBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data4 < 0 || isNaN(data4)){
-validate114.errors = [{instancePath:instancePath+"/thullaBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate115.errors = [{instancePath:instancePath+"/thullaBy",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11016,18 +11091,18 @@ let data5 = data.picker;
 const _errs14 = errors;
 const _errs15 = errors;
 if((!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))) && (data5 !== null)){
-validate114.errors = [{instancePath:instancePath+"/picker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
+validate115.errors = [{instancePath:instancePath+"/picker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
 return false;
 }
 if(errors === _errs15){
 if((typeof data5 == "number") && (isFinite(data5))){
 if(data5 > 7 || isNaN(data5)){
-validate114.errors = [{instancePath:instancePath+"/picker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate115.errors = [{instancePath:instancePath+"/picker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data5 < 0 || isNaN(data5)){
-validate114.errors = [{instancePath:instancePath+"/picker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate115.errors = [{instancePath:instancePath+"/picker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11044,18 +11119,18 @@ let data6 = data.nextLeader;
 const _errs17 = errors;
 const _errs18 = errors;
 if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
-validate114.errors = [{instancePath:instancePath+"/nextLeader",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate115.errors = [{instancePath:instancePath+"/nextLeader",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs18){
 if((typeof data6 == "number") && (isFinite(data6))){
 if(data6 > 7 || isNaN(data6)){
-validate114.errors = [{instancePath:instancePath+"/nextLeader",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate115.errors = [{instancePath:instancePath+"/nextLeader",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data6 < 0 || isNaN(data6)){
-validate114.errors = [{instancePath:instancePath+"/nextLeader",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate115.errors = [{instancePath:instancePath+"/nextLeader",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11079,13 +11154,13 @@ for(let i0=0; i0<len0; i0++){
 let data8 = data7[i0];
 const _errs23 = errors;
 if(!(((typeof data8 == "number") && (!(data8 % 1) && !isNaN(data8))) && (isFinite(data8)))){
-validate114.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
+validate115.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs23){
 if((typeof data8 == "number") && (isFinite(data8))){
 if(data8 < 0 || isNaN(data8)){
-validate114.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate115.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11097,7 +11172,7 @@ break;
 }
 }
 else {
-validate114.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
+validate115.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -11116,8 +11191,8 @@ var valid8 = true;
 const len1 = data9.length;
 for(let i1=0; i1<len1; i1++){
 const _errs27 = errors;
-if(!(validate116(data9[i1], {instancePath:instancePath+"/escapes/" + i1,parentData:data9,parentDataProperty:i1,rootData}))){
-vErrors = vErrors === null ? validate116.errors : vErrors.concat(validate116.errors);
+if(!(validate117(data9[i1], {instancePath:instancePath+"/escapes/" + i1,parentData:data9,parentDataProperty:i1,rootData}))){
+vErrors = vErrors === null ? validate117.errors : vErrors.concat(validate117.errors);
 errors = vErrors.length;
 }
 var valid8 = _errs27 === errors;
@@ -11127,7 +11202,7 @@ break;
 }
 }
 else {
-validate114.errors = [{instancePath:instancePath+"/escapes",schemaPath:"#/properties/escapes/type",keyword:"type",params:{type: "array"}}];
+validate115.errors = [{instancePath:instancePath+"/escapes",schemaPath:"#/properties/escapes/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -11148,32 +11223,32 @@ var valid0 = true;
 }
 }
 else {
-validate114.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate115.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate114.errors = vErrors;
+validate115.errors = vErrors;
 return errors === 0;
 }
 
-const check_pickup = validate118;
-const schema226 = {"type":"object","additionalProperties":false,"required":["roundId","seat","cards","trickIndex"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"trickIndex":{"type":"integer","minimum":0}}};
+const check_pickup = validate119;
+const schema229 = {"type":"object","additionalProperties":false,"required":["roundId","seat","cards","trickIndex"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"trickIndex":{"type":"integer","minimum":0}}};
 
-function validate118(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate119(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
 if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.cards === undefined) && (missing0 = "cards"))) || ((data.trickIndex === undefined) && (missing0 = "trickIndex"))){
-validate118.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+validate119.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
 if(!((((key0 === "roundId") || (key0 === "seat")) || (key0 === "cards")) || (key0 === "trickIndex"))){
-validate118.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+validate119.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -11186,12 +11261,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate118.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate119.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate118.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate119.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -11206,18 +11281,18 @@ let data1 = data.seat;
 const _errs5 = errors;
 const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate118.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate119.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 > 7 || isNaN(data1)){
-validate118.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate119.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data1 < 0 || isNaN(data1)){
-validate118.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate119.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11231,8 +11306,8 @@ var valid0 = true;
 if(valid0){
 if(data.cards !== undefined){
 const _errs8 = errors;
-if(!(validate106(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
-vErrors = vErrors === null ? validate106.errors : vErrors.concat(validate106.errors);
+if(!(validate107(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
+vErrors = vErrors === null ? validate107.errors : vErrors.concat(validate107.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs8 === errors;
@@ -11245,13 +11320,13 @@ if(data.trickIndex !== undefined){
 let data3 = data.trickIndex;
 const _errs9 = errors;
 if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate118.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
+validate119.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs9){
 if((typeof data3 == "number") && (isFinite(data3))){
 if(data3 < 0 || isNaN(data3)){
-validate118.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate119.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11268,122 +11343,15 @@ var valid0 = true;
 }
 }
 else {
-validate118.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate119.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate118.errors = vErrors;
+validate119.errors = vErrors;
 return errors === 0;
 }
 
-const check_escape = validate120;
-
-function validate120(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(data && typeof data == "object" && !Array.isArray(data)){
-let missing0;
-if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.rank === undefined) && (missing0 = "rank"))){
-validate120.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
-return false;
-}
-else {
-const _errs1 = errors;
-for(const key0 in data){
-if(!(((key0 === "roundId") || (key0 === "seat")) || (key0 === "rank"))){
-validate120.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
-return false;
-break;
-}
-}
-if(_errs1 === errors){
-if(data.roundId !== undefined){
-let data0 = data.roundId;
-const _errs2 = errors;
-const _errs3 = errors;
-if(errors === _errs3){
-if(typeof data0 === "string"){
-if(!pattern20.test(data0)){
-validate120.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
-return false;
-}
-}
-else {
-validate120.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs2 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.seat !== undefined){
-let data1 = data.seat;
-const _errs5 = errors;
-const _errs6 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate120.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs6){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate120.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data1 < 0 || isNaN(data1)){
-validate120.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs5 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.rank !== undefined){
-let data2 = data.rank;
-const _errs8 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate120.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs8){
-if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 < 1 || isNaN(data2)){
-validate120.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
-return false;
-}
-}
-}
-var valid0 = _errs8 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
-}
-else {
-validate120.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-validate120.errors = vErrors;
-return errors === 0;
-}
-
-const check_hand_taken = validate121;
-const schema232 = {"type":"object","additionalProperties":false,"required":["roundId","taker","target","cardCount"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"taker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardCount":{"type":"integer","minimum":1}}};
+const check_escape = validate121;
 
 function validate121(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -11391,14 +11359,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.taker === undefined) && (missing0 = "taker"))) || ((data.target === undefined) && (missing0 = "target"))) || ((data.cardCount === undefined) && (missing0 = "cardCount"))){
+if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.rank === undefined) && (missing0 = "rank"))){
 validate121.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((((key0 === "roundId") || (key0 === "taker")) || (key0 === "target")) || (key0 === "cardCount"))){
+if(!(((key0 === "roundId") || (key0 === "seat")) || (key0 === "rank"))){
 validate121.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -11427,23 +11395,23 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.taker !== undefined){
-let data1 = data.taker;
+if(data.seat !== undefined){
+let data1 = data.seat;
 const _errs5 = errors;
 const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate121.errors = [{instancePath:instancePath+"/taker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate121.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 > 7 || isNaN(data1)){
-validate121.errors = [{instancePath:instancePath+"/taker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate121.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data1 < 0 || isNaN(data1)){
-validate121.errors = [{instancePath:instancePath+"/taker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate121.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11455,25 +11423,18 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.target !== undefined){
-let data2 = data.target;
+if(data.rank !== undefined){
+let data2 = data.rank;
 const _errs8 = errors;
-const _errs9 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate121.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate121.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs9){
+if(errors === _errs8){
 if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 > 7 || isNaN(data2)){
-validate121.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+if(data2 < 1 || isNaN(data2)){
+validate121.errors = [{instancePath:instancePath+"/rank",schemaPath:"#/properties/rank/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
 return false;
-}
-else {
-if(data2 < 0 || isNaN(data2)){
-validate121.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
 }
 }
 }
@@ -11481,28 +11442,6 @@ var valid0 = _errs8 === errors;
 }
 else {
 var valid0 = true;
-}
-if(valid0){
-if(data.cardCount !== undefined){
-let data3 = data.cardCount;
-const _errs11 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate121.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs11){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 < 1 || isNaN(data3)){
-validate121.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
-return false;
-}
-}
-}
-var valid0 = _errs11 === errors;
-}
-else {
-var valid0 = true;
-}
 }
 }
 }
@@ -11518,8 +11457,8 @@ validate121.errors = vErrors;
 return errors === 0;
 }
 
-const check_private_draw = validate122;
-const schema236 = {"type":"object","additionalProperties":false,"description":"Sent to the seats the engine names: the drawer, and the seat the card left","required":["roundId","seat","card","source","from","autoLead"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"},"source":{"type":"string","enum":["discard","nextPlayer","opponent"]},"from":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"autoLead":{"type":"boolean"}}};
+const check_hand_taken = validate122;
+const schema235 = {"type":"object","additionalProperties":false,"required":["roundId","taker","target","cardCount"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"taker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardCount":{"type":"integer","minimum":1}}};
 
 function validate122(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -11527,14 +11466,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.card === undefined) && (missing0 = "card"))) || ((data.source === undefined) && (missing0 = "source"))) || ((data.from === undefined) && (missing0 = "from"))) || ((data.autoLead === undefined) && (missing0 = "autoLead"))){
+if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.taker === undefined) && (missing0 = "taker"))) || ((data.target === undefined) && (missing0 = "target"))) || ((data.cardCount === undefined) && (missing0 = "cardCount"))){
 validate122.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((((((key0 === "roundId") || (key0 === "seat")) || (key0 === "card")) || (key0 === "source")) || (key0 === "from")) || (key0 === "autoLead"))){
+if(!((((key0 === "roundId") || (key0 === "taker")) || (key0 === "target")) || (key0 === "cardCount"))){
 validate122.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -11563,23 +11502,23 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.seat !== undefined){
-let data1 = data.seat;
+if(data.taker !== undefined){
+let data1 = data.taker;
 const _errs5 = errors;
 const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate122.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate122.errors = [{instancePath:instancePath+"/taker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
 if(data1 > 7 || isNaN(data1)){
-validate122.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate122.errors = [{instancePath:instancePath+"/taker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data1 < 0 || isNaN(data1)){
-validate122.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate122.errors = [{instancePath:instancePath+"/taker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -11591,20 +11530,26 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.card !== undefined){
-let data2 = data.card;
+if(data.target !== undefined){
+let data2 = data.target;
 const _errs8 = errors;
 const _errs9 = errors;
-if(errors === _errs9){
-if(typeof data2 === "string"){
-if(!pattern2.test(data2)){
-validate122.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate122.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
+if(errors === _errs9){
+if((typeof data2 == "number") && (isFinite(data2))){
+if(data2 > 7 || isNaN(data2)){
+validate122.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
 }
 else {
-validate122.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
+if(data2 < 0 || isNaN(data2)){
+validate122.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
+}
+}
 }
 }
 var valid0 = _errs8 === errors;
@@ -11613,63 +11558,25 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.source !== undefined){
-let data3 = data.source;
+if(data.cardCount !== undefined){
+let data3 = data.cardCount;
 const _errs11 = errors;
-if(typeof data3 !== "string"){
-validate122.errors = [{instancePath:instancePath+"/source",schemaPath:"#/properties/source/type",keyword:"type",params:{type: "string"}}];
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate122.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(!(((data3 === "discard") || (data3 === "nextPlayer")) || (data3 === "opponent"))){
-validate122.errors = [{instancePath:instancePath+"/source",schemaPath:"#/properties/source/enum",keyword:"enum",params:{allowedValues: schema236.properties.source.enum}}];
+if(errors === _errs11){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 < 1 || isNaN(data3)){
+validate122.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
 return false;
+}
+}
 }
 var valid0 = _errs11 === errors;
 }
 else {
 var valid0 = true;
-}
-if(valid0){
-if(data.from !== undefined){
-let data4 = data.from;
-const _errs13 = errors;
-const _errs14 = errors;
-if((!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))) && (data4 !== null)){
-validate122.errors = [{instancePath:instancePath+"/from",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
-return false;
-}
-if(errors === _errs14){
-if((typeof data4 == "number") && (isFinite(data4))){
-if(data4 > 7 || isNaN(data4)){
-validate122.errors = [{instancePath:instancePath+"/from",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data4 < 0 || isNaN(data4)){
-validate122.errors = [{instancePath:instancePath+"/from",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs13 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.autoLead !== undefined){
-const _errs16 = errors;
-if(typeof data.autoLead !== "boolean"){
-validate122.errors = [{instancePath:instancePath+"/autoLead",schemaPath:"#/properties/autoLead/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs16 === errors;
-}
-else {
-var valid0 = true;
-}
-}
 }
 }
 }
@@ -11686,53 +11593,8 @@ validate122.errors = vErrors;
 return errors === 0;
 }
 
-const check_endgame_started = validate123;
-const schema241 = {"type":"object","additionalProperties":false,"required":["roundId","seats"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seats":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatList"}}};
-
-function validate124(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(Array.isArray(data)){
-var valid0 = true;
-const len0 = data.length;
-for(let i0=0; i0<len0; i0++){
-let data0 = data[i0];
-const _errs1 = errors;
-const _errs2 = errors;
-if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate124.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs2){
-if((typeof data0 == "number") && (isFinite(data0))){
-if(data0 > 7 || isNaN(data0)){
-validate124.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data0 < 0 || isNaN(data0)){
-validate124.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs1 === errors;
-if(!valid0){
-break;
-}
-}
-}
-else {
-validate124.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-validate124.errors = vErrors;
-return errors === 0;
-}
-
+const check_private_draw = validate123;
+const schema239 = {"type":"object","additionalProperties":false,"description":"Sent to the seats the engine names: the drawer, and the seat the card left","required":["roundId","seat","card","source","from","autoLead"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"},"source":{"type":"string","enum":["discard","nextPlayer","opponent"]},"from":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull"},"autoLead":{"type":"boolean"}}};
 
 function validate123(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -11740,14 +11602,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seats === undefined) && (missing0 = "seats"))){
+if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.card === undefined) && (missing0 = "card"))) || ((data.source === undefined) && (missing0 = "source"))) || ((data.from === undefined) && (missing0 = "from"))) || ((data.autoLead === undefined) && (missing0 = "autoLead"))){
 validate123.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "roundId") || (key0 === "seats"))){
+if(!((((((key0 === "roundId") || (key0 === "seat")) || (key0 === "card")) || (key0 === "source")) || (key0 === "from")) || (key0 === "autoLead"))){
 validate123.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -11776,16 +11638,115 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.seats !== undefined){
+if(data.seat !== undefined){
+let data1 = data.seat;
 const _errs5 = errors;
-if(!(validate124(data.seats, {instancePath:instancePath+"/seats",parentData:data,parentDataProperty:"seats",rootData}))){
-vErrors = vErrors === null ? validate124.errors : vErrors.concat(validate124.errors);
-errors = vErrors.length;
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate123.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate123.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data1 < 0 || isNaN(data1)){
+validate123.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
+}
+if(valid0){
+if(data.card !== undefined){
+let data2 = data.card;
+const _errs8 = errors;
+const _errs9 = errors;
+if(errors === _errs9){
+if(typeof data2 === "string"){
+if(!pattern2.test(data2)){
+validate123.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
+return false;
+}
+}
+else {
+validate123.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.source !== undefined){
+let data3 = data.source;
+const _errs11 = errors;
+if(typeof data3 !== "string"){
+validate123.errors = [{instancePath:instancePath+"/source",schemaPath:"#/properties/source/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+if(!(((data3 === "discard") || (data3 === "nextPlayer")) || (data3 === "opponent"))){
+validate123.errors = [{instancePath:instancePath+"/source",schemaPath:"#/properties/source/enum",keyword:"enum",params:{allowedValues: schema239.properties.source.enum}}];
+return false;
+}
+var valid0 = _errs11 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.from !== undefined){
+let data4 = data.from;
+const _errs13 = errors;
+const _errs14 = errors;
+if((!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))) && (data4 !== null)){
+validate123.errors = [{instancePath:instancePath+"/from",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/type",keyword:"type",params:{type: schema25.type}}];
+return false;
+}
+if(errors === _errs14){
+if((typeof data4 == "number") && (isFinite(data4))){
+if(data4 > 7 || isNaN(data4)){
+validate123.errors = [{instancePath:instancePath+"/from",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data4 < 0 || isNaN(data4)){
+validate123.errors = [{instancePath:instancePath+"/from",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndexOrNull/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs13 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.autoLead !== undefined){
+const _errs16 = errors;
+if(typeof data.autoLead !== "boolean"){
+validate123.errors = [{instancePath:instancePath+"/autoLead",schemaPath:"#/properties/autoLead/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs16 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
 }
 }
 }
@@ -11800,24 +11761,69 @@ validate123.errors = vErrors;
 return errors === 0;
 }
 
-const check_confirmed = validate126;
-const schema245 = {"type":"object","additionalProperties":false,"required":["roundId","bhabhiSeat","cardsRemaining","fastForward"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"bhabhiSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardsRemaining":{"type":"integer","minimum":0},"fastForward":{"type":"boolean"}}};
+const check_endgame_started = validate124;
+const schema244 = {"type":"object","additionalProperties":false,"required":["roundId","seats"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seats":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatList"}}};
 
-function validate126(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate125(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(Array.isArray(data)){
+var valid0 = true;
+const len0 = data.length;
+for(let i0=0; i0<len0; i0++){
+let data0 = data[i0];
+const _errs1 = errors;
+const _errs2 = errors;
+if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
+validate125.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs2){
+if((typeof data0 == "number") && (isFinite(data0))){
+if(data0 > 7 || isNaN(data0)){
+validate125.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data0 < 0 || isNaN(data0)){
+validate125.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs1 === errors;
+if(!valid0){
+break;
+}
+}
+}
+else {
+validate125.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+validate125.errors = vErrors;
+return errors === 0;
+}
+
+
+function validate124(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.bhabhiSeat === undefined) && (missing0 = "bhabhiSeat"))) || ((data.cardsRemaining === undefined) && (missing0 = "cardsRemaining"))) || ((data.fastForward === undefined) && (missing0 = "fastForward"))){
-validate126.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seats === undefined) && (missing0 = "seats"))){
+validate124.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((((key0 === "roundId") || (key0 === "bhabhiSeat")) || (key0 === "cardsRemaining")) || (key0 === "fastForward"))){
-validate126.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!((key0 === "roundId") || (key0 === "seats"))){
+validate124.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -11830,12 +11836,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate126.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate124.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate126.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate124.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -11845,500 +11851,32 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.bhabhiSeat !== undefined){
-let data1 = data.bhabhiSeat;
+if(data.seats !== undefined){
 const _errs5 = errors;
-const _errs6 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate126.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs6){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate126.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data1 < 0 || isNaN(data1)){
-validate126.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
+if(!(validate125(data.seats, {instancePath:instancePath+"/seats",parentData:data,parentDataProperty:"seats",rootData}))){
+vErrors = vErrors === null ? validate125.errors : vErrors.concat(validate125.errors);
+errors = vErrors.length;
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
 }
-if(valid0){
-if(data.cardsRemaining !== undefined){
-let data2 = data.cardsRemaining;
-const _errs8 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate126.errors = [{instancePath:instancePath+"/cardsRemaining",schemaPath:"#/properties/cardsRemaining/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs8){
-if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 < 0 || isNaN(data2)){
-validate126.errors = [{instancePath:instancePath+"/cardsRemaining",schemaPath:"#/properties/cardsRemaining/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs8 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.fastForward !== undefined){
-const _errs10 = errors;
-if(typeof data.fastForward !== "boolean"){
-validate126.errors = [{instancePath:instancePath+"/fastForward",schemaPath:"#/properties/fastForward/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs10 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
 }
 }
 }
 }
 else {
-validate126.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate124.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate126.errors = vErrors;
+validate124.errors = vErrors;
 return errors === 0;
 }
 
-const check_round_end = validate127;
-const schema248 = {"type":"object","additionalProperties":false,"required":["roundId","escapeOrder","bhabhiSeat","bhabhiCards","points","stats","fairness"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"escapeOrder":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatList"},"bhabhiSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"bhabhiCards":{"type":"integer","minimum":0},"points":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/points"},"stats":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats"}},"fairness":{"type":"object","additionalProperties":false,"required":["commitment","seed","deckOrder"],"properties":{"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"seed":{"type":"string","pattern":"^[0-9a-f]+$","description":"Revealed so any client can recompute the commitment (R6)"},"deckOrder":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"}}},"series":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seriesState"}}};
-const pattern51 = new RegExp("^[0-9a-f]+$", "");
-
-function validate130(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(data && typeof data == "object" && !Array.isArray(data)){
-let missing0;
-if((((((data.roundsPlayed === undefined) && (missing0 = "roundsPlayed")) || ((data.points === undefined) && (missing0 = "points"))) || ((data.loserTally === undefined) && (missing0 = "loserTally"))) || ((data.nextDealerSeat === undefined) && (missing0 = "nextDealerSeat"))) || ((data.finished === undefined) && (missing0 = "finished"))){
-validate130.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
-return false;
-}
-else {
-const _errs1 = errors;
-for(const key0 in data){
-if(!((((((key0 === "roundsPlayed") || (key0 === "points")) || (key0 === "loserTally")) || (key0 === "nextDealerSeat")) || (key0 === "finished")) || (key0 === "teams"))){
-validate130.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
-return false;
-break;
-}
-}
-if(_errs1 === errors){
-if(data.roundsPlayed !== undefined){
-let data0 = data.roundsPlayed;
-const _errs2 = errors;
-if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate130.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs2){
-if((typeof data0 == "number") && (isFinite(data0))){
-if(data0 < 0 || isNaN(data0)){
-validate130.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs2 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.points !== undefined){
-let data1 = data.points;
-const _errs4 = errors;
-const _errs5 = errors;
-if(errors === _errs5){
-if(Array.isArray(data1)){
-var valid2 = true;
-const len0 = data1.length;
-for(let i0=0; i0<len0; i0++){
-let data2 = data1[i0];
-const _errs7 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate130.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-var valid2 = _errs7 === errors;
-if(!valid2){
-break;
-}
-}
-}
-else {
-validate130.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid0 = _errs4 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.loserTally !== undefined){
-let data3 = data.loserTally;
-const _errs9 = errors;
-if(errors === _errs9){
-if(Array.isArray(data3)){
-var valid3 = true;
-const len1 = data3.length;
-for(let i1=0; i1<len1; i1++){
-let data4 = data3[i1];
-const _errs11 = errors;
-if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate130.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs11){
-if((typeof data4 == "number") && (isFinite(data4))){
-if(data4 < 0 || isNaN(data4)){
-validate130.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid3 = _errs11 === errors;
-if(!valid3){
-break;
-}
-}
-}
-else {
-validate130.errors = [{instancePath:instancePath+"/loserTally",schemaPath:"#/properties/loserTally/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid0 = _errs9 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.nextDealerSeat !== undefined){
-let data5 = data.nextDealerSeat;
-const _errs13 = errors;
-const _errs14 = errors;
-if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate130.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs14){
-if((typeof data5 == "number") && (isFinite(data5))){
-if(data5 > 7 || isNaN(data5)){
-validate130.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data5 < 0 || isNaN(data5)){
-validate130.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs13 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.finished !== undefined){
-const _errs16 = errors;
-if(typeof data.finished !== "boolean"){
-validate130.errors = [{instancePath:instancePath+"/finished",schemaPath:"#/properties/finished/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs16 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.teams !== undefined){
-let data7 = data.teams;
-const _errs18 = errors;
-const _errs19 = errors;
-if(errors === _errs19){
-if(data7 && typeof data7 == "object" && !Array.isArray(data7)){
-let missing1;
-if(((((((data7.points === undefined) && (missing1 = "points")) || ((data7.courts === undefined) && (missing1 = "courts"))) || ((data7.dealsWon === undefined) && (missing1 = "dealsWon"))) || ((data7.streakTeam === undefined) && (missing1 = "streakTeam"))) || ((data7.streakDeals === undefined) && (missing1 = "streakDeals"))) || ((data7.winnerTeam === undefined) && (missing1 = "winnerTeam"))){
-validate130.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/required",keyword:"required",params:{missingProperty: missing1}}];
-return false;
-}
-else {
-const _errs21 = errors;
-for(const key1 in data7){
-if(!((((((key1 === "points") || (key1 === "courts")) || (key1 === "dealsWon")) || (key1 === "streakTeam")) || (key1 === "streakDeals")) || (key1 === "winnerTeam"))){
-validate130.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
-return false;
-break;
-}
-}
-if(_errs21 === errors){
-if(data7.points !== undefined){
-let data8 = data7.points;
-const _errs22 = errors;
-if(errors === _errs22){
-if(Array.isArray(data8)){
-if(data8.length > 2){
-validate130.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/maxItems",keyword:"maxItems",params:{limit: 2}}];
-return false;
-}
-else {
-if(data8.length < 2){
-validate130.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/minItems",keyword:"minItems",params:{limit: 2}}];
-return false;
-}
-else {
-var valid7 = true;
-const len2 = data8.length;
-for(let i2=0; i2<len2; i2++){
-let data9 = data8[i2];
-const _errs24 = errors;
-if(!(((typeof data9 == "number") && (!(data9 % 1) && !isNaN(data9))) && (isFinite(data9)))){
-validate130.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs24){
-if((typeof data9 == "number") && (isFinite(data9))){
-if(data9 < 0 || isNaN(data9)){
-validate130.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid7 = _errs24 === errors;
-if(!valid7){
-break;
-}
-}
-}
-}
-}
-else {
-validate130.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid6 = _errs22 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.courts !== undefined){
-let data10 = data7.courts;
-const _errs26 = errors;
-if(errors === _errs26){
-if(Array.isArray(data10)){
-if(data10.length > 2){
-validate130.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/maxItems",keyword:"maxItems",params:{limit: 2}}];
-return false;
-}
-else {
-if(data10.length < 2){
-validate130.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/minItems",keyword:"minItems",params:{limit: 2}}];
-return false;
-}
-else {
-var valid8 = true;
-const len3 = data10.length;
-for(let i3=0; i3<len3; i3++){
-let data11 = data10[i3];
-const _errs28 = errors;
-if(!(((typeof data11 == "number") && (!(data11 % 1) && !isNaN(data11))) && (isFinite(data11)))){
-validate130.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs28){
-if((typeof data11 == "number") && (isFinite(data11))){
-if(data11 < 0 || isNaN(data11)){
-validate130.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid8 = _errs28 === errors;
-if(!valid8){
-break;
-}
-}
-}
-}
-}
-else {
-validate130.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid6 = _errs26 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.dealsWon !== undefined){
-let data12 = data7.dealsWon;
-const _errs30 = errors;
-if(errors === _errs30){
-if(Array.isArray(data12)){
-if(data12.length > 2){
-validate130.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/maxItems",keyword:"maxItems",params:{limit: 2}}];
-return false;
-}
-else {
-if(data12.length < 2){
-validate130.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/minItems",keyword:"minItems",params:{limit: 2}}];
-return false;
-}
-else {
-var valid9 = true;
-const len4 = data12.length;
-for(let i4=0; i4<len4; i4++){
-let data13 = data12[i4];
-const _errs32 = errors;
-if(!(((typeof data13 == "number") && (!(data13 % 1) && !isNaN(data13))) && (isFinite(data13)))){
-validate130.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs32){
-if((typeof data13 == "number") && (isFinite(data13))){
-if(data13 < 0 || isNaN(data13)){
-validate130.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid9 = _errs32 === errors;
-if(!valid9){
-break;
-}
-}
-}
-}
-}
-else {
-validate130.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid6 = _errs30 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.streakTeam !== undefined){
-let data14 = data7.streakTeam;
-const _errs34 = errors;
-if((!(((typeof data14 == "number") && (!(data14 % 1) && !isNaN(data14))) && (isFinite(data14)))) && (data14 !== null)){
-validate130.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/type",keyword:"type",params:{type: schema151.properties.streakTeam.type}}];
-return false;
-}
-if(!(((data14 === 0) || (data14 === 1)) || (data14 === null))){
-validate130.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/enum",keyword:"enum",params:{allowedValues: schema151.properties.streakTeam.enum}}];
-return false;
-}
-var valid6 = _errs34 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.streakDeals !== undefined){
-let data15 = data7.streakDeals;
-const _errs36 = errors;
-if(!(((typeof data15 == "number") && (!(data15 % 1) && !isNaN(data15))) && (isFinite(data15)))){
-validate130.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs36){
-if((typeof data15 == "number") && (isFinite(data15))){
-if(data15 < 0 || isNaN(data15)){
-validate130.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid6 = _errs36 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.winnerTeam !== undefined){
-let data16 = data7.winnerTeam;
-const _errs38 = errors;
-if((!(((typeof data16 == "number") && (!(data16 % 1) && !isNaN(data16))) && (isFinite(data16)))) && (data16 !== null)){
-validate130.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/type",keyword:"type",params:{type: schema151.properties.winnerTeam.type}}];
-return false;
-}
-if(!(((data16 === 0) || (data16 === 1)) || (data16 === null))){
-validate130.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/enum",keyword:"enum",params:{allowedValues: schema151.properties.winnerTeam.enum}}];
-return false;
-}
-var valid6 = _errs38 === errors;
-}
-else {
-var valid6 = true;
-}
-}
-}
-}
-}
-}
-}
-}
-}
-else {
-validate130.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-var valid0 = _errs18 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
-}
-}
-}
-}
-else {
-validate130.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-validate130.errors = vErrors;
-return errors === 0;
-}
-
+const check_confirmed = validate127;
+const schema248 = {"type":"object","additionalProperties":false,"required":["roundId","bhabhiSeat","cardsRemaining","fastForward"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"bhabhiSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardsRemaining":{"type":"integer","minimum":0},"fastForward":{"type":"boolean"}}};
 
 function validate127(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -12346,14 +11884,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.escapeOrder === undefined) && (missing0 = "escapeOrder"))) || ((data.bhabhiSeat === undefined) && (missing0 = "bhabhiSeat"))) || ((data.bhabhiCards === undefined) && (missing0 = "bhabhiCards"))) || ((data.points === undefined) && (missing0 = "points"))) || ((data.stats === undefined) && (missing0 = "stats"))) || ((data.fairness === undefined) && (missing0 = "fairness"))){
+if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.bhabhiSeat === undefined) && (missing0 = "bhabhiSeat"))) || ((data.cardsRemaining === undefined) && (missing0 = "cardsRemaining"))) || ((data.fastForward === undefined) && (missing0 = "fastForward"))){
 validate127.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((((((((key0 === "roundId") || (key0 === "escapeOrder")) || (key0 === "bhabhiSeat")) || (key0 === "bhabhiCards")) || (key0 === "points")) || (key0 === "stats")) || (key0 === "fairness")) || (key0 === "series"))){
+if(!((((key0 === "roundId") || (key0 === "bhabhiSeat")) || (key0 === "cardsRemaining")) || (key0 === "fastForward"))){
 validate127.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -12382,10 +11920,547 @@ else {
 var valid0 = true;
 }
 if(valid0){
+if(data.bhabhiSeat !== undefined){
+let data1 = data.bhabhiSeat;
+const _errs5 = errors;
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate127.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate127.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data1 < 0 || isNaN(data1)){
+validate127.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs5 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.cardsRemaining !== undefined){
+let data2 = data.cardsRemaining;
+const _errs8 = errors;
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate127.errors = [{instancePath:instancePath+"/cardsRemaining",schemaPath:"#/properties/cardsRemaining/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs8){
+if((typeof data2 == "number") && (isFinite(data2))){
+if(data2 < 0 || isNaN(data2)){
+validate127.errors = [{instancePath:instancePath+"/cardsRemaining",schemaPath:"#/properties/cardsRemaining/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.fastForward !== undefined){
+const _errs10 = errors;
+if(typeof data.fastForward !== "boolean"){
+validate127.errors = [{instancePath:instancePath+"/fastForward",schemaPath:"#/properties/fastForward/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs10 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
+}
+}
+}
+else {
+validate127.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate127.errors = vErrors;
+return errors === 0;
+}
+
+const check_round_end = validate128;
+const schema251 = {"type":"object","additionalProperties":false,"required":["roundId","escapeOrder","bhabhiSeat","bhabhiCards","points","stats","fairness"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"escapeOrder":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatList"},"bhabhiSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"bhabhiCards":{"type":"integer","minimum":0},"points":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/points"},"stats":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats"}},"fairness":{"type":"object","additionalProperties":false,"required":["commitment","seed","deckOrder"],"properties":{"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"seed":{"type":"string","pattern":"^[0-9a-f]+$","description":"Revealed so any client can recompute the commitment (R6)"},"deckOrder":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"}}},"series":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seriesState"}}};
+const pattern51 = new RegExp("^[0-9a-f]+$", "");
+
+function validate131(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if((((((data.roundsPlayed === undefined) && (missing0 = "roundsPlayed")) || ((data.points === undefined) && (missing0 = "points"))) || ((data.loserTally === undefined) && (missing0 = "loserTally"))) || ((data.nextDealerSeat === undefined) && (missing0 = "nextDealerSeat"))) || ((data.finished === undefined) && (missing0 = "finished"))){
+validate131.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!((((((key0 === "roundsPlayed") || (key0 === "points")) || (key0 === "loserTally")) || (key0 === "nextDealerSeat")) || (key0 === "finished")) || (key0 === "teams"))){
+validate131.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.roundsPlayed !== undefined){
+let data0 = data.roundsPlayed;
+const _errs2 = errors;
+if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
+validate131.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs2){
+if((typeof data0 == "number") && (isFinite(data0))){
+if(data0 < 0 || isNaN(data0)){
+validate131.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs2 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.points !== undefined){
+let data1 = data.points;
+const _errs4 = errors;
+const _errs5 = errors;
+if(errors === _errs5){
+if(Array.isArray(data1)){
+var valid2 = true;
+const len0 = data1.length;
+for(let i0=0; i0<len0; i0++){
+let data2 = data1[i0];
+const _errs7 = errors;
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate131.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+var valid2 = _errs7 === errors;
+if(!valid2){
+break;
+}
+}
+}
+else {
+validate131.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs4 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.loserTally !== undefined){
+let data3 = data.loserTally;
+const _errs9 = errors;
+if(errors === _errs9){
+if(Array.isArray(data3)){
+var valid3 = true;
+const len1 = data3.length;
+for(let i1=0; i1<len1; i1++){
+let data4 = data3[i1];
+const _errs11 = errors;
+if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
+validate131.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs11){
+if((typeof data4 == "number") && (isFinite(data4))){
+if(data4 < 0 || isNaN(data4)){
+validate131.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid3 = _errs11 === errors;
+if(!valid3){
+break;
+}
+}
+}
+else {
+validate131.errors = [{instancePath:instancePath+"/loserTally",schemaPath:"#/properties/loserTally/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs9 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.nextDealerSeat !== undefined){
+let data5 = data.nextDealerSeat;
+const _errs13 = errors;
+const _errs14 = errors;
+if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
+validate131.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs14){
+if((typeof data5 == "number") && (isFinite(data5))){
+if(data5 > 7 || isNaN(data5)){
+validate131.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data5 < 0 || isNaN(data5)){
+validate131.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs13 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.finished !== undefined){
+const _errs16 = errors;
+if(typeof data.finished !== "boolean"){
+validate131.errors = [{instancePath:instancePath+"/finished",schemaPath:"#/properties/finished/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs16 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.teams !== undefined){
+let data7 = data.teams;
+const _errs18 = errors;
+const _errs19 = errors;
+if(errors === _errs19){
+if(data7 && typeof data7 == "object" && !Array.isArray(data7)){
+let missing1;
+if(((((((data7.points === undefined) && (missing1 = "points")) || ((data7.courts === undefined) && (missing1 = "courts"))) || ((data7.dealsWon === undefined) && (missing1 = "dealsWon"))) || ((data7.streakTeam === undefined) && (missing1 = "streakTeam"))) || ((data7.streakDeals === undefined) && (missing1 = "streakDeals"))) || ((data7.winnerTeam === undefined) && (missing1 = "winnerTeam"))){
+validate131.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/required",keyword:"required",params:{missingProperty: missing1}}];
+return false;
+}
+else {
+const _errs21 = errors;
+for(const key1 in data7){
+if(!((((((key1 === "points") || (key1 === "courts")) || (key1 === "dealsWon")) || (key1 === "streakTeam")) || (key1 === "streakDeals")) || (key1 === "winnerTeam"))){
+validate131.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
+return false;
+break;
+}
+}
+if(_errs21 === errors){
+if(data7.points !== undefined){
+let data8 = data7.points;
+const _errs22 = errors;
+if(errors === _errs22){
+if(Array.isArray(data8)){
+if(data8.length > 2){
+validate131.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/maxItems",keyword:"maxItems",params:{limit: 2}}];
+return false;
+}
+else {
+if(data8.length < 2){
+validate131.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/minItems",keyword:"minItems",params:{limit: 2}}];
+return false;
+}
+else {
+var valid7 = true;
+const len2 = data8.length;
+for(let i2=0; i2<len2; i2++){
+let data9 = data8[i2];
+const _errs24 = errors;
+if(!(((typeof data9 == "number") && (!(data9 % 1) && !isNaN(data9))) && (isFinite(data9)))){
+validate131.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs24){
+if((typeof data9 == "number") && (isFinite(data9))){
+if(data9 < 0 || isNaN(data9)){
+validate131.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid7 = _errs24 === errors;
+if(!valid7){
+break;
+}
+}
+}
+}
+}
+else {
+validate131.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid6 = _errs22 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.courts !== undefined){
+let data10 = data7.courts;
+const _errs26 = errors;
+if(errors === _errs26){
+if(Array.isArray(data10)){
+if(data10.length > 2){
+validate131.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/maxItems",keyword:"maxItems",params:{limit: 2}}];
+return false;
+}
+else {
+if(data10.length < 2){
+validate131.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/minItems",keyword:"minItems",params:{limit: 2}}];
+return false;
+}
+else {
+var valid8 = true;
+const len3 = data10.length;
+for(let i3=0; i3<len3; i3++){
+let data11 = data10[i3];
+const _errs28 = errors;
+if(!(((typeof data11 == "number") && (!(data11 % 1) && !isNaN(data11))) && (isFinite(data11)))){
+validate131.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs28){
+if((typeof data11 == "number") && (isFinite(data11))){
+if(data11 < 0 || isNaN(data11)){
+validate131.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid8 = _errs28 === errors;
+if(!valid8){
+break;
+}
+}
+}
+}
+}
+else {
+validate131.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid6 = _errs26 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.dealsWon !== undefined){
+let data12 = data7.dealsWon;
+const _errs30 = errors;
+if(errors === _errs30){
+if(Array.isArray(data12)){
+if(data12.length > 2){
+validate131.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/maxItems",keyword:"maxItems",params:{limit: 2}}];
+return false;
+}
+else {
+if(data12.length < 2){
+validate131.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/minItems",keyword:"minItems",params:{limit: 2}}];
+return false;
+}
+else {
+var valid9 = true;
+const len4 = data12.length;
+for(let i4=0; i4<len4; i4++){
+let data13 = data12[i4];
+const _errs32 = errors;
+if(!(((typeof data13 == "number") && (!(data13 % 1) && !isNaN(data13))) && (isFinite(data13)))){
+validate131.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs32){
+if((typeof data13 == "number") && (isFinite(data13))){
+if(data13 < 0 || isNaN(data13)){
+validate131.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid9 = _errs32 === errors;
+if(!valid9){
+break;
+}
+}
+}
+}
+}
+else {
+validate131.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid6 = _errs30 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.streakTeam !== undefined){
+let data14 = data7.streakTeam;
+const _errs34 = errors;
+if((!(((typeof data14 == "number") && (!(data14 % 1) && !isNaN(data14))) && (isFinite(data14)))) && (data14 !== null)){
+validate131.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/type",keyword:"type",params:{type: schema154.properties.streakTeam.type}}];
+return false;
+}
+if(!(((data14 === 0) || (data14 === 1)) || (data14 === null))){
+validate131.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/enum",keyword:"enum",params:{allowedValues: schema154.properties.streakTeam.enum}}];
+return false;
+}
+var valid6 = _errs34 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.streakDeals !== undefined){
+let data15 = data7.streakDeals;
+const _errs36 = errors;
+if(!(((typeof data15 == "number") && (!(data15 % 1) && !isNaN(data15))) && (isFinite(data15)))){
+validate131.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs36){
+if((typeof data15 == "number") && (isFinite(data15))){
+if(data15 < 0 || isNaN(data15)){
+validate131.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid6 = _errs36 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.winnerTeam !== undefined){
+let data16 = data7.winnerTeam;
+const _errs38 = errors;
+if((!(((typeof data16 == "number") && (!(data16 % 1) && !isNaN(data16))) && (isFinite(data16)))) && (data16 !== null)){
+validate131.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/type",keyword:"type",params:{type: schema154.properties.winnerTeam.type}}];
+return false;
+}
+if(!(((data16 === 0) || (data16 === 1)) || (data16 === null))){
+validate131.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/enum",keyword:"enum",params:{allowedValues: schema154.properties.winnerTeam.enum}}];
+return false;
+}
+var valid6 = _errs38 === errors;
+}
+else {
+var valid6 = true;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+else {
+validate131.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+var valid0 = _errs18 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+else {
+validate131.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate131.errors = vErrors;
+return errors === 0;
+}
+
+
+function validate128(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if((((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.escapeOrder === undefined) && (missing0 = "escapeOrder"))) || ((data.bhabhiSeat === undefined) && (missing0 = "bhabhiSeat"))) || ((data.bhabhiCards === undefined) && (missing0 = "bhabhiCards"))) || ((data.points === undefined) && (missing0 = "points"))) || ((data.stats === undefined) && (missing0 = "stats"))) || ((data.fairness === undefined) && (missing0 = "fairness"))){
+validate128.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!((((((((key0 === "roundId") || (key0 === "escapeOrder")) || (key0 === "bhabhiSeat")) || (key0 === "bhabhiCards")) || (key0 === "points")) || (key0 === "stats")) || (key0 === "fairness")) || (key0 === "series"))){
+validate128.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.roundId !== undefined){
+let data0 = data.roundId;
+const _errs2 = errors;
+const _errs3 = errors;
+if(errors === _errs3){
+if(typeof data0 === "string"){
+if(!pattern20.test(data0)){
+validate128.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+return false;
+}
+}
+else {
+validate128.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs2 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
 if(data.escapeOrder !== undefined){
 const _errs5 = errors;
-if(!(validate124(data.escapeOrder, {instancePath:instancePath+"/escapeOrder",parentData:data,parentDataProperty:"escapeOrder",rootData}))){
-vErrors = vErrors === null ? validate124.errors : vErrors.concat(validate124.errors);
+if(!(validate125(data.escapeOrder, {instancePath:instancePath+"/escapeOrder",parentData:data,parentDataProperty:"escapeOrder",rootData}))){
+vErrors = vErrors === null ? validate125.errors : vErrors.concat(validate125.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs5 === errors;
@@ -12399,18 +12474,18 @@ let data2 = data.bhabhiSeat;
 const _errs6 = errors;
 const _errs7 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate127.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate128.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs7){
 if((typeof data2 == "number") && (isFinite(data2))){
 if(data2 > 7 || isNaN(data2)){
-validate127.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate128.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data2 < 0 || isNaN(data2)){
-validate127.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate128.errors = [{instancePath:instancePath+"/bhabhiSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -12426,13 +12501,13 @@ if(data.bhabhiCards !== undefined){
 let data3 = data.bhabhiCards;
 const _errs9 = errors;
 if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate127.errors = [{instancePath:instancePath+"/bhabhiCards",schemaPath:"#/properties/bhabhiCards/type",keyword:"type",params:{type: "integer"}}];
+validate128.errors = [{instancePath:instancePath+"/bhabhiCards",schemaPath:"#/properties/bhabhiCards/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs9){
 if((typeof data3 == "number") && (isFinite(data3))){
 if(data3 < 0 || isNaN(data3)){
-validate127.errors = [{instancePath:instancePath+"/bhabhiCards",schemaPath:"#/properties/bhabhiCards/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate128.errors = [{instancePath:instancePath+"/bhabhiCards",schemaPath:"#/properties/bhabhiCards/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -12455,7 +12530,7 @@ for(let i0=0; i0<len0; i0++){
 let data5 = data4[i0];
 const _errs14 = errors;
 if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate127.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
+validate128.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 var valid4 = _errs14 === errors;
@@ -12465,7 +12540,7 @@ break;
 }
 }
 else {
-validate127.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
+validate128.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -12490,14 +12565,14 @@ if(errors === _errs19){
 if(data7 && typeof data7 == "object" && !Array.isArray(data7)){
 let missing1;
 if(((((data7.thullasGiven === undefined) && (missing1 = "thullasGiven")) || ((data7.thullasReceived === undefined) && (missing1 = "thullasReceived"))) || ((data7.cardsPickedUp === undefined) && (missing1 = "cardsPickedUp"))) || ((data7.handsTaken === undefined) && (missing1 = "handsTaken"))){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/required",keyword:"required",params:{missingProperty: missing1}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/required",keyword:"required",params:{missingProperty: missing1}}];
 return false;
 }
 else {
 const _errs21 = errors;
 for(const key1 in data7){
 if(!((((key1 === "thullasGiven") || (key1 === "thullasReceived")) || (key1 === "cardsPickedUp")) || (key1 === "handsTaken"))){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
 return false;
 break;
 }
@@ -12507,13 +12582,13 @@ if(data7.thullasGiven !== undefined){
 let data8 = data7.thullasGiven;
 const _errs22 = errors;
 if(!(((typeof data8 == "number") && (!(data8 % 1) && !isNaN(data8))) && (isFinite(data8)))){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasGiven",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasGiven/type",keyword:"type",params:{type: "integer"}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasGiven",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasGiven/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs22){
 if((typeof data8 == "number") && (isFinite(data8))){
 if(data8 < 0 || isNaN(data8)){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasGiven",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasGiven/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasGiven",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasGiven/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -12528,13 +12603,13 @@ if(data7.thullasReceived !== undefined){
 let data9 = data7.thullasReceived;
 const _errs24 = errors;
 if(!(((typeof data9 == "number") && (!(data9 % 1) && !isNaN(data9))) && (isFinite(data9)))){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasReceived",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasReceived/type",keyword:"type",params:{type: "integer"}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasReceived",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasReceived/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs24){
 if((typeof data9 == "number") && (isFinite(data9))){
 if(data9 < 0 || isNaN(data9)){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasReceived",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasReceived/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/thullasReceived",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/thullasReceived/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -12549,13 +12624,13 @@ if(data7.cardsPickedUp !== undefined){
 let data10 = data7.cardsPickedUp;
 const _errs26 = errors;
 if(!(((typeof data10 == "number") && (!(data10 % 1) && !isNaN(data10))) && (isFinite(data10)))){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/cardsPickedUp",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/cardsPickedUp/type",keyword:"type",params:{type: "integer"}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/cardsPickedUp",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/cardsPickedUp/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs26){
 if((typeof data10 == "number") && (isFinite(data10))){
 if(data10 < 0 || isNaN(data10)){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/cardsPickedUp",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/cardsPickedUp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/cardsPickedUp",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/cardsPickedUp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -12570,13 +12645,13 @@ if(data7.handsTaken !== undefined){
 let data11 = data7.handsTaken;
 const _errs28 = errors;
 if(!(((typeof data11 == "number") && (!(data11 % 1) && !isNaN(data11))) && (isFinite(data11)))){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/handsTaken",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/handsTaken/type",keyword:"type",params:{type: "integer"}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/handsTaken",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/handsTaken/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs28){
 if((typeof data11 == "number") && (isFinite(data11))){
 if(data11 < 0 || isNaN(data11)){
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1+"/handsTaken",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/handsTaken/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1+"/handsTaken",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/properties/handsTaken/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -12593,7 +12668,7 @@ var valid7 = true;
 }
 }
 else {
-validate127.errors = [{instancePath:instancePath+"/stats/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/type",keyword:"type",params:{type: "object"}}];
+validate128.errors = [{instancePath:instancePath+"/stats/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatStats/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -12604,7 +12679,7 @@ break;
 }
 }
 else {
-validate127.errors = [{instancePath:instancePath+"/stats",schemaPath:"#/properties/stats/type",keyword:"type",params:{type: "array"}}];
+validate128.errors = [{instancePath:instancePath+"/stats",schemaPath:"#/properties/stats/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -12621,14 +12696,14 @@ if(errors === _errs30){
 if(data12 && typeof data12 == "object" && !Array.isArray(data12)){
 let missing2;
 if((((data12.commitment === undefined) && (missing2 = "commitment")) || ((data12.seed === undefined) && (missing2 = "seed"))) || ((data12.deckOrder === undefined) && (missing2 = "deckOrder"))){
-validate127.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/required",keyword:"required",params:{missingProperty: missing2}}];
+validate128.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/required",keyword:"required",params:{missingProperty: missing2}}];
 return false;
 }
 else {
 const _errs32 = errors;
 for(const key2 in data12){
 if(!(((key2 === "commitment") || (key2 === "seed")) || (key2 === "deckOrder"))){
-validate127.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2}}];
+validate128.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2}}];
 return false;
 break;
 }
@@ -12640,12 +12715,12 @@ const _errs33 = errors;
 if(errors === _errs33){
 if(typeof data13 === "string"){
 if(!pattern33.test(data13)){
-validate127.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
+validate128.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
 return false;
 }
 }
 else {
-validate127.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/type",keyword:"type",params:{type: "string"}}];
+validate128.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -12661,12 +12736,12 @@ const _errs35 = errors;
 if(errors === _errs35){
 if(typeof data14 === "string"){
 if(!pattern51.test(data14)){
-validate127.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]+$"}}];
+validate128.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]+$"}}];
 return false;
 }
 }
 else {
-validate127.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/type",keyword:"type",params:{type: "string"}}];
+validate128.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -12678,8 +12753,8 @@ var valid8 = true;
 if(valid8){
 if(data12.deckOrder !== undefined){
 const _errs37 = errors;
-if(!(validate106(data12.deckOrder, {instancePath:instancePath+"/fairness/deckOrder",parentData:data12,parentDataProperty:"deckOrder",rootData}))){
-vErrors = vErrors === null ? validate106.errors : vErrors.concat(validate106.errors);
+if(!(validate107(data12.deckOrder, {instancePath:instancePath+"/fairness/deckOrder",parentData:data12,parentDataProperty:"deckOrder",rootData}))){
+vErrors = vErrors === null ? validate107.errors : vErrors.concat(validate107.errors);
 errors = vErrors.length;
 }
 var valid8 = _errs37 === errors;
@@ -12693,7 +12768,7 @@ var valid8 = true;
 }
 }
 else {
-validate127.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/type",keyword:"type",params:{type: "object"}}];
+validate128.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -12705,8 +12780,8 @@ var valid0 = true;
 if(valid0){
 if(data.series !== undefined){
 const _errs38 = errors;
-if(!(validate130(data.series, {instancePath:instancePath+"/series",parentData:data,parentDataProperty:"series",rootData}))){
-vErrors = vErrors === null ? validate130.errors : vErrors.concat(validate130.errors);
+if(!(validate131(data.series, {instancePath:instancePath+"/series",parentData:data,parentDataProperty:"series",rootData}))){
+vErrors = vErrors === null ? validate131.errors : vErrors.concat(validate131.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs38 === errors;
@@ -12725,175 +12800,16 @@ var valid0 = true;
 }
 }
 else {
-validate127.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate128.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate127.errors = vErrors;
+validate128.errors = vErrors;
 return errors === 0;
 }
 
-const check_hand_asked = validate132;
-const schema257 = {"type":"object","additionalProperties":false,"description":"The asker wants the target's whole hand (R32, R35); the target answers before deadlineTs","required":["roundId","asker","target","cardCount","deadlineTs"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"asker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardCount":{"type":"integer","minimum":1},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}};
-
-function validate132(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(data && typeof data == "object" && !Array.isArray(data)){
-let missing0;
-if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.asker === undefined) && (missing0 = "asker"))) || ((data.target === undefined) && (missing0 = "target"))) || ((data.cardCount === undefined) && (missing0 = "cardCount"))) || ((data.deadlineTs === undefined) && (missing0 = "deadlineTs"))){
-validate132.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
-return false;
-}
-else {
-const _errs1 = errors;
-for(const key0 in data){
-if(!(((((key0 === "roundId") || (key0 === "asker")) || (key0 === "target")) || (key0 === "cardCount")) || (key0 === "deadlineTs"))){
-validate132.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
-return false;
-break;
-}
-}
-if(_errs1 === errors){
-if(data.roundId !== undefined){
-let data0 = data.roundId;
-const _errs2 = errors;
-const _errs3 = errors;
-if(errors === _errs3){
-if(typeof data0 === "string"){
-if(!pattern20.test(data0)){
-validate132.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
-return false;
-}
-}
-else {
-validate132.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs2 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.asker !== undefined){
-let data1 = data.asker;
-const _errs5 = errors;
-const _errs6 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate132.errors = [{instancePath:instancePath+"/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs6){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate132.errors = [{instancePath:instancePath+"/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data1 < 0 || isNaN(data1)){
-validate132.errors = [{instancePath:instancePath+"/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs5 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.target !== undefined){
-let data2 = data.target;
-const _errs8 = errors;
-const _errs9 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate132.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs9){
-if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 > 7 || isNaN(data2)){
-validate132.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data2 < 0 || isNaN(data2)){
-validate132.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs8 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.cardCount !== undefined){
-let data3 = data.cardCount;
-const _errs11 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate132.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs11){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 < 1 || isNaN(data3)){
-validate132.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
-return false;
-}
-}
-}
-var valid0 = _errs11 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.deadlineTs !== undefined){
-let data4 = data.deadlineTs;
-const _errs13 = errors;
-const _errs14 = errors;
-if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate132.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs14){
-if((typeof data4 == "number") && (isFinite(data4))){
-if(data4 < 0 || isNaN(data4)){
-validate132.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs13 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
-}
-}
-}
-else {
-validate132.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-validate132.errors = vErrors;
-return errors === 0;
-}
-
-const check_hand_answered = validate133;
-const schema262 = {"type":"object","additionalProperties":false,"description":"How a hand request ended; an accepted one is followed by move_applied and hand_taken","required":["roundId","asker","target","accepted","reason"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"asker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"accepted":{"type":"boolean"},"reason":{"type":"string","enum":["accepted","declined","lead","timeout","left"]}}};
+const check_hand_asked = validate133;
+const schema260 = {"type":"object","additionalProperties":false,"description":"The asker wants the target's whole hand (R32, R35); the target answers before deadlineTs","required":["roundId","asker","target","cardCount","deadlineTs"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"asker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cardCount":{"type":"integer","minimum":1},"deadlineTs":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp"}}};
 
 function validate133(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -12901,14 +12817,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.asker === undefined) && (missing0 = "asker"))) || ((data.target === undefined) && (missing0 = "target"))) || ((data.accepted === undefined) && (missing0 = "accepted"))) || ((data.reason === undefined) && (missing0 = "reason"))){
+if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.asker === undefined) && (missing0 = "asker"))) || ((data.target === undefined) && (missing0 = "target"))) || ((data.cardCount === undefined) && (missing0 = "cardCount"))) || ((data.deadlineTs === undefined) && (missing0 = "deadlineTs"))){
 validate133.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((((key0 === "roundId") || (key0 === "asker")) || (key0 === "target")) || (key0 === "accepted")) || (key0 === "reason"))){
+if(!(((((key0 === "roundId") || (key0 === "asker")) || (key0 === "target")) || (key0 === "cardCount")) || (key0 === "deadlineTs"))){
 validate133.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -12993,11 +12909,20 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.accepted !== undefined){
+if(data.cardCount !== undefined){
+let data3 = data.cardCount;
 const _errs11 = errors;
-if(typeof data.accepted !== "boolean"){
-validate133.errors = [{instancePath:instancePath+"/accepted",schemaPath:"#/properties/accepted/type",keyword:"type",params:{type: "boolean"}}];
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate133.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/type",keyword:"type",params:{type: "integer"}}];
 return false;
+}
+if(errors === _errs11){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 < 1 || isNaN(data3)){
+validate133.errors = [{instancePath:instancePath+"/cardCount",schemaPath:"#/properties/cardCount/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
+return false;
+}
+}
 }
 var valid0 = _errs11 === errors;
 }
@@ -13005,16 +12930,21 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.reason !== undefined){
-let data4 = data.reason;
+if(data.deadlineTs !== undefined){
+let data4 = data.deadlineTs;
 const _errs13 = errors;
-if(typeof data4 !== "string"){
-validate133.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/type",keyword:"type",params:{type: "string"}}];
+const _errs14 = errors;
+if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
+validate133.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(!(((((data4 === "accepted") || (data4 === "declined")) || (data4 === "lead")) || (data4 === "timeout")) || (data4 === "left"))){
-validate133.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/enum",keyword:"enum",params:{allowedValues: schema262.properties.reason.enum}}];
+if(errors === _errs14){
+if((typeof data4 == "number") && (isFinite(data4))){
+if(data4 < 0 || isNaN(data4)){
+validate133.errors = [{instancePath:instancePath+"/deadlineTs",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/timestamp/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
+}
+}
 }
 var valid0 = _errs13 === errors;
 }
@@ -13037,8 +12967,8 @@ validate133.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_round_start = validate134;
-const schema266 = {"type":"object","additionalProperties":false,"description":"A deal begins: five cards each, the caller to name the rung (RG4, RG5)","required":["roundId","commitment","dealerSeat","callerSeat","handCounts","rulesVersion"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"dealerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"callerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"rulesVersion":{"type":"string"}}};
+const check_hand_answered = validate134;
+const schema265 = {"type":"object","additionalProperties":false,"description":"How a hand request ended; an accepted one is followed by move_applied and hand_taken","required":["roundId","asker","target","accepted","reason"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"asker":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"target":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"accepted":{"type":"boolean"},"reason":{"type":"string","enum":["accepted","declined","lead","timeout","left"]}}};
 
 function validate134(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -13046,14 +12976,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.commitment === undefined) && (missing0 = "commitment"))) || ((data.dealerSeat === undefined) && (missing0 = "dealerSeat"))) || ((data.callerSeat === undefined) && (missing0 = "callerSeat"))) || ((data.handCounts === undefined) && (missing0 = "handCounts"))) || ((data.rulesVersion === undefined) && (missing0 = "rulesVersion"))){
+if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.asker === undefined) && (missing0 = "asker"))) || ((data.target === undefined) && (missing0 = "target"))) || ((data.accepted === undefined) && (missing0 = "accepted"))) || ((data.reason === undefined) && (missing0 = "reason"))){
 validate134.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((((((key0 === "roundId") || (key0 === "commitment")) || (key0 === "dealerSeat")) || (key0 === "callerSeat")) || (key0 === "handCounts")) || (key0 === "rulesVersion"))){
+if(!(((((key0 === "roundId") || (key0 === "asker")) || (key0 === "target")) || (key0 === "accepted")) || (key0 === "reason"))){
 validate134.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -13082,19 +13012,26 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.commitment !== undefined){
-let data1 = data.commitment;
+if(data.asker !== undefined){
+let data1 = data.asker;
 const _errs5 = errors;
-if(errors === _errs5){
-if(typeof data1 === "string"){
-if(!pattern33.test(data1)){
-validate134.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate134.errors = [{instancePath:instancePath+"/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate134.errors = [{instancePath:instancePath+"/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
 }
 else {
-validate134.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/type",keyword:"type",params:{type: "string"}}];
+if(data1 < 0 || isNaN(data1)){
+validate134.errors = [{instancePath:instancePath+"/asker",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
+}
+}
 }
 }
 var valid0 = _errs5 === errors;
@@ -13103,113 +13040,61 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.dealerSeat !== undefined){
-let data2 = data.dealerSeat;
-const _errs7 = errors;
+if(data.target !== undefined){
+let data2 = data.target;
 const _errs8 = errors;
+const _errs9 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate134.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate134.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs8){
+if(errors === _errs9){
 if((typeof data2 == "number") && (isFinite(data2))){
 if(data2 > 7 || isNaN(data2)){
-validate134.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+validate134.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
 else {
 if(data2 < 0 || isNaN(data2)){
-validate134.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate134.errors = [{instancePath:instancePath+"/target",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
 }
 }
-var valid0 = _errs7 === errors;
+var valid0 = _errs8 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
-if(data.callerSeat !== undefined){
-let data3 = data.callerSeat;
-const _errs10 = errors;
+if(data.accepted !== undefined){
 const _errs11 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate134.errors = [{instancePath:instancePath+"/callerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+if(typeof data.accepted !== "boolean"){
+validate134.errors = [{instancePath:instancePath+"/accepted",schemaPath:"#/properties/accepted/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
-if(errors === _errs11){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 > 7 || isNaN(data3)){
-validate134.errors = [{instancePath:instancePath+"/callerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data3 < 0 || isNaN(data3)){
-validate134.errors = [{instancePath:instancePath+"/callerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs10 === errors;
+var valid0 = _errs11 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
-if(data.handCounts !== undefined){
-let data4 = data.handCounts;
+if(data.reason !== undefined){
+let data4 = data.reason;
 const _errs13 = errors;
-const _errs14 = errors;
-if(errors === _errs14){
-if(Array.isArray(data4)){
-var valid5 = true;
-const len0 = data4.length;
-for(let i0=0; i0<len0; i0++){
-let data5 = data4[i0];
-const _errs16 = errors;
-if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate134.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
+if(typeof data4 !== "string"){
+validate134.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
-if(errors === _errs16){
-if((typeof data5 == "number") && (isFinite(data5))){
-if(data5 < 0 || isNaN(data5)){
-validate134.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+if(!(((((data4 === "accepted") || (data4 === "declined")) || (data4 === "lead")) || (data4 === "timeout")) || (data4 === "left"))){
+validate134.errors = [{instancePath:instancePath+"/reason",schemaPath:"#/properties/reason/enum",keyword:"enum",params:{allowedValues: schema265.properties.reason.enum}}];
 return false;
-}
-}
-}
-var valid5 = _errs16 === errors;
-if(!valid5){
-break;
-}
-}
-}
-else {
-validate134.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
 }
 var valid0 = _errs13 === errors;
 }
 else {
 var valid0 = true;
-}
-if(valid0){
-if(data.rulesVersion !== undefined){
-const _errs18 = errors;
-if(typeof data.rulesVersion !== "string"){
-validate134.errors = [{instancePath:instancePath+"/rulesVersion",schemaPath:"#/properties/rulesVersion/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-var valid0 = _errs18 === errors;
-}
-else {
-var valid0 = true;
-}
 }
 }
 }
@@ -13227,47 +13112,8 @@ validate134.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_hand = validate135;
-const schema271 = {"type":"object","additionalProperties":false,"description":"Sent to one seat only: its own cards after a deal, a redeal or the rest of the deal","required":["roundId","cards"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"}}};
-
-function validate136(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(Array.isArray(data)){
-var valid0 = true;
-const len0 = data.length;
-for(let i0=0; i0<len0; i0++){
-let data0 = data[i0];
-const _errs1 = errors;
-const _errs2 = errors;
-if(errors === _errs2){
-if(typeof data0 === "string"){
-if(!pattern2.test(data0)){
-validate136.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
-return false;
-}
-}
-else {
-validate136.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs1 === errors;
-if(!valid0){
-break;
-}
-}
-}
-else {
-validate136.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-validate136.errors = vErrors;
-return errors === 0;
-}
-
+const check_rung_round_start = validate135;
+const schema269 = {"type":"object","additionalProperties":false,"description":"A deal begins: five cards each, the caller to name the rung (RG4, RG5)","required":["roundId","commitment","dealerSeat","callerSeat","handCounts","rulesVersion"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"dealerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"callerSeat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"rulesVersion":{"type":"string"}}};
 
 function validate135(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -13275,14 +13121,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.cards === undefined) && (missing0 = "cards"))){
+if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.commitment === undefined) && (missing0 = "commitment"))) || ((data.dealerSeat === undefined) && (missing0 = "dealerSeat"))) || ((data.callerSeat === undefined) && (missing0 = "callerSeat"))) || ((data.handCounts === undefined) && (missing0 = "handCounts"))) || ((data.rulesVersion === undefined) && (missing0 = "rulesVersion"))){
 validate135.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "roundId") || (key0 === "cards"))){
+if(!((((((key0 === "roundId") || (key0 === "commitment")) || (key0 === "dealerSeat")) || (key0 === "callerSeat")) || (key0 === "handCounts")) || (key0 === "rulesVersion"))){
 validate135.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -13311,16 +13157,137 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.cards !== undefined){
+if(data.commitment !== undefined){
+let data1 = data.commitment;
 const _errs5 = errors;
-if(!(validate136(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
-vErrors = vErrors === null ? validate136.errors : vErrors.concat(validate136.errors);
-errors = vErrors.length;
+if(errors === _errs5){
+if(typeof data1 === "string"){
+if(!pattern33.test(data1)){
+validate135.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
+return false;
+}
+}
+else {
+validate135.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
+}
+if(valid0){
+if(data.dealerSeat !== undefined){
+let data2 = data.dealerSeat;
+const _errs7 = errors;
+const _errs8 = errors;
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate135.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs8){
+if((typeof data2 == "number") && (isFinite(data2))){
+if(data2 > 7 || isNaN(data2)){
+validate135.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data2 < 0 || isNaN(data2)){
+validate135.errors = [{instancePath:instancePath+"/dealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs7 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.callerSeat !== undefined){
+let data3 = data.callerSeat;
+const _errs10 = errors;
+const _errs11 = errors;
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate135.errors = [{instancePath:instancePath+"/callerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs11){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 > 7 || isNaN(data3)){
+validate135.errors = [{instancePath:instancePath+"/callerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data3 < 0 || isNaN(data3)){
+validate135.errors = [{instancePath:instancePath+"/callerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs10 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.handCounts !== undefined){
+let data4 = data.handCounts;
+const _errs13 = errors;
+const _errs14 = errors;
+if(errors === _errs14){
+if(Array.isArray(data4)){
+var valid5 = true;
+const len0 = data4.length;
+for(let i0=0; i0<len0; i0++){
+let data5 = data4[i0];
+const _errs16 = errors;
+if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
+validate135.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs16){
+if((typeof data5 == "number") && (isFinite(data5))){
+if(data5 < 0 || isNaN(data5)){
+validate135.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid5 = _errs16 === errors;
+if(!valid5){
+break;
+}
+}
+}
+else {
+validate135.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs13 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.rulesVersion !== undefined){
+const _errs18 = errors;
+if(typeof data.rulesVersion !== "string"){
+validate135.errors = [{instancePath:instancePath+"/rulesVersion",schemaPath:"#/properties/rulesVersion/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+var valid0 = _errs18 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
 }
 }
 }
@@ -13335,24 +13302,63 @@ validate135.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_redealt = validate138;
-const schema275 = {"type":"object","additionalProperties":false,"description":"The caller asked for a new deal; a new commitment replaces the old (RG7)","required":["roundId","seat","commitment","redeals","handCounts","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"redeals":{"type":"integer","minimum":1},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
+const check_rung_hand = validate136;
+const schema274 = {"type":"object","additionalProperties":false,"description":"Sent to one seat only: its own cards after a deal, a redeal or the rest of the deal","required":["roundId","cards"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"}}};
 
-function validate138(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate137(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(Array.isArray(data)){
+var valid0 = true;
+const len0 = data.length;
+for(let i0=0; i0<len0; i0++){
+let data0 = data[i0];
+const _errs1 = errors;
+const _errs2 = errors;
+if(errors === _errs2){
+if(typeof data0 === "string"){
+if(!pattern2.test(data0)){
+validate137.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
+return false;
+}
+}
+else {
+validate137.errors = [{instancePath:instancePath+"/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs1 === errors;
+if(!valid0){
+break;
+}
+}
+}
+else {
+validate137.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+validate137.errors = vErrors;
+return errors === 0;
+}
+
+
+function validate136(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.commitment === undefined) && (missing0 = "commitment"))) || ((data.redeals === undefined) && (missing0 = "redeals"))) || ((data.handCounts === undefined) && (missing0 = "handCounts"))) || ((data.auto === undefined) && (missing0 = "auto"))){
-validate138.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.cards === undefined) && (missing0 = "cards"))){
+validate136.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((((((key0 === "roundId") || (key0 === "seat")) || (key0 === "commitment")) || (key0 === "redeals")) || (key0 === "handCounts")) || (key0 === "clientSeq")) || (key0 === "auto"))){
-validate138.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!((key0 === "roundId") || (key0 === "cards"))){
+validate136.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -13365,12 +13371,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate138.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate136.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate138.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate136.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -13380,169 +13386,32 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.seat !== undefined){
-let data1 = data.seat;
+if(data.cards !== undefined){
 const _errs5 = errors;
-const _errs6 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate138.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs6){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate138.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data1 < 0 || isNaN(data1)){
-validate138.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
+if(!(validate137(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
+vErrors = vErrors === null ? validate137.errors : vErrors.concat(validate137.errors);
+errors = vErrors.length;
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
 }
-if(valid0){
-if(data.commitment !== undefined){
-let data2 = data.commitment;
-const _errs8 = errors;
-if(errors === _errs8){
-if(typeof data2 === "string"){
-if(!pattern33.test(data2)){
-validate138.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
-return false;
-}
-}
-else {
-validate138.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs8 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.redeals !== undefined){
-let data3 = data.redeals;
-const _errs10 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate138.errors = [{instancePath:instancePath+"/redeals",schemaPath:"#/properties/redeals/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs10){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 < 1 || isNaN(data3)){
-validate138.errors = [{instancePath:instancePath+"/redeals",schemaPath:"#/properties/redeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
-return false;
-}
-}
-}
-var valid0 = _errs10 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.handCounts !== undefined){
-let data4 = data.handCounts;
-const _errs12 = errors;
-const _errs13 = errors;
-if(errors === _errs13){
-if(Array.isArray(data4)){
-var valid4 = true;
-const len0 = data4.length;
-for(let i0=0; i0<len0; i0++){
-let data5 = data4[i0];
-const _errs15 = errors;
-if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate138.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs15){
-if((typeof data5 == "number") && (isFinite(data5))){
-if(data5 < 0 || isNaN(data5)){
-validate138.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid4 = _errs15 === errors;
-if(!valid4){
-break;
-}
-}
-}
-else {
-validate138.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid0 = _errs12 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.clientSeq !== undefined){
-let data6 = data.clientSeq;
-const _errs17 = errors;
-const _errs18 = errors;
-if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
-validate138.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs18){
-if((typeof data6 == "number") && (isFinite(data6))){
-if(data6 < 0 || isNaN(data6)){
-validate138.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs17 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.auto !== undefined){
-const _errs20 = errors;
-if(typeof data.auto !== "boolean"){
-validate138.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs20 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
-}
 }
 }
 }
 }
 else {
-validate138.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate136.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate138.errors = vErrors;
+validate136.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_trump_called = validate139;
-const schema280 = {"type":"object","additionalProperties":false,"description":"The rung is named (RG6)","required":["roundId","seat","suit","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"suit":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
+const check_rung_redealt = validate139;
+const schema278 = {"type":"object","additionalProperties":false,"description":"The caller asked for a new deal; a new commitment replaces the old (RG7)","required":["roundId","seat","commitment","redeals","handCounts","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"redeals":{"type":"integer","minimum":1},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
 
 function validate139(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -13550,14 +13419,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.suit === undefined) && (missing0 = "suit"))) || ((data.auto === undefined) && (missing0 = "auto"))){
+if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.commitment === undefined) && (missing0 = "commitment"))) || ((data.redeals === undefined) && (missing0 = "redeals"))) || ((data.handCounts === undefined) && (missing0 = "handCounts"))) || ((data.auto === undefined) && (missing0 = "auto"))){
 validate139.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((((key0 === "roundId") || (key0 === "seat")) || (key0 === "suit")) || (key0 === "clientSeq")) || (key0 === "auto"))){
+if(!(((((((key0 === "roundId") || (key0 === "seat")) || (key0 === "commitment")) || (key0 === "redeals")) || (key0 === "handCounts")) || (key0 === "clientSeq")) || (key0 === "auto"))){
 validate139.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -13614,16 +13483,20 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.suit !== undefined){
-let data2 = data.suit;
+if(data.commitment !== undefined){
+let data2 = data.commitment;
 const _errs8 = errors;
-if(typeof data2 !== "string"){
-validate139.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
+if(errors === _errs8){
+if(typeof data2 === "string"){
+if(!pattern33.test(data2)){
+validate139.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
 return false;
 }
-if(!((((data2 === "S") || (data2 === "H")) || (data2 === "C")) || (data2 === "D"))){
-validate139.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
+}
+else {
+validate139.errors = [{instancePath:instancePath+"/commitment",schemaPath:"#/properties/commitment/type",keyword:"type",params:{type: "string"}}];
 return false;
+}
 }
 var valid0 = _errs8 === errors;
 }
@@ -13631,38 +13504,101 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.clientSeq !== undefined){
-let data3 = data.clientSeq;
-const _errs11 = errors;
-const _errs12 = errors;
+if(data.redeals !== undefined){
+let data3 = data.redeals;
+const _errs10 = errors;
 if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate139.errors = [{instancePath:instancePath+"/redeals",schemaPath:"#/properties/redeals/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs10){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 < 1 || isNaN(data3)){
+validate139.errors = [{instancePath:instancePath+"/redeals",schemaPath:"#/properties/redeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
+return false;
+}
+}
+}
+var valid0 = _errs10 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.handCounts !== undefined){
+let data4 = data.handCounts;
+const _errs12 = errors;
+const _errs13 = errors;
+if(errors === _errs13){
+if(Array.isArray(data4)){
+var valid4 = true;
+const len0 = data4.length;
+for(let i0=0; i0<len0; i0++){
+let data5 = data4[i0];
+const _errs15 = errors;
+if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
+validate139.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs15){
+if((typeof data5 == "number") && (isFinite(data5))){
+if(data5 < 0 || isNaN(data5)){
+validate139.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid4 = _errs15 === errors;
+if(!valid4){
+break;
+}
+}
+}
+else {
+validate139.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs12 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.clientSeq !== undefined){
+let data6 = data.clientSeq;
+const _errs17 = errors;
+const _errs18 = errors;
+if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
 validate139.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs12){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 < 0 || isNaN(data3)){
+if(errors === _errs18){
+if((typeof data6 == "number") && (isFinite(data6))){
+if(data6 < 0 || isNaN(data6)){
 validate139.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
 }
-var valid0 = _errs11 === errors;
+var valid0 = _errs17 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
 if(data.auto !== undefined){
-const _errs14 = errors;
+const _errs20 = errors;
 if(typeof data.auto !== "boolean"){
 validate139.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
-var valid0 = _errs14 === errors;
+var valid0 = _errs20 === errors;
 }
 else {
 var valid0 = true;
+}
+}
 }
 }
 }
@@ -13680,8 +13616,8 @@ validate139.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_hands_completed = validate140;
-const schema285 = {"type":"object","additionalProperties":false,"description":"The rest of the deck is dealt (RG8); each seat gets its rung_hand","required":["roundId","handCounts"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"}}};
+const check_rung_trump_called = validate140;
+const schema283 = {"type":"object","additionalProperties":false,"description":"The rung is named (RG6)","required":["roundId","seat","suit","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"suit":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
 
 function validate140(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -13689,14 +13625,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.handCounts === undefined) && (missing0 = "handCounts"))){
+if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.suit === undefined) && (missing0 = "suit"))) || ((data.auto === undefined) && (missing0 = "auto"))){
 validate140.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((key0 === "roundId") || (key0 === "handCounts"))){
+if(!(((((key0 === "roundId") || (key0 === "seat")) || (key0 === "suit")) || (key0 === "clientSeq")) || (key0 === "auto"))){
 validate140.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -13725,44 +13661,86 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.handCounts !== undefined){
-let data1 = data.handCounts;
+if(data.seat !== undefined){
+let data1 = data.seat;
 const _errs5 = errors;
 const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate140.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
 if(errors === _errs6){
-if(Array.isArray(data1)){
-var valid3 = true;
-const len0 = data1.length;
-for(let i0=0; i0<len0; i0++){
-let data2 = data1[i0];
-const _errs8 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate140.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate140.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
-}
-if(errors === _errs8){
-if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 < 0 || isNaN(data2)){
-validate140.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid3 = _errs8 === errors;
-if(!valid3){
-break;
-}
-}
 }
 else {
-validate140.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
+if(data1 < 0 || isNaN(data1)){
+validate140.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
+}
+}
 }
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
+}
+if(valid0){
+if(data.suit !== undefined){
+let data2 = data.suit;
+const _errs8 = errors;
+if(typeof data2 !== "string"){
+validate140.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+if(!((((data2 === "S") || (data2 === "H")) || (data2 === "C")) || (data2 === "D"))){
+validate140.errors = [{instancePath:instancePath+"/suit",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/suit/enum",keyword:"enum",params:{allowedValues: schema30.enum}}];
+return false;
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.clientSeq !== undefined){
+let data3 = data.clientSeq;
+const _errs11 = errors;
+const _errs12 = errors;
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate140.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs12){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 < 0 || isNaN(data3)){
+validate140.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs11 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.auto !== undefined){
+const _errs14 = errors;
+if(typeof data.auto !== "boolean"){
+validate140.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs14 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
 }
 }
 }
@@ -13777,8 +13755,8 @@ validate140.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_card_played = validate141;
-const schema288 = {"type":"object","additionalProperties":false,"required":["roundId","seat","card","trickIndex","cut","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"},"trickIndex":{"type":"integer","minimum":0},"cut":{"type":"boolean","description":"A kaat: a rung on a led suit the seat was void in"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
+const check_rung_hands_completed = validate141;
+const schema288 = {"type":"object","additionalProperties":false,"description":"The rest of the deck is dealt (RG8); each seat gets its rung_hand","required":["roundId","handCounts"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"handCounts":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts"}}};
 
 function validate141(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -13786,14 +13764,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.card === undefined) && (missing0 = "card"))) || ((data.trickIndex === undefined) && (missing0 = "trickIndex"))) || ((data.cut === undefined) && (missing0 = "cut"))) || ((data.auto === undefined) && (missing0 = "auto"))){
+if(((data.roundId === undefined) && (missing0 = "roundId")) || ((data.handCounts === undefined) && (missing0 = "handCounts"))){
 validate141.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((((((key0 === "roundId") || (key0 === "seat")) || (key0 === "card")) || (key0 === "trickIndex")) || (key0 === "cut")) || (key0 === "clientSeq")) || (key0 === "auto"))){
+if(!((key0 === "roundId") || (key0 === "handCounts"))){
 validate141.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -13822,126 +13800,44 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.seat !== undefined){
-let data1 = data.seat;
+if(data.handCounts !== undefined){
+let data1 = data.handCounts;
 const _errs5 = errors;
 const _errs6 = errors;
-if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate141.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+if(errors === _errs6){
+if(Array.isArray(data1)){
+var valid3 = true;
+const len0 = data1.length;
+for(let i0=0; i0<len0; i0++){
+let data2 = data1[i0];
+const _errs8 = errors;
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate141.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs6){
-if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate141.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+if(errors === _errs8){
+if((typeof data2 == "number") && (isFinite(data2))){
+if(data2 < 0 || isNaN(data2)){
+validate141.errors = [{instancePath:instancePath+"/handCounts/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
+}
+}
+}
+var valid3 = _errs8 === errors;
+if(!valid3){
+break;
+}
+}
 }
 else {
-if(data1 < 0 || isNaN(data1)){
-validate141.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate141.errors = [{instancePath:instancePath+"/handCounts",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/handCounts/type",keyword:"type",params:{type: "array"}}];
 return false;
-}
-}
 }
 }
 var valid0 = _errs5 === errors;
 }
 else {
 var valid0 = true;
-}
-if(valid0){
-if(data.card !== undefined){
-let data2 = data.card;
-const _errs8 = errors;
-const _errs9 = errors;
-if(errors === _errs9){
-if(typeof data2 === "string"){
-if(!pattern2.test(data2)){
-validate141.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
-return false;
-}
-}
-else {
-validate141.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
-return false;
-}
-}
-var valid0 = _errs8 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.trickIndex !== undefined){
-let data3 = data.trickIndex;
-const _errs11 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate141.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs11){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 < 0 || isNaN(data3)){
-validate141.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs11 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.cut !== undefined){
-const _errs13 = errors;
-if(typeof data.cut !== "boolean"){
-validate141.errors = [{instancePath:instancePath+"/cut",schemaPath:"#/properties/cut/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs13 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.clientSeq !== undefined){
-let data5 = data.clientSeq;
-const _errs15 = errors;
-const _errs16 = errors;
-if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate141.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs16){
-if((typeof data5 == "number") && (isFinite(data5))){
-if(data5 < 0 || isNaN(data5)){
-validate141.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs15 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.auto !== undefined){
-const _errs18 = errors;
-if(typeof data.auto !== "boolean"){
-validate141.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs18 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
 }
 }
 }
@@ -13956,8 +13852,8 @@ validate141.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_trick_won = validate142;
-const schema293 = {"type":"object","additionalProperties":false,"required":["roundId","trickIndex","winner","cards","pile","counts"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"trickIndex":{"type":"integer","minimum":0},"winner":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"pile":{"type":"integer","minimum":0,"description":"Tricks lying in the centre after this one, before any take (Double Sar)"},"counts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Tricks per team"}}};
+const check_rung_card_played = validate142;
+const schema291 = {"type":"object","additionalProperties":false,"required":["roundId","seat","card","trickIndex","cut","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"card":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/card"},"trickIndex":{"type":"integer","minimum":0},"cut":{"type":"boolean","description":"A kaat: a rung on a led suit the seat was void in"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
 
 function validate142(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -13965,14 +13861,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.trickIndex === undefined) && (missing0 = "trickIndex"))) || ((data.winner === undefined) && (missing0 = "winner"))) || ((data.cards === undefined) && (missing0 = "cards"))) || ((data.pile === undefined) && (missing0 = "pile"))) || ((data.counts === undefined) && (missing0 = "counts"))){
+if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.card === undefined) && (missing0 = "card"))) || ((data.trickIndex === undefined) && (missing0 = "trickIndex"))) || ((data.cut === undefined) && (missing0 = "cut"))) || ((data.auto === undefined) && (missing0 = "auto"))){
 validate142.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!((((((key0 === "roundId") || (key0 === "trickIndex")) || (key0 === "winner")) || (key0 === "cards")) || (key0 === "pile")) || (key0 === "counts"))){
+if(!(((((((key0 === "roundId") || (key0 === "seat")) || (key0 === "card")) || (key0 === "trickIndex")) || (key0 === "cut")) || (key0 === "clientSeq")) || (key0 === "auto"))){
 validate142.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -14001,18 +13897,25 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.trickIndex !== undefined){
-let data1 = data.trickIndex;
+if(data.seat !== undefined){
+let data1 = data.seat;
 const _errs5 = errors;
+const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate142.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
+validate142.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs5){
+if(errors === _errs6){
 if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 < 0 || isNaN(data1)){
-validate142.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+if(data1 > 7 || isNaN(data1)){
+validate142.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
+}
+else {
+if(data1 < 0 || isNaN(data1)){
+validate142.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
 }
 }
 }
@@ -14022,57 +13925,39 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.winner !== undefined){
-let data2 = data.winner;
-const _errs7 = errors;
+if(data.card !== undefined){
+let data2 = data.card;
 const _errs8 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate142.errors = [{instancePath:instancePath+"/winner",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+const _errs9 = errors;
+if(errors === _errs9){
+if(typeof data2 === "string"){
+if(!pattern2.test(data2)){
+validate142.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/pattern",keyword:"pattern",params:{pattern: "^[2-9TJQKA][SHCD]$"}}];
 return false;
 }
-if(errors === _errs8){
-if((typeof data2 == "number") && (isFinite(data2))){
-if(data2 > 7 || isNaN(data2)){
-validate142.errors = [{instancePath:instancePath+"/winner",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
 }
 else {
-if(data2 < 0 || isNaN(data2)){
-validate142.errors = [{instancePath:instancePath+"/winner",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate142.errors = [{instancePath:instancePath+"/card",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/card/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
-}
-}
-var valid0 = _errs7 === errors;
+var valid0 = _errs8 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
-if(data.cards !== undefined){
-const _errs10 = errors;
-if(!(validate136(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
-vErrors = vErrors === null ? validate136.errors : vErrors.concat(validate136.errors);
-errors = vErrors.length;
-}
-var valid0 = _errs10 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.pile !== undefined){
-let data4 = data.pile;
+if(data.trickIndex !== undefined){
+let data3 = data.trickIndex;
 const _errs11 = errors;
-if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate142.errors = [{instancePath:instancePath+"/pile",schemaPath:"#/properties/pile/type",keyword:"type",params:{type: "integer"}}];
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate142.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs11){
-if((typeof data4 == "number") && (isFinite(data4))){
-if(data4 < 0 || isNaN(data4)){
-validate142.errors = [{instancePath:instancePath+"/pile",schemaPath:"#/properties/pile/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 < 0 || isNaN(data3)){
+validate142.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -14083,55 +13968,51 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.counts !== undefined){
-let data5 = data.counts;
+if(data.cut !== undefined){
 const _errs13 = errors;
-if(errors === _errs13){
-if(Array.isArray(data5)){
-if(data5.length > 2){
-validate142.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/maxItems",keyword:"maxItems",params:{limit: 2}}];
+if(typeof data.cut !== "boolean"){
+validate142.errors = [{instancePath:instancePath+"/cut",schemaPath:"#/properties/cut/type",keyword:"type",params:{type: "boolean"}}];
 return false;
-}
-else {
-if(data5.length < 2){
-validate142.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/minItems",keyword:"minItems",params:{limit: 2}}];
-return false;
-}
-else {
-var valid3 = true;
-const len0 = data5.length;
-for(let i0=0; i0<len0; i0++){
-let data6 = data5[i0];
-const _errs15 = errors;
-if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
-validate142.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs15){
-if((typeof data6 == "number") && (isFinite(data6))){
-if(data6 < 0 || isNaN(data6)){
-validate142.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid3 = _errs15 === errors;
-if(!valid3){
-break;
-}
-}
-}
-}
-}
-else {
-validate142.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
 }
 var valid0 = _errs13 === errors;
 }
 else {
 var valid0 = true;
+}
+if(valid0){
+if(data.clientSeq !== undefined){
+let data5 = data.clientSeq;
+const _errs15 = errors;
+const _errs16 = errors;
+if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
+validate142.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs16){
+if((typeof data5 == "number") && (isFinite(data5))){
+if(data5 < 0 || isNaN(data5)){
+validate142.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs15 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.auto !== undefined){
+const _errs18 = errors;
+if(typeof data.auto !== "boolean"){
+validate142.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs18 === errors;
+}
+else {
+var valid0 = true;
+}
 }
 }
 }
@@ -14150,24 +14031,24 @@ validate142.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_pile_taken = validate144;
-const schema296 = {"type":"object","additionalProperties":false,"description":"A seat won two in a row and takes the pile for its team (RG17)","required":["roundId","seat","team","tricks","counts"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"team":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team"},"tricks":{"type":"integer","minimum":1},"counts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Tricks per team"}}};
+const check_rung_trick_won = validate143;
+const schema296 = {"type":"object","additionalProperties":false,"required":["roundId","trickIndex","winner","cards","pile","counts"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"trickIndex":{"type":"integer","minimum":0},"winner":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"cards":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"},"pile":{"type":"integer","minimum":0,"description":"Tricks lying in the centre after this one, before any take (Double Sar)"},"counts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Tricks per team"}}};
 
-function validate144(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+function validate143(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
 let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.team === undefined) && (missing0 = "team"))) || ((data.tricks === undefined) && (missing0 = "tricks"))) || ((data.counts === undefined) && (missing0 = "counts"))){
-validate144.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+if(((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.trickIndex === undefined) && (missing0 = "trickIndex"))) || ((data.winner === undefined) && (missing0 = "winner"))) || ((data.cards === undefined) && (missing0 = "cards"))) || ((data.pile === undefined) && (missing0 = "pile"))) || ((data.counts === undefined) && (missing0 = "counts"))){
+validate143.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((((key0 === "roundId") || (key0 === "seat")) || (key0 === "team")) || (key0 === "tricks")) || (key0 === "counts"))){
-validate144.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+if(!((((((key0 === "roundId") || (key0 === "trickIndex")) || (key0 === "winner")) || (key0 === "cards")) || (key0 === "pile")) || (key0 === "counts"))){
+validate143.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
 }
@@ -14180,12 +14061,12 @@ const _errs3 = errors;
 if(errors === _errs3){
 if(typeof data0 === "string"){
 if(!pattern20.test(data0)){
-validate144.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+validate143.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
 return false;
 }
 }
 else {
-validate144.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+validate143.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -14195,25 +14076,18 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.seat !== undefined){
-let data1 = data.seat;
+if(data.trickIndex !== undefined){
+let data1 = data.trickIndex;
 const _errs5 = errors;
-const _errs6 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate144.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+validate143.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(errors === _errs6){
+if(errors === _errs5){
 if((typeof data1 == "number") && (isFinite(data1))){
-if(data1 > 7 || isNaN(data1)){
-validate144.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
 if(data1 < 0 || isNaN(data1)){
-validate144.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate143.errors = [{instancePath:instancePath+"/trickIndex",schemaPath:"#/properties/trickIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
-}
 }
 }
 }
@@ -14223,34 +14097,57 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.team !== undefined){
-let data2 = data.team;
+if(data.winner !== undefined){
+let data2 = data.winner;
+const _errs7 = errors;
 const _errs8 = errors;
 if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate144.errors = [{instancePath:instancePath+"/team",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/type",keyword:"type",params:{type: "integer"}}];
+validate143.errors = [{instancePath:instancePath+"/winner",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
-if(!((data2 === 0) || (data2 === 1))){
-validate144.errors = [{instancePath:instancePath+"/team",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/enum",keyword:"enum",params:{allowedValues: schema55.enum}}];
+if(errors === _errs8){
+if((typeof data2 == "number") && (isFinite(data2))){
+if(data2 > 7 || isNaN(data2)){
+validate143.errors = [{instancePath:instancePath+"/winner",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
 return false;
 }
-var valid0 = _errs8 === errors;
+else {
+if(data2 < 0 || isNaN(data2)){
+validate143.errors = [{instancePath:instancePath+"/winner",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs7 === errors;
 }
 else {
 var valid0 = true;
 }
 if(valid0){
-if(data.tricks !== undefined){
-let data3 = data.tricks;
+if(data.cards !== undefined){
+const _errs10 = errors;
+if(!(validate137(data.cards, {instancePath:instancePath+"/cards",parentData:data,parentDataProperty:"cards",rootData}))){
+vErrors = vErrors === null ? validate137.errors : vErrors.concat(validate137.errors);
+errors = vErrors.length;
+}
+var valid0 = _errs10 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.pile !== undefined){
+let data4 = data.pile;
 const _errs11 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate144.errors = [{instancePath:instancePath+"/tricks",schemaPath:"#/properties/tricks/type",keyword:"type",params:{type: "integer"}}];
+if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
+validate143.errors = [{instancePath:instancePath+"/pile",schemaPath:"#/properties/pile/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs11){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 < 1 || isNaN(data3)){
-validate144.errors = [{instancePath:instancePath+"/tricks",schemaPath:"#/properties/tricks/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
+if((typeof data4 == "number") && (isFinite(data4))){
+if(data4 < 0 || isNaN(data4)){
+validate143.errors = [{instancePath:instancePath+"/pile",schemaPath:"#/properties/pile/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -14262,39 +14159,39 @@ var valid0 = true;
 }
 if(valid0){
 if(data.counts !== undefined){
-let data4 = data.counts;
+let data5 = data.counts;
 const _errs13 = errors;
 if(errors === _errs13){
-if(Array.isArray(data4)){
-if(data4.length > 2){
-validate144.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/maxItems",keyword:"maxItems",params:{limit: 2}}];
+if(Array.isArray(data5)){
+if(data5.length > 2){
+validate143.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/maxItems",keyword:"maxItems",params:{limit: 2}}];
 return false;
 }
 else {
-if(data4.length < 2){
-validate144.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/minItems",keyword:"minItems",params:{limit: 2}}];
+if(data5.length < 2){
+validate143.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/minItems",keyword:"minItems",params:{limit: 2}}];
 return false;
 }
 else {
-var valid4 = true;
-const len0 = data4.length;
+var valid3 = true;
+const len0 = data5.length;
 for(let i0=0; i0<len0; i0++){
-let data5 = data4[i0];
+let data6 = data5[i0];
 const _errs15 = errors;
-if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate144.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/type",keyword:"type",params:{type: "integer"}}];
+if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
+validate143.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs15){
-if((typeof data5 == "number") && (isFinite(data5))){
-if(data5 < 0 || isNaN(data5)){
-validate144.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+if((typeof data6 == "number") && (isFinite(data6))){
+if(data6 < 0 || isNaN(data6)){
+validate143.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
 }
-var valid4 = _errs15 === errors;
-if(!valid4){
+var valid3 = _errs15 === errors;
+if(!valid3){
 break;
 }
 }
@@ -14302,7 +14199,7 @@ break;
 }
 }
 else {
-validate144.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/type",keyword:"type",params:{type: "array"}}];
+validate143.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -14318,17 +14215,18 @@ var valid0 = true;
 }
 }
 }
+}
 else {
-validate144.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate143.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate144.errors = vErrors;
+validate143.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_court_choice_opened = validate145;
-const schema300 = {"type":"object","additionalProperties":false,"description":"A court is won; this seat chooses to stop or play on (RG26)","required":["roundId","seat","team"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"team":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team"}}};
+const check_rung_pile_taken = validate145;
+const schema299 = {"type":"object","additionalProperties":false,"description":"A seat won two in a row and takes the pile for its team (RG17)","required":["roundId","seat","team","tricks","counts"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"team":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team"},"tricks":{"type":"integer","minimum":1},"counts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Tricks per team"}}};
 
 function validate145(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -14336,14 +14234,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.team === undefined) && (missing0 = "team"))){
+if((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.team === undefined) && (missing0 = "team"))) || ((data.tricks === undefined) && (missing0 = "tricks"))) || ((data.counts === undefined) && (missing0 = "counts"))){
 validate145.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((key0 === "roundId") || (key0 === "seat")) || (key0 === "team"))){
+if(!(((((key0 === "roundId") || (key0 === "seat")) || (key0 === "team")) || (key0 === "tricks")) || (key0 === "counts"))){
 validate145.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -14416,6 +14314,80 @@ var valid0 = _errs8 === errors;
 else {
 var valid0 = true;
 }
+if(valid0){
+if(data.tricks !== undefined){
+let data3 = data.tricks;
+const _errs11 = errors;
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate145.errors = [{instancePath:instancePath+"/tricks",schemaPath:"#/properties/tricks/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs11){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 < 1 || isNaN(data3)){
+validate145.errors = [{instancePath:instancePath+"/tricks",schemaPath:"#/properties/tricks/minimum",keyword:"minimum",params:{comparison: ">=", limit: 1}}];
+return false;
+}
+}
+}
+var valid0 = _errs11 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.counts !== undefined){
+let data4 = data.counts;
+const _errs13 = errors;
+if(errors === _errs13){
+if(Array.isArray(data4)){
+if(data4.length > 2){
+validate145.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/maxItems",keyword:"maxItems",params:{limit: 2}}];
+return false;
+}
+else {
+if(data4.length < 2){
+validate145.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/minItems",keyword:"minItems",params:{limit: 2}}];
+return false;
+}
+else {
+var valid4 = true;
+const len0 = data4.length;
+for(let i0=0; i0<len0; i0++){
+let data5 = data4[i0];
+const _errs15 = errors;
+if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
+validate145.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs15){
+if((typeof data5 == "number") && (isFinite(data5))){
+if(data5 < 0 || isNaN(data5)){
+validate145.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid4 = _errs15 === errors;
+if(!valid4){
+break;
+}
+}
+}
+}
+}
+else {
+validate145.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs13 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
 }
 }
 }
@@ -14430,8 +14402,8 @@ validate145.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_court_choice_made = validate146;
-const schema304 = {"type":"object","additionalProperties":false,"required":["roundId","seat","playOn","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"playOn":{"type":"boolean"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
+const check_rung_court_choice_opened = validate146;
+const schema303 = {"type":"object","additionalProperties":false,"description":"A court is won; this seat chooses to stop or play on (RG26)","required":["roundId","seat","team"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"team":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team"}}};
 
 function validate146(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -14439,14 +14411,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.playOn === undefined) && (missing0 = "playOn"))) || ((data.auto === undefined) && (missing0 = "auto"))){
+if((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.team === undefined) && (missing0 = "team"))){
 validate146.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(((((key0 === "roundId") || (key0 === "seat")) || (key0 === "playOn")) || (key0 === "clientSeq")) || (key0 === "auto"))){
+if(!(((key0 === "roundId") || (key0 === "seat")) || (key0 === "team"))){
 validate146.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -14503,52 +14475,21 @@ else {
 var valid0 = true;
 }
 if(valid0){
-if(data.playOn !== undefined){
+if(data.team !== undefined){
+let data2 = data.team;
 const _errs8 = errors;
-if(typeof data.playOn !== "boolean"){
-validate146.errors = [{instancePath:instancePath+"/playOn",schemaPath:"#/properties/playOn/type",keyword:"type",params:{type: "boolean"}}];
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate146.errors = [{instancePath:instancePath+"/team",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(!((data2 === 0) || (data2 === 1))){
+validate146.errors = [{instancePath:instancePath+"/team",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/enum",keyword:"enum",params:{allowedValues: schema55.enum}}];
 return false;
 }
 var valid0 = _errs8 === errors;
 }
 else {
 var valid0 = true;
-}
-if(valid0){
-if(data.clientSeq !== undefined){
-let data3 = data.clientSeq;
-const _errs10 = errors;
-const _errs11 = errors;
-if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
-validate146.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs11){
-if((typeof data3 == "number") && (isFinite(data3))){
-if(data3 < 0 || isNaN(data3)){
-validate146.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs10 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.auto !== undefined){
-const _errs13 = errors;
-if(typeof data.auto !== "boolean"){
-validate146.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs13 === errors;
-}
-else {
-var valid0 = true;
-}
-}
 }
 }
 }
@@ -14564,424 +14505,8 @@ validate146.errors = vErrors;
 return errors === 0;
 }
 
-const check_rung_round_end = validate147;
-const schema308 = {"type":"object","additionalProperties":false,"description":"A deal ends (RG30); the series carries the bazi score","required":["roundId","winnerTeam","kind","byCaller","counts","dealPoints","points","stats","trump","fairness"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"winnerTeam":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team"},"kind":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/outcomeKind"},"byCaller":{"type":"boolean","description":"The winners are the caller's team; false is the dealer's team"},"counts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Tricks per team"},"dealPoints":{"type":"integer","minimum":0},"points":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/points"},"stats":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats"}},"trump":{"oneOf":[{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},{"type":"null"}]},"fairness":{"type":"object","additionalProperties":false,"required":["commitment","seed","deckOrder"],"properties":{"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"seed":{"type":"string","pattern":"^[0-9a-f]+$","description":"Revealed so any client can recompute the commitment"},"deckOrder":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"}},"title":"RungFairness"},"series":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seriesState"}}};
-
-function validate149(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
-let vErrors = null;
-let errors = 0;
-if(errors === 0){
-if(data && typeof data == "object" && !Array.isArray(data)){
-let missing0;
-if((((((data.roundsPlayed === undefined) && (missing0 = "roundsPlayed")) || ((data.points === undefined) && (missing0 = "points"))) || ((data.loserTally === undefined) && (missing0 = "loserTally"))) || ((data.nextDealerSeat === undefined) && (missing0 = "nextDealerSeat"))) || ((data.finished === undefined) && (missing0 = "finished"))){
-validate149.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
-return false;
-}
-else {
-const _errs1 = errors;
-for(const key0 in data){
-if(!((((((key0 === "roundsPlayed") || (key0 === "points")) || (key0 === "loserTally")) || (key0 === "nextDealerSeat")) || (key0 === "finished")) || (key0 === "teams"))){
-validate149.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
-return false;
-break;
-}
-}
-if(_errs1 === errors){
-if(data.roundsPlayed !== undefined){
-let data0 = data.roundsPlayed;
-const _errs2 = errors;
-if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
-validate149.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs2){
-if((typeof data0 == "number") && (isFinite(data0))){
-if(data0 < 0 || isNaN(data0)){
-validate149.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid0 = _errs2 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.points !== undefined){
-let data1 = data.points;
-const _errs4 = errors;
-const _errs5 = errors;
-if(errors === _errs5){
-if(Array.isArray(data1)){
-var valid2 = true;
-const len0 = data1.length;
-for(let i0=0; i0<len0; i0++){
-let data2 = data1[i0];
-const _errs7 = errors;
-if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
-validate149.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-var valid2 = _errs7 === errors;
-if(!valid2){
-break;
-}
-}
-}
-else {
-validate149.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid0 = _errs4 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.loserTally !== undefined){
-let data3 = data.loserTally;
-const _errs9 = errors;
-if(errors === _errs9){
-if(Array.isArray(data3)){
-var valid3 = true;
-const len1 = data3.length;
-for(let i1=0; i1<len1; i1++){
-let data4 = data3[i1];
-const _errs11 = errors;
-if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
-validate149.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs11){
-if((typeof data4 == "number") && (isFinite(data4))){
-if(data4 < 0 || isNaN(data4)){
-validate149.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid3 = _errs11 === errors;
-if(!valid3){
-break;
-}
-}
-}
-else {
-validate149.errors = [{instancePath:instancePath+"/loserTally",schemaPath:"#/properties/loserTally/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid0 = _errs9 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.nextDealerSeat !== undefined){
-let data5 = data.nextDealerSeat;
-const _errs13 = errors;
-const _errs14 = errors;
-if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate149.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs14){
-if((typeof data5 == "number") && (isFinite(data5))){
-if(data5 > 7 || isNaN(data5)){
-validate149.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
-return false;
-}
-else {
-if(data5 < 0 || isNaN(data5)){
-validate149.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-}
-var valid0 = _errs13 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.finished !== undefined){
-const _errs16 = errors;
-if(typeof data.finished !== "boolean"){
-validate149.errors = [{instancePath:instancePath+"/finished",schemaPath:"#/properties/finished/type",keyword:"type",params:{type: "boolean"}}];
-return false;
-}
-var valid0 = _errs16 === errors;
-}
-else {
-var valid0 = true;
-}
-if(valid0){
-if(data.teams !== undefined){
-let data7 = data.teams;
-const _errs18 = errors;
-const _errs19 = errors;
-if(errors === _errs19){
-if(data7 && typeof data7 == "object" && !Array.isArray(data7)){
-let missing1;
-if(((((((data7.points === undefined) && (missing1 = "points")) || ((data7.courts === undefined) && (missing1 = "courts"))) || ((data7.dealsWon === undefined) && (missing1 = "dealsWon"))) || ((data7.streakTeam === undefined) && (missing1 = "streakTeam"))) || ((data7.streakDeals === undefined) && (missing1 = "streakDeals"))) || ((data7.winnerTeam === undefined) && (missing1 = "winnerTeam"))){
-validate149.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/required",keyword:"required",params:{missingProperty: missing1}}];
-return false;
-}
-else {
-const _errs21 = errors;
-for(const key1 in data7){
-if(!((((((key1 === "points") || (key1 === "courts")) || (key1 === "dealsWon")) || (key1 === "streakTeam")) || (key1 === "streakDeals")) || (key1 === "winnerTeam"))){
-validate149.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
-return false;
-break;
-}
-}
-if(_errs21 === errors){
-if(data7.points !== undefined){
-let data8 = data7.points;
-const _errs22 = errors;
-if(errors === _errs22){
-if(Array.isArray(data8)){
-if(data8.length > 2){
-validate149.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/maxItems",keyword:"maxItems",params:{limit: 2}}];
-return false;
-}
-else {
-if(data8.length < 2){
-validate149.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/minItems",keyword:"minItems",params:{limit: 2}}];
-return false;
-}
-else {
-var valid7 = true;
-const len2 = data8.length;
-for(let i2=0; i2<len2; i2++){
-let data9 = data8[i2];
-const _errs24 = errors;
-if(!(((typeof data9 == "number") && (!(data9 % 1) && !isNaN(data9))) && (isFinite(data9)))){
-validate149.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs24){
-if((typeof data9 == "number") && (isFinite(data9))){
-if(data9 < 0 || isNaN(data9)){
-validate149.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid7 = _errs24 === errors;
-if(!valid7){
-break;
-}
-}
-}
-}
-}
-else {
-validate149.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid6 = _errs22 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.courts !== undefined){
-let data10 = data7.courts;
-const _errs26 = errors;
-if(errors === _errs26){
-if(Array.isArray(data10)){
-if(data10.length > 2){
-validate149.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/maxItems",keyword:"maxItems",params:{limit: 2}}];
-return false;
-}
-else {
-if(data10.length < 2){
-validate149.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/minItems",keyword:"minItems",params:{limit: 2}}];
-return false;
-}
-else {
-var valid8 = true;
-const len3 = data10.length;
-for(let i3=0; i3<len3; i3++){
-let data11 = data10[i3];
-const _errs28 = errors;
-if(!(((typeof data11 == "number") && (!(data11 % 1) && !isNaN(data11))) && (isFinite(data11)))){
-validate149.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs28){
-if((typeof data11 == "number") && (isFinite(data11))){
-if(data11 < 0 || isNaN(data11)){
-validate149.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid8 = _errs28 === errors;
-if(!valid8){
-break;
-}
-}
-}
-}
-}
-else {
-validate149.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid6 = _errs26 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.dealsWon !== undefined){
-let data12 = data7.dealsWon;
-const _errs30 = errors;
-if(errors === _errs30){
-if(Array.isArray(data12)){
-if(data12.length > 2){
-validate149.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/maxItems",keyword:"maxItems",params:{limit: 2}}];
-return false;
-}
-else {
-if(data12.length < 2){
-validate149.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/minItems",keyword:"minItems",params:{limit: 2}}];
-return false;
-}
-else {
-var valid9 = true;
-const len4 = data12.length;
-for(let i4=0; i4<len4; i4++){
-let data13 = data12[i4];
-const _errs32 = errors;
-if(!(((typeof data13 == "number") && (!(data13 % 1) && !isNaN(data13))) && (isFinite(data13)))){
-validate149.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs32){
-if((typeof data13 == "number") && (isFinite(data13))){
-if(data13 < 0 || isNaN(data13)){
-validate149.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid9 = _errs32 === errors;
-if(!valid9){
-break;
-}
-}
-}
-}
-}
-else {
-validate149.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/type",keyword:"type",params:{type: "array"}}];
-return false;
-}
-}
-var valid6 = _errs30 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.streakTeam !== undefined){
-let data14 = data7.streakTeam;
-const _errs34 = errors;
-if((!(((typeof data14 == "number") && (!(data14 % 1) && !isNaN(data14))) && (isFinite(data14)))) && (data14 !== null)){
-validate149.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/type",keyword:"type",params:{type: schema151.properties.streakTeam.type}}];
-return false;
-}
-if(!(((data14 === 0) || (data14 === 1)) || (data14 === null))){
-validate149.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/enum",keyword:"enum",params:{allowedValues: schema151.properties.streakTeam.enum}}];
-return false;
-}
-var valid6 = _errs34 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.streakDeals !== undefined){
-let data15 = data7.streakDeals;
-const _errs36 = errors;
-if(!(((typeof data15 == "number") && (!(data15 % 1) && !isNaN(data15))) && (isFinite(data15)))){
-validate149.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/type",keyword:"type",params:{type: "integer"}}];
-return false;
-}
-if(errors === _errs36){
-if((typeof data15 == "number") && (isFinite(data15))){
-if(data15 < 0 || isNaN(data15)){
-validate149.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
-return false;
-}
-}
-}
-var valid6 = _errs36 === errors;
-}
-else {
-var valid6 = true;
-}
-if(valid6){
-if(data7.winnerTeam !== undefined){
-let data16 = data7.winnerTeam;
-const _errs38 = errors;
-if((!(((typeof data16 == "number") && (!(data16 % 1) && !isNaN(data16))) && (isFinite(data16)))) && (data16 !== null)){
-validate149.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/type",keyword:"type",params:{type: schema151.properties.winnerTeam.type}}];
-return false;
-}
-if(!(((data16 === 0) || (data16 === 1)) || (data16 === null))){
-validate149.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/enum",keyword:"enum",params:{allowedValues: schema151.properties.winnerTeam.enum}}];
-return false;
-}
-var valid6 = _errs38 === errors;
-}
-else {
-var valid6 = true;
-}
-}
-}
-}
-}
-}
-}
-}
-}
-else {
-validate149.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-var valid0 = _errs18 === errors;
-}
-else {
-var valid0 = true;
-}
-}
-}
-}
-}
-}
-}
-}
-}
-else {
-validate149.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
-return false;
-}
-}
-validate149.errors = vErrors;
-return errors === 0;
-}
-
+const check_rung_court_choice_made = validate147;
+const schema307 = {"type":"object","additionalProperties":false,"required":["roundId","seat","playOn","auto"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"seat":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex"},"playOn":{"type":"boolean"},"clientSeq":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence"},"auto":{"type":"boolean","description":"Played by the timeout policy or a bot, not by the seat's player"}}};
 
 function validate147(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;
@@ -14989,14 +14514,14 @@ let errors = 0;
 if(errors === 0){
 if(data && typeof data == "object" && !Array.isArray(data)){
 let missing0;
-if(((((((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.winnerTeam === undefined) && (missing0 = "winnerTeam"))) || ((data.kind === undefined) && (missing0 = "kind"))) || ((data.byCaller === undefined) && (missing0 = "byCaller"))) || ((data.counts === undefined) && (missing0 = "counts"))) || ((data.dealPoints === undefined) && (missing0 = "dealPoints"))) || ((data.points === undefined) && (missing0 = "points"))) || ((data.stats === undefined) && (missing0 = "stats"))) || ((data.trump === undefined) && (missing0 = "trump"))) || ((data.fairness === undefined) && (missing0 = "fairness"))){
+if(((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.seat === undefined) && (missing0 = "seat"))) || ((data.playOn === undefined) && (missing0 = "playOn"))) || ((data.auto === undefined) && (missing0 = "auto"))){
 validate147.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
 return false;
 }
 else {
 const _errs1 = errors;
 for(const key0 in data){
-if(!(func2.call(schema308.properties, key0))){
+if(!(((((key0 === "roundId") || (key0 === "seat")) || (key0 === "playOn")) || (key0 === "clientSeq")) || (key0 === "auto"))){
 validate147.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
 return false;
 break;
@@ -15025,15 +14550,565 @@ else {
 var valid0 = true;
 }
 if(valid0){
+if(data.seat !== undefined){
+let data1 = data.seat;
+const _errs5 = errors;
+const _errs6 = errors;
+if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
+validate147.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs6){
+if((typeof data1 == "number") && (isFinite(data1))){
+if(data1 > 7 || isNaN(data1)){
+validate147.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data1 < 0 || isNaN(data1)){
+validate147.errors = [{instancePath:instancePath+"/seat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs5 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.playOn !== undefined){
+const _errs8 = errors;
+if(typeof data.playOn !== "boolean"){
+validate147.errors = [{instancePath:instancePath+"/playOn",schemaPath:"#/properties/playOn/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs8 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.clientSeq !== undefined){
+let data3 = data.clientSeq;
+const _errs10 = errors;
+const _errs11 = errors;
+if(!(((typeof data3 == "number") && (!(data3 % 1) && !isNaN(data3))) && (isFinite(data3)))){
+validate147.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs11){
+if((typeof data3 == "number") && (isFinite(data3))){
+if(data3 < 0 || isNaN(data3)){
+validate147.errors = [{instancePath:instancePath+"/clientSeq",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/sequence/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs10 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.auto !== undefined){
+const _errs13 = errors;
+if(typeof data.auto !== "boolean"){
+validate147.errors = [{instancePath:instancePath+"/auto",schemaPath:"#/properties/auto/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs13 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
+}
+}
+}
+}
+else {
+validate147.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate147.errors = vErrors;
+return errors === 0;
+}
+
+const check_rung_round_end = validate148;
+const schema311 = {"type":"object","additionalProperties":false,"description":"A deal ends (RG30); the series carries the bazi score","required":["roundId","winnerTeam","kind","byCaller","counts","dealPoints","points","stats","trump","fairness"],"properties":{"roundId":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId"},"winnerTeam":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team"},"kind":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/outcomeKind"},"byCaller":{"type":"boolean","description":"The winners are the caller's team; false is the dealer's team"},"counts":{"type":"array","items":{"type":"integer","minimum":0},"minItems":2,"maxItems":2,"description":"Tricks per team"},"dealPoints":{"type":"integer","minimum":0},"points":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/points"},"stats":{"type":"array","items":{"$ref":"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats"}},"trump":{"oneOf":[{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/suit"},{"type":"null"}]},"fairness":{"type":"object","additionalProperties":false,"required":["commitment","seed","deckOrder"],"properties":{"commitment":{"type":"string","pattern":"^[0-9a-f]{64}$"},"seed":{"type":"string","pattern":"^[0-9a-f]+$","description":"Revealed so any client can recompute the commitment"},"deckOrder":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/cards"}},"title":"RungFairness"},"series":{"$ref":"https://hulla.gg/schemas/protocol/common.json#/definitions/seriesState"}}};
+
+function validate150(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if((((((data.roundsPlayed === undefined) && (missing0 = "roundsPlayed")) || ((data.points === undefined) && (missing0 = "points"))) || ((data.loserTally === undefined) && (missing0 = "loserTally"))) || ((data.nextDealerSeat === undefined) && (missing0 = "nextDealerSeat"))) || ((data.finished === undefined) && (missing0 = "finished"))){
+validate150.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!((((((key0 === "roundsPlayed") || (key0 === "points")) || (key0 === "loserTally")) || (key0 === "nextDealerSeat")) || (key0 === "finished")) || (key0 === "teams"))){
+validate150.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.roundsPlayed !== undefined){
+let data0 = data.roundsPlayed;
+const _errs2 = errors;
+if(!(((typeof data0 == "number") && (!(data0 % 1) && !isNaN(data0))) && (isFinite(data0)))){
+validate150.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs2){
+if((typeof data0 == "number") && (isFinite(data0))){
+if(data0 < 0 || isNaN(data0)){
+validate150.errors = [{instancePath:instancePath+"/roundsPlayed",schemaPath:"#/properties/roundsPlayed/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid0 = _errs2 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.points !== undefined){
+let data1 = data.points;
+const _errs4 = errors;
+const _errs5 = errors;
+if(errors === _errs5){
+if(Array.isArray(data1)){
+var valid2 = true;
+const len0 = data1.length;
+for(let i0=0; i0<len0; i0++){
+let data2 = data1[i0];
+const _errs7 = errors;
+if(!(((typeof data2 == "number") && (!(data2 % 1) && !isNaN(data2))) && (isFinite(data2)))){
+validate150.errors = [{instancePath:instancePath+"/points/" + i0,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+var valid2 = _errs7 === errors;
+if(!valid2){
+break;
+}
+}
+}
+else {
+validate150.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs4 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.loserTally !== undefined){
+let data3 = data.loserTally;
+const _errs9 = errors;
+if(errors === _errs9){
+if(Array.isArray(data3)){
+var valid3 = true;
+const len1 = data3.length;
+for(let i1=0; i1<len1; i1++){
+let data4 = data3[i1];
+const _errs11 = errors;
+if(!(((typeof data4 == "number") && (!(data4 % 1) && !isNaN(data4))) && (isFinite(data4)))){
+validate150.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs11){
+if((typeof data4 == "number") && (isFinite(data4))){
+if(data4 < 0 || isNaN(data4)){
+validate150.errors = [{instancePath:instancePath+"/loserTally/" + i1,schemaPath:"#/properties/loserTally/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid3 = _errs11 === errors;
+if(!valid3){
+break;
+}
+}
+}
+else {
+validate150.errors = [{instancePath:instancePath+"/loserTally",schemaPath:"#/properties/loserTally/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid0 = _errs9 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.nextDealerSeat !== undefined){
+let data5 = data.nextDealerSeat;
+const _errs13 = errors;
+const _errs14 = errors;
+if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
+validate150.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs14){
+if((typeof data5 == "number") && (isFinite(data5))){
+if(data5 > 7 || isNaN(data5)){
+validate150.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/maximum",keyword:"maximum",params:{comparison: "<=", limit: 7}}];
+return false;
+}
+else {
+if(data5 < 0 || isNaN(data5)){
+validate150.errors = [{instancePath:instancePath+"/nextDealerSeat",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/seatIndex/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+}
+var valid0 = _errs13 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.finished !== undefined){
+const _errs16 = errors;
+if(typeof data.finished !== "boolean"){
+validate150.errors = [{instancePath:instancePath+"/finished",schemaPath:"#/properties/finished/type",keyword:"type",params:{type: "boolean"}}];
+return false;
+}
+var valid0 = _errs16 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
+if(data.teams !== undefined){
+let data7 = data.teams;
+const _errs18 = errors;
+const _errs19 = errors;
+if(errors === _errs19){
+if(data7 && typeof data7 == "object" && !Array.isArray(data7)){
+let missing1;
+if(((((((data7.points === undefined) && (missing1 = "points")) || ((data7.courts === undefined) && (missing1 = "courts"))) || ((data7.dealsWon === undefined) && (missing1 = "dealsWon"))) || ((data7.streakTeam === undefined) && (missing1 = "streakTeam"))) || ((data7.streakDeals === undefined) && (missing1 = "streakDeals"))) || ((data7.winnerTeam === undefined) && (missing1 = "winnerTeam"))){
+validate150.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/required",keyword:"required",params:{missingProperty: missing1}}];
+return false;
+}
+else {
+const _errs21 = errors;
+for(const key1 in data7){
+if(!((((((key1 === "points") || (key1 === "courts")) || (key1 === "dealsWon")) || (key1 === "streakTeam")) || (key1 === "streakDeals")) || (key1 === "winnerTeam"))){
+validate150.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
+return false;
+break;
+}
+}
+if(_errs21 === errors){
+if(data7.points !== undefined){
+let data8 = data7.points;
+const _errs22 = errors;
+if(errors === _errs22){
+if(Array.isArray(data8)){
+if(data8.length > 2){
+validate150.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/maxItems",keyword:"maxItems",params:{limit: 2}}];
+return false;
+}
+else {
+if(data8.length < 2){
+validate150.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/minItems",keyword:"minItems",params:{limit: 2}}];
+return false;
+}
+else {
+var valid7 = true;
+const len2 = data8.length;
+for(let i2=0; i2<len2; i2++){
+let data9 = data8[i2];
+const _errs24 = errors;
+if(!(((typeof data9 == "number") && (!(data9 % 1) && !isNaN(data9))) && (isFinite(data9)))){
+validate150.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs24){
+if((typeof data9 == "number") && (isFinite(data9))){
+if(data9 < 0 || isNaN(data9)){
+validate150.errors = [{instancePath:instancePath+"/teams/points/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid7 = _errs24 === errors;
+if(!valid7){
+break;
+}
+}
+}
+}
+}
+else {
+validate150.errors = [{instancePath:instancePath+"/teams/points",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/points/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid6 = _errs22 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.courts !== undefined){
+let data10 = data7.courts;
+const _errs26 = errors;
+if(errors === _errs26){
+if(Array.isArray(data10)){
+if(data10.length > 2){
+validate150.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/maxItems",keyword:"maxItems",params:{limit: 2}}];
+return false;
+}
+else {
+if(data10.length < 2){
+validate150.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/minItems",keyword:"minItems",params:{limit: 2}}];
+return false;
+}
+else {
+var valid8 = true;
+const len3 = data10.length;
+for(let i3=0; i3<len3; i3++){
+let data11 = data10[i3];
+const _errs28 = errors;
+if(!(((typeof data11 == "number") && (!(data11 % 1) && !isNaN(data11))) && (isFinite(data11)))){
+validate150.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs28){
+if((typeof data11 == "number") && (isFinite(data11))){
+if(data11 < 0 || isNaN(data11)){
+validate150.errors = [{instancePath:instancePath+"/teams/courts/" + i3,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid8 = _errs28 === errors;
+if(!valid8){
+break;
+}
+}
+}
+}
+}
+else {
+validate150.errors = [{instancePath:instancePath+"/teams/courts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/courts/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid6 = _errs26 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.dealsWon !== undefined){
+let data12 = data7.dealsWon;
+const _errs30 = errors;
+if(errors === _errs30){
+if(Array.isArray(data12)){
+if(data12.length > 2){
+validate150.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/maxItems",keyword:"maxItems",params:{limit: 2}}];
+return false;
+}
+else {
+if(data12.length < 2){
+validate150.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/minItems",keyword:"minItems",params:{limit: 2}}];
+return false;
+}
+else {
+var valid9 = true;
+const len4 = data12.length;
+for(let i4=0; i4<len4; i4++){
+let data13 = data12[i4];
+const _errs32 = errors;
+if(!(((typeof data13 == "number") && (!(data13 % 1) && !isNaN(data13))) && (isFinite(data13)))){
+validate150.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs32){
+if((typeof data13 == "number") && (isFinite(data13))){
+if(data13 < 0 || isNaN(data13)){
+validate150.errors = [{instancePath:instancePath+"/teams/dealsWon/" + i4,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid9 = _errs32 === errors;
+if(!valid9){
+break;
+}
+}
+}
+}
+}
+else {
+validate150.errors = [{instancePath:instancePath+"/teams/dealsWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/dealsWon/type",keyword:"type",params:{type: "array"}}];
+return false;
+}
+}
+var valid6 = _errs30 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.streakTeam !== undefined){
+let data14 = data7.streakTeam;
+const _errs34 = errors;
+if((!(((typeof data14 == "number") && (!(data14 % 1) && !isNaN(data14))) && (isFinite(data14)))) && (data14 !== null)){
+validate150.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/type",keyword:"type",params:{type: schema154.properties.streakTeam.type}}];
+return false;
+}
+if(!(((data14 === 0) || (data14 === 1)) || (data14 === null))){
+validate150.errors = [{instancePath:instancePath+"/teams/streakTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakTeam/enum",keyword:"enum",params:{allowedValues: schema154.properties.streakTeam.enum}}];
+return false;
+}
+var valid6 = _errs34 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.streakDeals !== undefined){
+let data15 = data7.streakDeals;
+const _errs36 = errors;
+if(!(((typeof data15 == "number") && (!(data15 % 1) && !isNaN(data15))) && (isFinite(data15)))){
+validate150.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/type",keyword:"type",params:{type: "integer"}}];
+return false;
+}
+if(errors === _errs36){
+if((typeof data15 == "number") && (isFinite(data15))){
+if(data15 < 0 || isNaN(data15)){
+validate150.errors = [{instancePath:instancePath+"/teams/streakDeals",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/streakDeals/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+return false;
+}
+}
+}
+var valid6 = _errs36 === errors;
+}
+else {
+var valid6 = true;
+}
+if(valid6){
+if(data7.winnerTeam !== undefined){
+let data16 = data7.winnerTeam;
+const _errs38 = errors;
+if((!(((typeof data16 == "number") && (!(data16 % 1) && !isNaN(data16))) && (isFinite(data16)))) && (data16 !== null)){
+validate150.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/type",keyword:"type",params:{type: schema154.properties.winnerTeam.type}}];
+return false;
+}
+if(!(((data16 === 0) || (data16 === 1)) || (data16 === null))){
+validate150.errors = [{instancePath:instancePath+"/teams/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/properties/winnerTeam/enum",keyword:"enum",params:{allowedValues: schema154.properties.winnerTeam.enum}}];
+return false;
+}
+var valid6 = _errs38 === errors;
+}
+else {
+var valid6 = true;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+else {
+validate150.errors = [{instancePath:instancePath+"/teams",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/teams/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+var valid0 = _errs18 === errors;
+}
+else {
+var valid0 = true;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+else {
+validate150.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+return false;
+}
+}
+validate150.errors = vErrors;
+return errors === 0;
+}
+
+
+function validate148(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
+let vErrors = null;
+let errors = 0;
+if(errors === 0){
+if(data && typeof data == "object" && !Array.isArray(data)){
+let missing0;
+if(((((((((((data.roundId === undefined) && (missing0 = "roundId")) || ((data.winnerTeam === undefined) && (missing0 = "winnerTeam"))) || ((data.kind === undefined) && (missing0 = "kind"))) || ((data.byCaller === undefined) && (missing0 = "byCaller"))) || ((data.counts === undefined) && (missing0 = "counts"))) || ((data.dealPoints === undefined) && (missing0 = "dealPoints"))) || ((data.points === undefined) && (missing0 = "points"))) || ((data.stats === undefined) && (missing0 = "stats"))) || ((data.trump === undefined) && (missing0 = "trump"))) || ((data.fairness === undefined) && (missing0 = "fairness"))){
+validate148.errors = [{instancePath,schemaPath:"#/required",keyword:"required",params:{missingProperty: missing0}}];
+return false;
+}
+else {
+const _errs1 = errors;
+for(const key0 in data){
+if(!(func2.call(schema311.properties, key0))){
+validate148.errors = [{instancePath,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key0}}];
+return false;
+break;
+}
+}
+if(_errs1 === errors){
+if(data.roundId !== undefined){
+let data0 = data.roundId;
+const _errs2 = errors;
+const _errs3 = errors;
+if(errors === _errs3){
+if(typeof data0 === "string"){
+if(!pattern20.test(data0)){
+validate148.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/pattern",keyword:"pattern",params:{pattern: "^r_[0-9]+$"}}];
+return false;
+}
+}
+else {
+validate148.errors = [{instancePath:instancePath+"/roundId",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/roundId/type",keyword:"type",params:{type: "string"}}];
+return false;
+}
+}
+var valid0 = _errs2 === errors;
+}
+else {
+var valid0 = true;
+}
+if(valid0){
 if(data.winnerTeam !== undefined){
 let data1 = data.winnerTeam;
 const _errs5 = errors;
 if(!(((typeof data1 == "number") && (!(data1 % 1) && !isNaN(data1))) && (isFinite(data1)))){
-validate147.errors = [{instancePath:instancePath+"/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/type",keyword:"type",params:{type: "integer"}}];
+validate148.errors = [{instancePath:instancePath+"/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(!((data1 === 0) || (data1 === 1))){
-validate147.errors = [{instancePath:instancePath+"/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/enum",keyword:"enum",params:{allowedValues: schema55.enum}}];
+validate148.errors = [{instancePath:instancePath+"/winnerTeam",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/team/enum",keyword:"enum",params:{allowedValues: schema55.enum}}];
 return false;
 }
 var valid0 = _errs5 === errors;
@@ -15046,11 +15121,11 @@ if(data.kind !== undefined){
 let data2 = data.kind;
 const _errs8 = errors;
 if(typeof data2 !== "string"){
-validate147.errors = [{instancePath:instancePath+"/kind",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/outcomeKind/type",keyword:"type",params:{type: "string"}}];
+validate148.errors = [{instancePath:instancePath+"/kind",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/outcomeKind/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 if(!(((data2 === "win") || (data2 === "court")) || (data2 === "court52"))){
-validate147.errors = [{instancePath:instancePath+"/kind",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/outcomeKind/enum",keyword:"enum",params:{allowedValues: schema56.enum}}];
+validate148.errors = [{instancePath:instancePath+"/kind",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/outcomeKind/enum",keyword:"enum",params:{allowedValues: schema56.enum}}];
 return false;
 }
 var valid0 = _errs8 === errors;
@@ -15062,7 +15137,7 @@ if(valid0){
 if(data.byCaller !== undefined){
 const _errs11 = errors;
 if(typeof data.byCaller !== "boolean"){
-validate147.errors = [{instancePath:instancePath+"/byCaller",schemaPath:"#/properties/byCaller/type",keyword:"type",params:{type: "boolean"}}];
+validate148.errors = [{instancePath:instancePath+"/byCaller",schemaPath:"#/properties/byCaller/type",keyword:"type",params:{type: "boolean"}}];
 return false;
 }
 var valid0 = _errs11 === errors;
@@ -15077,12 +15152,12 @@ const _errs13 = errors;
 if(errors === _errs13){
 if(Array.isArray(data4)){
 if(data4.length > 2){
-validate147.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/maxItems",keyword:"maxItems",params:{limit: 2}}];
+validate148.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/maxItems",keyword:"maxItems",params:{limit: 2}}];
 return false;
 }
 else {
 if(data4.length < 2){
-validate147.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/minItems",keyword:"minItems",params:{limit: 2}}];
+validate148.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/minItems",keyword:"minItems",params:{limit: 2}}];
 return false;
 }
 else {
@@ -15092,13 +15167,13 @@ for(let i0=0; i0<len0; i0++){
 let data5 = data4[i0];
 const _errs15 = errors;
 if(!(((typeof data5 == "number") && (!(data5 % 1) && !isNaN(data5))) && (isFinite(data5)))){
-validate147.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/type",keyword:"type",params:{type: "integer"}}];
+validate148.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs15){
 if((typeof data5 == "number") && (isFinite(data5))){
 if(data5 < 0 || isNaN(data5)){
-validate147.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate148.errors = [{instancePath:instancePath+"/counts/" + i0,schemaPath:"#/properties/counts/items/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -15112,7 +15187,7 @@ break;
 }
 }
 else {
-validate147.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/type",keyword:"type",params:{type: "array"}}];
+validate148.errors = [{instancePath:instancePath+"/counts",schemaPath:"#/properties/counts/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -15126,13 +15201,13 @@ if(data.dealPoints !== undefined){
 let data6 = data.dealPoints;
 const _errs17 = errors;
 if(!(((typeof data6 == "number") && (!(data6 % 1) && !isNaN(data6))) && (isFinite(data6)))){
-validate147.errors = [{instancePath:instancePath+"/dealPoints",schemaPath:"#/properties/dealPoints/type",keyword:"type",params:{type: "integer"}}];
+validate148.errors = [{instancePath:instancePath+"/dealPoints",schemaPath:"#/properties/dealPoints/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs17){
 if((typeof data6 == "number") && (isFinite(data6))){
 if(data6 < 0 || isNaN(data6)){
-validate147.errors = [{instancePath:instancePath+"/dealPoints",schemaPath:"#/properties/dealPoints/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate148.errors = [{instancePath:instancePath+"/dealPoints",schemaPath:"#/properties/dealPoints/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -15155,7 +15230,7 @@ for(let i1=0; i1<len1; i1++){
 let data8 = data7[i1];
 const _errs22 = errors;
 if(!(((typeof data8 == "number") && (!(data8 % 1) && !isNaN(data8))) && (isFinite(data8)))){
-validate147.errors = [{instancePath:instancePath+"/points/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
+validate148.errors = [{instancePath:instancePath+"/points/" + i1,schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/items/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 var valid6 = _errs22 === errors;
@@ -15165,7 +15240,7 @@ break;
 }
 }
 else {
-validate147.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
+validate148.errors = [{instancePath:instancePath+"/points",schemaPath:"https://hulla.gg/schemas/protocol/common.json#/definitions/points/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -15190,14 +15265,14 @@ if(errors === _errs27){
 if(data10 && typeof data10 == "object" && !Array.isArray(data10)){
 let missing1;
 if((((data10.tricksWon === undefined) && (missing1 = "tricksWon")) || ((data10.cuts === undefined) && (missing1 = "cuts"))) || ((data10.pilesTaken === undefined) && (missing1 = "pilesTaken"))){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/required",keyword:"required",params:{missingProperty: missing1}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/required",keyword:"required",params:{missingProperty: missing1}}];
 return false;
 }
 else {
 const _errs29 = errors;
 for(const key1 in data10){
 if(!(((key1 === "tricksWon") || (key1 === "cuts")) || (key1 === "pilesTaken"))){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key1}}];
 return false;
 break;
 }
@@ -15207,13 +15282,13 @@ if(data10.tricksWon !== undefined){
 let data11 = data10.tricksWon;
 const _errs30 = errors;
 if(!(((typeof data11 == "number") && (!(data11 % 1) && !isNaN(data11))) && (isFinite(data11)))){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2+"/tricksWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/tricksWon/type",keyword:"type",params:{type: "integer"}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2+"/tricksWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/tricksWon/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs30){
 if((typeof data11 == "number") && (isFinite(data11))){
 if(data11 < 0 || isNaN(data11)){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2+"/tricksWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/tricksWon/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2+"/tricksWon",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/tricksWon/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -15228,13 +15303,13 @@ if(data10.cuts !== undefined){
 let data12 = data10.cuts;
 const _errs32 = errors;
 if(!(((typeof data12 == "number") && (!(data12 % 1) && !isNaN(data12))) && (isFinite(data12)))){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2+"/cuts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/cuts/type",keyword:"type",params:{type: "integer"}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2+"/cuts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/cuts/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs32){
 if((typeof data12 == "number") && (isFinite(data12))){
 if(data12 < 0 || isNaN(data12)){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2+"/cuts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/cuts/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2+"/cuts",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/cuts/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -15249,13 +15324,13 @@ if(data10.pilesTaken !== undefined){
 let data13 = data10.pilesTaken;
 const _errs34 = errors;
 if(!(((typeof data13 == "number") && (!(data13 % 1) && !isNaN(data13))) && (isFinite(data13)))){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2+"/pilesTaken",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/pilesTaken/type",keyword:"type",params:{type: "integer"}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2+"/pilesTaken",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/pilesTaken/type",keyword:"type",params:{type: "integer"}}];
 return false;
 }
 if(errors === _errs34){
 if((typeof data13 == "number") && (isFinite(data13))){
 if(data13 < 0 || isNaN(data13)){
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2+"/pilesTaken",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/pilesTaken/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2+"/pilesTaken",schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/properties/pilesTaken/minimum",keyword:"minimum",params:{comparison: ">=", limit: 0}}];
 return false;
 }
 }
@@ -15271,7 +15346,7 @@ var valid9 = true;
 }
 }
 else {
-validate147.errors = [{instancePath:instancePath+"/stats/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/type",keyword:"type",params:{type: "object"}}];
+validate148.errors = [{instancePath:instancePath+"/stats/" + i2,schemaPath:"https://hulla.gg/schemas/protocol/games/rung/events.json#/definitions/seatStats/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -15282,7 +15357,7 @@ break;
 }
 }
 else {
-validate147.errors = [{instancePath:instancePath+"/stats",schemaPath:"#/properties/stats/type",keyword:"type",params:{type: "array"}}];
+validate148.errors = [{instancePath:instancePath+"/stats",schemaPath:"#/properties/stats/type",keyword:"type",params:{type: "array"}}];
 return false;
 }
 }
@@ -15355,7 +15430,7 @@ else {
 vErrors.push(err3);
 }
 errors++;
-validate147.errors = vErrors;
+validate148.errors = vErrors;
 return false;
 }
 else {
@@ -15382,14 +15457,14 @@ if(errors === _errs43){
 if(data15 && typeof data15 == "object" && !Array.isArray(data15)){
 let missing2;
 if((((data15.commitment === undefined) && (missing2 = "commitment")) || ((data15.seed === undefined) && (missing2 = "seed"))) || ((data15.deckOrder === undefined) && (missing2 = "deckOrder"))){
-validate147.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/required",keyword:"required",params:{missingProperty: missing2}}];
+validate148.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/required",keyword:"required",params:{missingProperty: missing2}}];
 return false;
 }
 else {
 const _errs45 = errors;
 for(const key2 in data15){
 if(!(((key2 === "commitment") || (key2 === "seed")) || (key2 === "deckOrder"))){
-validate147.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2}}];
+validate148.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/additionalProperties",keyword:"additionalProperties",params:{additionalProperty: key2}}];
 return false;
 break;
 }
@@ -15401,12 +15476,12 @@ const _errs46 = errors;
 if(errors === _errs46){
 if(typeof data16 === "string"){
 if(!pattern33.test(data16)){
-validate147.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
+validate148.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]{64}$"}}];
 return false;
 }
 }
 else {
-validate147.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/type",keyword:"type",params:{type: "string"}}];
+validate148.errors = [{instancePath:instancePath+"/fairness/commitment",schemaPath:"#/properties/fairness/properties/commitment/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -15422,12 +15497,12 @@ const _errs48 = errors;
 if(errors === _errs48){
 if(typeof data17 === "string"){
 if(!pattern51.test(data17)){
-validate147.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]+$"}}];
+validate148.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/pattern",keyword:"pattern",params:{pattern: "^[0-9a-f]+$"}}];
 return false;
 }
 }
 else {
-validate147.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/type",keyword:"type",params:{type: "string"}}];
+validate148.errors = [{instancePath:instancePath+"/fairness/seed",schemaPath:"#/properties/fairness/properties/seed/type",keyword:"type",params:{type: "string"}}];
 return false;
 }
 }
@@ -15439,8 +15514,8 @@ var valid12 = true;
 if(valid12){
 if(data15.deckOrder !== undefined){
 const _errs50 = errors;
-if(!(validate136(data15.deckOrder, {instancePath:instancePath+"/fairness/deckOrder",parentData:data15,parentDataProperty:"deckOrder",rootData}))){
-vErrors = vErrors === null ? validate136.errors : vErrors.concat(validate136.errors);
+if(!(validate137(data15.deckOrder, {instancePath:instancePath+"/fairness/deckOrder",parentData:data15,parentDataProperty:"deckOrder",rootData}))){
+vErrors = vErrors === null ? validate137.errors : vErrors.concat(validate137.errors);
 errors = vErrors.length;
 }
 var valid12 = _errs50 === errors;
@@ -15454,7 +15529,7 @@ var valid12 = true;
 }
 }
 else {
-validate147.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/type",keyword:"type",params:{type: "object"}}];
+validate148.errors = [{instancePath:instancePath+"/fairness",schemaPath:"#/properties/fairness/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
@@ -15466,8 +15541,8 @@ var valid0 = true;
 if(valid0){
 if(data.series !== undefined){
 const _errs51 = errors;
-if(!(validate149(data.series, {instancePath:instancePath+"/series",parentData:data,parentDataProperty:"series",rootData}))){
-vErrors = vErrors === null ? validate149.errors : vErrors.concat(validate149.errors);
+if(!(validate150(data.series, {instancePath:instancePath+"/series",parentData:data,parentDataProperty:"series",rootData}))){
+vErrors = vErrors === null ? validate150.errors : vErrors.concat(validate150.errors);
 errors = vErrors.length;
 }
 var valid0 = _errs51 === errors;
@@ -15489,11 +15564,11 @@ var valid0 = true;
 }
 }
 else {
-validate147.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
+validate148.errors = [{instancePath,schemaPath:"#/type",keyword:"type",params:{type: "object"}}];
 return false;
 }
 }
-validate147.errors = vErrors;
+validate148.errors = vErrors;
 return errors === 0;
 }
 
@@ -15527,6 +15602,7 @@ return errors === 0;
       change_game: check_change_game,
       swap_seats: check_swap_seats,
       stand_up: check_stand_up,
+      swap_spectator: check_swap_spectator,
       chat_text: check_chat_text,
       quick_chat: check_quick_chat,
       emote: check_emote,

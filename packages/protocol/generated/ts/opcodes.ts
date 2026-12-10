@@ -19,6 +19,7 @@ export const OPCODES = {
   change_game: { opcode: 16, direction: "c2s", visibility: "public" },
   swap_seats: { opcode: 17, direction: "c2s", visibility: "public" },
   stand_up: { opcode: 18, direction: "c2s", visibility: "public" },
+  swap_spectator: { opcode: 19, direction: "c2s", visibility: "public" },
   chat_text: { opcode: 20, direction: "c2s", visibility: "public" },
   quick_chat: { opcode: 21, direction: "c2s", visibility: "public" },
   emote: { opcode: 22, direction: "c2s", visibility: "public" },

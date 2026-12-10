@@ -840,6 +840,34 @@ namespace Hulla.Presentation.Text
 
         public static string VoiceBlocked => Strings.Text("ui.voice.blocked");
 
+        public static string AgeTeen => Strings.Text("age.teen");
+
+        public static string AgeAdult => Strings.Text("age.adult");
+
+        public static string AgeUnder => Strings.Text("age.under");
+
+        public static string AgeConfirmUnder => Strings.Text("age.confirm_under");
+
+        public static string WatchingNobody => Strings.Text("ui.watching_nobody");
+
+        public static string WatchingBetweenRounds => Strings.Text("ui.watching_between_rounds");
+
+        public static string MoveToWatchersAction => Strings.Text("ui.move_to_watchers_action");
+
+        public static string MoveToWatchersPick => Strings.Text("ui.move_to_watchers_pick");
+
+        public static string MoveToWatchersLineAll => Strings.Text("ui.move_to_watchers_line_all");
+
+        public static string SwapThem => Strings.Text("ui.swap_them");
+
+        public static string SwapPickTitle => Strings.Text("ui.swap_pick_title");
+
+        public static string RemoveWatcherAsk => Strings.Text("ui.remove_watcher_ask");
+
+        public static string RemoveWatcherLine => Strings.Text("ui.remove_watcher_line");
+
+        public static string WatchersButton => Strings.Text("ui.watchers_button");
+
         public static string AgeBlocked => Strings.Text("age.blocked");
 
         public static string AgeBlockedLine => Strings.Text("age.blocked_line");

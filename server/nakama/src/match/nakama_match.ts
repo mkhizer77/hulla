@@ -561,6 +561,7 @@ export function tableMatchHandler(
           return playerIds.filter((id) => friends.includes(id));
         },
       },
+      ownAvatar: (userId) => ownAvatar(nk, logger, userId),
       names: {
         // The profile's name, else the account's display name; the random device username only
         // when the player never chose one.

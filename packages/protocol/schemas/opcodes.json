@@ -128,6 +128,13 @@
       "schema": "shell/table.json#/definitions/stand_up"
     },
     {
+      "type": "swap_spectator",
+      "opcode": 19,
+      "direction": "c2s",
+      "visibility": "public",
+      "schema": "shell/table.json#/definitions/swap_spectator"
+    },
+    {
       "type": "chat_text",
       "opcode": 20,
       "direction": "c2s",

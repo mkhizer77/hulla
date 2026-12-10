@@ -787,86 +787,20 @@ namespace Hulla.Games.Shared
 
         protected static string ShortCode(string value) => value.Length > 12 ? value.Substring(0, 4) + "…" + value.Substring(value.Length - 4) : value;
 
-        /// <summary>The Watching sheet (design: Watching a table): who watches and whose friend, the free seats, Seat and Remove for the host.</summary>
+        /// <summary>The Watching sheet, shared with the lobby (owner, 10 Dec): watchers, mute, and the host's seat changes.</summary>
         public void OpenWatchers()
         {
-            var model = _client.Model;
-            var free = 0;
-            foreach (var seat in model.Seats)
-            {
-                if (!seat.Occupied)
-                {
-                    free++;
-                }
-            }
+            Hulla.Presentation.TableKit.WatchersSheet.Open(_root, _client, _isMuted == null ? null : id => _isMuted(id), _setMuted, (id, name) => ShowPlayer(id, name, AvatarArt.ForAccount(id), null));
+        }
 
-            foreach (var watcher in model.Spectators)
-            {
-                if (watcher.SeatNext)
-                {
-                    free--;
-                }
-            }
-
-            free = Math.Max(0, free);
-            // The Watching sheet (concept: Watching sheet): the count and the free seats on one line, a plate
-            // per watcher with the face, Seated next round or the host's Seat, and a row tap for the player sheet.
-            var panel = Hulla.Presentation.Navigation.Sheet.Open(_root, null);
-            panel.AddToClassList("watch-sheet");
-            var head = new VisualElement();
-            head.AddToClassList("watch-sheet__head");
-            head.Add(Line(Strings.Format(UiText.WatchingCount, model.Spectators.Count), "watch-sheet__title"));
-            head.Add(Line(free > 0 ? Strings.Get("ui.seats_free_next", free) : UiText.WatchingNoSeats, "watch-sheet__free"));
-            panel.Add(head);
-            foreach (var watcher in model.Spectators)
-            {
-                var id = watcher.UserId;
-                var watcherName = watcher.Name;
-                var row = new Button(() =>
-                {
-                    Hulla.Presentation.Navigation.Sheet.Close(panel);
-                    ShowPlayer(id, watcherName, AvatarArt.ForAccount(id), null);
-                }) { text = "" };
-                row.AddToClassList("watch-row");
-                var face = new VisualElement { pickingMode = PickingMode.Ignore };
-                face.AddToClassList("seat__avatar");
-                face.AddToClassList("watch-row__face");
-                var initial = new Label { pickingMode = PickingMode.Ignore };
-                initial.AddToClassList("seat__initial");
-                face.Add(initial);
-                AvatarArt.Apply(face, initial, AvatarArt.ForAccount(id), watcherName);
-                row.Add(face);
-                var who = new VisualElement { pickingMode = PickingMode.Ignore };
-                who.AddToClassList("watch-row__who");
-                who.Add(Line(watcherName, "watch-row__name"));
-                // Whose friend they are (concept: Watching sheet), from the seat the server names.
-                if (watcher.FriendOfSeat is long friendSeat && friendSeat < model.Seats.Count && model.Seats[(int)friendSeat].Occupied)
-                {
-                    who.Add(Line(Strings.Format(UiText.FriendOf, NameOf(friendSeat)), "watch-row__friend"));
-                }
-
-                row.Add(who);
-                if (watcher.SeatNext)
-                {
-                    row.Add(Line(UiText.SeatedNext, "watch-row__tag"));
-                }
-                else if (model.IsHost && SeatSpectator != null)
-                {
-                    var seatButton = new Button(() =>
-                    {
-                        SeatSpectator?.Invoke(id);
-                        Hulla.Presentation.Navigation.Sheet.Close(panel);
-                    }) { text = UiText.SeatThem };
-                    seatButton.AddToClassList("watch-row__seat");
-                    seatButton.SetEnabled(free > 0);
-                    row.Add(seatButton);
-                }
-
-
-                panel.Add(row);
-            }
-
-            panel.Add(Line(UiText.WatchingTapRow, "watch-sheet__foot"));
+        /// <summary>The eye and its count: when someone watches, and always for the host of a private room, who moves people from it.</summary>
+        protected void RefreshEye(TableModel model)
+        {
+            var watchers = model.Spectators.Count;
+            var showEye = watchers > 0 || (model.IsHost && model.IsPrivate);
+            _watchIcon.style.display = showEye ? DisplayStyle.Flex : DisplayStyle.None;
+            _watchCount.style.display = watchers > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _watchCount.text = Strings.Format("{0}", watchers);
         }
 
         /// <summary>The host seats a watcher from the Watching sheet; null hides Seat.</summary>

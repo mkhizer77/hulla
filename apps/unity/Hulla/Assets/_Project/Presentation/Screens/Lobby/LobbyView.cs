@@ -59,7 +59,8 @@ namespace Hulla.Presentation.Screens.Lobby
         private readonly Label _voicePill;
         private readonly Button _speaker;
         private readonly VisualElement _micIcon;
-        private readonly VisualElement _watchers;
+        private readonly Button _watchers;
+        private readonly Label _watchersCount;
         private readonly HashSet<string> _seen = new HashSet<string>();
         private bool _firstRefresh = true;
         private Func<Awaitable<IReadOnlyList<FriendEntry>>>? _friends;
@@ -164,7 +165,11 @@ namespace Hulla.Presentation.Screens.Lobby
             _codeLabel.text = UiText.RoomCode;
             _code = root.Q<Label>("code");
             _seats = root.Q<VisualElement>("seats");
-            _watchers = root.Q<VisualElement>("watchers");
+            _watchers = root.Q<Button>("watchers");
+            _watchersCount = root.Q<Label>("watchers-count");
+            _watchers.text = "";
+            _watchers.tooltip = UiText.WatchersButton;
+            _watchers.clicked += () => Hulla.Presentation.TableKit.WatchersSheet.Open(_root, _client, id => IsMuted?.Invoke(id) == true, SetMuted == null ? null : (id, muted) => SetMuted(id, muted));
             _ready = root.Q<Button>("ready");
             _ready.text = "";
             _readyLabel = root.Q<Label>("ready-label");
@@ -263,6 +268,9 @@ namespace Hulla.Presentation.Screens.Lobby
 
         /// <summary>The host seats a watcher (seat_spectator); null hides the Seat buttons.</summary>
         public Action<string>? SeatSpectator { get; set; }
+
+        /// <summary>Mutes or unmutes a player for this account (chat and voice), from the Watching sheet.</summary>
+        public Action<string, bool>? SetMuted { get; set; }
 
         /// <summary>Which emote packs the player owns (GDD 11.3); null allows only the free pack.</summary>
         public Func<string, bool>? OwnsEmotePack { get; set; }
@@ -1193,25 +1201,12 @@ namespace Hulla.Presentation.Screens.Lobby
             RefreshGameRow(model, seated);
             _startLabel.EnableInClassList("lobby__play-label--small", !canStart);
             RefreshRulesCard();
-            _watchers.Clear();
-            foreach (var watcher in model.Spectators)
-            {
-                var row = new VisualElement();
-                row.AddToClassList("lobby__watcher");
-                var label = new Label(watcher.Name + " · " + UiText.Watchers + (watcher.SeatNext ? " (" + UiText.SeatsNext + ")" : ""));
-                label.AddToClassList("lobby__watcher-name");
-                row.Add(label);
-                if (model.IsHost && SeatSpectator != null && !watcher.SeatNext)
-                {
-                    var id = watcher.UserId;
-                    var seat = new Button(() => SeatSpectator?.Invoke(id)) { text = UiText.SeatThem };
-                    seat.AddToClassList("chip");
-                    seat.AddToClassList("lobby__seat-them");
-                    row.Add(seat);
-                }
-
-                _watchers.Add(row);
-            }
+            // The eye opens the Watching sheet: when someone watches, and always for the host of a private room.
+            var watching = model.Spectators.Count;
+            _watchers.style.display = watching > 0 || (model.IsHost && model.IsPrivate) ? DisplayStyle.Flex : DisplayStyle.None;
+            _watchersCount.text = watching > 0 ? Strings.Format("{0}", watching) : "";
+            _watchersCount.style.display = watching > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _watchers.parent.EnableInClassList("lobby__strip--eye", _watchers.style.display == DisplayStyle.Flex);
 
             var edits = model.IsHost && model.IsPrivate && _openEditor != null && !model.Spectating;
             _editRules.style.display = edits ? DisplayStyle.Flex : DisplayStyle.None;

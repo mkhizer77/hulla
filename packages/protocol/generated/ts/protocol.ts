@@ -66,6 +66,7 @@ export interface Protocol {
   changeGamePayload?: ChangeGame;
   swapSeatsPayload?: SwapSeats;
   standUpPayload?: StandUp;
+  swapSpectatorPayload?: SwapSpectator;
   chatTextPayload?: ChatText;
   quickChatPayload?: QuickChat;
   emotePayload?: Emote;
@@ -714,6 +715,16 @@ export interface StandUp {
    * Server-issued; no length constraint because nullable constrained strings crash quicktype's generated converter
    */
   userId: string;
+}
+/**
+ * Host only, between rounds in a private room: a watcher takes a seat and the player (or bot) in it moves to the watchers
+ */
+export interface SwapSpectator {
+  /**
+   * Server-issued; no length constraint because nullable constrained strings crash quicktype's generated converter
+   */
+  userId: string;
+  seat: number;
 }
 export interface ChatText {
   text: string;

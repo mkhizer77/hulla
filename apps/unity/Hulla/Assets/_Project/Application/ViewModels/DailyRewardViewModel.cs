@@ -25,11 +25,30 @@ namespace Hulla.Application.ViewModels
         /// <summary>What the last claim paid, for the "Claimed" line; null before a claim this session.</summary>
         public DailyRewardDay? Claimed { get; private set; }
 
+        /// <summary>
+        /// Whether the last claim's celebration has played. Home builds a new card on every visit, so the
+        /// card asks here: the coins fly once per claim, not on every return to Home (owner, 10 Dec).
+        /// </summary>
+        public bool Celebrated { get; private set; }
+
+        /// <summary>Marks the last claim celebrated; true the first time only.</summary>
+        public bool TakeCelebration()
+        {
+            if (Claimed == null || Celebrated)
+            {
+                return false;
+            }
+
+            Celebrated = true;
+            return true;
+        }
+
         /// <summary>Another account signed in: nothing of the last one stays.</summary>
         public void Reset()
         {
             Status = null;
             Claimed = null;
+            Celebrated = false;
             Claiming = false;
             Changed?.Invoke();
         }
@@ -61,6 +80,7 @@ namespace Hulla.Application.ViewModels
             {
                 Status = status.Value;
                 Claimed = paid;
+                Celebrated = false;
             }
 
             Changed?.Invoke();

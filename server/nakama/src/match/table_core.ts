@@ -10,6 +10,7 @@ import {
 
 import { BUNDLED_CHAT, type ChatContent } from "../content/chat";
 
+import { pickSeatAvatar } from "./avatars";
 import { botSlot, MAX_BOTS, renameClashingBots, renumberBots } from "./bots";
 import {
   canStart,
@@ -94,6 +95,8 @@ export interface TableCoreDeps {
   readonly social?: SocialGate;
   /** The names players chose (profile, account); absent, the Nakama username shows (tests). */
   readonly names?: NameSource;
+  /** The avatar a player chose, so a watcher given a seat shows their face in the same broadcast. */
+  readonly ownAvatar?: (userId: string) => string | null;
   /** The other games a room may switch to (`change_game`); absent, a table keeps its game. */
   readonly games?: (gameId: string) => AnyGameHost | null;
 }
@@ -394,6 +397,9 @@ export function tableCore<S, M, V, E, R>(
       null,
     );
     renameClashingBots(state.seats, slot.displayName);
+    if (deps.ownAvatar !== undefined && slot.avatar === null) {
+      slot.avatar = pickSeatAvatar(state.seats, seat, deps.ownAvatar(record.userId));
+    }
     attachSession(slot, record.sessionId, now);
     const seated: PresenceRecord = { ...record, seat, seatNext: false };
     state.presences[record.sessionId] = seated;
@@ -1140,6 +1146,55 @@ export function tableCore<S, M, V, E, R>(
             "left",
           ),
         );
+        broadcastTableState(state, emit);
+        return;
+      }
+      case "swap_spectator": {
+        // The host gives a watcher a seat that someone holds, between rounds in a private room: the
+        // player in it moves to the watchers (keeping the room's voice and chat) and a bot just goes.
+        if (!isHost(state, seat)) {
+          reject(ruleError(ErrorCodes.table.notHost));
+          return;
+        }
+        if (state.mode !== "private" || !inLobby) {
+          reject(ruleError(ErrorCodes.table.locked, { reason: "phase" }));
+          return;
+        }
+        const target = payload["userId"];
+        const at = payload["seat"];
+        const watcher = Object.values(state.presences).find(
+          (p) => p.seat === null && p.userId === target,
+        );
+        const holder = typeof at === "number" ? state.seats[at] : undefined;
+        if (typeof target !== "string" || watcher === undefined) {
+          reject(ruleError(ErrorCodes.table.invalidPayload, { reason: "user_id" }));
+          return;
+        }
+        if (typeof at !== "number" || holder === undefined || at === seat) {
+          reject(ruleError(ErrorCodes.table.invalidPayload, { reason: "seat" }));
+          return;
+        }
+        if (holder.playerId !== null && !holder.bot) {
+          const standingId = holder.playerId;
+          const sessions = Object.values(state.presences).filter((p) => p.seat === at);
+          for (const record of sessions) {
+            state.presences[record.sessionId] = {
+              ...record,
+              seat: null,
+              seatNext: false,
+              mic: false,
+            };
+          }
+          onBench(state, standingId);
+          if (sessions[0] !== undefined) {
+            emit.public(
+              "presence",
+              presencePayload({ ...sessions[0], seat: null }, holder.displayName, "left"),
+            );
+          }
+        }
+        freeSlot(state, at);
+        seatSpectator(state, watcher, at, emit, now);
         broadcastTableState(state, emit);
         return;
       }
