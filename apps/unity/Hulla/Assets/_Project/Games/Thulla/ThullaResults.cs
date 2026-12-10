@@ -86,6 +86,12 @@ namespace Hulla.Games.Thulla
             switchRow.AddToClassList("results__quiet");
             switchRow.AddToClassList("results__switch");
             switchRow.Add(_switchGame);
+            _lobby = new Button { name = "result-lobby", text = UiText.BackToLobby };
+            _lobby.AddToClassList("button");
+            _lobby.AddToClassList("button--quiet");
+            _lobby.AddToClassList("button--small");
+            _lobby.clicked += () => BackToLobby?.Invoke();
+            switchRow.Add(_lobby);
             switchRow.style.display = DisplayStyle.None;
             var quiet = _changeRules.parent;
             quiet?.parent?.Insert(quiet.parent.IndexOf(quiet) + 1, switchRow);
@@ -110,7 +116,11 @@ namespace Hulla.Games.Thulla
 
         private readonly Button _leaveButton;
         private readonly Button _switchGame;
+        private readonly Button _lobby;
         private Action? _onSwitchGame;
+
+        /// <summary>The host's way back to the room's lobby instead of waiting for every vote; null hides it.</summary>
+        public Action? BackToLobby { get; set; }
 
         /// <summary>Shows the host's switch to another game, with its label; a null action hides it.</summary>
         public void UseSwitchGame(string label, Action? switchGame)
@@ -198,7 +208,10 @@ namespace Hulla.Games.Thulla
             _fairness = result.Fairness;
             _fair.style.display = ShowFairness != null && _fairness != null ? DisplayStyle.Flex : DisplayStyle.None;
             _changeRules.style.display = _onChangeRules != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
-            _switchGame.parent.style.display = _onSwitchGame != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
+            var hostRoom = model.IsHost && model.IsPrivate;
+            _switchGame.style.display = _onSwitchGame != null && hostRoom ? DisplayStyle.Flex : DisplayStyle.None;
+            _lobby.style.display = BackToLobby != null && hostRoom ? DisplayStyle.Flex : DisplayStyle.None;
+            _switchGame.parent.style.display = hostRoom && (_onSwitchGame != null || BackToLobby != null) ? DisplayStyle.Flex : DisplayStyle.None;
             _title.text = Strings.Format(UiText.LoserIs, _nameOf(result.BhabhiSeat), LoserTitle(model));
             _stamp.text = LoserTitle(model).ToUpperInvariant();
             // Drawn once a round, so a vote or a countdown does not rebuild it mid-entrance.

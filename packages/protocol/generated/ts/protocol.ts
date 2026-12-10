@@ -67,6 +67,7 @@ export interface Protocol {
   swapSeatsPayload?: SwapSeats;
   standUpPayload?: StandUp;
   swapSpectatorPayload?: SwapSpectator;
+  backToLobbyPayload?: BackToLobby;
   chatTextPayload?: ChatText;
   quickChatPayload?: QuickChat;
   emotePayload?: Emote;
@@ -726,6 +727,10 @@ export interface SwapSpectator {
   userId: string;
   seat: number;
 }
+/**
+ * Host only, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.
+ */
+export interface BackToLobby {}
 export interface ChatText {
   text: string;
 }

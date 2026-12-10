@@ -135,11 +135,19 @@ namespace Hulla.Presentation.TableKit
         /// <see cref="CardArrived"/> as it lands. <paramref name="targetOf"/> gives a card its own
         /// destination (a slot in the hand), <paramref name="fallback"/> serves the rest. With
         /// reduce-motion they fade. The pile then stays empty until the next trick draws.
+        /// Only the trick that ended leaves: when the next lead already sits on the pile (it can come
+        /// within a second, a lone card playing itself), that card stays where everyone can see it and
+        /// the ended trick's cards count as landed at once (playtest, 10 Dec).
         /// </summary>
-        public void FlyTo(Flight flight, Func<string, Rect?> targetOf, Rect fallback)
+        public void FlyTo(Flight flight, Func<string, Rect?> targetOf, Rect fallback, IReadOnlyList<string> trick)
         {
-            if (_pile.childCount == 0)
+            if (!_shownFaded || _pile.childCount == 0)
             {
+                foreach (var gone in trick)
+                {
+                    CardArrived?.Invoke(gone);
+                }
+
                 return;
             }
 

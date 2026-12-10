@@ -4383,6 +4383,11 @@
    "smart": false
   },
   {
+   "key": "ui.back_to_lobby",
+   "text": "[Båçk tö löbbý · ·]",
+   "smart": false
+  },
+  {
    "key": "ui.balances",
    "text": "[{0:N0} çöîñs · {1:N0} géms · · ·]",
    "smart": true
@@ -4783,6 +4788,31 @@
    "smart": false
   },
   {
+   "key": "ui.draw_from_me",
+   "text": "[{0} wöñ thé trîçk wîth théîr låst çård åñd töök ýöûr {1} · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_discard",
+   "text": "[Ýöû wöñ thé trîçk wîth ýöûr låst çård, sö ýöû dréw thé {0} fröm thé dîsçård pîlé. Ît léåds ñöw. · · · · · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_hand",
+   "text": "[Ýöû wöñ thé trîçk wîth ýöûr låst çård, sö ýöû dréw thé {0} fröm {1}'s håñd. Ît léåds ñöw. · · · · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_discard",
+   "text": "[{0} wöñ thé trîçk wîth théîr låst çård åñd dråws fröm thé dîsçård pîlé · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_hand",
+   "text": "[{0} wöñ thé trîçk wîth théîr låst çård åñd dråws å çård fröm {1}'s håñd · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.duration_days_hours",
    "text": "[{0}d {1}h · ·]",
    "smart": true
@@ -5095,6 +5125,11 @@
   {
    "key": "ui.hand_taking_off",
    "text": "[Öff ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.hand_thulla_tag",
+   "text": "[Thûllå ·]",
    "smart": false
   },
   {

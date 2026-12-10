@@ -135,6 +135,13 @@
       "schema": "shell/table.json#/definitions/swap_spectator"
     },
     {
+      "type": "back_to_lobby",
+      "opcode": 23,
+      "direction": "c2s",
+      "visibility": "public",
+      "schema": "shell/table.json#/definitions/back_to_lobby"
+    },
+    {
       "type": "chat_text",
       "opcode": 20,
       "direction": "c2s",

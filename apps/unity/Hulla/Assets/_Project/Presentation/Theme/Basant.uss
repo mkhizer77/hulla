@@ -16631,3 +16631,52 @@
     width: 72px;
     height: 40px;
 }
+
+/* ==================== Playtest, 10 Dec: picked-up cards, the thulla tag, the discard pile ==================== */
+/* Cards that came in from a pick-up or a draw glow saffron until the next card is played; the card
+   that was the thulla glows red and wears a tag, so the player can find what they were given. */
+.skin--basant .hand .card.card--picked > .card__glow {
+    display: flex;
+    -unity-background-image-tint-color: rgb(255, 150, 30);
+}
+
+.skin--basant .hand .card.card--got-thulla > .card__glow {
+    display: flex;
+    -unity-background-image-tint-color: rgb(230, 40, 50);
+}
+
+.skin--basant .hand .card .card__tag {
+    position: absolute;
+    left: -6px;
+    top: -44px;
+    padding: 2px 12px 4px 12px;
+    border-radius: 16px;
+    background-color: rgb(196, 30, 44);
+    border-width: 2px;
+    border-color: rgb(255, 236, 200);
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(255, 246, 228);
+}
+
+/* The discard pile sits small at the felt's bottom edge, under the cards in play: no seat is placed
+   there at any table size (SeatArc), and the trick's cards land well above it. */
+.skin--basant .table .discard {
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    scale: 0.55 0.55;
+    transform-origin: center bottom;
+    opacity: 0.9;
+}
+
+/* Small: the face-down stack and its count say enough, without the ribbon. */
+.skin--basant .table .discard .discard__label {
+    display: none;
+}
+
+/* The host's Back to lobby sits beside the switch to the other game. */
+.skin--basant .go__actions > .go__extra > #result-lobby,
+.skin--basant .go__actions > .go__extra > #rung-lobby {
+    margin-left: 18px;
+}

@@ -41,6 +41,8 @@ export const standUpPayloadSchema = z.object({ "userId": z.string().describe("Se
 
 export const swapSpectatorPayloadSchema = z.object({ "userId": z.string().describe("Server-issued; no length constraint because nullable constrained strings crash quicktype's generated converter"), "seat": z.number().int().gte(0).lte(7) }).strict().describe("Host only, between rounds in a private room: a watcher takes a seat and the player (or bot) in it moves to the watchers");
 
+export const backToLobbyPayloadSchema = z.object({}).strict().describe("Host only, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.");
+
 export const chatTextPayloadSchema = z.object({ "text": z.string().min(1).max(140) }).strict();
 
 export const quickChatPayloadSchema = z.object({ "phraseId": z.string().regex(new RegExp("^[A-Z][0-9]{2}$")), "pack": z.string().optional() }).strict();
@@ -924,6 +926,7 @@ export const payloadValidators = {
   swap_seats: swapSeatsPayloadSchema,
   stand_up: standUpPayloadSchema,
   swap_spectator: swapSpectatorPayloadSchema,
+  back_to_lobby: backToLobbyPayloadSchema,
   chat_text: chatTextPayloadSchema,
   quick_chat: quickChatPayloadSchema,
   emote: emotePayloadSchema,

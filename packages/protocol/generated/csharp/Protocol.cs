@@ -39,6 +39,9 @@ namespace Hulla.Protocol
         [JsonProperty("avatarPhotoSet", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
         public AvatarPhotoSet? AvatarPhotoSet { get; set; }
 
+        [JsonProperty("backToLobbyPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
+        public BackToLobby? BackToLobbyPayload { get; set; }
+
         [JsonProperty("callTrumpPayload", Required = Required.DisallowNull, NullValueHandling = NullValueHandling.Ignore)]
         public CallTrump? CallTrumpPayload { get; set; }
 
@@ -330,6 +333,15 @@ namespace Hulla.Protocol
 
         [JsonProperty("source", Required = Required.Always)]
         public AvatarPhotoSource Source { get; set; }
+    }
+
+    /// <summary>
+    /// Host only, in a private room after a round: the room leaves the game-over screen for its
+    /// lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks
+    /// clear; the series score stays.
+    /// </summary>
+    public partial class BackToLobby
+    {
     }
 
     /// <summary>

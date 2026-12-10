@@ -4383,6 +4383,11 @@
    "smart": false
   },
   {
+   "key": "ui.back_to_lobby",
+   "text": "Back to lobby",
+   "smart": false
+  },
+  {
    "key": "ui.balances",
    "text": "{0:N0} coins · {1:N0} gems",
    "smart": true
@@ -4783,6 +4788,31 @@
    "smart": false
   },
   {
+   "key": "ui.draw_from_me",
+   "text": "{0} won the trick with their last card and took your {1}",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_discard",
+   "text": "You won the trick with your last card, so you drew the {0} from the discard pile. It leads now.",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_hand",
+   "text": "You won the trick with your last card, so you drew the {0} from {1}'s hand. It leads now.",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_discard",
+   "text": "{0} won the trick with their last card and draws from the discard pile",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_hand",
+   "text": "{0} won the trick with their last card and draws a card from {1}'s hand",
+   "smart": true
+  },
+  {
    "key": "ui.duration_days_hours",
    "text": "{0}d {1}h",
    "smart": true
@@ -5095,6 +5125,11 @@
   {
    "key": "ui.hand_taking_off",
    "text": "Off",
+   "smart": false
+  },
+  {
+   "key": "ui.hand_thulla_tag",
+   "text": "Thulla",
    "smart": false
   },
   {

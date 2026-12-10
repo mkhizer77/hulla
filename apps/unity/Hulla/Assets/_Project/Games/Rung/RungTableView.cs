@@ -79,6 +79,7 @@ namespace Hulla.Games.Rung
         private string? _animatedRound;
         private readonly Button _again = new Button { name = "rung-again" };
         private readonly Button _switch = new Button { name = "rung-switch" };
+        private readonly Button _lobby = new Button { name = "rung-lobby" };
         private readonly Button _resultLeave = new Button { name = "rung-leave" };
         private readonly VisualElement _resultFriends = new VisualElement { name = "rung-result-friends" };
         private readonly Button _changeRules = new Button { name = "rung-change-rules" };
@@ -607,7 +608,7 @@ namespace Hulla.Games.Rung
             _resultLine.AddToClassList("turn");
             _resultLine.AddToClassList("rung-result__line");
             _resultBazi.AddToClassList("rung-result__bazi");
-            foreach (var button in new[] { _again, _switch, _resultLeave })
+            foreach (var button in new[] { _again, _switch, _lobby, _resultLeave })
             {
                 button.AddToClassList("button");
             }
@@ -616,6 +617,11 @@ namespace Hulla.Games.Rung
             _again.AddToClassList("rung-result__again");
             _switch.AddToClassList("button--quiet");
             _switch.AddToClassList("button--small");
+            _lobby.AddToClassList("button--quiet");
+            _lobby.AddToClassList("button--small");
+            // The host's way back to the room's lobby; the bazi score stays (playtest, 10 Dec).
+            _lobby.text = UiText.BackToLobby;
+            _lobby.clicked += _client.BackToLobby;
             _resultLeave.AddToClassList("button--quiet");
             _resultLeave.AddToClassList("button--small");
             _again.clicked += VoteNext;
@@ -687,6 +693,7 @@ namespace Hulla.Games.Rung
             _result.Add(panel);
             var switchRow = new VisualElement { name = "rung-switch-row" };
             switchRow.Add(_switch);
+            switchRow.Add(_lobby);
             _result.Add(Hulla.Games.Shared.GameOverLayout.Actions(_again, _share, _changeRules, _fair, switchRow, _resultLeave));
             _result.style.display = DisplayStyle.None;
             root.Add(_result);
@@ -1079,6 +1086,7 @@ namespace Hulla.Games.Rung
                 : finished ? RungText.NewBazi : RungText.NextDeal;
             _again.SetEnabled(!_voted && !model.Spectating);
             _switch.style.display = model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
+            _lobby.style.display = _switch.style.display;
             var rules = _onChangeRules != null && model.IsHost && model.IsPrivate;
             var fair = _explainFairness != null && result.Fairness != null && result.Fairness.Seed.Length > 0;
             var share = _onShare != null && !model.Spectating;
@@ -1107,6 +1115,7 @@ namespace Hulla.Games.Rung
             _again.text = mine || votes > 0 ? Strings.Format(RungText.NextDealVotes, votes, RungModel.Seats) : RungText.NextDeal;
             _again.SetEnabled(!mine && !model.Spectating);
             _switch.style.display = model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
+            _lobby.style.display = _switch.style.display;
             _changeRules.style.display = _onChangeRules != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
             _fair.style.display = DisplayStyle.None;
             _share.style.display = DisplayStyle.None;
