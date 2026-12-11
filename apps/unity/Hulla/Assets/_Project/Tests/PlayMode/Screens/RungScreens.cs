@@ -245,6 +245,19 @@ namespace Hulla.Screens.Tests
         }
 
         [Test]
+        public void TheRungMedallionIsDrawnOverBothScorePlates()
+        {
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out var screen);
+            DeliverResult(gateway);
+            var row = screen.Q(className: "rung-result__score");
+            var medal = row.Q(className: "rung-result__medallion");
+            Assert.AreEqual(row.childCount - 1, row.IndexOf(medal), "the medallion is the row's last child, so it paints over the orange plate");
+            Assert.Less(row.IndexOf(row.Q(className: "rung-bar__team--them")), row.IndexOf(medal));
+            view.Dispose();
+        }
+
+        [Test]
         public void TheDealResultOffersTheNextDealAndTheHostTheSwitch()
         {
             var (gateway, client) = NewClient();

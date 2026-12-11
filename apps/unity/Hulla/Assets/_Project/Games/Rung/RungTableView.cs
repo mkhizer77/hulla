@@ -651,9 +651,14 @@ namespace Hulla.Games.Rung
             _scoreMedal.AddToClassList("rung-result__medallion");
             _scoreTrump.AddToClassList("rung-bar__trump");
             _scoreMedal.Add(_scoreTrump);
+            // The medallion is drawn last, over an empty slot between the plates, so neither plate covers it
+            // (playtest, 10 Dec: the orange plate lay over the rung).
+            var slot = new VisualElement { pickingMode = PickingMode.Ignore };
+            slot.AddToClassList("rung-result__medallion-slot");
             _scoreRow.Add(_scoreUs);
-            _scoreRow.Add(_scoreMedal);
+            _scoreRow.Add(slot);
             _scoreRow.Add(_scoreThem);
+            _scoreRow.Add(_scoreMedal);
 
             panel.Add(_resultStamp);
             panel.Add(_scoreRow);

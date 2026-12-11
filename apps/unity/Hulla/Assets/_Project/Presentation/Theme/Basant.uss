@@ -16680,3 +16680,18 @@
 .skin--basant .go__actions > .go__extra > #rung-lobby {
     margin-left: 18px;
 }
+
+/* Playtest, 10 Dec: the medallion sits over the plates on the deal result. The slot keeps its place in
+   the row; the medallion, the row's last child, is laid over the slot and so drawn above both plates. */
+.skin--basant .rung-result__score > .rung-result__medallion-slot {
+    width: 150px;
+    height: 181px;
+    flex-shrink: 0;
+}
+
+.skin--basant .rung-result__score > .rung-result__medallion {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
