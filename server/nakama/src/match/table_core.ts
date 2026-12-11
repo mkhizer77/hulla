@@ -1268,10 +1268,10 @@ export function tableCore<S, M, V, E, R>(
         return;
       }
       case "back_to_lobby": {
-        // The host takes a private room from the game-over screen back to its lobby, rather than
-        // waiting for every rematch vote: private rooms have no vote deadline (playtest, 10 Dec).
-        if (!isHost(state, seat)) {
-          reject(ruleError(ErrorCodes.table.notHost));
+        // Any seated player takes a private room from the game-over screen back to its lobby, rather
+        // than waiting for every rematch vote: private rooms have no vote deadline (playtest, 10 Dec).
+        if (slot === undefined) {
+          reject(ruleError(ErrorCodes.table.notAuthorised));
           return;
         }
         if (state.mode !== "private") {

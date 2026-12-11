@@ -626,7 +626,7 @@
     "back_to_lobby": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Host only, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.",
+      "description": "Any seated player, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.",
       "properties": {}
     },
     "swap_seats": {

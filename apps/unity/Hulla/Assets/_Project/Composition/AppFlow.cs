@@ -2415,14 +2415,10 @@ namespace Hulla.Composition
                 _rungView.LookUpProfile = LookUpProfileAsync;
                 _rungView.SeatSpectator = client.SeatSpectator;
                 _rungView.RemoveSpectator = client.RemoveSpectator;
-                // What Thulla's table has too: invite from the menu, Share, the fair deal and the host's Change rules.
+                // What Thulla's table has too: invite from the menu, Share and the fair deal.
                 _rungView.InviteFromTable = () => ShareCode(client.Model.Code, true);
                 _rungView.UseShare(() => AskShareRatio(client));
                 _rungView.UseFairness(ExplainFairDeal);
-                if (client.Model.IsPrivate)
-                {
-                    _rungView.UseChangeRules(() => OpenRulesEditor(client));
-                }
 
                 _scheduler = new AnimationScheduler(client.Events, _rungView);
                 _view = _rungView;
@@ -2456,16 +2452,6 @@ namespace Hulla.Composition
             _tableView.UseFairness(ExplainFairDeal);
             _tableView.SeatSpectator = client.SeatSpectator;
             _tableView.RemoveSpectator = client.RemoveSpectator;
-            if (client.Model.IsPrivate)
-            {
-                _tableView.UseChangeRules(() => OpenRulesEditor(client));
-                if (_app.RemoteConfig.Rung)
-                {
-                    // The mirror of Rung's "Switch to Thulla" on its deal result.
-                    _tableView.UseSwitchGame(Strings.Format(UiText.SwitchToGame, UiText.GameRung), () => client.ChangeGame(GameId.Rung));
-                }
-            }
-
             _scheduler = new AnimationScheduler(client.Events, _tableView);
             _view = _tableView;
         }

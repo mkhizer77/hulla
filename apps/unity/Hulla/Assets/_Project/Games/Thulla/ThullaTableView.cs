@@ -52,8 +52,11 @@ namespace Hulla.Games.Thulla
         /// <summary>The longest a drawn card waits for its reveal before it leads anyway.</summary>
         private const float DrawWaitSeconds = 6f;
 
-        /// <summary>The first round opens with a short rules recap that a player can turn off (GDD 9.5).</summary>
-        private const float RecapSeconds = 3f;
+        /// <summary>
+        /// The first round opens with a short rules recap that a player can turn off (GDD 9.5). It stays until
+        /// it is answered or it is my turn, long enough to reach "Don't show again" (playtest, 10 Dec).
+        /// </summary>
+        private const float RecapSeconds = 20f;
 
         private readonly Label _statusText;
         private readonly Label _statusSecs;
@@ -189,9 +192,11 @@ namespace Hulla.Games.Thulla
             hideRecap.clicked += () =>
             {
                 _hideRecapForGood?.Invoke();
-                _recapLeft = 0f;
-                _recap.style.display = DisplayStyle.None;
+                CloseRecap();
             };
+            var okRecap = root.Q<Button>("recap-ok");
+            okRecap.text = UiText.RecapOk;
+            okRecap.clicked += CloseRecap;
             _coach = root.Q<VisualElement>("coach");
             _coachText = root.Q<Label>("coach-text");
             _coachButton = root.Q<Button>("coach-next");
@@ -204,6 +209,12 @@ namespace Hulla.Games.Thulla
             }
 
             Refresh();
+        }
+
+        private void CloseRecap()
+        {
+            _recapLeft = 0f;
+            _recap.style.display = DisplayStyle.None;
         }
 
         /// <summary>Raised when the player taps a card that can't be played (the tutorial counts these).</summary>
@@ -1411,18 +1422,8 @@ namespace Hulla.Games.Thulla
         /// <summary>Highlights Share on this round's results for the night's biggest thulla.</summary>
         public void OfferBigThulla(string roundId) => _results.OfferBigThulla(roundId);
 
-        /// <summary>Shows the fair-deal chip on the results (ADR-0009).</summary>
-        public void UseFairness(Action<Fairness> explain)
-        {
-            _results.ShowFairness = explain;
-            _explainFairness = explain;
-        }
-
-        /// <summary>Lets the host change the rules from the results (design §8).</summary>
-        public void UseChangeRules(Action open) => _results.ChangeRules = open;
-
-        /// <summary>The host of a private room moves it to the other game from the results; null hides it.</summary>
-        public void UseSwitchGame(string label, Action? switchGame) => _results.UseSwitchGame(label, switchGame);
+        /// <summary>Explains the fair deal from the table menu (ADR-0009).</summary>
+        public void UseFairness(Action<Fairness> explain) => _explainFairness = explain;
 
         public void SetFriendActions(Func<string, bool> canAdd, Action<string> addFriend)
         {

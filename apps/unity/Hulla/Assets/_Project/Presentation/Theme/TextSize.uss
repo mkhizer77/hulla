@@ -2436,6 +2436,20 @@
     font-size: 24px;
 }
 
+.text--125.skin--basant .go__actions > .go__row > .go__lobby,
+.text--125.skin--basant .go__actions > .go__row > .go__lobby:hover,
+.text--125.skin--basant .go__actions > .go__row > .go__lobby:active {
+    font-size: 55px;
+}
+
+.text--125.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .table .recap .recap__title {
+    font-size: 55px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4877,6 +4891,20 @@
     font-size: 24px;
 }
 
+.text--150.skin--basant .go__actions > .go__row > .go__lobby,
+.text--150.skin--basant .go__actions > .go__row > .go__lobby:hover,
+.text--150.skin--basant .go__actions > .go__row > .go__lobby:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .table .recap .recap__title {
+    font-size: 60px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7316,6 +7344,20 @@
 
 .text--200.skin--basant .hand .card .card__tag {
     font-size: 24px;
+}
+
+.text--200.skin--basant .go__actions > .go__row > .go__lobby,
+.text--200.skin--basant .go__actions > .go__row > .go__lobby:hover,
+.text--200.skin--basant .go__actions > .go__row > .go__lobby:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .table .recap .recap__title {
+    font-size: 60px;
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__foot,

@@ -3333,6 +3333,11 @@
    "smart": false
   },
   {
+   "key": "rung.court_line",
+   "text": "[Wîñ åll thîrtééñ trîçks för å çöûrt. Mîssîñg ît çösts ñöthîñg. · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
    "key": "rung.court_play_on",
    "text": "[Plåý öñ · ·]",
    "smart": false
@@ -4384,7 +4389,7 @@
   },
   {
    "key": "ui.back_to_lobby",
-   "text": "[Båçk tö löbbý · ·]",
+   "text": "[Löbbý ·]",
    "smart": false
   },
   {
@@ -6120,6 +6125,11 @@
   {
    "key": "ui.recap_hide",
    "text": "[Döñ't shöw ågåîñ · · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.recap_ok",
+   "text": "[Göt ît ·]",
    "smart": false
   },
   {

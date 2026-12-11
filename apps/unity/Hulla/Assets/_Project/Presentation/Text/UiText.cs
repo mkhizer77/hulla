@@ -958,6 +958,7 @@ namespace Hulla.Presentation.Text
         public static string RecapTitle => Strings.Text("ui.recap_title");
         public static string Recap => Strings.Text("ui.recap");
         public static string RecapHide => Strings.Text("ui.recap_hide");
+        public static string RecapOk => Strings.Text("ui.recap_ok");
         public static string Close => Strings.Text("ui.close");
 
         /// <summary>Emote ids read as words until the emote art arrives (#34): "laugh_cry" → "Laugh cry".</summary>

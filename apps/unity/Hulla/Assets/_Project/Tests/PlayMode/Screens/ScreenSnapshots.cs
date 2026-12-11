@@ -421,8 +421,6 @@ namespace Hulla.Screens.Tests
                 var view = new ThullaTableView(r, client, new Fakes.Chat(), () => 1000, () => { });
                 view.UseShare(() => { });
                 view.UseFairness(_ => { });
-                view.UseChangeRules(() => { });
-                view.UseSwitchGame(Presentation.Text.Strings.Format(Presentation.Text.UiText.SwitchToGame, Presentation.Text.UiText.GameRung), () => { });
                 view.SetFriendActions(_ => true, _ => { });
                 // The still frame: the entrance would catch the podium mid-flight.
                 view.ApplySettings(false, true, false, false, null);
@@ -448,7 +446,6 @@ namespace Hulla.Screens.Tests
                 var view = new Hulla.Games.Rung.RungTableView(r, client, new Fakes.Chat(), () => 1000, () => { }, null, true);
                 view.UseShare(() => { });
                 view.UseFairness((_, _) => { });
-                view.UseChangeRules(() => { });
                 RungScreens.DeliverResult(gateway);
                 view.ShowReward("+80 XP · +30 coins");
                 view.ShowLevel(4, 0.6f);

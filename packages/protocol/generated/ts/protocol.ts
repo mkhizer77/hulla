@@ -728,7 +728,7 @@ export interface SwapSpectator {
   seat: number;
 }
 /**
- * Host only, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.
+ * Any seated player, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.
  */
 export interface BackToLobby {}
 export interface ChatText {

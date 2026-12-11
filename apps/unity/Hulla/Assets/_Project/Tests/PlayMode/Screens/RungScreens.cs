@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.IO;
 using Hulla.Application.Services;
 using Hulla.Application.Table;
@@ -100,6 +101,14 @@ namespace Hulla.Screens.Tests
             gateway.Deliver(MessageTypes.TableState, 5, Table(GameId.Rung, View(RungPhase.Play, Thirteen, 2, Suit.S, 0, plays, pile: 2, lastWinner: 2, us: 3, them: 2), 5,
                 series: new SeriesState { RoundsPlayed = 2, Points = new List<long>(), LoserTally = new List<long>(), Teams = new RungTeams { Points = new List<long> { 2, 1 }, Courts = new List<long> { 0, 0 }, DealsWon = new List<long> { 1, 1 } } }));
             gateway.Deliver(MessageTypes.TurnStart, 5, new TurnStart { RoundId = "r_1", Seat = 0, Legal = new List<string> { "QH", "8H", "2H" }, DeadlineTs = 20000, Phase = "play" });
+        }
+
+        /// <summary>My pair has seven tricks and I choose: stop here or play on for a court (RG20).</summary>
+        private static void DeliverCourtChoice(Fakes.Gateway gateway)
+        {
+            DeliverPlay(gateway);
+            gateway.Deliver(MessageTypes.RungCourtChoiceOpened, 6, new RungCourtChoiceOpened { RoundId = "r_1", Seat = 0, Team = 0 });
+            gateway.Deliver(MessageTypes.TurnStart, 6, new TurnStart { RoundId = "r_1", Seat = 0, Legal = new List<string>(), DeadlineTs = 20000, Phase = "courtChoice" });
         }
 
         internal static void DeliverResult(Fakes.Gateway gateway) => DeliverResult(gateway, RungOutcomeKind.Win);
@@ -258,13 +267,22 @@ namespace Hulla.Screens.Tests
         }
 
         [Test]
-        public void TheDealResultOffersTheNextDealAndTheHostTheSwitch()
+        public void TheDealResultOffersLobbyAndTheNextDealOnly()
         {
             var (gateway, client) = NewClient();
             var view = NewTable(client, out var screen);
             DeliverResult(gateway);
             Assert.AreEqual(RungText.DealWon, view.ResultTitle);
-            Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>("rung-switch").style.display.value);
+            // Owner, 10 Dec: Lobby and Next deal, Share and a small Leave; rules and switching live in the lobby.
+            Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>("rung-lobby").style.display.value);
+            Assert.AreEqual(UiText.BackToLobby, screen.Q<Button>("rung-lobby").text);
+            foreach (var gone in new[] { "rung-switch", "rung-fair", "rung-change-rules" })
+            {
+                Assert.IsNull(screen.Q<Button>(gone), gone);
+            }
+
+            var main = screen.Q("go-main");
+            Assert.AreEqual(new[] { "rung-lobby", "rung-again", "rung-share" }, main.Children().Select(c => c.name).ToArray());
             using (var click = NavigationSubmitEvent.GetPooled())
             {
                 click.target = screen.Q<Button>("rung-again");
@@ -841,31 +859,22 @@ namespace Hulla.Screens.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheDealResultHasShareTheFairDealAndChangeRulesForTheHost()
+        public IEnumerator TheDealResultSharesAndTheInfoPlateExplainsTheFairDeal()
         {
             var (gateway, client) = NewClient();
             var view = NewTable(client, out var screen);
             var host = OnPanel(screen);
             yield return null;
             var shared = 0;
-            var rules = 0;
             string? seed = null;
             view.UseShare(() => shared++);
-            view.UseChangeRules(() => rules++);
             view.UseFairness((commitment, revealed) => seed = revealed);
             DeliverResult(gateway);
-            foreach (var name in new[] { "rung-share", "rung-fair", "rung-change-rules" })
-            {
-                Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>(name).style.display.value, name);
-                Click(screen, name);
-                yield return null;
-            }
-
+            Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>("rung-share").style.display.value);
+            Click(screen, "rung-share");
+            yield return null;
             Assert.AreEqual(1, shared);
-            Assert.AreEqual(1, rules);
-            Assert.AreEqual("00", seed, "the revealed seed");
-            // The ✓ plate after the deal explains the same seed.
-            seed = null;
+            // The ✓ plate after the deal explains the revealed seed.
             using (var tap = ClickEvent.GetPooled())
             {
                 tap.target = screen.Q("info-plate");
@@ -923,7 +932,7 @@ namespace Hulla.Screens.Tests
         }
 
         [UnityTest]
-        public IEnumerator ThullasResultsOfferTheHostTheSwitchToRung()
+        public IEnumerator ThullasResultsOfferLobbyPlayAgainAndShare()
         {
             var gateway = new Fakes.Gateway();
             var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
@@ -931,18 +940,61 @@ namespace Hulla.Screens.Tests
             var view = new Hulla.Games.Thulla.ThullaTableView(screen, client, new Fakes.Chat(), () => 1000, () => { });
             var host = OnPanel(screen);
             yield return null;
-            var switched = 0;
-            view.UseSwitchGame(Strings.Format(UiText.SwitchToGame, UiText.GameRung), () => switched++);
+            view.UseShare(() => { });
             gateway.Deliver(MessageTypes.TableState, 5, Fakes.InRound(5));
             gateway.Deliver(MessageTypes.RoundEnd, 6, new RoundEnd { RoundId = "r", BhabhiSeat = 2, EscapeOrder = new List<long> { 3, 0, 1 }, Points = new List<long>(), Stats = new List<SeatStats>(), Fairness = new Fairness { Seed = "s", Commitment = "c", DeckOrder = new List<string>() } });
-            var button = screen.Q<Button>("result-switch");
-            Assert.AreEqual(DisplayStyle.Flex, screen.Q("result-switch-row").style.display.value, "the host's switch, on a row of its own");
-            StringAssert.Contains("Rung", button.text);
-            Click(screen, "result-switch");
+            // Owner, 10 Dec: Lobby and Play again with Share beside them, then a small Leave; nothing else.
+            Assert.AreEqual(new[] { "result-lobby", "play-again", "result-share" }, screen.Q("go-main").Children().Select(c => c.name).ToArray());
+            foreach (var gone in new[] { "result-switch", "result-fair", "change-rules" })
+            {
+                Assert.IsNull(screen.Q<Button>(gone), gone);
+            }
+
+            Assert.AreEqual(DisplayStyle.Flex, screen.Q<Button>("result-lobby").style.display.value);
+            Click(screen, "result-lobby");
             yield return null;
-            Assert.AreEqual(1, switched);
+            Assert.AreEqual(MessageTypes.BackToLobby, gateway.Sent[gateway.Sent.Count - 1].Type);
             view.Dispose();
             Object.Destroy(host);
+        }
+
+        [UnityTest]
+        public IEnumerator TheRulesRecapsDontShowAgainTurnsItOffAndGotItOnlyClosesIt()
+        {
+            var gateway = new Fakes.Gateway();
+            var client = new TableClient(gateway, new TableTicket("m", "K7Q2MX", "t_K7Q2MX"), "me", 1);
+            var screen = Catalog.Table!.Instantiate();
+            var view = new Hulla.Games.Thulla.ThullaTableView(screen, client, new Fakes.Chat(), () => 1000, () => { });
+            var host = OnPanel(screen);
+            yield return null;
+            var turnedOff = 0;
+            view.ApplySettings(false, true, false, false, () => turnedOff++);
+            var recap = screen.Q("recap");
+            foreach (var (button, off) in new[] { ("recap-ok", 0), ("recap-hide", 1) })
+            {
+                recap.style.display = DisplayStyle.Flex;
+                Click(screen, button);
+                yield return null;
+                Assert.AreEqual(DisplayStyle.None, recap.style.display.value, button + " closes the recap");
+                Assert.AreEqual(off, turnedOff, button);
+            }
+
+            view.Dispose();
+            Object.Destroy(host);
+        }
+
+        [Test]
+        public void TheRungCourtChoiceIsTheAppsSheet()
+        {
+            var (gateway, client) = NewClient();
+            var view = NewTable(client, out var screen);
+            DeliverCourtChoice(gateway);
+            var root = screen.panel == null ? screen : screen.panel.visualTree;
+            var sheet = screen.Q("court-sheet") ?? root.Q("court-sheet");
+            Assert.IsNotNull(sheet, "the court choice opens the bottom sheet");
+            Assert.IsTrue(sheet.ClassListContains("sheet"));
+            Assert.AreEqual(2, sheet.Query<Button>(className: "sheet__answer").ToList().Count);
+            view.Dispose();
         }
 
         [Test]
@@ -982,6 +1034,7 @@ namespace Hulla.Screens.Tests
                 ("rung-court", g => DeliverResult(g, RungOutcomeKind.Court)),
                 ("rung-call-no-redeal", g => DeliverCall(g, mine: true, canRedeal: false)),
                 ("rung-single-sar", DeliverSingleSarTrick),
+                ("rung-court-ask", DeliverCourtChoice),
             };
             foreach (var shot in shots)
             {
@@ -1001,7 +1054,6 @@ namespace Hulla.Screens.Tests
                     var table = new RungTableView(screen, client, new Fakes.Chat(), () => 0, () => { }, null, true);
                     table.UseShare(() => { });
                     table.UseFairness((_, _) => { });
-                    table.UseChangeRules(() => { });
                     shot.Deliver(gateway);
                 });
                 var awaiter = task.GetAwaiter();

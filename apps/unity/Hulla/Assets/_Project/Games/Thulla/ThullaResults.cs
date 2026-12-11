@@ -30,13 +30,9 @@ namespace Hulla.Games.Thulla
         private long _shownSeconds = -1;
         private readonly Hulla.Games.Shared.RoundRewards _rewards;
         private readonly Button _share;
-        private readonly Button _fair;
-        private readonly Button _changeRules;
         private readonly Action _onPlayAgain;
         private const int MinimumPlayers = 3;
         private Action? _onShare;
-        private Action? _onChangeRules;
-        private Fairness? _fairness;
         private string? _bigThullaRound;
 
         public ThullaResults(VisualElement root, Func<long, string> nameOf, Func<long, string?> avatarOf, Action playAgain)
@@ -62,39 +58,11 @@ namespace Hulla.Games.Thulla
             _share.tooltip = UiText.ShareResult;
             _share.clicked += () => _onShare?.Invoke();
             _share.style.display = DisplayStyle.None;
-            _fair = root.Q<Button>("result-fair");
-            _fair.text = UiText.FairDealShort;
-            _fair.clicked += () =>
-            {
-                if (_fairness != null)
-                {
-                    ShowFairness?.Invoke(_fairness);
-                }
-            };
-            _changeRules = root.Q<Button>("change-rules");
-            _changeRules.text = UiText.ChangeRules;
-            _changeRules.clicked += () => _onChangeRules?.Invoke();
-            _changeRules.style.display = DisplayStyle.None;
-            // The host's way to the other game (playtest audit, 1 Dec), the mirror of Rung's "Switch to Thulla".
-            _switchGame = new Button { name = "result-switch" };
-            _switchGame.AddToClassList("button");
-            _switchGame.AddToClassList("button--quiet");
-            _switchGame.AddToClassList("button--small");
-            _switchGame.clicked += () => _onSwitchGame?.Invoke();
-            // On a row of its own under Change rules, Fair deal and Share, so no label is cut.
-            var switchRow = new VisualElement { name = "result-switch-row" };
-            switchRow.AddToClassList("results__quiet");
-            switchRow.AddToClassList("results__switch");
-            switchRow.Add(_switchGame);
+            // Back to the room's lobby (owner, 10 Dec): beside Play again, for every seated player in a private room.
             _lobby = new Button { name = "result-lobby", text = UiText.BackToLobby };
             _lobby.AddToClassList("button");
-            _lobby.AddToClassList("button--quiet");
-            _lobby.AddToClassList("button--small");
             _lobby.clicked += () => BackToLobby?.Invoke();
-            switchRow.Add(_lobby);
-            switchRow.style.display = DisplayStyle.None;
-            var quiet = _changeRules.parent;
-            quiet?.parent?.Insert(quiet.parent.IndexOf(quiet) + 1, switchRow);
+            var quiet = _share.parent;
             _leaveButton = root.Q<Button>("result-leave");
             // Underlined, a quiet link rather than a button (concept: Results): the words sit on a line of their own.
             _leaveButton.text = "";
@@ -108,26 +76,17 @@ namespace Hulla.Games.Thulla
             root.AddToClassList("go__screen");
             root.Insert(0, Hulla.Games.Shared.GameOverLayout.Ribbon(new Label(UiText.RoundOver) { name = "result-heading" }));
             var oldAgain = _playAgain.parent;
-            var actions = Hulla.Games.Shared.GameOverLayout.Actions(_playAgain, _share, _changeRules, _fair, switchRow, _leaveButton);
+            var actions = Hulla.Games.Shared.GameOverLayout.Actions(_playAgain, _share, _lobby, _leaveButton);
             root.Insert(root.IndexOf(_status), actions);
             oldAgain?.RemoveFromHierarchy();
             quiet?.RemoveFromHierarchy();
         }
 
         private readonly Button _leaveButton;
-        private readonly Button _switchGame;
         private readonly Button _lobby;
-        private Action? _onSwitchGame;
 
-        /// <summary>The host's way back to the room's lobby instead of waiting for every vote; null hides it.</summary>
+        /// <summary>Takes a private room back to its lobby instead of waiting for every vote; null hides it.</summary>
         public Action? BackToLobby { get; set; }
-
-        /// <summary>Shows the host's switch to another game, with its label; a null action hides it.</summary>
-        public void UseSwitchGame(string label, Action? switchGame)
-        {
-            _switchGame.text = label;
-            _onSwitchGame = switchGame;
-        }
 
         /// <summary>Leave the table, a plain plank at the bottom so nobody leaves by accident (design: Results).</summary>
         public Action? Leave { get; set; }
@@ -155,16 +114,6 @@ namespace Hulla.Games.Thulla
             _bigThullaRound = roundId;
             _share.tooltip = UiText.ShareBigThulla;
             _share.AddToClassList("results__share--hot");
-        }
-
-        /// <summary>Opens the fair-deal explanation (ADR-0009); null hides the chip.</summary>
-        public Action<Fairness>? ShowFairness { get; set; }
-
-        /// <summary>The host edits the rules from here (design §8); null hides the button.</summary>
-        public Action? ChangeRules
-        {
-            get => _onChangeRules;
-            set => _onChangeRules = value;
         }
 
         /// <summary>The round's XP, coins and any level-up (GDD 14.8), once the server has paid it.</summary>
@@ -205,13 +154,7 @@ namespace Hulla.Games.Thulla
                 _share.RemoveFromClassList("results__share--hot");
             }
 
-            _fairness = result.Fairness;
-            _fair.style.display = ShowFairness != null && _fairness != null ? DisplayStyle.Flex : DisplayStyle.None;
-            _changeRules.style.display = _onChangeRules != null && model.IsHost && model.IsPrivate ? DisplayStyle.Flex : DisplayStyle.None;
-            var hostRoom = model.IsHost && model.IsPrivate;
-            _switchGame.style.display = _onSwitchGame != null && hostRoom ? DisplayStyle.Flex : DisplayStyle.None;
-            _lobby.style.display = BackToLobby != null && hostRoom ? DisplayStyle.Flex : DisplayStyle.None;
-            _switchGame.parent.style.display = hostRoom && (_onSwitchGame != null || BackToLobby != null) ? DisplayStyle.Flex : DisplayStyle.None;
+            _lobby.style.display = BackToLobby != null && model.IsPrivate && model.MySeat != null && !model.Spectating ? DisplayStyle.Flex : DisplayStyle.None;
             _title.text = Strings.Format(UiText.LoserIs, _nameOf(result.BhabhiSeat), LoserTitle(model));
             _stamp.text = LoserTitle(model).ToUpperInvariant();
             // Drawn once a round, so a vote or a countdown does not rebuild it mid-entrance.

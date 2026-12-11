@@ -6307,7 +6307,7 @@ return errors === 0;
 }
 
 const check_back_to_lobby = validate61;
-const schema110 = {"type":"object","additionalProperties":false,"description":"Host only, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.","properties":{}};
+const schema110 = {"type":"object","additionalProperties":false,"description":"Any seated player, in a private room after a round: the room leaves the game-over screen for its lobby instead of waiting for every rematch vote. Everyone's ready and rematch marks clear; the series score stays.","properties":{}};
 
 function validate61(data, {instancePath="", parentData, parentDataProperty, rootData=data}={}){
 let vErrors = null;

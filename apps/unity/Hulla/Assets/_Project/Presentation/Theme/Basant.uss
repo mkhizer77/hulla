@@ -16675,10 +16675,34 @@
     display: none;
 }
 
-/* The host's Back to lobby sits beside the switch to the other game. */
-.skin--basant .go__actions > .go__extra > #result-lobby,
-.skin--basant .go__actions > .go__extra > #rung-lobby {
-    margin-left: 18px;
+/* Owner, 10 Dec: the game-over screen offers two choices. Lobby is the cream button left of Play again,
+   in the concept's one dark outline; Leave stays a small link under them. */
+.skin--basant .go__actions > .go__row > .go__lobby,
+.skin--basant .go__actions > .go__row > .go__lobby:hover,
+.skin--basant .go__actions > .go__row > .go__lobby:active {
+    position: relative;
+    width: 270px;
+    height: 140px;
+    flex-shrink: 0;
+    margin: 0 22px 0 0;
+    font-size: 44px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: rgb(74, 30, 14);
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 34px;
 }
 
 /* Playtest, 10 Dec: the medallion sits over the plates on the deal result. The slot keeps its place in
@@ -16694,4 +16718,57 @@
     left: 50%;
     top: 50%;
     translate: -50% -50%;
+}
+
+/* Playtest, 10 Dec: the rules recap reads like the app's sheets: a dark title on the cream card, the line,
+   and the sheet's two answers (Don't show again in cream, Got it in yellow). */
+.skin--basant .table .recap > .panel {
+    padding: 34px 36px 30px 36px;
+    background-color: rgb(255, 245, 228);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: rgb(74, 30, 14);
+}
+
+.skin--basant .table .recap .recap__title {
+    margin: 0 0 10px 0;
+    font-size: 44px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(62, 26, 12);
+}
+
+.skin--basant .table .recap .recap__answers {
+    margin-top: 22px;
+}
+
+.skin--basant .table .recap .sheet__answer,
+.skin--basant .table .recap .sheet__answer:hover,
+.skin--basant .table .recap .sheet__answer:focus,
+.skin--basant .table .recap .sheet__answer:active {
+    min-height: 124px;
+    margin: 0 10px;
+    color: rgb(40, 22, 18);
+    background-image: none;
+    background-color: rgb(255, 242, 222);
+    border-width: 6px;
+    border-color: rgb(40, 22, 18);
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    white-space: nowrap;
+    -unity-text-auto-size: best-fit 28px 42px;
+}
+
+.skin--basant .table .recap .sheet__answer:active {
+    opacity: 0.85;
+}
+
+.skin--basant .table .recap .sheet__answer--yes,
+.skin--basant .table .recap .sheet__answer--yes:hover,
+.skin--basant .table .recap .sheet__answer--yes:focus,
+.skin--basant .table .recap .sheet__answer--yes:active {
+    -unity-text-outline-width: 0;
+    background-color: rgb(255, 196, 48);
 }

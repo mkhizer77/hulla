@@ -555,16 +555,13 @@ describe("round end, series and rematch", () => {
     expect(closed.end).toBe(true);
   });
 
-  it("the host takes a private room back to its lobby after a round; nobody else may (playtest, 10 Dec)", () => {
+  it("any seated player takes a private room back to its lobby after a round (playtest, 10 Dec)", () => {
     const h = harness();
     opened(h);
     playToEnd(h);
     h.send("s1", "vote_rematch", { yes: true });
-    expect(sentTo(h.send("s1", "back_to_lobby", {}), "s1")[0]?.payload).toMatchObject({
-      code: "table.not_host",
-    });
-    const back = h.send("s0", "back_to_lobby", {});
-    expect(sentTo(back, "s0")[0]?.type).not.toBe("error");
+    const back = h.send("s2", "back_to_lobby", {});
+    expect(sentTo(back, "s2")[0]?.type).not.toBe("error");
     expect(h.state.phase).toBe("lobby");
     expect(h.state.round).toBeNull();
     expect(h.state.series?.roundsPlayed).toBe(1);

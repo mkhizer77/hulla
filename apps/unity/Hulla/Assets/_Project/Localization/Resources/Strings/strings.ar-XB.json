@@ -3333,6 +3333,11 @@
    "smart": false
   },
   {
+   "key": "rung.court_line",
+   "text": "Win all thirteen tricks for a court. Missing it costs nothing.",
+   "smart": false
+  },
+  {
    "key": "rung.court_play_on",
    "text": "Play on",
    "smart": false
@@ -4384,7 +4389,7 @@
   },
   {
    "key": "ui.back_to_lobby",
-   "text": "Back to lobby",
+   "text": "Lobby",
    "smart": false
   },
   {
@@ -6120,6 +6125,11 @@
   {
    "key": "ui.recap_hide",
    "text": "Don't show again",
+   "smart": false
+  },
+  {
+   "key": "ui.recap_ok",
+   "text": "Got it",
    "smart": false
   },
   {
