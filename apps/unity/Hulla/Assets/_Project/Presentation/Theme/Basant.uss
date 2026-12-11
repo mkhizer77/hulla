@@ -16772,3 +16772,37 @@
     -unity-text-outline-width: 0;
     background-color: rgb(255, 196, 48);
 }
+
+/* Tab review, 10 Dec: an unlit tab's label was too faint on the track (3.6:1); it now reads at 5.6:1. */
+.skin--basant .segment > .segment__item.unity-button,
+.skin--basant .segment > .segment__item.unity-button:hover,
+.skin--basant .segment > .segment__item.unity-button:active,
+.skin--basant .segment > .segment__item.unity-button:focus,
+.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:focus,
+.skin--basant .home .home__sets > .home__set.unity-button,
+.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.skin--basant .home .home__sets > .home__set.unity-button:active,
+.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    color: rgb(120, 78, 52);
+}
+
+.skin--basant .segment > .segment__item--on.unity-button,
+.skin--basant .segment > .segment__item--on.unity-button:hover,
+.skin--basant .segment > .segment__item--on.unity-button:active,
+.skin--basant .segment > .segment__item--on.unity-button:focus,
+.skin--basant .home .home__sets > .home__set--on.unity-button,
+.skin--basant .home .home__sets > .home__set--on.unity-button:hover,
+.skin--basant .home .home__sets > .home__set--on.unity-button:active,
+.skin--basant .home .home__sets > .home__set--on.unity-button:focus {
+    color: rgb(62, 26, 12);
+}
+
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:focus {
+    color: rgb(255, 255, 255);
+}
