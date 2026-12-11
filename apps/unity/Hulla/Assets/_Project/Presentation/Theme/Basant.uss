@@ -16958,3 +16958,118 @@
     width: 940px;
     top: 866px;
 }
+
+/* ==================== Owner, 11 Dec: Missions' Swap one ==================== */
+/* A 48 pt button like the rest (it was 80 px), and a darker teal so the white words read (3.6 to 5:1),
+   the teal of the filter pills. Used, its muted words are the readable brown of the unlit tabs. */
+.skin--basant .settings .missions__swap,
+.skin--basant .settings .missions__swap:hover,
+.skin--basant .settings .missions__swap:active,
+.skin--basant .settings .missions__swap:focus {
+    width: 330px;
+    min-width: 330px;
+    height: 132px;
+    min-height: 132px;
+    padding: 0 18px 0 86px;
+    font-size: 38px;
+    -unity-text-auto-size: best-fit 26px 38px;
+    -unity-text-outline-color: rgb(12, 58, 60);
+    background-color: rgb(24, 124, 128);
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+}
+
+.skin--basant .settings .missions__swap .missions__swap-chunky {
+    left: 26px;
+    top: 32px;
+    width: 52px;
+    height: 52px;
+}
+
+.skin--basant .settings .missions__swap:disabled {
+    color: rgb(120, 78, 52);
+}
+
+/* ==================== Owner, 11 Dec: tabs and teal pills a size down ==================== */
+/* Page tabs: pills 112 px in a 132 px track, names 36 px. Filters: pills 88 px in a 108 px track, names
+   30 px. Swap one: 104 px, names 34 px. Still above WCAG's 24 dp target; listed as small by design in
+   AccessibilityScreenTests. */
+.skin--basant .segment,
+.skin--basant .home .home__sets {
+    height: 132px;
+    min-height: 132px;
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+}
+
+.skin--basant .mini-seg,
+.skin--basant .settings__seg {
+    height: 108px;
+    min-height: 108px;
+    border-top-left-radius: 54px;
+    border-top-right-radius: 54px;
+    border-bottom-left-radius: 54px;
+    border-bottom-right-radius: 54px;
+}
+
+.skin--basant .segment > .segment__item.unity-button,
+.skin--basant .segment > .segment__item.unity-button:hover,
+.skin--basant .segment > .segment__item.unity-button:active,
+.skin--basant .segment > .segment__item.unity-button:focus,
+.skin--basant .home .home__sets > .home__set.unity-button,
+.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.skin--basant .home .home__sets > .home__set.unity-button:active,
+.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    height: 112px;
+    min-height: 112px;
+    font-size: 36px;
+    border-top-left-radius: 56px;
+    border-top-right-radius: 56px;
+    border-bottom-left-radius: 56px;
+    border-bottom-right-radius: 56px;
+}
+
+.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    height: 88px;
+    min-height: 88px;
+    font-size: 30px;
+    border-top-left-radius: 44px;
+    border-top-right-radius: 44px;
+    border-bottom-left-radius: 44px;
+    border-bottom-right-radius: 44px;
+}
+
+.skin--basant .settings .missions__swap,
+.skin--basant .settings .missions__swap:hover,
+.skin--basant .settings .missions__swap:active,
+.skin--basant .settings .missions__swap:focus {
+    width: 300px;
+    min-width: 300px;
+    height: 104px;
+    min-height: 104px;
+    padding: 0 16px 0 78px;
+    font-size: 34px;
+    -unity-text-auto-size: best-fit 24px 34px;
+    border-top-left-radius: 52px;
+    border-top-right-radius: 52px;
+    border-bottom-left-radius: 52px;
+    border-bottom-right-radius: 52px;
+}
+
+.skin--basant .settings .missions__swap .missions__swap-chunky {
+    left: 24px;
+    top: 22px;
+    width: 46px;
+    height: 46px;
+}
+
+.skin--basant .home .home__set-line {
+    top: 848px;
+}
