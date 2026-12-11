@@ -888,6 +888,26 @@
    "smart": false
   },
   {
+   "key": "config.update_required_line",
+   "text": "This version can no longer join tables. Get the new one to keep playing.",
+   "smart": false
+  },
+  {
+   "key": "config.update_required_title",
+   "text": "Update to keep playing",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_line",
+   "text": "It has the latest fixes. This version keeps working, so you can update later.",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_title",
+   "text": "A new version is ready",
+   "smart": false
+  },
+  {
    "key": "emote.bhangra",
    "text": "Bhangra",
    "smart": false
@@ -6460,6 +6480,11 @@
   {
    "key": "ui.season_pass",
    "text": "Season pass",
+   "smart": false
+  },
+  {
+   "key": "ui.season_pass_none",
+   "text": "No season pass right now. Check back soon.",
    "smart": false
   },
   {

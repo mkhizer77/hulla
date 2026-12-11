@@ -1006,6 +1006,7 @@ namespace Hulla.Presentation.Text
             _ => Strings.Text("invite.problem.other"),
         };
         public static string SeasonPass => Strings.Text("ui.season_pass");
+        public static string SeasonPassNone => Strings.Text("ui.season_pass_none");
         public static string NoSeason => Strings.Text("ui.no_season");
 
         /// <summary>{0} tier, {1} tier count, {2} XP into the tier, {3} XP per tier.</summary>

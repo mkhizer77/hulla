@@ -888,6 +888,26 @@
    "smart": false
   },
   {
+   "key": "config.update_required_line",
+   "text": "[Thîs vérsîöñ çåñ ñö löñgér jöîñ tåblés. Gét thé ñéw öñé tö kéép plåýîñg. · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "config.update_required_title",
+   "text": "[Ûpdåté tö kéép plåýîñg · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_line",
+   "text": "[Ît hås thé låtést fîxés. Thîs vérsîöñ kééps wörkîñg, sö ýöû çåñ ûpdåté låtér. · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_title",
+   "text": "[Å ñéw vérsîöñ îs réådý · · · ·]",
+   "smart": false
+  },
+  {
    "key": "emote.bhangra",
    "text": "[Bhåñgrå · ·]",
    "smart": false
@@ -6460,6 +6480,11 @@
   {
    "key": "ui.season_pass",
    "text": "[Séåsöñ påss · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.season_pass_none",
+   "text": "[Ñö séåsöñ påss rîght ñöw. Çhéçk båçk sööñ. · · · · · · ·]",
    "smart": false
   },
   {
