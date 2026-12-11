@@ -7,7 +7,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="segment" class="segment-host" />
         <ui:VisualElement class="board__filters">
-            <ui:VisualElement class="mini-seg">
+            <ui:VisualElement class="mini-seg board__period">
                 <ui:Button name="weekly" class="mini-seg__item" />
                 <ui:Button name="monthly" class="mini-seg__item" />
             </ui:VisualElement>

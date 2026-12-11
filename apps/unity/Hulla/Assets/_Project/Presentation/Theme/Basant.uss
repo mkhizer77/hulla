@@ -16806,3 +16806,155 @@
 .skin--basant .mini-seg > .mini-seg__item--on.unity-button:focus {
     color: rgb(255, 255, 255);
 }
+
+/* ==================== Owner, 11 Dec: tab sizes and spacing ==================== */
+/* Same designs, one set of measures. Every track is its outline (4 px) and an even 6 px inset around
+   pills of a fixed height, so the lit pill sits centred and never runs into the track's edge. The
+   unlit tabs carry the same borders in the track's colour, so a name does not jump when it lights.
+   Page tabs: pills 132 px (48 pt), track 152 px, names 38 px. Filters, one step down: pills 104 px,
+   track 124 px, names 32 px. 20 px under each row. */
+.skin--basant .segment,
+.skin--basant .home .home__sets,
+.skin--basant .mini-seg {
+    padding: 6px;
+    border-width: 4px;
+    border-color: rgb(74, 30, 14);
+    background-image: none;
+    background-color: rgb(244, 226, 198);
+    align-items: center;
+    flex-direction: row;
+}
+
+.skin--basant .segment,
+.skin--basant .home .home__sets {
+    height: 152px;
+    min-height: 152px;
+    border-top-left-radius: 76px;
+    border-top-right-radius: 76px;
+    border-bottom-left-radius: 76px;
+    border-bottom-right-radius: 76px;
+}
+
+.skin--basant .mini-seg {
+    height: 124px;
+    min-height: 124px;
+    border-top-left-radius: 62px;
+    border-top-right-radius: 62px;
+    border-bottom-left-radius: 62px;
+    border-bottom-right-radius: 62px;
+}
+
+.skin--basant .segment > .segment__item.unity-button,
+.skin--basant .segment > .segment__item.unity-button:hover,
+.skin--basant .segment > .segment__item.unity-button:active,
+.skin--basant .segment > .segment__item.unity-button:focus,
+.skin--basant .home .home__sets > .home__set.unity-button,
+.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.skin--basant .home .home__sets > .home__set.unity-button:active,
+.skin--basant .home .home__sets > .home__set.unity-button:focus,
+.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0;
+    padding: 0 8px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    white-space: nowrap;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 3px;
+    border-bottom-width: 6px;
+    border-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+}
+
+.skin--basant .segment > .segment__item.unity-button,
+.skin--basant .segment > .segment__item.unity-button:hover,
+.skin--basant .segment > .segment__item.unity-button:active,
+.skin--basant .segment > .segment__item.unity-button:focus,
+.skin--basant .home .home__sets > .home__set.unity-button,
+.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.skin--basant .home .home__sets > .home__set.unity-button:active,
+.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    height: 132px;
+    min-height: 132px;
+    font-size: 38px;
+    border-top-left-radius: 66px;
+    border-top-right-radius: 66px;
+    border-bottom-left-radius: 66px;
+    border-bottom-right-radius: 66px;
+}
+
+.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    height: 104px;
+    min-height: 104px;
+    font-size: 32px;
+    border-top-left-radius: 52px;
+    border-top-right-radius: 52px;
+    border-bottom-left-radius: 52px;
+    border-bottom-right-radius: 52px;
+}
+
+.skin--basant .segment > .segment__item--on.unity-button,
+.skin--basant .segment > .segment__item--on.unity-button:hover,
+.skin--basant .segment > .segment__item--on.unity-button:active,
+.skin--basant .segment > .segment__item--on.unity-button:focus,
+.skin--basant .home .home__sets > .home__set--on.unity-button,
+.skin--basant .home .home__sets > .home__set--on.unity-button:hover,
+.skin--basant .home .home__sets > .home__set--on.unity-button:active,
+.skin--basant .home .home__sets > .home__set--on.unity-button:focus {
+    background-color: rgb(253, 200, 48);
+    border-color: rgb(74, 30, 14);
+    border-bottom-color: rgb(74, 30, 14);
+}
+
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:hover,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:active,
+.skin--basant .mini-seg > .mini-seg__item--on.unity-button:focus {
+    background-color: rgb(24, 124, 128);
+    border-color: rgb(74, 30, 14);
+    border-bottom-color: rgb(74, 30, 14);
+}
+
+.skin--basant .segment-host,
+.skin--basant .mini-seg.game-pick,
+.skin--basant .board__filters {
+    margin: 0 0 20px 0;
+}
+
+/* The leaderboard's two filters share the row evenly with 20 px between them. */
+.skin--basant .board__filters > .mini-seg {
+    flex-grow: 1;
+    flex-basis: 0;
+    width: auto;
+}
+
+.skin--basant .board__filters > .board__period {
+    margin-right: 20px;
+}
+
+/* Settings' Suit | Rank keeps its width; the height follows the filters. */
+.skin--basant .settings__seg {
+    height: 124px;
+    min-height: 124px;
+}
+
+/* Rung's rule sets line up with the rules card under them, and their line no longer touches the track. */
+.skin--basant .home .home__sets {
+    left: 70px;
+    width: 940px;
+    top: 700px;
+}
+
+.skin--basant .home .home__set-line {
+    left: 70px;
+    width: 940px;
+    top: 866px;
+}
