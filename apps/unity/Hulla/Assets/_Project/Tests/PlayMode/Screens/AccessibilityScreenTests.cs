@@ -28,9 +28,10 @@ namespace Hulla.Screens.Tests
 
         /// <summary>
         /// The table's top bar and quick-chat strip are 26 dp pills: above WCAG 2.2's 24 dp minimum, under
-        /// the GDD's 48 dp. Whether to grow them is the owner's call on the themed table (OQ-043).
+        /// the GDD's 48 dp. Whether to grow them is the owner's call on the themed table (OQ-043). Tabs (41 dp),
+        /// the filter pills under them (32 dp) and Missions' Swap one (38 dp) are a size down too (owner, 11 Dec).
         /// </summary>
-        private static readonly string[] SmallByDesign = { "#leave", "#chat", "quick-strip__chip", "quick-strip__more" };
+        private static readonly string[] SmallByDesign = { "#leave", "#chat", "quick-strip__chip", "quick-strip__more", "mini-seg__item", "segment__item", "home__set", "missions__swap" };
 
         [TearDown]
         public void TearDown() => Strings.Use(Strings.Fallback);
@@ -98,7 +99,7 @@ namespace Hulla.Screens.Tests
 
                 var box = control.worldBound;
                 var name = Name(control);
-                if (System.Array.Exists(SmallByDesign, n => name.Contains(n)) && box.height + 1 >= WcagMinimum)
+                if (System.Array.Exists(SmallByDesign, n => name.Contains(n) || control.ClassListContains(n)) && box.height + 1 >= WcagMinimum)
                 {
                     continue;
                 }

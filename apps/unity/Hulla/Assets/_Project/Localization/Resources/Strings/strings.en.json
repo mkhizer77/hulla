@@ -888,6 +888,26 @@
    "smart": false
   },
   {
+   "key": "config.update_required_line",
+   "text": "This version can no longer join tables. Get the new one to keep playing.",
+   "smart": false
+  },
+  {
+   "key": "config.update_required_title",
+   "text": "Update to keep playing",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_line",
+   "text": "It has the latest fixes. This version keeps working, so you can update later.",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_title",
+   "text": "A new version is ready",
+   "smart": false
+  },
+  {
    "key": "emote.bhangra",
    "text": "Bhangra",
    "smart": false
@@ -2483,11 +2503,6 @@
    "smart": false
   },
   {
-   "key": "product.gems_8000",
-   "text": "8000 gems",
-   "smart": false
-  },
-  {
    "key": "product.pass_premium",
    "text": "Premium pass",
    "smart": false
@@ -3330,6 +3345,11 @@
   {
    "key": "rung.court52",
    "text": "52-court!",
+   "smart": false
+  },
+  {
+   "key": "rung.court_line",
+   "text": "Win all thirteen tricks for a court. Missing it costs nothing.",
    "smart": false
   },
   {
@@ -4383,6 +4403,11 @@
    "smart": false
   },
   {
+   "key": "ui.back_to_lobby",
+   "text": "Lobby",
+   "smart": false
+  },
+  {
    "key": "ui.balances",
    "text": "{0:N0} coins · {1:N0} gems",
    "smart": true
@@ -4783,6 +4808,31 @@
    "smart": false
   },
   {
+   "key": "ui.draw_from_me",
+   "text": "{0} won the trick with their last card and took your {1}",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_discard",
+   "text": "You won the trick with your last card, so you drew the {0} from the discard pile. It leads now.",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_hand",
+   "text": "You won the trick with your last card, so you drew the {0} from {1}'s hand. It leads now.",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_discard",
+   "text": "{0} won the trick with their last card and draws from the discard pile",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_hand",
+   "text": "{0} won the trick with their last card and draws a card from {1}'s hand",
+   "smart": true
+  },
+  {
    "key": "ui.duration_days_hours",
    "text": "{0}d {1}h",
    "smart": true
@@ -5095,6 +5145,11 @@
   {
    "key": "ui.hand_taking_off",
    "text": "Off",
+   "smart": false
+  },
+  {
+   "key": "ui.hand_thulla_tag",
+   "text": "Thulla",
    "smart": false
   },
   {
@@ -6088,6 +6143,11 @@
    "smart": false
   },
   {
+   "key": "ui.recap_ok",
+   "text": "Got it",
+   "smart": false
+  },
+  {
    "key": "ui.recap_title",
    "text": "Standard rules",
    "smart": false
@@ -6415,6 +6475,11 @@
   {
    "key": "ui.season_pass",
    "text": "Season pass",
+   "smart": false
+  },
+  {
+   "key": "ui.season_pass_none",
+   "text": "No season pass right now. Check back soon.",
    "smart": false
   },
   {

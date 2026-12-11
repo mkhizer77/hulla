@@ -888,6 +888,26 @@
    "smart": false
   },
   {
+   "key": "config.update_required_line",
+   "text": "[Thîs vérsîöñ çåñ ñö löñgér jöîñ tåblés. Gét thé ñéw öñé tö kéép plåýîñg. · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "config.update_required_title",
+   "text": "[Ûpdåté tö kéép plåýîñg · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_line",
+   "text": "[Ît hås thé låtést fîxés. Thîs vérsîöñ kééps wörkîñg, sö ýöû çåñ ûpdåté låtér. · · · · · · · · · · · ·]",
+   "smart": false
+  },
+  {
+   "key": "config.update_suggested_title",
+   "text": "[Å ñéw vérsîöñ îs réådý · · · ·]",
+   "smart": false
+  },
+  {
    "key": "emote.bhangra",
    "text": "[Bhåñgrå · ·]",
    "smart": false
@@ -2483,11 +2503,6 @@
    "smart": false
   },
   {
-   "key": "product.gems_8000",
-   "text": "[8000 géms · ·]",
-   "smart": false
-  },
-  {
    "key": "product.pass_premium",
    "text": "[Prémîûm påss · ·]",
    "smart": false
@@ -3330,6 +3345,11 @@
   {
    "key": "rung.court52",
    "text": "[52-çöûrt! · ·]",
+   "smart": false
+  },
+  {
+   "key": "rung.court_line",
+   "text": "[Wîñ åll thîrtééñ trîçks för å çöûrt. Mîssîñg ît çösts ñöthîñg. · · · · · · · · · ·]",
    "smart": false
   },
   {
@@ -4383,6 +4403,11 @@
    "smart": false
   },
   {
+   "key": "ui.back_to_lobby",
+   "text": "[Löbbý ·]",
+   "smart": false
+  },
+  {
    "key": "ui.balances",
    "text": "[{0:N0} çöîñs · {1:N0} géms · · ·]",
    "smart": true
@@ -4783,6 +4808,31 @@
    "smart": false
   },
   {
+   "key": "ui.draw_from_me",
+   "text": "[{0} wöñ thé trîçk wîth théîr låst çård åñd töök ýöûr {1} · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_discard",
+   "text": "[Ýöû wöñ thé trîçk wîth ýöûr låst çård, sö ýöû dréw thé {0} fröm thé dîsçård pîlé. Ît léåds ñöw. · · · · · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_mine_hand",
+   "text": "[Ýöû wöñ thé trîçk wîth ýöûr låst çård, sö ýöû dréw thé {0} fröm {1}'s håñd. Ît léåds ñöw. · · · · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_discard",
+   "text": "[{0} wöñ thé trîçk wîth théîr låst çård åñd dråws fröm thé dîsçård pîlé · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
+   "key": "ui.draw_other_hand",
+   "text": "[{0} wöñ thé trîçk wîth théîr låst çård åñd dråws å çård fröm {1}'s håñd · · · · · · · · · · ·]",
+   "smart": true
+  },
+  {
    "key": "ui.duration_days_hours",
    "text": "[{0}d {1}h · ·]",
    "smart": true
@@ -5095,6 +5145,11 @@
   {
    "key": "ui.hand_taking_off",
    "text": "[Öff ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.hand_thulla_tag",
+   "text": "[Thûllå ·]",
    "smart": false
   },
   {
@@ -6088,6 +6143,11 @@
    "smart": false
   },
   {
+   "key": "ui.recap_ok",
+   "text": "[Göt ît ·]",
+   "smart": false
+  },
+  {
    "key": "ui.recap_title",
    "text": "[Ståñdård rûlés · · ·]",
    "smart": false
@@ -6415,6 +6475,11 @@
   {
    "key": "ui.season_pass",
    "text": "[Séåsöñ påss · ·]",
+   "smart": false
+  },
+  {
+   "key": "ui.season_pass_none",
+   "text": "[Ñö séåsöñ påss rîght ñöw. Çhéçk båçk sööñ. · · · · · · ·]",
    "smart": false
   },
   {

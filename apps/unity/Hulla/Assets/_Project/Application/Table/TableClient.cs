@@ -102,6 +102,9 @@ namespace Hulla.Application.Table
 
         public void StartRound() => Send(MessageTypes.StartRound, new StartRound());
 
+        /// <summary>The host takes a private room from the game-over screen back to its lobby.</summary>
+        public void BackToLobby() => Send(MessageTypes.BackToLobby, new BackToLobby());
+
         /// <summary>The host seats a watcher now in the lobby, or at the round's end mid-round (seat_spectator).</summary>
         public void SeatSpectator(string userId) => Send(MessageTypes.SeatSpectator, new SeatSpectator { UserId = userId });
 

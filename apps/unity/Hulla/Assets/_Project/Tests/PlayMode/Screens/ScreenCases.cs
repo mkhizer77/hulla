@@ -116,7 +116,6 @@ namespace Hulla.Screens.Tests
                 var view = new ThullaTableView(r, client, new Fakes.Chat(), () => 0, () => { }, reduceMotion: true);
                 view.UseShare(() => { });
                 view.UseFairness(_ => { });
-                view.UseChangeRules(() => { });
                 gateway.Deliver(MessageTypes.TableState, 5, Fakes.InRound(5));
                 gateway.Deliver(MessageTypes.RoundEnd, 6, new RoundEnd { RoundId = "r", BhabhiSeat = 2, EscapeOrder = new List<long> { 0, 1, 3 }, Points = new List<long>(), Stats = new List<SeatStats>(), Fairness = new Fairness { Seed = "s", Commitment = "c", DeckOrder = new List<string>() } });
             });
@@ -206,7 +205,6 @@ namespace Hulla.Screens.Tests
                 view.SetFriendActions(_ => true, _ => { });
                 view.UseShare(() => { });
                 view.UseFairness((_, _) => { });
-                view.UseChangeRules(() => { });
             });
             yield return new Case("profile", catalog.Profile, r =>
             {

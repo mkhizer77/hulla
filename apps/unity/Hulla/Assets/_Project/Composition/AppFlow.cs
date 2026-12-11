@@ -1044,6 +1044,13 @@ namespace Hulla.Composition
 
         private async void OnPass(string name, string? server)
         {
+            // No season is open (owner, 11 Dec): Pass stays where it is and says so instead of opening.
+            if (!_app.RemoteConfig.SeasonPass)
+            {
+                Hulla.Presentation.Navigation.Toasts.Show(UiText.SeasonPassNone);
+                return;
+            }
+
             if (!await SignedInAsync(name, server) || !_app.RemoteConfig.Shop)
             {
                 return;
@@ -1542,11 +1549,7 @@ namespace Hulla.Composition
         {
             var config = _app.RemoteConfig;
             _app.Packs.UseRemoteRoot(config.Current.Text("content_cdn_url", ""));
-            if (config.UpdateRequired && !_updateAsked)
-            {
-                _updateAsked = true;
-                _shell.ShowDialog(Strings.Text("config.update_required"), Strings.Text("config.update"), UiText.NotNow, OpenStore, () => { });
-            }
+            AskToUpdate(config.UpdateFor(UnityEngine.Application.version));
 
             // The config arrives after the first Home is drawn: Rung's card and the game pick follow it.
             Hulla.Presentation.Navigation.GamePick.Enabled = config.Rung;
@@ -1615,6 +1618,58 @@ namespace Hulla.Composition
                 : config.QuickPlay ? null : Strings.Text("config.quick_play_off");
         }
 
+
+        /// <summary>Days since 1970 on this phone's calendar: a suggested update is offered at most once a day.</summary>
+        private const string UpdateSuggestedDayKey = "update_suggested_day";
+
+        /// <summary>
+        /// An update the server requires locks the app behind a sheet with only Update (owner, 11 Dec): the
+        /// server already refuses this build's joins. A suggested one (the config's suggested_client_version)
+        /// is a sheet the player may put off, shown at most once a day.
+        /// </summary>
+        private void AskToUpdate(Hulla.Application.ViewModels.UpdateNeed need)
+        {
+            if (need == Hulla.Application.ViewModels.UpdateNeed.None || _updateAsked)
+            {
+                return;
+            }
+
+            var required = need == Hulla.Application.ViewModels.UpdateNeed.Required;
+            var today = (int)(DateTime.Now.Date - new DateTime(1970, 1, 1)).TotalDays;
+            if (!required && _app.Store.GetInt(UpdateSuggestedDayKey, -1) == today)
+            {
+                return;
+            }
+
+            _updateAsked = true;
+            var panel = Hulla.Presentation.Navigation.Sheet.Open(_shell.Root, Strings.Text(required ? "config.update_required_title" : "config.update_suggested_title"), closeOnDim: !required);
+            panel.name = required ? "update-required" : "update-suggested";
+            if (required)
+            {
+                // Its own name, so a later sheet (which closes "the" sheet) never lifts the lock.
+                panel.parent.name = "update-gate";
+            }
+
+            panel.Add(Hulla.Presentation.Navigation.Sheet.Line(Strings.Text(required ? "config.update_required_line" : "config.update_suggested_line")));
+            var answers = Hulla.Presentation.Navigation.Sheet.Answers(panel);
+            if (!required)
+            {
+                _app.Store.SetInt(UpdateSuggestedDayKey, today);
+                _app.Store.Save();
+                answers.Add(Hulla.Presentation.Navigation.Sheet.Button(UiText.NotNow, () => Hulla.Presentation.Navigation.Sheet.Close(panel)));
+            }
+
+            // A required update keeps its sheet open after the store opens: coming back without updating finds it still there.
+            answers.Add(Hulla.Presentation.Navigation.Sheet.Button(Strings.Text("config.update"), () =>
+            {
+                if (!required)
+                {
+                    Hulla.Presentation.Navigation.Sheet.Close(panel);
+                }
+
+                OpenStore();
+            }, "yes"));
+        }
 
         /// <summary>The store page: the config's update_url, else this app on the phone's own store.</summary>
         private void OpenStore() =>
@@ -2415,14 +2470,10 @@ namespace Hulla.Composition
                 _rungView.LookUpProfile = LookUpProfileAsync;
                 _rungView.SeatSpectator = client.SeatSpectator;
                 _rungView.RemoveSpectator = client.RemoveSpectator;
-                // What Thulla's table has too: invite from the menu, Share, the fair deal and the host's Change rules.
+                // What Thulla's table has too: invite from the menu, Share and the fair deal.
                 _rungView.InviteFromTable = () => ShareCode(client.Model.Code, true);
                 _rungView.UseShare(() => AskShareRatio(client));
                 _rungView.UseFairness(ExplainFairDeal);
-                if (client.Model.IsPrivate)
-                {
-                    _rungView.UseChangeRules(() => OpenRulesEditor(client));
-                }
 
                 _scheduler = new AnimationScheduler(client.Events, _rungView);
                 _view = _rungView;
@@ -2456,16 +2507,6 @@ namespace Hulla.Composition
             _tableView.UseFairness(ExplainFairDeal);
             _tableView.SeatSpectator = client.SeatSpectator;
             _tableView.RemoveSpectator = client.RemoveSpectator;
-            if (client.Model.IsPrivate)
-            {
-                _tableView.UseChangeRules(() => OpenRulesEditor(client));
-                if (_app.RemoteConfig.Rung)
-                {
-                    // The mirror of Rung's "Switch to Thulla" on its deal result.
-                    _tableView.UseSwitchGame(Strings.Format(UiText.SwitchToGame, UiText.GameRung), () => client.ChangeGame(GameId.Rung));
-                }
-            }
-
             _scheduler = new AnimationScheduler(client.Events, _tableView);
             _view = _tableView;
         }

@@ -555,6 +555,36 @@ describe("round end, series and rematch", () => {
     expect(closed.end).toBe(true);
   });
 
+  it("any seated player takes a private room back to its lobby after a round (playtest, 10 Dec)", () => {
+    const h = harness();
+    opened(h);
+    playToEnd(h);
+    h.send("s1", "vote_rematch", { yes: true });
+    const back = h.send("s2", "back_to_lobby", {});
+    expect(sentTo(back, "s2")[0]?.type).not.toBe("error");
+    expect(h.state.phase).toBe("lobby");
+    expect(h.state.round).toBeNull();
+    expect(h.state.series?.roundsPlayed).toBe(1);
+    expect(h.state.seats.slice(0, 3).map((s) => [s.ready, s.rematch])).toEqual([
+      [false, null],
+      [false, null],
+      [false, null],
+    ]);
+    expect(sentTo(back, "s2").some((o) => o.type === "table_state")).toBe(true);
+    expect(sentTo(h.send("s0", "back_to_lobby", {}), "s0")[0]?.payload).toMatchObject({
+      code: "table.locked",
+      detail: { reason: "phase" },
+    });
+
+    const pub = harness({ mode: "public" });
+    opened(pub);
+    playToEnd(pub);
+    expect(sentTo(pub.send("s0", "back_to_lobby", {}), "s0")[0]?.payload).toMatchObject({
+      code: "table.locked",
+      detail: { reason: "mode" },
+    });
+  });
+
   it("the host may also just deal again after a round, and seats that left are freed", () => {
     const h = harness();
     opened(h, 4);

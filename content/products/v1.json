@@ -39,13 +39,6 @@
       "grants": { "gems": 3000 }
     },
     {
-      "id": "gems_8000",
-      "name": "product.gems_8000",
-      "kind": "consumable",
-      "usd": 49.99,
-      "grants": { "gems": 8000 }
-    },
-    {
       "id": "pass_premium",
       "name": "product.pass_premium",
       "kind": "consumable",
