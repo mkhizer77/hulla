@@ -1,8 +1,8 @@
 {
   "schema": "../tools/content-schemas/manifest.schema.json",
   "id": "content-manifest",
-  "version": 100,
-  "digest": "529053ed89fc0df243c0d729efd82e10c646b1a939fc708ffa9807d2a03d03a1",
+  "version": 101,
+  "digest": "5a1751774c0f0cc789699c65716665310b31d0b47140d4c3a8ee05386a094c2c",
   "files": [
     {
       "path": "achievements/v1.json",
@@ -129,8 +129,8 @@
       "type": "products",
       "id": "products-v1",
       "version": 1,
-      "sha256": "b0231ebf704628ee3646a17aa05ec30d0dbbdbb7aab7c752efbd04d55fd42915",
-      "bytes": 1606
+      "sha256": "7805ba5ce0aa57558e310973d57c6d891cdbe18f30b32e49d5faef565fe30b42",
+      "bytes": 1452
     },
     {
       "path": "quick-chat/v1.en.json",
@@ -161,8 +161,8 @@
       "type": "strings",
       "id": "strings-en",
       "version": 1,
-      "sha256": "c1ea24bf0a14f518fae295437e40b53da3af9e83ee6c8dd71e2f8a3ab4075c2b",
-      "bytes": 98266
+      "sha256": "78dc67b2064ac7d9d58b96bd35792d6278074feb04d729c6041cfa95c8fbc6db",
+      "bytes": 98228
     }
   ]
 }
