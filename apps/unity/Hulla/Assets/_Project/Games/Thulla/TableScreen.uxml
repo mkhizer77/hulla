@@ -63,9 +63,12 @@
         </ui:VisualElement>
         <ui:VisualElement name="recap" class="recap">
             <ui:VisualElement class="panel">
-                <ui:Label name="recap-title" class="turn" />
+                <ui:Label name="recap-title" class="recap__title" />
                 <ui:Label name="recap-text" class="recap__text" />
-                <ui:Button name="recap-hide" class="button button--quiet button--small" />
+                <ui:VisualElement class="sheet__answers recap__answers">
+                    <ui:Button name="recap-hide" class="sheet__answer" />
+                    <ui:Button name="recap-ok" class="sheet__answer sheet__answer--yes" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="sheet-dim" class="table__dim" />
@@ -114,8 +117,6 @@
                 </ui:Button>
             </ui:VisualElement>
             <ui:VisualElement class="results__quiet">
-                <ui:Button name="change-rules" class="button button--quiet button--small" />
-                <ui:Button name="result-fair" class="button button--quiet button--small results__fair" />
                 <ui:Button name="result-share" class="button button--quiet button--small results__share">
                     <ui:VisualElement class="results__share-icon" picking-mode="Ignore" />
                 </ui:Button>

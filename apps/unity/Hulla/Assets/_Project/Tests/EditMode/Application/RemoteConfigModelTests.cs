@@ -81,5 +81,46 @@ namespace Hulla.Application.Tests
             Assert.IsFalse(model.QuickPlay);
             Assert.IsTrue(model.UpdateRequired);
         }
+    
+        [Test]
+        public void AnUpdateIsRequiredBelowTheMinimumAndSuggestedBelowTheSuggestedVersion()
+        {
+            var suggested = Body.Replace(@"""updateRequired"":true", @"""updateRequired"":false").Replace(@"""voice"":true", @"""voice"":true,""suggested_client_version"":""0.1.8""");
+            var service = new FakeConfig { Answer = Result<RemoteConfigSnapshot>.Ok(NakamaRemoteConfigService.Parse(suggested)) };
+            var model = new RemoteConfigModel(service);
+            Assert.AreEqual(UpdateNeed.None, model.UpdateFor("0.1.7"), "nothing before the server answers");
+            _ = model.RefreshAsync("0.1.7", "*", CancellationToken.None);
+            Assert.AreEqual(UpdateNeed.Suggested, model.UpdateFor("0.1.7"));
+            Assert.AreEqual(UpdateNeed.Suggested, model.UpdateFor("0.1.7-dev"));
+            Assert.AreEqual(UpdateNeed.None, model.UpdateFor("0.1.8"));
+            Assert.AreEqual(UpdateNeed.None, model.UpdateFor("0.2.0"));
+            service.Answer = Result<RemoteConfigSnapshot>.Ok(NakamaRemoteConfigService.Parse(Body));
+            _ = model.RefreshAsync("0.1.7", "*", CancellationToken.None);
+            Assert.AreEqual(UpdateNeed.Required, model.UpdateFor("0.1.7"), "the server's minimum wins");
+        }
+
+        [Test]
+        public void VersionsCompareByTheirThreeNumbers()
+        {
+            Assert.IsTrue(AppVersion.Older("0.1.9", "0.1.10"));
+            Assert.IsTrue(AppVersion.Older("0.9.0", "1.0.0"));
+            Assert.IsFalse(AppVersion.Older("0.1.10", "0.1.9"));
+            Assert.IsFalse(AppVersion.Older("0.1.7", "0.1.7"));
+            Assert.IsFalse(AppVersion.Older("0.1.7", ""), "no suggested version, nothing to offer");
+            Assert.IsFalse(AppVersion.Older("dev", "0.1.7"), "an unreadable build is never told to update");
+        }
+
+        [Test]
+        public void TheSeasonPassIsOffUntilTheServerOpensIt()
+        {
+            var service = new FakeConfig { Answer = Result<RemoteConfigSnapshot>.Ok(NakamaRemoteConfigService.Parse(Body)) };
+            var model = new RemoteConfigModel(service);
+            Assert.IsFalse(model.SeasonPass);
+            _ = model.RefreshAsync("0.3.0", "*", CancellationToken.None);
+            Assert.IsFalse(model.SeasonPass, "a server without the flag keeps it off");
+            service.Answer = Result<RemoteConfigSnapshot>.Ok(NakamaRemoteConfigService.Parse(Body.Replace(@"""voice"":true", @"""voice"":true,""season_pass"":true")));
+            _ = model.RefreshAsync("0.3.0", "*", CancellationToken.None);
+            Assert.IsTrue(model.SeasonPass);
+        }
     }
 }

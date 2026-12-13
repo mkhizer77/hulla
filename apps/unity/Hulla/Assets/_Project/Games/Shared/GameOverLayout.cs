@@ -4,9 +4,9 @@ namespace Hulla.Games.Shared
 {
     /// <summary>
     /// The parts both games' game-over screens share (owner, 2 Dec, concept set B): the title on a cream
-    /// ribbon, and one block of actions laid out the same way in Thulla and Rung, so Share, Change rules
-    /// and Fair deal look and sit alike: the main button with a round Share beside it, Change rules and
-    /// Fair deal side by side under them, any extra row, then Leave as a quiet link.
+    /// ribbon, and one block of actions laid out the same way in Thulla and Rung. Two choices (owner,
+    /// 10 Dec): Lobby and Play again side by side with a round Share beside them, then Leave as a small
+    /// link. Rules, the fair deal and switching games live in the lobby and the table menu.
     /// </summary>
     public static class GameOverLayout
     {
@@ -22,44 +22,27 @@ namespace Hulla.Games.Shared
         }
 
         /// <summary>The action block; the buttons keep their handlers and are only moved and styled.</summary>
-        public static VisualElement Actions(Button primary, Button share, Button changeRules, Button fair, VisualElement? extra, Button leave)
+        public static VisualElement Actions(Button primary, Button share, Button lobby, Button leave)
         {
             var box = new VisualElement { name = "go-actions" };
             box.AddToClassList("go__actions");
             var main = new VisualElement { name = "go-main" };
             main.AddToClassList("go__row");
+            lobby.RemoveFromClassList("button--small");
+            lobby.RemoveFromClassList("button--quiet");
+            lobby.AddToClassList("go__lobby");
             primary.AddToClassList("go__primary");
             ShareIcon(share);
+            main.Add(lobby);
             main.Add(primary);
             main.Add(share);
             box.Add(main);
-            var pair = new VisualElement { name = "go-pair" };
-            pair.AddToClassList("go__row");
-            pair.AddToClassList("go__row--pair");
-            // The concept's short label; the question stays as the button's tooltip for a screen reader.
-            fair.tooltip = fair.text;
-            fair.text = Hulla.Presentation.Text.UiText.FairDealButton;
-            foreach (var button in new[] { changeRules, fair })
-            {
-                button.RemoveFromClassList("button--small");
-                button.RemoveFromClassList("button--quiet");
-                button.AddToClassList("go__secondary");
-                pair.Add(button);
-            }
-
-            box.Add(pair);
-            if (extra != null)
-            {
-                extra.AddToClassList("go__extra");
-                box.Add(extra);
-            }
-
             leave.AddToClassList("go__leave");
             leave.RemoveFromClassList("button--small");
             leave.RemoveFromClassList("button--quiet");
             if (leave.text.Length > 0)
             {
-                // A quiet underlined link in both games, its words on a label of their own.
+                // A small underlined link in both games, its words on a label of their own.
                 var words = new Label(leave.text) { pickingMode = PickingMode.Ignore };
                 leave.tooltip = leave.text;
                 leave.text = "";

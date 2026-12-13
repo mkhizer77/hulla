@@ -20,6 +20,7 @@ namespace Hulla.Games.Rung
         public static string OneMore => Strings.Text("rung.one_more");
         public static string PileTaken => Strings.Text("rung.pile_taken");
         public static string CourtTitle => Strings.Text("rung.court_title");
+        public static string CourtLine => Strings.Text("rung.court_line");
         public static string CourtStop => Strings.Text("rung.court_stop");
         public static string CourtPlayOn => Strings.Text("rung.court_play_on");
         public static string Chasing => Strings.Text("rung.chasing");

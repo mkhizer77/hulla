@@ -44,6 +44,15 @@ namespace Hulla.Application.ViewModels
 
         public bool UpdateRequired => Current.UpdateRequired;
 
+        /// <summary>The season pass (GDD 13.4); off until the owner opens a season, so a tap on Pass says so.</summary>
+        public bool SeasonPass => Current.Bool("season_pass", false);
+
+        /// <summary>What this build should do about updating: nothing, a suggestion it may skip, or an update it must take.</summary>
+        public UpdateNeed UpdateFor(string appVersion) =>
+            UpdateRequired ? UpdateNeed.Required
+            : AppVersion.Older(appVersion, Current.Text("suggested_client_version", "")) ? UpdateNeed.Suggested
+            : UpdateNeed.None;
+
         /// <returns>False when the server could not be reached; the last switches stay.</returns>
         public async Awaitable<bool> RefreshAsync(string clientVersion, string cohort, CancellationToken cancellation)
         {
@@ -57,6 +66,59 @@ namespace Hulla.Application.ViewModels
             Loaded = true;
             Changed?.Invoke();
             return true;
+        }
+    }
+
+    /// <summary>A required update locks the app until the player updates; a suggested one can wait.</summary>
+    public enum UpdateNeed
+    {
+        None,
+        Suggested,
+        Required,
+    }
+
+    /// <summary>Versions like 0.1.7 or 0.1.7-dev, compared by their three numbers, as the server compares them.</summary>
+    public static class AppVersion
+    {
+        /// <summary>True when <paramref name="mine"/> is older than <paramref name="other"/>; an unreadable version is never older.</summary>
+        public static bool Older(string mine, string other)
+        {
+            var a = Parse(mine);
+            var b = Parse(other);
+            if (a == null || b == null)
+            {
+                return false;
+            }
+
+            for (var i = 0; i < 3; i++)
+            {
+                if (a[i] != b[i])
+                {
+                    return a[i] < b[i];
+                }
+            }
+
+            return false;
+        }
+
+        private static int[]? Parse(string value)
+        {
+            var core = (value ?? "").Trim().Split('-')[0].Split('.');
+            if (core.Length != 3)
+            {
+                return null;
+            }
+
+            var parts = new int[3];
+            for (var i = 0; i < 3; i++)
+            {
+                if (!int.TryParse(core[i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out parts[i]))
+                {
+                    return null;
+                }
+            }
+
+            return parts;
         }
     }
 }

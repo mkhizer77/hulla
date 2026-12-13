@@ -309,14 +309,6 @@
       "game": "thulla"
     },
     {
-      "id": "T42",
-      "roman": "Haath le raha hoon",
-      "translation": "I'm taking your hand",
-      "tab": "call",
-      "context": "hand_take",
-      "game": "thulla"
-    },
-    {
       "id": "T43",
       "roman": "Bada patta aa raha hai",
       "translation": "A big card is coming",

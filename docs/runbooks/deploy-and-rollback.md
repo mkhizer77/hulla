@@ -29,3 +29,11 @@ Blue-green deploys of the Nakama node with running rounds draining first, migrat
 | Date | Version | Drain took | Rollback exercised | Notes |
 |---|---|---|---|---|
 | pending | | | | First rehearsal on the phase 0 box (#76). |
+
+## Asking players to update
+Both go through `config_set` (raise `version` each time) and reach builds already installed; no deploy needed.
+- Suggested: set the flag `suggested_client_version` to the new build's version, e.g. `[{ "value": "0.1.8" }]`. Older builds show "A new version is ready" with Not now and Update, at most once a day. `""` turns it off.
+- Required: set `minClientVersion`. Older builds get a sheet with only Update that stays until they update, and the server refuses their joins.
+- Update opens the phone's store, or `update_url` when set (for testers: `https://playhulla.pages.dev/test`).
+
+The season pass shows only while the flag `season_pass` is true; otherwise a tap on Pass says there is no season pass right now.

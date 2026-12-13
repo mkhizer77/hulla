@@ -2432,6 +2432,74 @@
     font-size: 45px;
 }
 
+.text--125.skin--basant .hand .card .card__tag {
+    font-size: 24px;
+}
+
+.text--125.skin--basant .go__actions > .go__row > .go__lobby,
+.text--125.skin--basant .go__actions > .go__row > .go__lobby:hover,
+.text--125.skin--basant .go__actions > .go__row > .go__lobby:active {
+    font-size: 55px;
+}
+
+.text--125.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 43px;
+}
+
+.text--125.skin--basant .table .recap .recap__title {
+    font-size: 55px;
+}
+
+.text--125.skin--basant .segment > .segment__item.unity-button,
+.text--125.skin--basant .segment > .segment__item.unity-button:hover,
+.text--125.skin--basant .segment > .segment__item.unity-button:active,
+.text--125.skin--basant .segment > .segment__item.unity-button:focus,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button:active,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    font-size: 38px;
+}
+
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 32px;
+}
+
+.text--125.skin--basant .settings .missions__swap,
+.text--125.skin--basant .settings .missions__swap:hover,
+.text--125.skin--basant .settings .missions__swap:active,
+.text--125.skin--basant .settings .missions__swap:focus {
+    font-size: 48px;
+}
+
+.text--125.skin--basant .segment > .segment__item.unity-button,
+.text--125.skin--basant .segment > .segment__item.unity-button:hover,
+.text--125.skin--basant .segment > .segment__item.unity-button:active,
+.text--125.skin--basant .segment > .segment__item.unity-button:focus,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button:active,
+.text--125.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    font-size: 36px;
+}
+
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--125.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 30px;
+}
+
+.text--125.skin--basant .settings .missions__swap,
+.text--125.skin--basant .settings .missions__swap:hover,
+.text--125.skin--basant .settings .missions__swap:active,
+.text--125.skin--basant .settings .missions__swap:focus {
+    font-size: 43px;
+}
+
 .text--125.skin--basant .watch-sheet .watch-sheet__foot,
 .text--125.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -4869,6 +4937,74 @@
     font-size: 54px;
 }
 
+.text--150.skin--basant .hand .card .card__tag {
+    font-size: 24px;
+}
+
+.text--150.skin--basant .go__actions > .go__row > .go__lobby,
+.text--150.skin--basant .go__actions > .go__row > .go__lobby:hover,
+.text--150.skin--basant .go__actions > .go__row > .go__lobby:active {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 51px;
+}
+
+.text--150.skin--basant .table .recap .recap__title {
+    font-size: 60px;
+}
+
+.text--150.skin--basant .segment > .segment__item.unity-button,
+.text--150.skin--basant .segment > .segment__item.unity-button:hover,
+.text--150.skin--basant .segment > .segment__item.unity-button:active,
+.text--150.skin--basant .segment > .segment__item.unity-button:focus,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button:active,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    font-size: 38px;
+}
+
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 32px;
+}
+
+.text--150.skin--basant .settings .missions__swap,
+.text--150.skin--basant .settings .missions__swap:hover,
+.text--150.skin--basant .settings .missions__swap:active,
+.text--150.skin--basant .settings .missions__swap:focus {
+    font-size: 57px;
+}
+
+.text--150.skin--basant .segment > .segment__item.unity-button,
+.text--150.skin--basant .segment > .segment__item.unity-button:hover,
+.text--150.skin--basant .segment > .segment__item.unity-button:active,
+.text--150.skin--basant .segment > .segment__item.unity-button:focus,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button:active,
+.text--150.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    font-size: 36px;
+}
+
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--150.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 30px;
+}
+
+.text--150.skin--basant .settings .missions__swap,
+.text--150.skin--basant .settings .missions__swap:hover,
+.text--150.skin--basant .settings .missions__swap:active,
+.text--150.skin--basant .settings .missions__swap:focus {
+    font-size: 51px;
+}
+
 .text--150.skin--basant .watch-sheet .watch-sheet__foot,
 .text--150.skin--basant .rulebook__section .turn {
     white-space: normal;
@@ -7303,6 +7439,74 @@
 }
 
 .text--200.skin--basant .watch-sheet .watch-sheet__line {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .hand .card .card__tag {
+    font-size: 24px;
+}
+
+.text--200.skin--basant .go__actions > .go__row > .go__lobby,
+.text--200.skin--basant .go__actions > .go__row > .go__lobby:hover,
+.text--200.skin--basant .go__actions > .go__row > .go__lobby:active {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .go__actions > .go__leave .go__leave-text {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .table .recap .recap__title {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .segment > .segment__item.unity-button,
+.text--200.skin--basant .segment > .segment__item.unity-button:hover,
+.text--200.skin--basant .segment > .segment__item.unity-button:active,
+.text--200.skin--basant .segment > .segment__item.unity-button:focus,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button:active,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    font-size: 38px;
+}
+
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 32px;
+}
+
+.text--200.skin--basant .settings .missions__swap,
+.text--200.skin--basant .settings .missions__swap:hover,
+.text--200.skin--basant .settings .missions__swap:active,
+.text--200.skin--basant .settings .missions__swap:focus {
+    font-size: 60px;
+}
+
+.text--200.skin--basant .segment > .segment__item.unity-button,
+.text--200.skin--basant .segment > .segment__item.unity-button:hover,
+.text--200.skin--basant .segment > .segment__item.unity-button:active,
+.text--200.skin--basant .segment > .segment__item.unity-button:focus,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button:hover,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button:active,
+.text--200.skin--basant .home .home__sets > .home__set.unity-button:focus {
+    font-size: 36px;
+}
+
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:hover,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:active,
+.text--200.skin--basant .mini-seg > .mini-seg__item.unity-button:focus {
+    font-size: 30px;
+}
+
+.text--200.skin--basant .settings .missions__swap,
+.text--200.skin--basant .settings .missions__swap:hover,
+.text--200.skin--basant .settings .missions__swap:active,
+.text--200.skin--basant .settings .missions__swap:focus {
     font-size: 60px;
 }
 

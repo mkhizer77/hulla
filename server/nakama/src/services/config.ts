@@ -30,6 +30,8 @@ export const DEFAULT_CONFIG: RemoteConfig = {
   version: 1,
   minClientVersion: "0.1.0",
   flags: {
+    // Builds older than this are offered an update they may put off; minClientVersion forces one. "" offers none.
+    suggested_client_version: [{ value: "" }],
     maintenance: [{ value: false }],
     // When maintenance ends, Unix milliseconds; the client's notice gives the time (GDD 14.13). 0 leaves it undated.
     maintenance_until: [{ value: 0 }],
@@ -37,6 +39,8 @@ export const DEFAULT_CONFIG: RemoteConfig = {
     voice: [{ value: true }],
     // The shop and store purchases; off hides the Shop tab (monetisation on since 30 Oct 2026).
     shop: [{ value: true }],
+    // The season pass; off shows "No season pass right now" on Pass until a season opens (owner, 11 Dec).
+    season_pass: [{ value: false }],
     rewarded_ads: [{ value: false }],
     interstitials: [{ value: true }],
     // The placements and caps of GDD 13.6; the server enforces the rewarded caps per local day.

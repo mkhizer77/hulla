@@ -22,7 +22,7 @@ describe.skipIf(NAKAMA_HOST === undefined)(
       const products = await rpc<Products>(buyer, "economy_products", {});
       expect(products.ok).toBe(true);
       expect(products.products.map((p) => p.id)).toContain("remove_ads");
-      expect(products.products).toHaveLength(9);
+      expect(products.products).toHaveLength(8);
       expect(products.entitlements.removeAds).toBe(false);
       const refused = await rpc<{ ok: boolean; error?: { code: string } }>(buyer, "iap_verify", {
         store: "google",

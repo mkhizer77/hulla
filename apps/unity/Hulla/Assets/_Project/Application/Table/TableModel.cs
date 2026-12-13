@@ -151,6 +151,13 @@ namespace Hulla.Application.Table
         /// <summary>Cards out of play this round (resolved tricks nobody picked up).</summary>
         public long DiscardCount { get; private set; }
 
+        /// <summary>
+        /// The last draw by a player who won a trick with their last card (R26, R28, R38). Every seat
+        /// works it out from the trick's end, so the table can be told and the counts stay right;
+        /// <see cref="EmptyHandDraw.Card"/> is known only to the drawer and the seat drawn from.
+        /// </summary>
+        public EmptyHandDraw? Draw { get; private set; }
+
         /// <summary>True once the round's fairness commitment arrived (R6); the seed is revealed at round end.</summary>
         public bool FairDealCommitted { get; private set; }
 
@@ -545,6 +552,7 @@ namespace Hulla.Application.Table
         private void ApplyRoundStart(RoundStart start)
         {
             RoundId = start.RoundId;
+            Draw = null;
             InRound = true;
             _simultaneous = false;
             AutoStartAtTs = null;
@@ -673,6 +681,83 @@ namespace Hulla.Application.Table
             }
 
             TurnSeat = resolved.NextLeader;
+            Draw = InferDraw(resolved, ActiveRules);
+            if (Draw != null)
+            {
+                CountDraw(Draw, 1);
+            }
+        }
+
+        /// <summary>
+        /// The draw a trick's end causes, or null: nobody picked up, the next leader holds no cards and did
+        /// not escape, and someone else still holds cards (E30). The source follows the round's rules;
+        /// the private draw corrects it for the two seats that receive one.
+        /// </summary>
+        public static EmptyHandDraw? InferDraw(TrickResolved resolved, ThullaRules? rules)
+        {
+            var counts = resolved.HandCounts;
+            var leader = resolved.NextLeader;
+            if (resolved.Picker != null || leader < 0 || leader >= counts.Count || counts[(int)leader] != 0)
+            {
+                return null;
+            }
+
+            foreach (var escape in resolved.Escapes ?? new List<Escape>())
+            {
+                if (escape.Seat == leader)
+                {
+                    return null;
+                }
+            }
+
+            var holders = new List<long>();
+            for (var step = 1; step < counts.Count; step++)
+            {
+                var seat = (leader + step) % counts.Count;
+                if (counts[(int)seat] > 0)
+                {
+                    holders.Add(seat);
+                }
+            }
+
+            if (holders.Count == 0)
+            {
+                return null;
+            }
+
+            if (holders.Count == 1)
+            {
+                // The two-player endgame (R38, R42).
+                return (rules?.TwoPlayerEndgame ?? TwoPlayerEndgame.DrawOpponent) == TwoPlayerEndgame.DrawDiscard
+                    ? new EmptyHandDraw(leader, Source.Discard, null, null)
+                    : new EmptyHandDraw(leader, Source.Opponent, holders[0], null);
+            }
+
+            return (rules?.EmptyHandLeader ?? EmptyHandLeader.DrawDiscard) == EmptyHandLeader.DrawNextPlayer
+                ? new EmptyHandDraw(leader, Source.NextPlayer, holders[0], null)
+                : new EmptyHandDraw(leader, Source.Discard, null, null);
+        }
+
+        private void CountDraw(EmptyHandDraw draw, int sign)
+        {
+            var drawer = (int)draw.Seat;
+            if (drawer < _handCounts.Length)
+            {
+                _handCounts[drawer] = Math.Max(0, _handCounts[drawer] + sign);
+            }
+
+            if (draw.From != null)
+            {
+                var from = (int)draw.From.Value;
+                if (from < _handCounts.Length)
+                {
+                    _handCounts[from] = Math.Max(0, _handCounts[from] - sign);
+                }
+            }
+            else if (draw.Source == Source.Discard)
+            {
+                DiscardCount = Math.Max(0, DiscardCount - sign);
+            }
         }
 
         /// <summary>
@@ -681,28 +766,17 @@ namespace Hulla.Application.Table
         /// </summary>
         private void ApplyPrivateDraw(PrivateDraw draw)
         {
-            var drawer = (int)draw.Seat;
-            if (drawer < _handCounts.Length)
+            // The trick's end already counted the draw it implied; the message says what really happened.
+            if (Draw != null && Draw.Seat == draw.Seat && Draw.Card == null)
             {
-                _handCounts[drawer]++;
+                CountDraw(Draw, -1);
             }
 
-            if (draw.From != null)
+            Draw = new EmptyHandDraw(draw.Seat, draw.Source, draw.From, draw.Card);
+            CountDraw(Draw, 1);
+            if (draw.From != null && draw.From == MySeat)
             {
-                var from = (int)draw.From.Value;
-                if (from < _handCounts.Length && _handCounts[from] > 0)
-                {
-                    _handCounts[from]--;
-                }
-
-                if (draw.From == MySeat)
-                {
-                    _hand.Remove(draw.Card);
-                }
-            }
-            else if (draw.Source == Source.Discard && DiscardCount > 0)
-            {
-                DiscardCount--;
+                _hand.Remove(draw.Card);
             }
 
             if (draw.Seat == MySeat)
@@ -834,5 +908,27 @@ namespace Hulla.Application.Table
         private void SortHand() => _hand.Sort(_sort);
 
         private void Raise() => Changed?.Invoke();
+    }
+
+    /// <summary>A card drawn by a player who won a trick with their last card (R26, R28, R38).</summary>
+    public sealed class EmptyHandDraw
+    {
+        public EmptyHandDraw(long seat, Source source, long? from, string? card)
+        {
+            Seat = seat;
+            Source = source;
+            From = from;
+            Card = card;
+        }
+
+        public long Seat { get; }
+
+        public Source Source { get; }
+
+        /// <summary>The seat whose hand the card left, or null for the discard.</summary>
+        public long? From { get; }
+
+        /// <summary>The card, for the drawer and the seat drawn from; null for everyone else.</summary>
+        public string? Card { get; }
     }
 }

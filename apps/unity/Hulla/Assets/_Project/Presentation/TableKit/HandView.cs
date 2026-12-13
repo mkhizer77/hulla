@@ -35,6 +35,8 @@ namespace Hulla.Presentation.TableKit
         private readonly List<CardElement> _cards = new List<CardElement>();
         private readonly HashSet<string> _new = new HashSet<string>();
         private readonly HashSet<string> _arriving = new HashSet<string>();
+        private readonly HashSet<string> _picked = new HashSet<string>();
+        private string? _gotThulla;
         private IReadOnlyList<string> _shown = Array.Empty<string>();
         private Func<string, bool> _legal = _ => false;
         private bool _myTurn;
@@ -157,6 +159,42 @@ namespace Hulla.Presentation.TableKit
             MarkNew(held);
         }
 
+        /// <summary>The words on the tag over the thulla card just picked up.</summary>
+        public string ThullaTag { get; set; } = "";
+
+        /// <summary>
+        /// Cards that came in from a pick-up or a draw keep a glow until the player plays their next card,
+        /// and the card that was the thulla wears a tag, so the player can find them in the sorted fan
+        /// (playtest, 10 Dec: picked-up cards vanished into the hand).
+        /// </summary>
+        public void MarkPicked(IEnumerable<string> cards, string? thulla)
+        {
+            _picked.Clear();
+            foreach (var card in cards)
+            {
+                _picked.Add(card);
+            }
+
+            _gotThulla = thulla != null && _picked.Contains(thulla) ? thulla : null;
+            Rebuild();
+        }
+
+        public void ClearPicked()
+        {
+            if (_picked.Count == 0)
+            {
+                return;
+            }
+
+            _picked.Clear();
+            _gotThulla = null;
+            Rebuild();
+        }
+
+        public IReadOnlyCollection<string> Picked => _picked;
+
+        public string? GotThulla => _gotThulla;
+
         /// <summary>Lights the cards that just joined the hand for a second (GDD 14.6).</summary>
         public void MarkNew(IEnumerable<string> cards)
         {
@@ -261,6 +299,14 @@ namespace Hulla.Presentation.TableKit
                 element.EnableInClassList("card--raised", card == _raised);
                 element.EnableInClassList("card--new", _new.Contains(card));
                 element.EnableInClassList("card--arriving", _arriving.Contains(card));
+                element.EnableInClassList("card--picked", _picked.Contains(card));
+                element.EnableInClassList("card--got-thulla", card == _gotThulla);
+                if (card == _gotThulla && ThullaTag.Length > 0)
+                {
+                    var tag = new Label(ThullaTag) { pickingMode = PickingMode.Ignore };
+                    tag.AddToClassList("card__tag");
+                    element.Add(tag);
+                }
                 // Each card has its slot on the fan; the slots are absolute so a playable card can be drawn
                 // in front of its neighbours without moving (UI audit redesign, 1 Dec).
                 var inRow = Math.Min(fan.PerRow, _shown.Count - (i / fan.PerRow) * fan.PerRow);

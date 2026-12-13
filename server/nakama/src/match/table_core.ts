@@ -1267,6 +1267,32 @@ export function tableCore<S, M, V, E, R>(
         broadcastTableState(state, emit);
         return;
       }
+      case "back_to_lobby": {
+        // Any seated player takes a private room from the game-over screen back to its lobby, rather
+        // than waiting for every rematch vote: private rooms have no vote deadline (playtest, 10 Dec).
+        if (slot === undefined) {
+          reject(ruleError(ErrorCodes.table.notAuthorised));
+          return;
+        }
+        if (state.mode !== "private") {
+          reject(ruleError(ErrorCodes.table.locked, { reason: "mode" }));
+          return;
+        }
+        if (state.phase !== "roundEnded") {
+          reject(ruleError(ErrorCodes.table.locked, { reason: "phase" }));
+          return;
+        }
+        state.phase = "lobby";
+        state.round = null;
+        state.rematchDeadlineTs = null;
+        for (const lobbySlot of state.seats) {
+          // A bot stays ready, or the room could never start again.
+          lobbySlot.ready = lobbySlot.bot;
+          lobbySlot.rematch = lobbySlot.bot ? true : null;
+        }
+        broadcastTableState(state, emit);
+        return;
+      }
       case "swap_seats": {
         if (!isHost(state, seat)) {
           reject(ruleError(ErrorCodes.table.notHost));

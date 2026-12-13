@@ -73,7 +73,6 @@
               "opponent_big_hand",
               "leader_self",
               "became_leader",
-              "hand_take",
               "confirmed",
               "lobby",
               "lobby_seats_open",

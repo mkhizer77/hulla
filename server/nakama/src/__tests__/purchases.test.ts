@@ -113,7 +113,7 @@ describe("store products and grants (GDD 13.4, 20.9)", () => {
     expect(byId.size).toBe(BUNDLED_PRODUCTS.products.length);
     expect(byId.get("remove_ads")).toMatchObject({ usd: 2.99, kind: "nonConsumable" });
     expect(
-      ["gems_120", "gems_650", "gems_1400", "gems_3000", "gems_8000"].map((id) => [
+      ["gems_120", "gems_650", "gems_1400", "gems_3000"].map((id) => [
         byId.get(id)?.grants.gems,
         byId.get(id)?.usd,
       ]),
@@ -122,10 +122,10 @@ describe("store products and grants (GDD 13.4, 20.9)", () => {
       [650, 4.99],
       [1400, 9.99],
       [3000, 19.99],
-      [8000, 49.99],
     ]);
     expect(byId.get("pass_premium")).toMatchObject({ usd: 4.99, grants: { pass: "premium" } });
     expect(byId.get("pass_premium_plus")).toMatchObject({ usd: 9.99, grants: { pass: "plus" } });
+    expect(byId.has("gems_8000")).toBe(false);
     expect(byId.get("starter_bundle")).toMatchObject({ usd: 1.99, grants: { gems: 200 } });
     const itemIds = new Set(BUNDLED_CATALOG.items.map((i) => i.id));
     for (const product of BUNDLED_PRODUCTS.products) {

@@ -19,7 +19,7 @@ The server never writes notification text. The push carries `push.<type>.title` 
 
 ## Purchases (GDD 13.4, 20.9)
 
-1. Products: create the nine products of `content/products/v1.json` in App Store Connect and Google Play Console with the same ids (`remove_ads`, `gems_120`, `gems_650`, `gems_1400`, `gems_3000`, `gems_8000`, `pass_premium`, `pass_premium_plus`, `starter_bundle`). Remove Ads and the starter bundle are non-consumable, the rest consumable. Set local prices from the USD tier.
+1. Products: create six products of `content/products/v1.json` in App Store Connect and Google Play Console with the same ids (`remove_ads`, `starter_bundle`, `gems_120`, `gems_650`, `gems_1400`, `gems_3000`). Remove Ads and the starter bundle are non-consumable, the gem packs consumable. Leave out `pass_premium` and `pass_premium_plus` until a season opens (the Pass is hidden while `season_pass` is off); create them then, both consumable. There is no 8,000-gem pack: it bought more than the whole catalogue (owner, 11 Dec). Set local prices from the USD tier.
 2. Apple: in App Store Connect, generate the app-specific shared secret and put it in the Nakama config as `iap.apple.shared_password`. Add sandbox testers under Users and Access.
 3. Google: in Google Play Console, link a Google Cloud project and create a service account with access to the Play Developer API (role "Finance" is not needed; grant "View financial data" off and "Manage orders and subscriptions" on). Put its `client_email` and `private_key` in the Nakama config under `iap.google`. Add licence testers under Setup, so sandbox purchases cost nothing.
 4. Restart Nakama. `iap_verify` now answers `ok` or `economy.receipt_invalid`; before this step it answers `economy.store_unavailable`.

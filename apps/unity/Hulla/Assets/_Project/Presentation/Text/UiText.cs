@@ -526,6 +526,23 @@ namespace Hulla.Presentation.Text
         public static string NeedThreeFindTable => Strings.Text("ui.need_three_find_table");
         public static string Thulla => Strings.Text("ui.thulla");
         public static string PickedUp => Strings.Text("ui.picked_up");
+
+        /// <summary>Told to the table when a player wins a trick with their last card (R26, R28, R38).</summary>
+        public static string DrawOtherDiscard => Strings.Text("ui.draw_other_discard");
+
+        public static string DrawOtherHand => Strings.Text("ui.draw_other_hand");
+
+        public static string DrawMineDiscard => Strings.Text("ui.draw_mine_discard");
+
+        public static string DrawMineHand => Strings.Text("ui.draw_mine_hand");
+
+        public static string DrawFromMe => Strings.Text("ui.draw_from_me");
+
+        /// <summary>The tag on the card in my hand that was the thulla I just picked up.</summary>
+        public static string HandThullaTag => Strings.Text("ui.hand_thulla_tag");
+
+        /// <summary>The host's way from the game-over screen back to the room's lobby (playtest, 10 Dec).</summary>
+        public static string BackToLobby => Strings.Text("ui.back_to_lobby");
         public static string LastTrick => Strings.Text("ui.last_trick");
         public static string LastTrickPicked => Strings.Text("ui.last_trick_picked");
         public static string LastTrickDiscard => Strings.Text("ui.last_trick_discard");
@@ -941,6 +958,7 @@ namespace Hulla.Presentation.Text
         public static string RecapTitle => Strings.Text("ui.recap_title");
         public static string Recap => Strings.Text("ui.recap");
         public static string RecapHide => Strings.Text("ui.recap_hide");
+        public static string RecapOk => Strings.Text("ui.recap_ok");
         public static string Close => Strings.Text("ui.close");
 
         /// <summary>Emote ids read as words until the emote art arrives (#34): "laugh_cry" → "Laugh cry".</summary>
@@ -988,6 +1006,7 @@ namespace Hulla.Presentation.Text
             _ => Strings.Text("invite.problem.other"),
         };
         public static string SeasonPass => Strings.Text("ui.season_pass");
+        public static string SeasonPassNone => Strings.Text("ui.season_pass_none");
         public static string NoSeason => Strings.Text("ui.no_season");
 
         /// <summary>{0} tier, {1} tier count, {2} XP into the tier, {3} XP per tier.</summary>

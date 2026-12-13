@@ -46,8 +46,17 @@ namespace Hulla.Games.Thulla
         /// <summary>A lone legal card plays itself this long after it rises (R44, OQ-036).</summary>
         public const float SingleLegalSeconds = 0.7f;
 
-        /// <summary>The first round opens with a short rules recap that a player can turn off (GDD 9.5).</summary>
-        private const float RecapSeconds = 3f;
+        /// <summary>A card drawn after winning with the last card shows this long before it leads (R26, R38).</summary>
+        public const float DrawRevealSeconds = 1.5f;
+
+        /// <summary>The longest a drawn card waits for its reveal before it leads anyway.</summary>
+        private const float DrawWaitSeconds = 6f;
+
+        /// <summary>
+        /// The first round opens with a short rules recap that a player can turn off (GDD 9.5). It stays until
+        /// it is answered or it is my turn, long enough to reach "Don't show again" (playtest, 10 Dec).
+        /// </summary>
+        private const float RecapSeconds = 20f;
 
         private readonly Label _statusText;
         private readonly Label _statusSecs;
@@ -90,12 +99,14 @@ namespace Hulla.Games.Thulla
         private PileView.Flight? _flight;
         private PileView.Flight _landing;
         private Func<string, Rect?> _flightTarget = _ => null;
+        private IReadOnlyList<string> _flightCards = Array.Empty<string>();
         private Rect _flightFallback;
         private long _discardShown;
         private float _stingLeft;
         private bool _stampSounded;
         private float _singleLegalLeft;
         private string? _singleLegal;
+        private string? _drawRevealed;
         private int _escapes;
         private bool _voted;
         private VisualElement _coach = null!;
@@ -144,10 +155,11 @@ namespace Hulla.Games.Thulla
             // "Last trick" on the felt's corner, across from the discard; hidden until a trick has ended.
             _lastTrickButton = AddLastTrickButton(_pileNote.parent ?? _felt, OpenLastTrick);
             _handArea = root.Q<VisualElement>("hand");
-            _hand = new HandView(_handArea) { OneTap = oneTap };
+            _hand = new HandView(_handArea) { OneTap = oneTap, ThullaTag = UiText.HandThullaTag };
             _hand.Played += card =>
             {
                 _singleLegal = null;
+                _hand.ClearPicked();
                 _playedFrom = _hand.SlotOf(card);
                 _client.PlayCard(card);
             };
@@ -168,6 +180,7 @@ namespace Hulla.Games.Thulla
             _results = new ThullaResults(root.Q<VisualElement>("results"), NameOf, AvatarOf, VoteAgain) { ReduceMotion = reduceMotion };
             _results.WhoLeft = () => new List<string>(_leftThisRound.Values);
             _results.Leave = leave;
+            _results.BackToLobby = _client.BackToLobby;
             _statusText = root.Q<Label>("status-text");
             _statusSecs = root.Q<Label>("status-secs");
             _status = root.Q<VisualElement>("status");
@@ -179,9 +192,11 @@ namespace Hulla.Games.Thulla
             hideRecap.clicked += () =>
             {
                 _hideRecapForGood?.Invoke();
-                _recapLeft = 0f;
-                _recap.style.display = DisplayStyle.None;
+                CloseRecap();
             };
+            var okRecap = root.Q<Button>("recap-ok");
+            okRecap.text = UiText.RecapOk;
+            okRecap.clicked += CloseRecap;
             _coach = root.Q<VisualElement>("coach");
             _coachText = root.Q<Label>("coach-text");
             _coachButton = root.Q<Button>("coach-next");
@@ -194,6 +209,12 @@ namespace Hulla.Games.Thulla
             }
 
             Refresh();
+        }
+
+        private void CloseRecap()
+        {
+            _recapLeft = 0f;
+            _recap.style.display = DisplayStyle.None;
         }
 
         /// <summary>Raised when the player taps a card that can't be played (the tutorial counts these).</summary>
@@ -316,6 +337,7 @@ namespace Hulla.Games.Thulla
                     {
                         _flight = mine ? PileView.Flight.SlotIn : PileView.Flight.Pickup;
                         _flightTarget = mine ? card => _hand.SlotOf(card) : (Func<string, Rect?>)(_ => null);
+                        _flightCards = new List<string>(resolved.Cards);
                         _flightFallback = landing.Value;
                         _flightLeft = PickupStartSeconds;
                     }
@@ -335,9 +357,11 @@ namespace Hulla.Games.Thulla
                     return resolved.ThullaBy != null ? ThullaMomentSeconds : TrickSeconds;
                 case TrickResolved plain:
                     Remember(plain);
+                    TellDraw(plain);
                     // Nobody picked up: the trick rests a moment, then slides onto the discard stack.
                     _flight = PileView.Flight.Discard;
                     _flightTarget = _ => null;
+                    _flightCards = new List<string>(plain.Cards);
                     _flightFallback = _discard.Target;
                     _flightLeft = DiscardStartSeconds;
                     return TrickSeconds;
@@ -376,6 +400,9 @@ namespace Hulla.Games.Thulla
                     }
 
                     return 0f;
+                case PrivateDraw draw:
+                    PresentDraw(draw);
+                    return 0f;
                 case HandAsked asked:
                     PresentAsk(asked);
                     return 0f;
@@ -388,6 +415,57 @@ namespace Hulla.Games.Thulla
                 default:
                     return 0f;
             }
+        }
+
+        /// <summary>
+        /// A player won a trick with their last card and draws (R26, R28, R38): the whole table is told,
+        /// not only the drawer (playtest, 10 Dec). The drawer and the seat drawn from hear it from their
+        /// own private draw, which names the card.
+        /// </summary>
+        private void TellDraw(TrickResolved resolved)
+        {
+            var model = _client.Model;
+            var draw = TableModel.InferDraw(resolved, model.ActiveRules);
+            if (draw == null || draw.Seat == model.MySeat || (draw.From != null && draw.From == model.MySeat))
+            {
+                return;
+            }
+
+            var note = draw.From == null
+                ? Strings.Format(UiText.DrawOtherDiscard, NameOf(draw.Seat))
+                : Strings.Format(UiText.DrawOtherHand, NameOf(draw.Seat), NameOf(draw.From.Value));
+            Hulla.Presentation.Navigation.Toasts.Show(note);
+            ScreenReader.Say(note);
+        }
+
+        /// <summary>My own draw is shown before it leads; a card taken from my hand is named.</summary>
+        private void PresentDraw(PrivateDraw draw)
+        {
+            var model = _client.Model;
+            var card = Speech.Card(draw.Card);
+            string note;
+            if (draw.Seat == model.MySeat)
+            {
+                note = draw.From == null
+                    ? Strings.Format(UiText.DrawMineDiscard, card)
+                    : Strings.Format(UiText.DrawMineHand, card, NameOf(draw.From.Value));
+                _drawRevealed = draw.Card;
+                if (_singleLegal == draw.Card)
+                {
+                    _singleLegalLeft = DrawRevealSeconds;
+                }
+            }
+            else if (draw.From != null && draw.From == model.MySeat)
+            {
+                note = Strings.Format(UiText.DrawFromMe, NameOf(draw.Seat), card);
+            }
+            else
+            {
+                return;
+            }
+
+            Hulla.Presentation.Navigation.Toasts.Show(note);
+            ScreenReader.Say(note);
         }
 
         /// <summary>The next player's name and card count for the ask (R32): the nearest active seat after me.</summary>
@@ -605,7 +683,7 @@ namespace Hulla.Games.Thulla
                 {
                     _landing = _flight.Value;
                     var fallback = _landing == PileView.Flight.Discard ? _discard.Target : _flightFallback;
-                    _pile.FlyTo(_landing, _flightTarget, fallback);
+                    _pile.FlyTo(_landing, _flightTarget, fallback, _flightCards);
                     _flight = null;
                 }
             }
@@ -1221,15 +1299,47 @@ namespace Hulla.Games.Thulla
                 _hand.MarkNew(arrived);
             }
 
+            // Cards that came in from a pick-up or my draw keep a mark until I play (playtest, 10 Dec).
+            var drawn = model.Draw != null && model.Draw.Seat == model.MySeat ? model.Draw.Card : null;
+            if (arrived.Count > 0 && model.InRound && model.LastPicker == model.MySeat && model.Trick.Count == 0 && arrived.TrueForAll(card => InLastTrick(model, card)))
+            {
+                _hand.MarkPicked(arrived, ThullaCardOf(model.LastTrick));
+            }
+            else if (arrived.Count == 1 && drawn == arrived[0])
+            {
+                _hand.MarkPicked(arrived, null);
+            }
+
             if (_autoPlaySingle && _hand.OnlyLegal != null && _hand.OnlyLegal != _singleLegal)
             {
                 _singleLegal = _hand.OnlyLegal;
-                _singleLegalLeft = SingleLegalSeconds;
+                // A drawn card waits for its reveal (R26): the model hears of it before the table shows it.
+                _singleLegalLeft = _singleLegal != drawn ? SingleLegalSeconds : _drawRevealed == drawn ? DrawRevealSeconds : DrawWaitSeconds;
             }
             else if (_hand.OnlyLegal == null)
             {
                 _singleLegal = null;
             }
+        }
+
+        /// <summary>The card in a trick that was not of the led suit: the thulla, or null.</summary>
+        public static string? ThullaCardOf(IReadOnlyList<TrickPlay> trick)
+        {
+            if (trick.Count == 0)
+            {
+                return null;
+            }
+
+            var led = trick[0].Card[1];
+            foreach (var play in trick)
+            {
+                if (play.Card[1] != led)
+                {
+                    return play.Card;
+                }
+            }
+
+            return null;
         }
 
         private static bool InLastTrick(TableModel model, string card)
@@ -1312,18 +1422,8 @@ namespace Hulla.Games.Thulla
         /// <summary>Highlights Share on this round's results for the night's biggest thulla.</summary>
         public void OfferBigThulla(string roundId) => _results.OfferBigThulla(roundId);
 
-        /// <summary>Shows the fair-deal chip on the results (ADR-0009).</summary>
-        public void UseFairness(Action<Fairness> explain)
-        {
-            _results.ShowFairness = explain;
-            _explainFairness = explain;
-        }
-
-        /// <summary>Lets the host change the rules from the results (design §8).</summary>
-        public void UseChangeRules(Action open) => _results.ChangeRules = open;
-
-        /// <summary>The host of a private room moves it to the other game from the results; null hides it.</summary>
-        public void UseSwitchGame(string label, Action? switchGame) => _results.UseSwitchGame(label, switchGame);
+        /// <summary>Explains the fair deal from the table menu (ADR-0009).</summary>
+        public void UseFairness(Action<Fairness> explain) => _explainFairness = explain;
 
         public void SetFriendActions(Func<string, bool> canAdd, Action<string> addFriend)
         {
