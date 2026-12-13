@@ -11,9 +11,9 @@ function memoryRate(): RateStore & { readonly map: Map<string, readonly number[]
 }
 
 describe("quick chat and emotes as match data (GDD 11.2, 11.3)", () => {
-  it("ships the 68 phrases, the 16 launch emotes and the paid packs from content", () => {
-    expect(QUICK_CHAT_PHRASES).toHaveLength(68);
-    expect(new Set(QUICK_CHAT_PHRASES.map((p) => p.id)).size).toBe(68);
+  it("ships the 67 phrases, the 16 launch emotes and the paid packs from content", () => {
+    expect(QUICK_CHAT_PHRASES).toHaveLength(67);
+    expect(new Set(QUICK_CHAT_PHRASES.map((p) => p.id)).size).toBe(67);
     expect(EMOTES.filter((e) => e.pack === "emotes_launch")).toHaveLength(16);
     expect(EMOTES.filter((e) => e.pack === "emotes_cricket").length).toBeGreaterThan(0);
     expect(EMOTES.filter((e) => e.pack === "emotes_shaadi").length).toBeGreaterThan(0);
